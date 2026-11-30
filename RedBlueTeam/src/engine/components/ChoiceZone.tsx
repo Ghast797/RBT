@@ -146,15 +146,21 @@ interface ChoiceLayoutProps {
  * Zasada spójności UI: duży ekran = karty, prawy monitor = wiersze (`ChoiceRows`). Zob. docs/scenario-engine.md, sekcja 3.
  */
 export const ChoiceCardGrid: React.FC<
-  ChoiceLayoutProps & { columns?: 1 | 2 | 3; size?: 'md' | 'lg'; className?: string }
+  ChoiceLayoutProps & {
+    columns?: 1 | 2 | 3;
+    /** `sm` — niskie karty bez minimalnej wysokości (np. odpowiedzi w rozmowie, żeby było widać więcej dialogu). */
+    size?: 'sm' | 'md' | 'lg';
+    className?: string;
+  }
 > = ({ accent, options, selectedId, onSelect, label = 'WYBIERZ JEDNO', mono = false, columns = 3, size = 'md', className = '', decisionNum }) => {
   const rejected = useRejectedAmong(decisionNum, options);
   const cols = columns === 1 ? 'grid-cols-1' : columns === 2 ? 'grid-cols-2' : 'grid-cols-3';
   const big = size === 'lg';
+  const small = size === 'sm';
   return (
     <ChoiceZone accent={accent} label={label} className={className}>
       <MentorRejectNotice attempts={rejected} selectedId={selectedId} />
-      <div className={`grid ${cols} gap-3`}>
+      <div className={`grid ${cols} ${small ? 'gap-2' : 'gap-3'}`}>
         {options.map((opt) => (
           <ChoiceTile
             key={opt.id}
@@ -163,15 +169,17 @@ export const ChoiceCardGrid: React.FC<
             disabled={isRejected(rejected, opt.id)}
             markerPosition="corner"
             onClick={() => onSelect(opt.id)}
-            className={big ? 'p-4 min-h-[11rem]' : 'p-4 min-h-[7rem]'}
+            className={big ? 'p-4 min-h-[11rem]' : small ? 'px-3 py-2.5' : 'p-4 min-h-[7rem]'}
           >
             <div
-              className={`flex flex-col items-center justify-center text-center h-full space-y-2.5 px-5 ${
-                big ? 'min-h-[8.5rem]' : 'min-h-[5rem]'
-              }`}
+              className={`flex flex-col items-center justify-center text-center h-full ${
+                small ? 'space-y-1 px-6' : 'space-y-2.5 px-5'
+              } ${big ? 'min-h-[8.5rem]' : small ? '' : 'min-h-[5rem]'}`}
             >
               <h3
-                className={`${big ? 'text-lg font-black tracking-wider' : 'text-base font-bold'} text-white leading-snug ${
+                className={`${
+                  big ? 'text-lg font-black tracking-wider' : small ? 'text-sm md:text-base font-bold' : 'text-base font-bold'
+                } text-white leading-snug ${
                   mono ? 'font-mono break-words' : ''
                 }`}
               >

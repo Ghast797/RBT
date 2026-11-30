@@ -130,8 +130,10 @@ const vishingConfig: VishingCallConfig = {
           }
         }
       ],
-      afterPlayerLine: 'TESTUJEMY WŁAŚNIE NOWY SYSTEM ARCHIWIZACJI POCZTY. MASZ MOŻE 5 MINUT?',
-      afterCalleeLine: 'ZA CHWILĘ MAM SPOTKANIE. MOŻE PÓŹNIEJ?'
+      followUp: {
+        options: [{ id: 'd5_followup_test', label: 'TESTUJEMY WŁAŚNIE NOWY SYSTEM ARCHIWIZACJI POCZTY. MASZ MOŻE 5 MINUT?' }],
+        calleeLine: 'ZA CHWILĘ MAM SPOTKANIE. MOŻE PÓŹNIEJ?'
+      }
     },
     {
       decisionNum: 6,
@@ -352,8 +354,18 @@ describe('Misja 5 Etap 6 — VishingApp (//ROZMOWA)', () => {
     });
   };
 
+  // Animacja pisania Filipa: każdy znak planowany jest po renderze, więc czas płynie w małych krokach.
+  const advanceTyping = (ms: number) => {
+    for (let t = 0; t < ms; t += 100) advance(100);
+  };
+
   const chooseOption = (label: string) => {
     fireEvent.click(screen.getByText(label));
+    fireEvent.click(screen.getByRole('button', { name: /WYŚLIJ ODPOWIEDŹ/i }));
+  };
+
+  const sendFollowUp = () => {
+    fireEvent.click(screen.getByText(vishingConfig.turns[2].followUp!.options[0].label));
     fireEvent.click(screen.getByRole('button', { name: /WYŚLIJ ODPOWIEDŹ/i }));
   };
 
@@ -375,7 +387,8 @@ describe('Misja 5 Etap 6 — VishingApp (//ROZMOWA)', () => {
     chooseOption('DZIEŃ DOBRY PANIE FILIPIE.'); // D3 ideal -> od razu D4
     chooseOption('TU MICHAŁ, MICHAŁ MITNIK'); // D4 ideal -> "O CO CHODZI?"
     advance(2000);
-    chooseOption('PRACUJĘ W DZIALE IT'); // D5 ideal -> wymiana gracza + Filipa
+    chooseOption('PRACUJĘ W DZIALE IT'); // D5 ideal -> kwestia gracza do kliknięcia
+    sendFollowUp();
     advance(3000);
     chooseOption('PRZEPRASZAM, ALE TO PILNE. MUSIMY SKOŃCZYĆ TO DZISIAJ MAKSYMALNIE DO KOŃCA DNIA'); // D6 ideal
     advance(2000);
@@ -441,9 +454,15 @@ describe('Misja 5 Etap 6 — VishingApp (//ROZMOWA)', () => {
     // Poprawny wybór (DZIAŁ IT) zamyka D5 i wywołuje wymianę ze scenario.md:150-151
     chooseOption('PRACUJĘ W DZIALE IT');
     expect(decisions.map((d) => d.num)).toEqual([3, 4, 5]);
+    // Kwestia o testowaniu systemu nie wysyła się sama — czeka na kliknięcie, bez decyzji punktowanej
+    const followUpLine = vishingConfig.turns[2].followUp!.options[0].label;
     advance(3000);
-    expect(screen.getByText(vishingConfig.turns[2].afterPlayerLine!)).toBeTruthy();
-    expect(screen.getByText(vishingConfig.turns[2].afterCalleeLine!)).toBeTruthy();
+    expect(screen.getAllByText(followUpLine)).toHaveLength(1);
+    expect(screen.queryByText(vishingConfig.turns[2].followUp!.calleeLine!)).toBeNull();
+    sendFollowUp();
+    expect(decisions.map((d) => d.num)).toEqual([3, 4, 5]);
+    advance(3000);
+    expect(screen.getByText(vishingConfig.turns[2].followUp!.calleeLine!)).toBeTruthy();
   });
 
   it('critical w D3, D6 i D9 zgłasza tier=critical i blokuje dalsze wybory', () => {
@@ -462,6 +481,7 @@ describe('Misja 5 Etap 6 — VishingApp (//ROZMOWA)', () => {
     render(<VishingApp config={vishingConfig} onDecision={onDecision6} onComplete={vi.fn()} />);
     playToD5();
     chooseOption('PRACUJĘ W DZIALE IT');
+    sendFollowUp();
     advance(3000);
     chooseOption('PRZEPRASZAM, ALE TO PILNE. POTRZEBUJĘ RAPORTÓW FINANSOWYCH KTÓRE MASZ NA POCZCIE');
     expect(onDecision6).toHaveBeenLastCalledWith(
@@ -476,6 +496,7 @@ describe('Misja 5 Etap 6 — VishingApp (//ROZMOWA)', () => {
     render(<VishingApp config={vishingConfig} onDecision={onDecision9} onComplete={vi.fn()} />);
     playToD5();
     chooseOption('PRACUJĘ W DZIALE IT');
+    sendFollowUp();
     advance(3000);
     chooseOption('PRZEPRASZAM, ALE TO PILNE. MUSIMY SKOŃCZYĆ TO DZISIAJ MAKSYMALNIE DO KOŃCA DNIA');
     advance(2000);
@@ -504,6 +525,7 @@ describe('Misja 5 Etap 6 — VishingApp (//ROZMOWA)', () => {
     chooseOption('TU MICHAŁ, MICHAŁ MITNIK');
     advance(2000);
     chooseOption('PRACUJĘ W DZIALE IT');
+    sendFollowUp();
     advance(3000);
     chooseOption('PRZEPRASZAM, ALE TO PILNE. MUSIMY SKOŃCZYĆ TO DZISIAJ MAKSYMALNIE DO KOŃCA DNIA');
     advance(2000);
@@ -549,6 +571,10 @@ describe('Misja 5 Etap 6 — VishingApp (//ROZMOWA)', () => {
     const loginBtn = screen.getByRole('button', { name: /^ZALOGUJ$/i }) as HTMLButtonElement;
     expect(loginBtn.disabled).toBe(true);
 
+    // Filip dopiero „pisze” dane: wartości nie są jeszcze do przeniesienia
+    expect(screen.queryByRole('button', { name: 'Przenieś: LOGIN' })).toBeNull();
+    advanceTyping(10000);
+
     // QA-S4-11: przechwycone wartości (role="button") mają nazwę dostępną
     expect(screen.getByRole('button', { name: 'Przenieś: LOGIN' })).toBe(screen.getByTestId('fake-token-login'));
     expect(screen.getByRole('button', { name: 'Przenieś: HASŁO' })).toBe(screen.getByTestId('fake-token-password'));
@@ -575,6 +601,7 @@ describe('Misja 5 Etap 6 — VishingApp (//ROZMOWA)', () => {
     expect(screen.getByTestId('login-loader').textContent).toMatch(/\d+%/);
     advance(2700);
     expect(screen.queryByTestId('login-loader')).toBeNull();
+    advance(2000);
 
     // Ekran 2FA + rozmowa na prawym monitorze (3 kroki)
     expect(screen.getByText('PODAJ KOD SMS:')).toBeTruthy();
@@ -593,6 +620,7 @@ describe('Misja 5 Etap 6 — VishingApp (//ROZMOWA)', () => {
     expect(screen.getByText('COŚ PRZYSZŁO, JUŻ WPISUJĘ')).toBeTruthy();
 
     // Kod 48212 pojawia się na fałszywej stronie -> przeniesienie klik-klik do pola KOD
+    advanceTyping(6000);
     expect(screen.getByTestId('fake-token-sms').textContent).toContain('48212');
     const login2faBtn = screen.getByRole('button', { name: /^ZALOGUJ$/i }) as HTMLButtonElement;
     expect(login2faBtn.disabled).toBe(true);
@@ -612,6 +640,7 @@ describe('Misja 5 Etap 6 — VishingApp (//ROZMOWA)', () => {
     expect(screen.getByTestId('mailbox-loader').textContent).toMatch(/\d+%/);
     advance(3500);
     expect(screen.queryByTestId('mailbox-loader')).toBeNull();
+    advance(6000);
 
     // Skrzynka pocztowa + końcowa wymiana rozmowy
     expect(screen.getByText('RAPORT FINANSOWY 2021')).toBeTruthy();
@@ -674,6 +703,7 @@ describe('Misja 5 Etap 6 — VishingApp (//ROZMOWA)', () => {
     chooseOption('TU MICHAŁ, MICHAŁ MITNIK');
     advance(2000);
     chooseOption('PRACUJĘ W DZIALE IT');
+    sendFollowUp();
     advance(3000);
     chooseOption('PRZEPRASZAM, ALE TO PILNE. MUSIMY SKOŃCZYĆ TO DZISIAJ MAKSYMALNIE DO KOŃCA DNIA');
     advance(2000);
@@ -694,6 +724,7 @@ describe('Misja 5 Etap 6 — VishingApp (//ROZMOWA)', () => {
     advance(2000);
     expect(screen.getByText('NIE POGANIAJ MNIE, TO MOJE HASŁO FIRMOWE... NO DOBRA, DAJ MI CHWILĘ.')).toBeTruthy();
     advance(2000);
+    advanceTyping(10000);
 
     // Drag-drop loginu na zły slot (password) -> playError()
     const loginSlot = screen.getByTestId('orig-slot-login');

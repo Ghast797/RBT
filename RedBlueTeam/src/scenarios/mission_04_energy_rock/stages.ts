@@ -68,7 +68,7 @@ export const virusLabConfig: VirusLabConfig = {
         imageAlt: 'zdalnie sterowany pulpit (RAT)',
         tier: 'suboptimal',
         feedback:
-          'Pozwala na cichą infiltrację pulpitu, lecz nie paraliżuje całej organizacji i nie wywiera presji na zarząd, a ta misja opiera się na szantażu.',
+          'Daje cichy dostęp do jednego pulpitu, ale nie blokuje firmy. Nie ma czym wywrzeć presji na zarząd.',
         reject: { mentorLine: 'RAT NIE DA NAM SZANTAŻU, A CAŁA TA MISJA NA NIM STOI. WYBIERZ INACZEJ.' }
       },
       {
@@ -79,7 +79,7 @@ export const virusLabConfig: VirusLabConfig = {
         imageAlt: 'klawiatura pod lupą (keylogger)',
         tier: 'suboptimal',
         feedback:
-          'Zbiera wpisywane znaki, lecz nie daje dostępu do serwerów ani nie uniemożliwia pracy firmie, więc nie ma czym szantażować zarządu.',
+          'Zbiera tylko wpisywane znaki. Nie daje dostępu do serwerów ani nie wstrzymuje pracy firmy.',
         reject: { mentorLine: 'KEYLOGGER NIE ZROBI NA ZARZĄDZIE ŻADNEGO WRAŻENIA, A MY POTRZEBUJEMY SZANTAŻU. WYBIERZ INACZEJ.' }
       }
     ]
@@ -148,7 +148,7 @@ const noteTiles: NoteTile[] = [
     label: 'CZEKAM NA BITCOINY!',
     tier: 'suboptimal',
     reportPart: 'TYTUŁ: CZEKAM NA BITCOINY!',
-    feedback: 'Niepoważny nagłówek obniża autorytet i wiarygodność żądania.'
+    feedback: 'Żartobliwy nagłówek odbiera żądaniu powagę i wiarygodność.'
   },
   {
     id: 'time_30h',
@@ -164,7 +164,7 @@ const noteTiles: NoteTile[] = [
     label: 'POZOSTAŁY CZAS: 30 MINUT',
     tier: 'suboptimal',
     reportPart: 'LIMIT 30 MIN',
-    feedback: 'Czas 30 minut uniemożliwia ofierze podjęcie negocjacji i zakup kryptowalut.',
+    feedback: 'W 30 minut ofiara nie zdąży ani negocjować, ani kupić kryptowalut.',
     reject: { mentorLine: '30 MINUT TO NIE LIMIT, TYLKO ŻART. W TAKIM CZASIE NIKT NIE ZDĄŻY SIĘ Z NAMI SKONTAKTOWAĆ. WYBIERZ INACZEJ.' }
   }
 ];
@@ -175,7 +175,7 @@ const colorOptions: ColorOption[] = [
     label: 'ZIELONY',
     swatch: '#22c55e',
     tier: 'suboptimal', // plan P4: zielony = suboptimal
-    feedback: 'Kolor zielony podświadomie kojarzy się ze statusem bezpiecznym i poprawnym.'
+    feedback: 'Zielony kojarzy się z tym, że wszystko jest w porządku, więc usypia czujność.'
   },
   {
     id: 'red',
@@ -189,7 +189,7 @@ const colorOptions: ColorOption[] = [
     label: 'BIAŁY / SZARY',
     swatch: '#e5e7eb',
     tier: 'suboptimal',
-    feedback: 'Neutralna barwa przypominająca standardowy błąd systemowy.'
+    feedback: 'Biel i szarość wyglądają jak zwykły błąd systemowy, który łatwo zbagatelizować.'
   }
 ];
 
@@ -230,7 +230,7 @@ export const builderConfig: BuilderConfig = {
       ideal:
         'Maksymalna długość i 4 dozwolone zestawy znaków, bez znaków niedozwolonych: klucza nie da się złamać w rozsądnym czasie.',
       suboptimal:
-        'Krótsze hasło lub mniej zestawów znaków: klucz jest podatny na atak słownikowy i brute force.',
+        'Krótszy klucz lub mniej zestawów znaków łatwiej złamać metodą prób.',
       // Nieużywane w grze: słabe hasło i znaki niedozwolone odrzuca mentor (rejectLine), zanim ransomware powstanie.
       critical:
         'Zbyt słaby klucz (8 znaków) albo znaki niedozwolone (spacja, znaki narodowe), które powodują błąd parsera i uniemożliwiają odszyfrowanie.'
@@ -303,13 +303,13 @@ export const mailConfig: MailConfig = {
         id: 'subj_wilk_cv',
         label: 'WILK CV',
         tier: 'suboptimal',
-        feedback: 'Brak imienia, nieprofesjonalny styl.'
+        feedback: 'Bez imienia temat wygląda nieprofesjonalnie.'
       },
       {
         id: 'subj_analyst',
         label: 'ANALITYK MICHAŁ WILK',
         tier: 'suboptimal', // B2 (D-06): mentor odrzuca, nikt nas nie wykrył
-        feedback: 'Brak słowa kluczowego „CV” w temacie sprawia, że filtry działu HR pomijają takie wiadomości.',
+        feedback: 'Bez słowa „CV” w temacie filtry działu HR pominą wiadomość.',
         reject: { mentorLine: 'FILTRY HR POMINĄ MAIL Z TAKIM TEMATEM, REKRUTER GO NIE OTWORZY. WYBIERZ INACZEJ.' }
       }
     ]
@@ -333,14 +333,14 @@ export const mailConfig: MailConfig = {
         label: 'HEJ, W ZAŁĄCZNIKU PRZESYŁAM CV. POZDRAWIAM, MICHAŁ WILK',
         reportAnswer: 'LUŹNA TREŚĆ BEZ STANOWISKA I HASŁA',
         tier: 'suboptimal', // plan: „HEJ…” suboptimal (dawniej critical)
-        feedback: 'Zbyt nieformalny zwrot, brak nazwy stanowiska i hasła.'
+        feedback: 'Zbyt luźny ton, bez nazwy stanowiska i hasła do pliku.'
       },
       {
         id: 'body_no_pwd',
         label: 'CZEŚĆ, PRZESYŁAM CV NA STANOWISKO ANALITYK USŁUG ENERGETYCZNYCH. POZDRAWIAM, MICHAŁ WILK',
         reportAnswer: 'TREŚĆ NA STANOWISKO ANALITYK USŁUG ENERGETYCZNYCH, BEZ HASŁA',
         tier: 'suboptimal', // B2 (D-06): mentor odrzuca, nikt nas nie wykrył
-        feedback: 'Błędna nazwa stanowiska („usług” zamiast „rynków”) i brak hasła do pliku.',
+        feedback: 'Zła nazwa stanowiska („usług” zamiast „rynków”) i brak hasła do pliku.',
         reject: { mentorLine: 'REKRUTER ZIGNORUJE MAILA, KTÓRY APLIKUJE NA STANOWISKO, KTÓREGO NIE OGŁASZALI. WYBIERZ INACZEJ.' }
       }
     ]
@@ -387,13 +387,13 @@ export const vpnConfig: VpnRouterConfig = {
         id: 'sender_alex',
         label: 'ALEX@PRIV.COM',
         tier: 'suboptimal',
-        feedback: 'Rozbieżność imienia (Alex vs Michał Wilk) wzbudza podejrzenia.'
+        feedback: 'Adres Alex nie pasuje do podpisu Michał Wilk, co budzi podejrzenia.'
       },
       {
         id: 'sender_spam',
         label: 'NEWRAWGOODS@COMMERCIAL.BIZ',
         tier: 'suboptimal', // B2 (D-06): mentor odrzuca, nikt nas nie wykrył
-        feedback: 'Domena komercyjna B2B całkowicie niezwiązana z kandydatem.',
+        feedback: 'Adres firmowego sklepu nie ma nic wspólnego z kandydatem do pracy.',
         reject: { mentorLine: 'CV Z ADRESU SKLEPU Z TOWARAMI TO OD RAZU SPAM. NIKT NIE OTWORZY TAKIEGO ZAŁĄCZNIKA. WYBIERZ INNEGO NADAWCĘ.' }
       }
     ]
@@ -482,7 +482,7 @@ export const c2Config: C2Config = {
     answers: { ideal: '3 PLIKI FREEVOLT (DOCX, PDF, XCF)' },
     feedback: {
       ideal: 'Pozyskano kompletną dokumentację technologii Freevolt.',
-      suboptimal: 'Niekompletny zestaw: części dokumentacji Freevolt brakuje, więc cel operacji został osiągnięty tylko częściowo.',
+      suboptimal: 'Brakuje części dokumentacji Freevolt, więc cel osiągnąłeś tylko częściowo.',
       critical: 'Żaden pobrany plik nie dotyczy Freevolt: całkowita porażka głównego celu operacji.'
     },
     // Nikt nas nie wykrył, ale cel przepadł: modal „OPERACJA NIEUDANA”, nie „ZOSTAŁEŚ WYKRYTY!”.
@@ -517,14 +517,14 @@ const negotiationDialogue: DialogueTreeConfig = {
           id: 'aggression',
           label: 'NIE BOJĘ SIĘ POLICJI',
           tier: 'suboptimal',
-          feedback: 'Emocjonalna reakcja bez technicznego argumentu o bezradności służb wobec silnego klucza; szef IT grozi zerwaniem rozmów.',
+          feedback: 'Sama brawura bez argumentu. Szef IT grozi zerwaniem rozmów.',
           nextNode: 'neg_1_threat'
         },
         {
           id: 'surrender',
           label: 'OKEJ, JUŻ WAM NIE PRZESZKADZAM.',
           tier: 'suboptimal',
-          feedback: 'Kapitulacja pod wpływem blefu ofiary: osłabia pozycję negocjacyjną i trzeba wracać do rozmowy.',
+          feedback: 'Ustąpiłeś przy pierwszym blefie i musisz wracać do rozmowy z gorszej pozycji.',
           nextNode: 'neg_1_retreat'
         }
       ]

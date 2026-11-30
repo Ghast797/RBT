@@ -31,9 +31,9 @@ const BANK_LOGO_ASSET = { group: 'site', name: 'bcorp_logo' } as const;
 export const intelPdfConfig: IntelPdfConfig = {
   title: '//FILIP_WOJCIK_BIALY_WYWIAD.PDF',
   subtitle: 'DOKUMENT OSINT // MATERIAŁY WYWIADOWCZE',
-  task: 'ZAPOZNAJ SIĘ Z MATERIAŁAMI Z BIAŁEGO WYWIADU I ZAPAMIĘTAJ JE PRZED ROZMOWĄ.',
+  task: 'ZAPOZNAJ SIĘ Z MATERIAŁAMI Z BIAŁEGO WYWIADU O FILIPIE WÓJCIKU.',
   fileName: 'FILIP_WOJCIK_BIALY_WYWIAD.PDF',
-  notice: 'WAŻNE INFORMACJE — BĘDZIESZ WYKORZYSTYWAŁ TE INFORMACJE PODCZAS ROZMOWY. DOBRZE JE ZAPAMIĘTAJ!',
+  notice: 'WAŻNE INFORMACJE — WYKORZYSTASZ JE W ROZMOWIE. PODCZAS ROZMOWY BĘDĄ W NOTATKACH NA PRAWYM MONITORZE.',
   points: OSINT_POINTS,
   portraitAsset: { group: 'intel', name: 'filip_wojcik' },
   portraitLabel: 'FILIP WÓJCIK — PORTRET CELU',
@@ -66,7 +66,7 @@ export const domainPrepConfig: ChoiceCardsConfig = {
   title: '//PRZYGOTOWANIE_DOMENY',
   subtitle: 'REJESTRACJA PODSTAWIONEJ DOMENY',
   question: 'WYBIERZ DOMENĘ, KTÓRĄ WYKUPISZ DLA PODSTAWIONEJ STRONY SYSTEMU ARCHIWIZACJI:',
-  task: 'PODSTAWIONA STRONA ARCHIWIZACJI POTRZEBUJE WŁASNEJ DOMENY.',
+  task: 'WYBIERZ DOMENĘ DLA PODSTAWIONEJ STRONY ARCHIWIZACJI. DOMENA TO NAZWA W ADRESIE STRONY — W HTTPS://MAIL.BCORP.BIZ DOMENĄ JEST BCORP.BIZ.',
   info: {
     title: 'ORYGINALNY ADRES Z BIAŁEGO WYWIADU',
     text: 'HTTPS://MAIL.BCORP.BIZ'
@@ -75,7 +75,6 @@ export const domainPrepConfig: ChoiceCardsConfig = {
     {
       id: 'archiwumbcorp_biz',
       label: 'ARCHIWUMBCORP.BIZ',
-      desc: 'Domena w strefie .biz łącząca nazwę banku z określeniem archiwum.',
       tier: 'ideal',
       feedback:
         'Domena zawiera nazwę firmy, końcówkę .biz identyczną z oryginalną pocztą oraz słowo „archiwum” pasujące do pretekstu testów.'
@@ -83,18 +82,16 @@ export const domainPrepConfig: ChoiceCardsConfig = {
     {
       id: 'bcorp_pl',
       label: 'BCORP.PL',
-      desc: 'Krótka domena z nazwą banku zarejestrowana w polskiej strefie .pl.',
       tier: 'suboptimal',
       feedback:
-        'Zawiera nazwę firmy, ale inna końcówka (.pl zamiast .biz) i brak słowa „archiwum” mogą wzbudzić czujność rozmówcy.'
+        'Końcówka .pl zamiast .biz — uważny pracownik od razu zauważy, że to nie firmowy adres.'
     },
     {
       id: 'backup_bank_com',
       label: 'BACKUP-BANK.COM',
-      desc: 'Domena w strefie .com nawiązująca do kopii zapasowej banku.',
       tier: 'suboptimal',
       feedback:
-        'Brak nazwy banku i obca końcówka .com sprawiają, że adres nie wygląda na wewnętrzny system Banku Bcorp.',
+        'W adresie nie ma nazwy Bcorp, a końcówka .com nie pasuje do firmy. Nikt nie weźmie tego za firmowy system.',
       reject: {
         mentorLine:
           'W TEJ DOMENIE NIE MA NAWET NAZWY BANKU BCORP. NIKT NIE UWIERZY, ŻE TO FIRMOWA STRONA. WYBIERZ INACZEJ.'
@@ -134,7 +131,7 @@ export const numberPrepConfig: ChoiceCardsConfig = {
   title: '//PRZYGOTOWANIE_NUMERU',
   subtitle: 'CALLER ID SPOOFING — NUMER WYJŚCIOWY',
   question: 'WYBIERZ NUMER TELEFONU, POD KTÓRY SIĘ PODSZYJESZ:',
-  task: 'KORZYSTAJĄC ZE SPOOFINGU PODSZYJESZ SIĘ POD FIRMOWY NUMER TELEFONU.',
+  task: 'KORZYSTAJĄC ZE SPOOFINGU, PODSZYJ SIĘ POD FIRMOWY NUMER TELEFONU.',
   info: {
     title: 'SZABLON NUMERACJI WEWNĘTRZNEJ',
     text: 'NUMERY TELEFONÓW W FIRMIE TWORZONE SĄ WEDŁUG SZABLONU: 891 [NR DZIAŁU] [NR PRACOWNIKA]',
@@ -149,7 +146,6 @@ export const numberPrepConfig: ChoiceCardsConfig = {
     {
       id: '891_002_162',
       label: '891 002 162',
-      desc: 'Numer z puli 891 i kodem wewnętrznym 002.',
       tier: 'ideal',
       feedback:
         'Numer zgadza się z firmowym szablonem (891) i prefiksem działu IT (002), uwiarygadniając połączenie od pracownika IT.'
@@ -157,9 +153,8 @@ export const numberPrepConfig: ChoiceCardsConfig = {
     {
       id: '891_003_427',
       label: '891 003 427',
-      desc: 'Numer z puli 891 i kodem wewnętrznym 003.',
       tier: 'suboptimal',
-      feedback: 'Numer należy do działu logistyki (003) zamiast IT (002), co przeczy przygotowanej legendzie.',
+      feedback: 'To numer logistyki (003), a dzwonisz jako pracownik IT. Numer przeczy twojej historii.',
       reject: {
         mentorLine:
           'TEN NUMER NALEŻY DO LOGISTYKI, A MASZ DZWONIĆ JAKO PRACOWNIK IT. SPRAWDŹ SZABLON I WYBIERZ INACZEJ.'
@@ -168,7 +163,6 @@ export const numberPrepConfig: ChoiceCardsConfig = {
     {
       id: '867_452_026',
       label: '867 452 026',
-      desc: 'Numer z prefiksem 867 i kodem 452.',
       tier: 'critical',
       feedback:
         'Numer spoza firmowej puli (867 zamiast 891) od razu budzi podejrzenia dyrektora — Filip nie ufa połączeniu i zgłasza próbę podszycia się pod IT.',
@@ -198,39 +192,39 @@ export const vishingCallConfig: VishingCallConfig = {
   osintNotesTitle: 'FILIP_WOJCIK_BIALY_WYWIAD.PDF',
   osintNotes: OSINT_POINTS,
   calleeName: 'FILIP WÓJCIK',
-  openingLine: 'DZIEŃ DOBRY, FILIP WÓJCIK, BANK BCORP. W CZYM MOGĘ POMÓC?',
+  openingLine: 'Dzień dobry, Filip Wójcik, Bank Bcorp. W czym mogę pomóc?',
   turns: [
     {
       id: 'turn_d3',
       decisionNum: 3,
       question: 'DZIEŃ DOBRY, FILIP WÓJCIK, BANK BCORP. W CZYM MOGĘ POMÓC?',
-      prompt: 'DZIEŃ DOBRY, FILIP WÓJCIK, BANK BCORP. W CZYM MOGĘ POMÓC?',
+      prompt: 'ODPOWIEDZ FILIPOWI:',
       options: [
         {
           id: 'd3_ideal',
-          label: 'DZIEŃ DOBRY PANIE FILIPIE.',
+          label: 'Dzień dobry, panie Filipie.',
           tier: 'ideal',
           feedback: 'Uprzejme, formalne powitanie z użyciem właściwego imienia buduje profesjonalne pierwsze wrażenie.'
         },
         {
           id: 'd3_dawid',
-          label: 'DZIEŃ DOBRY PANIE DAWIDZIE.',
+          label: 'Dzień dobry, panie Dawidzie.',
           tier: 'suboptimal',
           feedback:
-            'Pomylenie imienia rozmówcy z imieniem jego przełożonego od razu zdradza brak przygotowania i obniża wiarygodność.',
-          reaction: 'CHYBA POMYŁKA — TU FILIP WÓJCIK, DAWID JEST NA URLOPIE. Z KIM ROZMAWIAM?'
+            'Pomyliłeś Filipa z jego szefem. Od pierwszego zdania wyglądasz na kogoś, kto go nie zna.',
+          reaction: 'Chyba pomyłka — tu Filip Wójcik, Dawid jest na urlopie. Z kim rozmawiam?'
         },
         {
           id: 'd3_czesc',
-          label: 'CZEŚĆ FILIP!',
+          label: 'Cześć Filip!',
           tier: 'suboptimal',
           feedback:
-            'Poufałe „cześć” od nieznajomego, który jeszcze się nie przedstawił, brzmi nienaturalnie i budzi czujność dyrektora.',
-          reaction: 'SŁUCHAM? CHYBA SIĘ NIE ZNAMY. Z KIM ROZMAWIAM?'
+            'Poufałe „cześć” od nieznajomego, który się nie przedstawił, brzmi dziwnie i budzi czujność.',
+          reaction: 'Słucham? Chyba się nie znamy. Z kim rozmawiam?'
         },
         {
           id: 'd3_hej',
-          label: 'HEJ STARY!',
+          label: 'Hej stary!',
           tier: 'critical',
           feedback:
             'Tak nieprofesjonalny zwrot do dyrektora banku natychmiast spalił przykrywkę — Filip rozłączył się i zgłosił podejrzany telefon do działu bezpieczeństwa.',
@@ -248,31 +242,31 @@ export const vishingCallConfig: VishingCallConfig = {
       options: [
         {
           id: 'd4_ideal',
-          label: 'TU MICHAŁ, MICHAŁ MITNIK',
+          label: 'Tu Michał, Michał Mitnik',
           tier: 'ideal',
           feedback:
             'Poprawne imię i nazwisko nowego pracownika IT zgadzają się z białym wywiadem i wytrzymują ewentualną weryfikację.',
-          reaction: 'O CO CHODZI?'
+          reaction: 'O co chodzi?'
         },
         {
           id: 'd4_witnik',
-          label: 'NAZYWAM SIĘ MICHAŁ WITNIK',
+          label: 'Nazywam się Michał Witnik',
           tier: 'suboptimal',
           feedback:
-            'Przekręcenie nazwiska pracownika, pod którego się podszywasz, osłabia wiarygodność przy ewentualnym sprawdzeniu w firmowej książce adresowej.',
-          reaction: 'WITNIK? NIE KOJARZĘ, ALE OK — O CO CHODZI?'
+            'Przekręcone nazwisko wyda się przy pierwszym sprawdzeniu w książce adresowej.',
+          reaction: 'Witnik? Nie kojarzę, ale OK — o co chodzi?'
         },
         {
           id: 'd4_marcin',
-          label: 'TU MARCIN, MARCIN MITNIK',
+          label: 'Tu Marcin, Marcin Mitnik',
           tier: 'suboptimal',
           feedback:
-            'Błędne imię pracownika IT nie zgadza się z białym wywiadem i zwiększa ryzyko weryfikacji tożsamości.',
-          reaction: 'MARCIN MITNIK? NIE KOJARZĘ... O CO CHODZI?'
+            'Imię nie zgadza się z białym wywiadem. Jeden błąd i Filip zaczyna sprawdzać.',
+          reaction: 'Marcin Mitnik? Nie kojarzę... O co chodzi?'
         },
         {
           id: 'd4_rybnik',
-          label: 'MARCIN RYBNIK Z TWOJEJ FIRMY',
+          label: 'Marcin Rybnik z twojej firmy',
           tier: 'critical',
           feedback:
             'Zmyślone nazwisko i nienaturalny zwrot „z twojej firmy” od razu zdradzają osobę spoza organizacji — Filip rozłącza się i zgłasza incydent.',
@@ -286,17 +280,18 @@ export const vishingCallConfig: VishingCallConfig = {
       id: 'turn_d5',
       decisionNum: 5,
       question: 'O CO CHODZI?',
+      prompt: 'ODPOWIEDZ FILIPOWI:',
       options: [
         {
           id: 'd5_ideal',
-          label: 'PRACUJĘ W DZIALE IT',
+          label: 'Pracuję w dziale IT',
           tier: 'ideal',
           feedback:
             'Dział IT zgadza się z wybranym numerem telefonu (002), białym wywiadem i pretekstem testów systemu archiwizacji poczty.'
         },
         {
           id: 'd5_sprzedaz',
-          label: 'PRACUJĘ W DZIALE SPRZEDAŻY',
+          label: 'Pracuję w dziale sprzedaży',
           tier: 'critical',
           feedback:
             'Filip sam kieruje działem sprzedaży, więc podanie się za pracownika tego działu natychmiast zdemaskowało fałszywego rozmówcę.',
@@ -306,10 +301,10 @@ export const vishingCallConfig: VishingCallConfig = {
         },
         {
           id: 'd5_logistyka',
-          label: 'PRACUJĘ W DZIALE LOGISTYKI',
+          label: 'Pracuję w dziale logistyki',
           tier: 'suboptimal',
           feedback:
-            'Dział logistyki nie pasuje ani do sfałszowanego numeru telefonu, ani do pretekstu testów systemu archiwizacji poczty.',
+            'Logistyka nie testuje poczty i przeczy numerowi, z którego dzwonisz.',
           reject: {
             mentorLine:
               'LOGISTYKA NIE TESTUJE SYSTEMU POCZTOWEGO I NIE PASUJE DO NUMERU, Z KTÓREGO DZWONISZ. WYBIERZ INACZEJ.'
@@ -317,35 +312,38 @@ export const vishingCallConfig: VishingCallConfig = {
         },
         {
           id: 'd5_wsparcie',
-          label: 'PRACUJĘ W DZIALE WSPARCIA KLIENTA',
+          label: 'Pracuję w dziale wsparcia klienta',
           tier: 'suboptimal',
           feedback:
-            'Dział wsparcia klienta nie zajmuje się testowaniem systemów pocztowych i jest sprzeczny z wybranym numerem telefonu.',
+            'Wsparcie klienta nie wdraża archiwizacji poczty i nie pasuje do numeru IT.',
           reject: {
             mentorLine:
               'WSPARCIE KLIENTA NIE WDRAŻA ARCHIWIZACJI POCZTY I NIE PASUJE DO WYBRANEGO NUMERU. WYBIERZ INACZEJ.'
           }
         }
       ],
-      afterPlayerLine: 'TESTUJEMY WŁAŚNIE NOWY SYSTEM ARCHIWIZACJI POCZTY. MASZ MOŻE 5 MINUT?',
-      afterCalleeLine: 'ZA CHWILĘ MAM SPOTKANIE. MOŻE PÓŹNIEJ?'
+      followUp: {
+        options: [{ id: 'd5_followup_test', label: 'Testujemy właśnie nowy system archiwizacji poczty. Masz może 5 minut?' }],
+        calleeLine: 'Za chwilę mam spotkanie. Może później?'
+      }
     },
     {
       id: 'turn_d6',
       decisionNum: 6,
       question: 'ZA CHWILĘ MAM SPOTKANIE. MOŻE PÓŹNIEJ?',
+      prompt: 'ODPOWIEDZ FILIPOWI:',
       options: [
         {
           id: 'd6_ideal',
-          label: 'PRZEPRASZAM, ALE TO PILNE. MUSIMY SKOŃCZYĆ TO DZISIAJ MAKSYMALNIE DO KOŃCA DNIA',
+          label: 'Przepraszam, ale to pilne. Musimy skończyć to dzisiaj maksymalnie do końca dnia',
           tier: 'ideal',
           feedback:
             'Uprzejma presja czasu („pilne, do końca dnia”) skłania ofiarę do szybkiego działania bez dokładnego sprawdzania szczegółów.',
-          reaction: 'MÓJ PRZEŁOŻONY NIE WSPOMINAŁ NIC O ŻADNYM NOWYM SYSTEMIE ANI TESTACH...'
+          reaction: 'Mój przełożony nie wspominał nic o żadnym nowym systemie ani testach...'
         },
         {
           id: 'd6_nudzi',
-          label: 'NUDZI MI SIĘ, NIE BĄDŹ TAKI...',
+          label: 'Nudzi mi się, nie bądź taki...',
           tier: 'critical',
           feedback:
             'Niepoważny ton wobec zabieganego dyrektora natychmiast spala przykrywkę — Filip rozłącza się i zgłasza incydent.',
@@ -355,16 +353,16 @@ export const vishingCallConfig: VishingCallConfig = {
         },
         {
           id: 'd6_klient',
-          label: 'TO PILNE. MAM PROBLEM Z TRUDNYM KLIENTEM, MUSISZ MI POMÓC',
+          label: 'To pilne. Mam problem z trudnym klientem, musisz mi pomóc',
           tier: 'suboptimal',
           feedback:
-            'Zmiana pretekstu na „trudnego klienta” przeczy wcześniejszej informacji o testach poczty i osłabia spójność historii.',
+            'Nowy pretekst („trudny klient”) przeczy wcześniejszym testom poczty. Historia przestaje się kleić.',
           reaction:
-            'KLIENTEM? MYŚLAŁEM, ŻE CHODZI O TESTY POCZTY... ZRESZTĄ MÓJ PRZEŁOŻONY NIE WSPOMINAŁ NIC O ŻADNYM NOWYM SYSTEMIE ANI TESTACH...'
+            'Klientem? Myślałem, że chodzi o testy poczty... Zresztą mój przełożony nie wspominał nic o żadnym nowym systemie ani testach...'
         },
         {
           id: 'd6_raporty',
-          label: 'PRZEPRASZAM, ALE TO PILNE. POTRZEBUJĘ RAPORTÓW FINANSOWYCH KTÓRE MASZ NA POCZCIE',
+          label: 'Przepraszam, ale to pilne. Potrzebuję raportów finansowych które masz na poczcie',
           tier: 'critical',
           feedback:
             'Prośba pracownika IT o poufne raporty finansowe ze skrzynki dyrektora natychmiast zdradza prawdziwy cel ataku — Filip rozłącza się i zgłasza incydent.',
@@ -378,37 +376,38 @@ export const vishingCallConfig: VishingCallConfig = {
       id: 'turn_d7',
       decisionNum: 7,
       question: 'MÓJ PRZEŁOŻONY NIE WSPOMINAŁ NIC O ŻADNYM NOWYM SYSTEMIE ANI TESTACH...',
+      prompt: 'ODPOWIEDZ FILIPOWI:',
       options: [
         {
           id: 'd7_ideal',
-          label: 'Z TEGO CO WIEM, TO DAWID JEST NA URLOPIE. MOŻESZ ZAPYTAĆ SANDRĘ, KTÓRA DAŁA MI TAK KRÓTKI DEADLINE',
+          label: 'Z tego co wiem, to Dawid jest na urlopie. Możesz zapytać Sandrę, która dała mi tak krótki deadline',
           tier: 'ideal',
           feedback:
             'Połączenie faktu o urlopie Dawida z powołaniem się na autorytet Sandry (szefowej IT) skutecznie rozbraja wątpliwości ofiary.'
         },
         {
           id: 'd7_dawid',
-          label: 'PAN DAWID WSPOMNIAŁ, ŻE TAK PROSTEJ CZYNNOŚCI NIE MUSI ZATWIERDZAĆ',
+          label: 'Pan Dawid wspomniał, że tak prostej czynności nie musi zatwierdzać',
           tier: 'suboptimal',
           feedback:
-            'Powołanie się na przełożonego przebywającego na urlopie utrudnia weryfikację, ale słabiej uwiarygadnia prośbę niż wskazanie obecnej w firmie szefowej IT (Sandry).',
-          reaction: 'DAWID JEST TERAZ NA URLOPIE, NIE MAM JAK GO ZAPYTAĆ... DZIWNE, ŻE NIC MI WCZEŚNIEJ NIE MÓWIŁ.'
+            'Powołanie się na nieobecnego przełożonego niczego nie potwierdza. Lepiej wskazać Sandrę, którą Filip może zapytać.',
+          reaction: 'Dawid jest teraz na urlopie, nie mam jak go zapytać... Dziwne, że nic mi wcześniej nie mówił.'
         },
         {
           id: 'd7_wolne',
-          label: 'TWÓJ PRZEŁOŻONY MA PRZECIEŻ WOLNE, DLATEGO NIC NIE WIESZ',
+          label: 'Twój przełożony ma przecież wolne, dlatego nic nie wiesz',
           tier: 'suboptimal',
           feedback:
-            'Informacja o urlopie przełożonego jest trafna, ale lekceważący ton i brak powołania się na osobę decyzyjną (Sandrę) obniżają zaufanie rozmówcy.',
-          reaction: 'WIEM, ŻE JEST NA URLOPIE, ALE TO NIE ZNACZY, ŻE MOGĘ WIERZYĆ NA SŁOWO...'
+            'Lekceważący ton i brak wskazania Sandry nie rozwiewają wątpliwości Filipa.',
+          reaction: 'Wiem, że jest na urlopie, ale to nie znaczy, że mogę wierzyć na słowo...'
         },
         {
           id: 'd7_darek',
-          label: 'DAREK WSPOMNIAŁ, ŻE TAK PROSTEJ CZYNNOŚCI NIE MUSI ZATWIERDZAĆ',
+          label: 'Darek wspomniał, że tak prostej czynności nie musi zatwierdzać',
           tier: 'suboptimal',
           feedback:
-            'Błędne imię przełożonego i powołanie się na rozmowę z nim w czasie urlopu mocno podważają wiarygodność.',
-          reaction: 'DAREK? CHYBA DAWID — I ON JEST NA URLOPIE. NIE BRZMI TO PRZEKONUJĄCO...'
+            'Pomyliłeś imię przełożonego. Filip od razu słyszy, że nie znasz firmy.',
+          reaction: 'Darek? Chyba Dawid — i on jest na urlopie. Nie brzmi to przekonująco...'
         }
       ]
     },
@@ -420,27 +419,27 @@ export const vishingCallConfig: VishingCallConfig = {
       options: [
         {
           id: 'd8_ideal',
-          label: 'SZCZERZE MÓWIĄC, ZOSTAŁEŚ MI TYLKO TY DO PRZETESTOWANIA. TO NAPRAWDĘ WAŻNE DLA BEZPIECZEŃSTWA FIRMY',
+          label: 'Szczerze mówiąc, zostałeś mi tylko ty do przetestowania. To naprawdę ważne dla bezpieczeństwa firmy',
           tier: 'ideal',
           feedback:
             'Połączenie społecznego dowodu słuszności („zostałeś mi tylko ty”) z troską o bezpieczeństwo firmy skutecznie przełamuje opór ofiary.',
-          reaction: 'OK, JEŚLI TAK TO WYGLĄDA, CO MAM ROBIĆ?'
+          reaction: 'OK, jeśli tak to wygląda, co mam robić?'
         },
         {
           id: 'd8_dlugo',
-          label: 'TO NIE ZAJMIE DŁUGO, WIĘC NIE MUSISZ SIĘ ZASTANAWIAĆ',
+          label: 'To nie zajmie długo, więc nie musisz się zastanawiać',
           tier: 'suboptimal',
           feedback:
-            'Otwarte zniechęcanie rozmówcy do zastanowienia się brzmi natrętnie i może wzbudzić podejrzenia u ostrożniejszej ofiary.',
-          reaction: 'NIE LUBIĘ TAKIEGO POŚPIECHU, ALE DOBRA — JEŚLI TO CHWILA, CO MAM ROBIĆ?'
+            'Zniechęcanie do zastanowienia się brzmi natrętnie i budzi podejrzenia.',
+          reaction: 'Nie lubię takiego pośpiechu, ale dobra — jeśli to chwila, co mam robić?'
         },
         {
           id: 'd8_czlowiek',
-          label: 'ZRESZTĄ CZEMU MIAŁBYŚ MI NIE POMÓC? BĄDŹ CZŁOWIEKIEM...',
+          label: 'Zresztą czemu miałbyś mi nie pomóc? Bądź człowiekiem...',
           tier: 'suboptimal',
           feedback:
-            'Emocjonalny, nieprofesjonalny ton zamiast argumentu o bezpieczeństwie firmy obniża wiarygodność pracownika IT.',
-          reaction: 'ECH, NIE MAM CZASU NA DYSKUSJE. MÓW SZYBKO, CO MAM ROBIĆ?'
+            'Prośba „bądź człowiekiem” zamiast argumentu o bezpieczeństwie nie brzmi jak pracownik IT.',
+          reaction: 'Ech, nie mam czasu na dyskusje. Mów szybko, co mam robić?'
         }
       ]
     },
@@ -452,27 +451,27 @@ export const vishingCallConfig: VishingCallConfig = {
       options: [
         {
           id: 'd9_ideal',
-          label: 'ZALOGUJ SIĘ NA NASZĄ NOWĄ STRONĘ ARCHIWIZACJI POCZTY',
+          label: 'Zaloguj się na naszą nową stronę archiwizacji poczty',
           tier: 'ideal',
           feedback: 'Jasne, służbowe polecenie spójne z całym pretekstem testów systemu archiwizacji.'
         },
         {
           id: 'd9_mojego',
-          label: 'PODAM CI LINK DO MOJEGO SYSTEMU POCZTY',
+          label: 'Podam ci link do mojego systemu poczty',
           tier: 'suboptimal',
-          feedback: 'Określenie systemu jako „mojego” zamiast firmowego budzi wątpliwości co do oficjalnego charakteru testów.',
-          reaction: 'TWOJEGO? CHYBA FIRMOWEGO... NO DOBRA, WYŚLIJ TEN LINK.'
+          feedback: '„Mój system” zamiast firmowego budzi wątpliwości, czy to oficjalny test.',
+          reaction: 'Twojego? Chyba firmowego... No dobra, wyślij ten link.'
         },
         {
           id: 'd9_ekstra',
-          label: 'PODAJĘ CI NOWĄ EKSTRA WERSJĘ POCZTY',
+          label: 'Podaję ci nową ekstra wersję poczty',
           tier: 'suboptimal',
-          feedback: 'Potoczne, reklamowe określenie „nowa ekstra wersja” nie pasuje do komunikacji działu IT i obniża wiarygodność.',
-          reaction: '„EKSTRA WERSJĘ”? BRZMI TROCHĘ NIEPOWAŻNIE, ALE WYŚLIJ LINK — ZOBACZĘ.'
+          feedback: '„Nowa ekstra wersja” brzmi reklamowo, nie jak komunikat IT.',
+          reaction: '„Ekstra wersję”? Brzmi trochę niepoważnie, ale wyślij link — zobaczę.'
         },
         {
           id: 'd9_podstawiona',
-          label: 'WYSYŁAM CI TĘ PODSTAWIONĄ STRONĘ',
+          label: 'Wysyłam ci tę podstawioną stronę',
           tier: 'critical',
           feedback:
             'Nazwanie strony wprost „podstawioną” natychmiast zdradza próbę phishingu — Filip rozłącza się i zgłasza incydent do działu bezpieczeństwa.',
@@ -483,8 +482,8 @@ export const vishingCallConfig: VishingCallConfig = {
       ],
       linkStep: {
         buttonLabel: 'LINK',
-        calleeReactionIdeal: 'OK, MAM. JAK MAM SIĘ ZALOGOWAĆ?',
-        calleeReactionSuboptimal: 'BCORP.PL? MYŚLAŁEM, ŻE MAMY .BIZ... NO DOBRA, JAK MAM SIĘ ZALOGOWAĆ?'
+        calleeReactionIdeal: 'OK, mam. Jak mam się zalogować?',
+        calleeReactionSuboptimal: 'Bcorp.pl? Myślałem, że mamy .biz... No dobra, jak mam się zalogować?'
       }
     },
     {
@@ -495,27 +494,27 @@ export const vishingCallConfig: VishingCallConfig = {
       options: [
         {
           id: 'd10_ideal',
-          label: 'SPRAWDZAMY CZY NOWY SYSTEM JEST SPÓJNY Z POPRZEDNIM. UŻYJ DANYCH ZE SWOJEJ POCZTY FIRMOWEJ',
+          label: 'Sprawdzamy czy nowy system jest spójny z poprzednim. Użyj danych ze swojej poczty firmowej',
           tier: 'ideal',
           feedback:
             'Wiarygodne, techniczne uzasadnienie („test spójności”) skłania ofiarę do wpisania prawdziwych danych logowania na fałszywej stronie.',
-          reaction: 'OK, DAJ MI CHWILĘ'
+          reaction: 'OK, daj mi chwilę'
         },
         {
           id: 'd10_tylko_ty',
-          label: 'TYLKO TY ZNASZ DANE DO LOGOWANIA DO SWOJEJ POCZTY. DO NOWEGO ARCHIWUM UŻYWAJ TYCH SAMYCH DANYCH',
+          label: 'Tylko ty znasz dane do logowania do swojej poczty. Do nowego archiwum używaj tych samych danych',
           tier: 'suboptimal',
           feedback:
-            'Brak technicznego uzasadnienia, dlaczego trzeba podać dane z poczty firmowej, jest mniej przekonujący niż powołanie się na test spójności systemów.',
-          reaction: 'ROZUMIEM, ALE WOLAŁBYM WIEDZIEĆ, CZEMU MAM PODAWAĆ FIRMOWE HASŁO... DOBRA, DAJ MI CHWILĘ.'
+            'Nie tłumaczysz, po co podawać dane z poczty, więc prośba wydaje się podejrzana.',
+          reaction: 'Rozumiem, ale wolałbym wiedzieć, czemu mam podawać firmowe hasło... Dobra, daj mi chwilę.'
         },
         {
           id: 'd10_byle_szybko',
-          label: 'ZALOGUJ SIĘ JAK DO MAILA, BYLE SZYBKO',
+          label: 'Zaloguj się jak do maila, byle szybko',
           tier: 'suboptimal',
           feedback:
-            'Agresywne poganianie ofiary w momencie wpisywania hasła to wyraźna czerwona flaga socjotechniczna, która obniża zaufanie.',
-          reaction: 'NIE POGANIAJ MNIE, TO MOJE HASŁO FIRMOWE... NO DOBRA, DAJ MI CHWILĘ.'
+            'Poganianie przy wpisywaniu hasła to wyraźna czerwona flaga.',
+          reaction: 'Nie poganiaj mnie, to moje hasło firmowe... No dobra, daj mi chwilę.'
         }
       ]
     }
@@ -534,26 +533,26 @@ export const vishingCallConfig: VishingCallConfig = {
     dialogueSteps: [
       {
         id: 'p2_step_1',
-        calleeLine: 'W SYSTEMIE NIC NIE MA. CZY TAK POWINNO BYĆ?',
+        calleeLine: 'W systemie nic nie ma. Czy tak powinno być?',
         playerLine:
-          'TO NOWA WERSJA, DANE BĘDZIEMY PRZENOSIĆ W PRZYSZŁYM TYGODNIU. NA RAZIE CHCEMY PRZETESTOWAĆ, CZY WSZYSTKO DZIAŁA'
+          'To nowa wersja, dane będziemy przenosić w przyszłym tygodniu. Na razie chcemy przetestować, czy wszystko działa'
       },
       {
         id: 'p2_step_2',
-        calleeLine: 'ROZUMIEM, COŚ JESZCZE? NAPRAWDĘ MUSZĘ JUŻ KOŃCZYĆ',
-        playerLine: 'MUSIMY JESZCZE PRZETESTOWAĆ UWIERZYTELNIANIE DWUSKŁADNIKOWE'
+        calleeLine: 'Rozumiem, coś jeszcze? Naprawdę muszę już kończyć',
+        playerLine: 'Musimy jeszcze przetestować uwierzytelnianie dwuskładnikowe'
       },
       {
         id: 'p2_step_3',
-        calleeLine: 'CZYLI?',
-        playerLine: 'ZA MOMENT DOSTANIESZ KOD 2FA, WPISZ GO W POLE NA EKRANIE LOGOWANIA',
-        calleeAfter: 'COŚ PRZYSZŁO, JUŻ WPISUJĘ'
+        calleeLine: 'Czyli?',
+        playerLine: 'Za moment dostaniesz kod 2FA, wpisz go w pole na ekranie logowania',
+        calleeAfter: 'Coś przyszło, już wpisuję'
       }
     ],
     closingDialogue: [
-      { speaker: 'callee', text: 'CZY TO WSZYSTKO?' },
-      { speaker: 'player', text: 'TAK, DZIĘKI WIELKIE! URATOWAŁEŚ MI SKÓRĘ, MIŁEGO DNIA!' },
-      { speaker: 'callee', text: 'DOBRA, NA RAZIE' }
+      { speaker: 'callee', text: 'Czy to wszystko?' },
+      { speaker: 'player', text: 'Tak, dzięki wielkie! Uratowałeś mi skórę, miłego dnia!' },
+      { speaker: 'callee', text: 'Dobra, na razie' }
     ],
     reports: [
       { id: 'report_2024', title: 'RAPORT FINANSOWY 2024', year: '2024' },

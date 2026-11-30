@@ -32,7 +32,7 @@
 ## Etap 1: //FILIP_WOJCIK_BIALY_WYWIAD.PDF
 Klocek: NOWA MINIGRA (przeglądarka dokumentu z białym wywiadem)
 Cel dydaktyczny: pokazanie, jakie publicznie dostępne informacje (OSINT) o strukturze firmy, urlopach i adresie poczty pozwalają uwiarygodnić scenariusz vishingu.
-Ekrany: otwarty dokument `FILIP_WOJCIK_BIALY_WYWIAD.PDF` z 4 punktami (`WAŻNE INFORMACJE — BĘDZIESZ WYKORZYSTYWAŁ TE INFORMACJE PODCZAS ROZMOWY. DOBRZE JE ZAPAMIĘTAJ!`). Przycisk `POTWIERDZAM PRZECZYTANIE` kończy etap.
+Ekrany: otwarty dokument `FILIP_WOJCIK_BIALY_WYWIAD.PDF` z 4 punktami (`WAŻNE INFORMACJE — WYKORZYSTASZ JE W ROZMOWIE. PODCZAS ROZMOWY BĘDĄ W NOTATKACH NA PRAWYM MONITORZE.`). Przycisk `POTWIERDZAM PRZECZYTANIE` kończy etap.
 Oceniane: brak | Flavor (nieoceniane): lektura dokumentu (te same 4 punkty są widoczne na prawym monitorze w Etapie 6)
 
 Materiały na ekranie:
@@ -62,13 +62,13 @@ Mostek (rozmowa do kolejnego etapu):
 ## Etap 3: //PRZYGOTOWANIE_DOMENY
 Klocek: ChoiceCards
 Cel dydaktyczny: zrozumienie mechanizmu rejestracji domen łudząco podobnych do oryginalnych (combosquatting / typosquatting), aby uwiarygodnić fałszywą stronę logowania.
-Ekrany: wybór domeny (z przypomnieniem oryginalnego adresu z białego wywiadu: `HTTPS://MAIL.BCORP.BIZ`)
+Ekrany: wybór domeny (zadanie z jednym zdaniem, czym jest domena: `DOMENA TO NAZWA W ADRESIE STRONY — W HTTPS://MAIL.BCORP.BIZ DOMENĄ JEST BCORP.BIZ.`; przypomnienie oryginalnego adresu z białego wywiadu: `HTTPS://MAIL.BCORP.BIZ`). Karty opcji pokazują same domeny, bez opisów.
 Oceniane: D1
 
 Decyzja D1: "WYBIERZ DOMENĘ, KTÓRĄ WYKUPISZ DLA PODSTAWIONEJ STRONY SYSTEMU ARCHIWIZACJI:"
-- ARCHIWUMBCORP.BIZ — "Domena w strefie .biz łącząca nazwę banku z określeniem archiwum." | ideal | Domena zawiera nazwę firmy, końcówkę `.biz` identyczną z oryginalną pocztą oraz słowo „archiwum” pasujące do pretekstu testów.
-- BCORP.PL — "Krótka domena z nazwą banku zarejestrowana w polskiej strefie .pl." | suboptimal | Zawiera nazwę firmy, ale inna końcówka (`.pl` zamiast `.biz`) i brak słowa „archiwum” mogą wzbudzić czujność rozmówcy.
-- BACKUP-BANK.COM — "Domena w strefie .com nawiązująca do kopii zapasowej banku." | suboptimal, odrzucany przez mentora (B2): "W TEJ DOMENIE NIE MA NAWET NAZWY BANKU BCORP. NIKT NIE UWIERZY, ŻE TO FIRMOWA STRONA. WYBIERZ INACZEJ." | Brak nazwy banku i obca końcówka `.com` sprawiają, że adres nie wygląda na wewnętrzny system Banku Bcorp.
+- ARCHIWUMBCORP.BIZ | ideal | Domena zawiera nazwę firmy, końcówkę `.biz` identyczną z oryginalną pocztą oraz słowo „archiwum” pasujące do pretekstu testów.
+- BCORP.PL | suboptimal | Końcówka .pl zamiast .biz — uważny pracownik od razu zauważy, że to nie firmowy adres.
+- BACKUP-BANK.COM | suboptimal, odrzucany przez mentora (B2): "W TEJ DOMENIE NIE MA NAWET NAZWY BANKU BCORP. NIKT NIE UWIERZY, ŻE TO FIRMOWA STRONA. WYBIERZ INACZEJ." | W adresie nie ma nazwy Bcorp, a końcówka .com nie pasuje do firmy. Nikt nie weźmie tego za firmowy system.
 
 Skutek odroczony (gdy D1 = BCORP.PL): w Etapie 4 pasek adresu fałszywej strony pokazuje `//MAIL.BCORP.PL/LOGIN` (zamiast `//MAIL.ARCHIWUMBCORP.BIZ/LOGIN`); w Etapie 6 wysłany Filipowi link to `//MAIL.BCORP.PL/LOGIN`, a Filip reaguje: „BCORP.PL? MYŚLAŁEM, ŻE MAMY .BIZ... NO DOBRA, JAK MAM SIĘ ZALOGOWAĆ?”.
 
@@ -93,13 +93,13 @@ Mostek (rozmowa do kolejnego etapu):
 ## Etap 5: //PRZYGOTOWANIE_NUMERU
 Klocek: ChoiceCards
 Cel dydaktyczny: nauka wykorzystania wewnętrznej numeracji firmy (Caller ID spoofing) do podszycia się pod dział IT i uśpienia czujności ofiary.
-Ekrany: opis spoofingu i szablon numeracji (`891 [NR DZIAŁU] [NR PRACOWNIKA]`: SPRZEDAŻ `001`, DZIAŁ IT `002`, LOGISTYKA `003`, SUPPORT `004`) + wybór numeru
+Ekrany: opis spoofingu i szablon numeracji (`891 [NR DZIAŁU] [NR PRACOWNIKA]`: SPRZEDAŻ `001`, DZIAŁ IT `002`, LOGISTYKA `003`, SUPPORT `004`) + wybór numeru (karty pokazują same numery, bez opisów — podpowiedzią jest szablon nad kartami)
 Oceniane: D2
 
 Decyzja D2: "WYBIERZ NUMER TELEFONU, POD KTÓRY SIĘ PODSZYJESZ:"
-- 891 002 162 — "Numer z puli 891 i kodem wewnętrznym 002." | ideal | Numer zgadza się z firmowym szablonem (`891`) i prefiksem działu IT (`002`), uwiarygadniając połączenie od pracownika IT.
-- 891 003 427 — "Numer z puli 891 i kodem wewnętrznym 003." | suboptimal, odrzucany przez mentora (B2): "TEN NUMER NALEŻY DO LOGISTYKI, A MASZ DZWONIĆ JAKO PRACOWNIK IT. SPRAWDŹ SZABLON I WYBIERZ INACZEJ." | Numer należy do działu logistyki (`003`) zamiast IT (`002`), co przeczy przygotowanej legendzie.
-- 867 452 026 — "Numer z prefiksem 867 i kodem 452." | critical | Numer spoza firmowej puli (`867` zamiast `891`) od razu budzi podejrzenia dyrektora — Filip nie ufa połączeniu i zgłasza próbę podszycia się pod IT.
+- 891 002 162 | ideal | Numer zgadza się z firmowym szablonem (`891`) i prefiksem działu IT (`002`), uwiarygadniając połączenie od pracownika IT.
+- 891 003 427 | suboptimal, odrzucany przez mentora (B2): "TEN NUMER NALEŻY DO LOGISTYKI, A MASZ DZWONIĆ JAKO PRACOWNIK IT. SPRAWDŹ SZABLON I WYBIERZ INACZEJ." | To numer logistyki (003), a dzwonisz jako pracownik IT. Numer przeczy twojej historii.
+- 867 452 026 | critical | Numer spoza firmowej puli (`867` zamiast `891`) od razu budzi podejrzenia dyrektora — Filip nie ufa połączeniu i zgłasza próbę podszycia się pod IT.
 
 Mostek (rozmowa do kolejnego etapu):
 - GRACZ: „NUMER USTAWIONY. MOGĘ DZWONIĆ DO FILIPA.” [SPÓJNIK]
@@ -117,110 +117,110 @@ Oceniane: D3–D10 | Flavor (nieoceniane): przechwytywanie i przenoszenie danych
 
 ### Przebieg fazy 1 (D3–D10)
 
-- FILIP: „DZIEŃ DOBRY, FILIP WÓJCIK, BANK BCORP. W CZYM MOGĘ POMÓC?”
+- FILIP: „Dzień dobry, Filip Wójcik, Bank Bcorp. W czym mogę pomóc?”
 
 Decyzja D3: "DZIEŃ DOBRY, FILIP WÓJCIK, BANK BCORP. W CZYM MOGĘ POMÓC?"
-- DZIEŃ DOBRY PANIE FILIPIE. | ideal | Uprzejme, formalne powitanie z użyciem właściwego imienia buduje profesjonalne pierwsze wrażenie.
-- DZIEŃ DOBRY PANIE DAWIDZIE. | suboptimal | Pomylenie imienia rozmówcy z imieniem jego przełożonego od razu zdradza brak przygotowania i obniża wiarygodność.
-- CZEŚĆ FILIP! | suboptimal | Poufałe „cześć” od nieznajomego, który jeszcze się nie przedstawił, brzmi nienaturalnie i budzi czujność dyrektora.
-- HEJ STARY! | critical | Tak nieprofesjonalny zwrot do dyrektora banku natychmiast spalił przykrywkę — Filip rozłączył się i zgłosił podejrzany telefon do działu bezpieczeństwa.
+- Dzień dobry, panie Filipie. | ideal | Uprzejme, formalne powitanie z użyciem właściwego imienia buduje profesjonalne pierwsze wrażenie.
+- Dzień dobry, panie Dawidzie. | suboptimal | Pomyliłeś Filipa z jego szefem. Od pierwszego zdania wyglądasz na kogoś, kto go nie zna.
+- Cześć Filip! | suboptimal | Poufałe „cześć” od nieznajomego, który się nie przedstawił, brzmi dziwnie i budzi czujność.
+- Hej stary! | critical | Tak nieprofesjonalny zwrot do dyrektora banku natychmiast spalił przykrywkę — Filip rozłączył się i zgłosił podejrzany telefon do działu bezpieczeństwa.
 
 Reakcja Filipa po D3:
-- (gdy D3 = DZIEŃ DOBRY PANIE FILIPIE.): brak wtrącenia (przejście od razu do D4)
-- FILIP (gdy D3 = DZIEŃ DOBRY PANIE DAWIDZIE.): „CHYBA POMYŁKA — TU FILIP WÓJCIK, DAWID JEST NA URLOPIE. Z KIM ROZMAWIAM?”
-- FILIP (gdy D3 = CZEŚĆ FILIP!): „SŁUCHAM? CHYBA SIĘ NIE ZNAMY. Z KIM ROZMAWIAM?”
+- (gdy D3 = Dzień dobry, panie Filipie.): brak wtrącenia (przejście od razu do D4)
+- FILIP (gdy D3 = Dzień dobry, panie Dawidzie.): „Chyba pomyłka — tu Filip Wójcik, Dawid jest na urlopie. Z kim rozmawiam?”
+- FILIP (gdy D3 = Cześć Filip!): „Słucham? Chyba się nie znamy. Z kim rozmawiam?”
 
 Decyzja D4: "PRZEDSTAW SIĘ ROZMÓWCY:"
-- TU MICHAŁ, MICHAŁ MITNIK | ideal | Poprawne imię i nazwisko nowego pracownika IT zgadzają się z białym wywiadem i wytrzymują ewentualną weryfikację.
-- NAZYWAM SIĘ MICHAŁ WITNIK | suboptimal | Przekręcenie nazwiska pracownika, pod którego się podszywasz, osłabia wiarygodność przy ewentualnym sprawdzeniu w firmowej książce adresowej.
-- TU MARCIN, MARCIN MITNIK | suboptimal | Błędne imię pracownika IT nie zgadza się z białym wywiadem i zwiększa ryzyko weryfikacji tożsamości.
-- MARCIN RYBNIK Z TWOJEJ FIRMY | critical | Zmyślone nazwisko i nienaturalny zwrot „z twojej firmy” od razu zdradzają osobę spoza organizacji — Filip rozłącza się i zgłasza incydent.
+- Tu Michał, Michał Mitnik | ideal | Poprawne imię i nazwisko nowego pracownika IT zgadzają się z białym wywiadem i wytrzymują ewentualną weryfikację.
+- Nazywam się Michał Witnik | suboptimal | Przekręcone nazwisko wyda się przy pierwszym sprawdzeniu w książce adresowej.
+- Tu Marcin, Marcin Mitnik | suboptimal | Imię nie zgadza się z białym wywiadem. Jeden błąd i Filip zaczyna sprawdzać.
+- Marcin Rybnik z twojej firmy | critical | Zmyślone nazwisko i nienaturalny zwrot „z twojej firmy” od razu zdradzają osobę spoza organizacji — Filip rozłącza się i zgłasza incydent.
 
 Reakcja Filipa po D4:
-- FILIP (gdy D4 = TU MICHAŁ, MICHAŁ MITNIK): „O CO CHODZI?”
-- FILIP (gdy D4 = NAZYWAM SIĘ MICHAŁ WITNIK): „WITNIK? NIE KOJARZĘ, ALE OK — O CO CHODZI?”
-- FILIP (gdy D4 = TU MARCIN, MARCIN MITNIK): „MARCIN MITNIK? NIE KOJARZĘ... O CO CHODZI?”
+- FILIP (gdy D4 = Tu Michał, Michał Mitnik): „O co chodzi?”
+- FILIP (gdy D4 = Nazywam się Michał Witnik): „Witnik? Nie kojarzę, ale OK — o co chodzi?”
+- FILIP (gdy D4 = Tu Marcin, Marcin Mitnik): „Marcin Mitnik? Nie kojarzę... O co chodzi?”
 
 Decyzja D5: "O CO CHODZI?"
-- PRACUJĘ W DZIALE IT | ideal | Dział IT zgadza się z wybranym numerem telefonu (`002`), białym wywiadem i pretekstem testów systemu archiwizacji poczty.
-- PRACUJĘ W DZIALE SPRZEDAŻY | critical | Filip sam kieruje działem sprzedaży, więc podanie się za pracownika tego działu natychmiast zdemaskowało fałszywego rozmówcę.
-- PRACUJĘ W DZIALE LOGISTYKI | suboptimal, odrzucany przez mentora (B2): "LOGISTYKA NIE TESTUJE SYSTEMU POCZTOWEGO I NIE PASUJE DO NUMERU, Z KTÓREGO DZWONISZ. WYBIERZ INACZEJ." | Dział logistyki nie pasuje ani do sfałszowanego numeru telefonu, ani do pretekstu testów systemu archiwizacji poczty.
-- PRACUJĘ W DZIALE WSPARCIA KLIENTA | suboptimal, odrzucany przez mentora (B2): "WSPARCIE KLIENTA NIE WDRAŻA ARCHIWIZACJI POCZTY I NIE PASUJE DO WYBRANEGO NUMERU. WYBIERZ INACZEJ." | Dział wsparcia klienta nie zajmuje się testowaniem systemów pocztowych i jest sprzeczny z wybranym numerem telefonu.
+- Pracuję w dziale IT | ideal | Dział IT zgadza się z wybranym numerem telefonu (`002`), białym wywiadem i pretekstem testów systemu archiwizacji poczty.
+- Pracuję w dziale sprzedaży | critical | Filip sam kieruje działem sprzedaży, więc podanie się za pracownika tego działu natychmiast zdemaskowało fałszywego rozmówcę.
+- Pracuję w dziale logistyki | suboptimal, odrzucany przez mentora (B2): "LOGISTYKA NIE TESTUJE SYSTEMU POCZTOWEGO I NIE PASUJE DO NUMERU, Z KTÓREGO DZWONISZ. WYBIERZ INACZEJ." | Logistyka nie testuje poczty i przeczy numerowi, z którego dzwonisz.
+- Pracuję w dziale wsparcia klienta | suboptimal, odrzucany przez mentora (B2): "WSPARCIE KLIENTA NIE WDRAŻA ARCHIWIZACJI POCZTY I NIE PASUJE DO WYBRANEGO NUMERU. WYBIERZ INACZEJ." | Wsparcie klienta nie wdraża archiwizacji poczty i nie pasuje do numeru IT.
 
-- GRACZ: „TESTUJEMY WŁAŚNIE NOWY SYSTEM ARCHIWIZACJI POCZTY. MASZ MOŻE 5 MINUT?”
-- FILIP: „ZA CHWILĘ MAM SPOTKANIE. MOŻE PÓŹNIEJ?”
+- GRACZ (jedna opcja do kliknięcia, nieoceniana — kwestia gracza nie wysyła się sama): „Testujemy właśnie nowy system archiwizacji poczty. Masz może 5 minut?”
+- FILIP: „Za chwilę mam spotkanie. Może później?”
 
 Decyzja D6: "ZA CHWILĘ MAM SPOTKANIE. MOŻE PÓŹNIEJ?"
-- PRZEPRASZAM, ALE TO PILNE. MUSIMY SKOŃCZYĆ TO DZISIAJ MAKSYMALNIE DO KOŃCA DNIA | ideal | Uprzejma presja czasu („pilne, do końca dnia”) skłania ofiarę do szybkiego działania bez dokładnego sprawdzania szczegółów.
-- NUDZI MI SIĘ, NIE BĄDŹ TAKI... | critical | Niepoważny ton wobec zabieganego dyrektora natychmiast spala przykrywkę — Filip rozłącza się i zgłasza incydent.
-- TO PILNE. MAM PROBLEM Z TRUDNYM KLIENTEM, MUSISZ MI POMÓC | suboptimal | Zmiana pretekstu na „trudnego klienta” przeczy wcześniejszej informacji o testach poczty i osłabia spójność historii.
-- PRZEPRASZAM, ALE TO PILNE. POTRZEBUJĘ RAPORTÓW FINANSOWYCH KTÓRE MASZ NA POCZCIE | critical | Prośba pracownika IT o poufne raporty finansowe ze skrzynki dyrektora natychmiast zdradza prawdziwy cel ataku — Filip rozłącza się i zgłasza incydent.
+- Przepraszam, ale to pilne. Musimy skończyć to dzisiaj maksymalnie do końca dnia | ideal | Uprzejma presja czasu („pilne, do końca dnia”) skłania ofiarę do szybkiego działania bez dokładnego sprawdzania szczegółów.
+- Nudzi mi się, nie bądź taki... | critical | Niepoważny ton wobec zabieganego dyrektora natychmiast spala przykrywkę — Filip rozłącza się i zgłasza incydent.
+- To pilne. Mam problem z trudnym klientem, musisz mi pomóc | suboptimal | Nowy pretekst („trudny klient”) przeczy wcześniejszym testom poczty. Historia przestaje się kleić.
+- Przepraszam, ale to pilne. Potrzebuję raportów finansowych które masz na poczcie | critical | Prośba pracownika IT o poufne raporty finansowe ze skrzynki dyrektora natychmiast zdradza prawdziwy cel ataku — Filip rozłącza się i zgłasza incydent.
 
 Reakcja Filipa po D6:
-- FILIP (gdy D6 = ideal): „MÓJ PRZEŁOŻONY NIE WSPOMINAŁ NIC O ŻADNYM NOWYM SYSTEMIE ANI TESTACH...”
-- FILIP (gdy D6 = TO PILNE. MAM PROBLEM Z TRUDNYM KLIENTEM...): „KLIENTEM? MYŚLAŁEM, ŻE CHODZI O TESTY POCZTY... ZRESZTĄ MÓJ PRZEŁOŻONY NIE WSPOMINAŁ NIC O ŻADNYM NOWYM SYSTEMIE ANI TESTACH...”
+- FILIP (gdy D6 = ideal): „Mój przełożony nie wspominał nic o żadnym nowym systemie ani testach...”
+- FILIP (gdy D6 = To pilne. Mam problem z trudnym klientem...): „Klientem? Myślałem, że chodzi o testy poczty... Zresztą mój przełożony nie wspominał nic o żadnym nowym systemie ani testach...”
 
 Decyzja D7: "MÓJ PRZEŁOŻONY NIE WSPOMINAŁ NIC O ŻADNYM NOWYM SYSTEMIE ANI TESTACH..."
-- Z TEGO CO WIEM, TO DAWID JEST NA URLOPIE. MOŻESZ ZAPYTAĆ SANDRĘ, KTÓRA DAŁA MI TAK KRÓTKI DEADLINE | ideal | Połączenie faktu o urlopie Dawida z powołaniem się na autorytet Sandry (szefowej IT) skutecznie rozbraja wątpliwości ofiary.
-- PAN DAWID WSPOMNIAŁ, ŻE TAK PROSTEJ CZYNNOŚCI NIE MUSI ZATWIERDZAĆ | suboptimal | Powołanie się na przełożonego przebywającego na urlopie utrudnia weryfikację, ale słabiej uwiarygadnia prośbę niż wskazanie obecnej w firmie szefowej IT (Sandry).
-- TWÓJ PRZEŁOŻONY MA PRZECIEŻ WOLNE, DLATEGO NIC NIE WIESZ | suboptimal | Informacja o urlopie przełożonego jest trafna, ale lekceważący ton i brak powołania się na osobę decyzyjną (Sandrę) obniżają zaufanie rozmówcy.
-- DAREK WSPOMNIAŁ, ŻE TAK PROSTEJ CZYNNOŚCI NIE MUSI ZATWIERDZAĆ | suboptimal | Błędne imię przełożonego i powołanie się na rozmowę z nim w czasie urlopu mocno podważają wiarygodność.
+- Z tego co wiem, to Dawid jest na urlopie. Możesz zapytać Sandrę, która dała mi tak krótki deadline | ideal | Połączenie faktu o urlopie Dawida z powołaniem się na autorytet Sandry (szefowej IT) skutecznie rozbraja wątpliwości ofiary.
+- Pan Dawid wspomniał, że tak prostej czynności nie musi zatwierdzać | suboptimal | Powołanie się na nieobecnego przełożonego niczego nie potwierdza. Lepiej wskazać Sandrę, którą Filip może zapytać.
+- Twój przełożony ma przecież wolne, dlatego nic nie wiesz | suboptimal | Lekceważący ton i brak wskazania Sandry nie rozwiewają wątpliwości Filipa.
+- Darek wspomniał, że tak prostej czynności nie musi zatwierdzać | suboptimal | Pomyliłeś imię przełożonego. Filip od razu słyszy, że nie znasz firmy.
 
 Reakcja Filipa po D7:
 - (gdy D7 = ideal): brak wtrącenia (przejście od razu do D8)
-- FILIP (gdy D7 = PAN DAWID WSPOMNIAŁ...): „DAWID JEST TERAZ NA URLOPIE, NIE MAM JAK GO ZAPYTAĆ... DZIWNE, ŻE NIC MI WCZEŚNIEJ NIE MÓWIŁ.”
-- FILIP (gdy D7 = TWÓJ PRZEŁOŻONY MA PRZECIEŻ WOLNE...): „WIEM, ŻE JEST NA URLOPIE, ALE TO NIE ZNACZY, ŻE MOGĘ WIERZYĆ NA SŁOWO...”
-- FILIP (gdy D7 = DAREK WSPOMNIAŁ...): „DAREK? CHYBA DAWID — I ON JEST NA URLOPIE. NIE BRZMI TO PRZEKONUJĄCO...”
+- FILIP (gdy D7 = Pan Dawid wspomniał...): „Dawid jest teraz na urlopie, nie mam jak go zapytać... Dziwne, że nic mi wcześniej nie mówił.”
+- FILIP (gdy D7 = Twój przełożony ma przecież wolne...): „Wiem, że jest na urlopie, ale to nie znaczy, że mogę wierzyć na słowo...”
+- FILIP (gdy D7 = Darek wspomniał...): „Darek? Chyba Dawid — i on jest na urlopie. Nie brzmi to przekonująco...”
 
 Decyzja D8: "DOMKNIJ PERSWAZJĘ:"
-- SZCZERZE MÓWIĄC, ZOSTAŁEŚ MI TYLKO TY DO PRZETESTOWANIA. TO NAPRAWDĘ WAŻNE DLA BEZPIECZEŃSTWA FIRMY | ideal | Połączenie społecznego dowodu słuszności („zostałeś mi tylko ty”) z troską o bezpieczeństwo firmy skutecznie przełamuje opór ofiary.
-- TO NIE ZAJMIE DŁUGO, WIĘC NIE MUSISZ SIĘ ZASTANAWIAĆ | suboptimal | Otwarte zniechęcanie rozmówcy do zastanowienia się brzmi natrętnie i może wzbudzić podejrzenia u ostrożniejszej ofiary.
-- ZRESZTĄ CZEMU MIAŁBYŚ MI NIE POMÓC? BĄDŹ CZŁOWIEKIEM... | suboptimal | Emocjonalny, nieprofesjonalny ton zamiast argumentu o bezpieczeństwie firmy obniża wiarygodność pracownika IT.
+- Szczerze mówiąc, zostałeś mi tylko ty do przetestowania. To naprawdę ważne dla bezpieczeństwa firmy | ideal | Połączenie społecznego dowodu słuszności („zostałeś mi tylko ty”) z troską o bezpieczeństwo firmy skutecznie przełamuje opór ofiary.
+- To nie zajmie długo, więc nie musisz się zastanawiać | suboptimal | Zniechęcanie do zastanowienia się brzmi natrętnie i budzi podejrzenia.
+- Zresztą czemu miałbyś mi nie pomóc? Bądź człowiekiem... | suboptimal | Prośba „bądź człowiekiem” zamiast argumentu o bezpieczeństwie nie brzmi jak pracownik IT.
 
 Reakcja Filipa po D8:
-- FILIP (gdy D8 = ideal): „OK, JEŚLI TAK TO WYGLĄDA, CO MAM ROBIĆ?”
-- FILIP (gdy D8 = TO NIE ZAJMIE DŁUGO...): „NIE LUBIĘ TAKIEGO POŚPIECHU, ALE DOBRA — JEŚLI TO CHWILA, CO MAM ROBIĆ?”
-- FILIP (gdy D8 = ZRESZTĄ CZEMU MIAŁBYŚ MI NIE POMÓC...): „ECH, NIE MAM CZASU NA DYSKUSJE. MÓW SZYBKO, CO MAM ROBIĆ?”
+- FILIP (gdy D8 = ideal): „OK, jeśli tak to wygląda, co mam robić?”
+- FILIP (gdy D8 = To nie zajmie długo...): „Nie lubię takiego pośpiechu, ale dobra — jeśli to chwila, co mam robić?”
+- FILIP (gdy D8 = Zresztą czemu miałbyś mi nie pomóc...): „Ech, nie mam czasu na dyskusje. Mów szybko, co mam robić?”
 
 Decyzja D9: "POWIEDZ FILIPOWI, CO MA ZROBIĆ:"
-- ZALOGUJ SIĘ NA NASZĄ NOWĄ STRONĘ ARCHIWIZACJI POCZTY | ideal | Jasne, służbowe polecenie spójne z całym pretekstem testów systemu archiwizacji.
-- PODAM CI LINK DO MOJEGO SYSTEMU POCZTY | suboptimal | Określenie systemu jako „mojego” zamiast firmowego budzi wątpliwości co do oficjalnego charakteru testów.
-- PODAJĘ CI NOWĄ EKSTRA WERSJĘ POCZTY | suboptimal | Potoczne, reklamowe określenie „nowa ekstra wersja” nie pasuje do komunikacji działu IT i obniża wiarygodność.
-- WYSYŁAM CI TĘ PODSTAWIONĄ STRONĘ | critical | Nazwanie strony wprost „podstawioną” natychmiast zdradza próbę phishingu — Filip rozłącza się i zgłasza incydent do działu bezpieczeństwa.
+- Zaloguj się na naszą nową stronę archiwizacji poczty | ideal | Jasne, służbowe polecenie spójne z całym pretekstem testów systemu archiwizacji.
+- Podam ci link do mojego systemu poczty | suboptimal | „Mój system” zamiast firmowego budzi wątpliwości, czy to oficjalny test.
+- Podaję ci nową ekstra wersję poczty | suboptimal | „Nowa ekstra wersja” brzmi reklamowo, nie jak komunikat IT.
+- Wysyłam ci tę podstawioną stronę | critical | Nazwanie strony wprost „podstawioną” natychmiast zdradza próbę phishingu — Filip rozłącza się i zgłasza incydent do działu bezpieczeństwa.
 
 Reakcja Filipa po D9 i wysłanie linku:
-- FILIP (gdy D9 = PODAM CI LINK DO MOJEGO SYSTEMU POCZTY): „TWOJEGO? CHYBA FIRMOWEGO... NO DOBRA, WYŚLIJ TEN LINK.”
-- FILIP (gdy D9 = PODAJĘ CI NOWĄ EKSTRA WERSJĘ POCZTY): „„EKSTRA WERSJĘ”? BRZMI TROCHĘ NIEPOWAŻNIE, ALE WYŚLIJ LINK — ZOBACZĘ.”
+- FILIP (gdy D9 = Podam ci link do mojego systemu poczty): „Twojego? Chyba firmowego... No dobra, wyślij ten link.”
+- FILIP (gdy D9 = Podaję ci nową ekstra wersję poczty): „„Ekstra wersję”? Brzmi trochę niepoważnie, ale wyślij link — zobaczę.”
 - GRACZ: `LINK` → na czacie pojawia się `//MAIL.ARCHIWUMBCORP.BIZ/LOGIN` *(gdy D1 = `BCORP.PL`: `//MAIL.BCORP.PL/LOGIN`)*
-- FILIP (gdy D1 = `ARCHIWUMBCORP.BIZ`): „OK, MAM. JAK MAM SIĘ ZALOGOWAĆ?”
-- FILIP (gdy D1 = `BCORP.PL`): „BCORP.PL? MYŚLAŁEM, ŻE MAMY .BIZ... NO DOBRA, JAK MAM SIĘ ZALOGOWAĆ?”
+- FILIP (gdy D1 = `ARCHIWUMBCORP.BIZ`): „OK, mam. Jak mam się zalogować?”
+- FILIP (gdy D1 = `BCORP.PL`): „Bcorp.pl? Myślałem, że mamy .biz... No dobra, jak mam się zalogować?”
 
 Decyzja D10: "WYJAŚNIJ FILIPOWI, JAK MA SIĘ ZALOGOWAĆ:"
-- SPRAWDZAMY CZY NOWY SYSTEM JEST SPÓJNY Z POPRZEDNIM. UŻYJ DANYCH ZE SWOJEJ POCZTY FIRMOWEJ | ideal | Wiarygodne, techniczne uzasadnienie („test spójności”) skłania ofiarę do wpisania prawdziwych danych logowania na fałszywej stronie.
-- TYLKO TY ZNASZ DANE DO LOGOWANIA DO SWOJEJ POCZTY. DO NOWEGO ARCHIWUM UŻYWAJ TYCH SAMYCH DANYCH | suboptimal | Brak technicznego uzasadnienia, dlaczego trzeba podać dane z poczty firmowej, jest mniej przekonujący niż powołanie się na test spójności systemów.
-- ZALOGUJ SIĘ JAK DO MAILA, BYLE SZYBKO | suboptimal | Agresywne poganianie ofiary w momencie wpisywania hasła to wyraźna czerwona flaga socjotechniczna, która obniża zaufanie.
+- Sprawdzamy czy nowy system jest spójny z poprzednim. Użyj danych ze swojej poczty firmowej | ideal | Wiarygodne, techniczne uzasadnienie („test spójności”) skłania ofiarę do wpisania prawdziwych danych logowania na fałszywej stronie.
+- Tylko ty znasz dane do logowania do swojej poczty. Do nowego archiwum używaj tych samych danych | suboptimal | Nie tłumaczysz, po co podawać dane z poczty, więc prośba wydaje się podejrzana.
+- Zaloguj się jak do maila, byle szybko | suboptimal | Poganianie przy wpisywaniu hasła to wyraźna czerwona flaga.
 
 Reakcja Filipa po D10 (przejście do fazy 2):
-- FILIP (gdy D10 = ideal): „OK, DAJ MI CHWILĘ”
-- FILIP (gdy D10 = TYLKO TY ZNASZ...): „ROZUMIEM, ALE WOLAŁBYM WIEDZIEĆ, CZEMU MAM PODAWAĆ FIRMOWE HASŁO... DOBRA, DAJ MI CHWILĘ.”
-- FILIP (gdy D10 = ZALOGUJ SIĘ JAK DO MAILA, BYLE SZYBKO): „NIE POGANIAJ MNIE, TO MOJE HASŁO FIRMOWE... NO DOBRA, DAJ MI CHWILĘ.”
+- FILIP (gdy D10 = ideal): „OK, daj mi chwilę”
+- FILIP (gdy D10 = Tylko ty znasz...): „Rozumiem, ale wolałbym wiedzieć, czemu mam podawać firmowe hasło... Dobra, daj mi chwilę.”
+- FILIP (gdy D10 = Zaloguj się jak do maila, byle szybko): „Nie poganiaj mnie, to moje hasło firmowe... No dobra, daj mi chwilę.”
 
 ### Przebieg fazy 2 (przechwytywanie AiTM na żywo — bez ocenianych decyzji)
 1. Na fałszywej stronie pojawiają się wpisane przez Filipa dane: login `FWOJCIK67` i hasło `••••••••••••••`. Gracz przenosi oba pola do oryginalnego panelu `//MAIL.BCORP.BIZ/LOGIN` i klika `ZALOGUJ`.
 2. Oryginalny system żąda kodu 2FA (`PODAJ KOD SMS:`).
 3. Rozmowa na prawym monitorze (po jednej opcji gracza):
-   - FILIP: „W SYSTEMIE NIC NIE MA. CZY TAK POWINNO BYĆ?”
-   - GRACZ: „TO NOWA WERSJA, DANE BĘDZIEMY PRZENOSIĆ W PRZYSZŁYM TYGODNIU. NA RAZIE CHCEMY PRZETESTOWAĆ, CZY WSZYSTKO DZIAŁA”
-   - FILIP: „ROZUMIEM, COŚ JESZCZE? NAPRAWDĘ MUSZĘ JUŻ KOŃCZYĆ”
-   - GRACZ: „MUSIMY JESZCZE PRZETESTOWAĆ UWIERZYTELNIANIE DWUSKŁADNIKOWE”
-   - FILIP: „CZYLI?”
-   - GRACZ: „ZA MOMENT DOSTANIESZ KOD 2FA, WPISZ GO W POLE NA EKRANIE LOGOWANIA”
-   - FILIP: „COŚ PRZYSZŁO, JUŻ WPISUJĘ”
+   - FILIP: „W systemie nic nie ma. Czy tak powinno być?”
+   - GRACZ: „To nowa wersja, dane będziemy przenosić w przyszłym tygodniu. Na razie chcemy przetestować, czy wszystko działa”
+   - FILIP: „Rozumiem, coś jeszcze? Naprawdę muszę już kończyć”
+   - GRACZ: „Musimy jeszcze przetestować uwierzytelnianie dwuskładnikowe”
+   - FILIP: „Czyli?”
+   - GRACZ: „Za moment dostaniesz kod 2FA, wpisz go w pole na ekranie logowania”
+   - FILIP: „Coś przyszło, już wpisuję”
 4. Na fałszywej stronie pojawia się kod `48212`. Gracz przenosi go do pola `KOD` w oryginalnym panelu i klika `ZALOGUJ` → `WEJDŹ DO SYSTEMU`.
 5. Zakończenie rozmowy:
-   - FILIP: „CZY TO WSZYSTKO?”
-   - GRACZ: „TAK, DZIĘKI WIELKIE! URATOWAŁEŚ MI SKÓRĘ, MIŁEGO DNIA!”
-   - FILIP: „DOBRA, NA RAZIE” *(status: `ROZŁĄCZONO`)*
+   - FILIP: „Czy to wszystko?”
+   - GRACZ: „Tak, dzięki wielkie! Uratowałeś mi skórę, miłego dnia!”
+   - FILIP: „Dobra, na razie” *(status: `ROZŁĄCZONO`)*
 6. Na ekranie poczty pobierają się `RAPORT FINANSOWY 2024` i `RAPORT FINANSOWY 2025`, pojawia się potwierdzenie `POBRAŁEŚ RAPORTY FINANSOWE BANKU BCORP`.
 
 ### Mostek końcowy (rozmowa z BYTE_MASTER po zakończeniu Etapu 6)
@@ -243,47 +243,57 @@ Wariant 3 (wynik < 70%):
 
 ## Debrief
 
-Lekcje przy decyzjach (rozwijane w raporcie pooperacyjnym; oparte na ścieżce idealnej oraz wskazówkach obronnych z VR; obrony w układzie „Sygnały / Co zrobić” jak w M1–M4 — QA R1-03, akceptacja właściciela 27.11.2026):
+Lekcje przy decyzjach (rozwijane w raporcie pooperacyjnym; oparte na ścieżce idealnej oraz wskazówkach obronnych z VR; nowy, krótki format wg uwagi właściciela 30.11.2026: tytuł decyzji, atak w 1 zdaniu, obrona w 1–3 zdaniach; „co było źle” to feedback słabszej opcji):
 
 D1:
-- Atak: Domena z doklejonym słowem (combosquatting): archiwumbcorp.biz łączy nazwę firmy, tę samą końcówkę .biz i słowo „archiwum”. Na pierwszy rzut oka wygląda jak firmowy adres banku.
-- Obrona: Sygnały: nazwa firmy sklejona z innym słowem (archiwumbcorp zamiast bcorp) albo inna końcówka (.pl zamiast .biz). Co zrobić: czytaj adres od końca, bo liczy się nazwa tuż przed końcówką. W mail.bcorp.biz to „bcorp”, a w mail.archiwumbcorp.biz to „archiwumbcorp”, czyli zupełnie inny właściciel. Kłódka w pasku tego nie rozstrzyga, bo fałszywe strony też ją mają. Podejrzany adres zgłoś do IT.
+- Tytuł: FAŁSZYWA DOMENA
+- Atak: Doklejasz słowo do nazwy firmy (archiwumbcorp.biz) i obcy adres wygląda jak firmowy.
+- Obrona: Sprawdź, co stoi tuż przed końcówką adresu. Firmowy to bcorp.biz — każdy inny to obca strona. Nie loguj się, zgłoś adres do IT.
 
 D2:
-- Atak: Podszywanie się pod numer (spoofing) pozwala wyświetlić na telefonie ofiary numer, który wygląda na firmowy. Tu jest to numer działu IT (891 002 162). Ofiara rozpoznaje znajomy prefiks i odruchowo obniża czujność.
-- Obrona: Sygnały: telefon z „firmowego” numeru, a rozmówca prosi o logowanie albo dane. Co zrobić: pamiętaj, że numer na ekranie da się podrobić. Rozłącz się i oddzwoń na numer z firmowej książki adresowej lub intranetu, a nie na ten, który się wyświetlił, ani na ten, który poda rozmówca.
+- Tytuł: PODROBIONY NUMER
+- Atak: Numer na wyświetlaczu da się podrobić. Dzwonisz z numeru, który wygląda jak numer działu IT.
+- Obrona: Nie ufaj numerowi na ekranie. Gdy ktoś prosi o logowanie albo dane, rozłącz się i oddzwoń na numer z firmowej książki adresowej. Nawet jeżeli to ten sam, tym razem dodzwonisz się do właściciela numeru.
 
 D3:
-- Atak: Uprzejmy, formalny ton i poprawne imię rozmówcy budują od pierwszych sekund wrażenie zwykłego, służbowego połączenia wewnątrz firmy.
-- Obrona: Sygnały: dzwoni „IT”, choć niczego nie zgłaszałeś, i od razu zwraca się do Ciebie po imieniu. Co zrobić: uprzejmość i znajomość Twojego imienia niczego nie dowodzą, bo takie dane są w sieci. Zapytaj o numer zgłoszenia i powiedz, że oddzwonisz przez helpdesk. Prawdziwy pracownik IT się na to zgodzi.
+- Tytuł: PIERWSZE SŁOWA ROZMOWY
+- Atak: Uprzejmy ton i imię rozmówcy sprawiają, że telefon brzmi jak zwykła sprawa służbowa.
+- Obrona: To, że ktoś zna twoje imię, niczego nie dowodzi. Zapytaj o numer zgłoszenia i oddzwoń przez helpdesk.
 
 D4:
-- Atak: Podszycie się pod prawdziwego, niedawno zatrudnionego pracownika (Michała Mitnika z białego wywiadu) tłumaczy, dlaczego ofiara nie rozpoznaje głosu ani nazwiska rozmówcy.
-- Obrona: Sygnały: dzwoni ktoś, kogo nie znasz, choć przedstawia się nazwiskiem pracownika firmy; coś w nazwisku Ci nie pasuje. Co zrobić: nazwisko w książce adresowej nie potwierdza, kto naprawdę dzwoni, bo oszust podszywa się właśnie pod prawdziwą osobę. Rozłącz się i oddzwoń na numer tej osoby z książki albo napisz do niej przez firmowy komunikator. Gdy coś nie pasuje, nie zgadzaj się dla świętego spokoju, tylko przerwij i sprawdź.
+- Tytuł: PODSZYCIE POD PRACOWNIKA
+- Atak: Przedstawiasz się jako prawdziwy, nowy pracownik IT. Ofiara nie zna jego głosu, więc nie ma jak tego sprawdzić.
+- Obrona: Nazwisko z książki adresowej nie dowodzi, kto dzwoni. Gdy coś nie pasuje, rozłącz się i oddzwoń na numer tej osoby z książki albo napisz do niej na firmowym komunikatorze.
 
 D5:
-- Atak: Powołanie się na dział IT spójny z numerem telefonu i pretekstem „testów systemu” nadaje prośbie pozory rutynowej procedury technicznej.
-- Obrona: Sygnały: „IT” dzwoni bez zapowiedzi i prosi o logowanie na nowej stronie. Co zrobić: IT nigdy nie prosi o hasło ani kod, a prace techniczne zapowiada wcześniej oficjalnymi kanałami. Odmów, rozłącz się i zgłoś próbę przez helpdesk. Zgłoś ją także wtedy, gdy nic nie podałeś, bo oszust zadzwoni do kolejnej osoby.
+- Tytuł: POWOŁANIE NA DZIAŁ IT
+- Atak: Mówisz, że pracujesz w IT i testujesz system archiwizacji. Brzmi to jak rutynowa sprawa techniczna.
+- Obrona: IT nigdy nie prosi o hasło ani kod. Odmów, rozłącz się i zgłoś próbę przez helpdesk — także wtedy, gdy nic nie podałeś, bo oszust zadzwoni do kolejnej osoby.
 
 D6:
-- Atak: Presja czasu („pilne, musimy skończyć dzisiaj”) ma odciąć ofiarę od spokojnej analizy. Atakujący celowo dzwoni, gdy ofiara się spieszy, tu tuż przed spotkaniem.
-- Obrona: Sygnały: rozmówca naciska („pilne”, „do końca dnia”), a Ty właśnie się spieszysz. Co zrobić: pośpiech to jeden z najczęstszych sygnałów oszustwa telefonicznego (vishingu). Powiedz „oddzwonię po spotkaniu przez helpdesk” i sprawdź sprawę na spokojnie.
+- Tytuł: PRESJA CZASU
+- Atak: Mówisz, że sprawa jest pilna, i dzwonisz, gdy ofiara się spieszy. Nie ma czasu na spokojne sprawdzenie.
+- Obrona: Pośpiech to typowy sygnał oszustwa telefonicznego. Powiedz „oddzwonię po spotkaniu przez helpdesk” i sprawdź sprawę na spokojnie.
 
 D7:
-- Atak: Atakujący wie z białego wywiadu, że przełożony jest na urlopie, więc nie da się go zapytać. Dorzuca „możesz zapytać Sandrę”: propozycja sprawdzenia brzmi uczciwie, a on liczy, że nikt tego nie zrobi.
-- Obrona: Sygnały: rozmówca powołuje się na kogoś, kogo nie da się teraz zapytać, albo sam proponuje „zapytaj X”. Co zrobić: zrób to. Zadzwoń do tej osoby na numer z książki adresowej, a gdy jej nie ma, do jej zastępcy albo na helpdesk, zanim cokolwiek wpiszesz. Nie publikuj w sieci informacji o urlopach i strukturze zespołu.
+- Tytuł: URLOP PRZEŁOŻONEGO
+- Atak: Wiesz, że przełożony jest na urlopie, więc nie da się go zapytać. Wskazujesz kogoś innego, licząc, że ofiara tego nie sprawdzi.
+- Obrona: Gdy rozmówca mówi „zapytaj X”, zrób to naprawdę. Zadzwoń na numer z książki adresowej albo na helpdesk, zanim cokolwiek wpiszesz. Nie publikuj w sieci informacji o urlopach.
 
 D8:
-- Atak: Gra na poczuciu obowiązku („zostałeś mi tylko ty”, „to ważne dla bezpieczeństwa firmy”) wywołuje poczucie winy i chęć szybkiego „odhaczenia” sprawy.
-- Obrona: Sygnały: rozmówca przekonuje, że tylko Ty zostałeś, albo zasłania się bezpieczeństwem firmy. Co zrobić: odpowiedz „sprawdzę to i oddzwonię”. Prawdziwy pracownik IT to zaakceptuje, a dalszy nacisk to sygnał ataku.
+- Tytuł: POCZUCIE OBOWIĄZKU
+- Atak: Mówisz, że ofiara została ostatnia i że chodzi o bezpieczeństwo firmy. Ofiara chce szybko odhaczyć sprawę.
+- Obrona: Odpowiedz „sprawdzę to i oddzwonię”. Prawdziwy pracownik IT to zaakceptuje, a dalszy nacisk to sygnał ataku.
 
 D9:
-- Atak: Link wysłany w trakcie rozmowy i nazwany „nową stroną archiwizacji” prowadzi ofiarę prosto na skopiowany panel logowania, bez czasu na sprawdzenie adresu.
-- Obrona: Sygnały: link do logowania dostajesz w trakcie nieoczekiwanego telefonu, a rozmówca prosi, żebyś zalogował się na „nową stronę”. Co zrobić: nie oceniaj strony po wyglądzie, bo kopię robi się w kilka minut i wygląda identycznie. Nie loguj się z linku od rozmówcy. Wejdź na pocztę z własnej zakładki albo wpisz adres sam, a link zgłoś do IT.
+- Tytuł: LINK W TRAKCIE ROZMOWY
+- Atak: Podajesz link do „nowej strony archiwizacji”. Prowadzi do kopii panelu logowania, a ofiara nie ma czasu sprawdzić adresu.
+- Obrona: Nie loguj się z linku od rozmówcy. Wejdź na pocztę z własnej zakładki albo wpisz adres sam, a link zgłoś do IT. Wygląd strony niczego nie dowodzi — kopię zrobi się w kilka minut.
 
 D10:
-- Atak: Atak „pośrednika” (Adversary-in-the-Middle): fałszywa strona na bieżąco przekazuje wpisane hasło i kod SMS do prawdziwej poczty, więc atakujący loguje się mimo logowania dwuetapowego (2FA).
-- Obrona: Sygnały: kod SMS przychodzi zaraz po logowaniu z linku od rozmówcy; ktoś prosi, żebyś wpisał lub podał kod; po zalogowaniu skrzynka jest pusta. Co zrobić: kod wpisuj tylko na stronie, którą sam otworzyłeś, i nigdy nikomu go nie podawaj, bo IT go nie potrzebuje. Jeśli już wpisałeś hasło lub kod na podejrzanej stronie, od razu zmień hasło (z własnej zakładki) i zgłoś to do IT. Logowanie dwuetapowe dalej warto mieć, bo mocno chroni konto, choć kod SMS da się wyłudzić.
+- Tytuł: PRZECHWYCENIE KODU SMS
+- Atak: Fałszywa strona na bieżąco przekazuje hasło i kod SMS do prawdziwej poczty, więc wchodzisz na konto mimo logowania dwuetapowego.
+- Obrona: Kod wpisuj tylko na stronie, którą sam otworzyłeś, i nikomu go nie podawaj. Jeśli wpisałeś dane na podejrzanej stronie, zmień hasło z własnej zakładki i zgłoś to do IT.
 
 ---
 
@@ -302,7 +312,10 @@ D10:
 - `[ZMIANA WZGLĘDEM VR]` **D9 i D10** (QA R1-06, decyzja właściciela 27.11.2026): pytanie nad opcjami i w raporcie jest neutralne (`POWIEDZ FILIPOWI, CO MA ZROBIĆ:`, `WYJAŚNIJ FILIPOWI, JAK MA SIĘ ZALOGOWAĆ:`), bo kwestia Filipa przed tymi decyzjami zmienia się z wariantem (reakcje po D8 i po D1). Kwestia Filipa zostaje w dymku rozmowy.
 - `[ZMIANA WZGLĘDEM VR]` **Kolejność opcji**: w scenariuszu opcja idealna jest pierwsza; w grze opcje są tasowane (`ChoiceCards`, `VishingApp`), więc kolejność z VR nie ma znaczenia.
 - `[ZMIANA WZGLĘDEM VR]` **Faza 2 etapu 6**: w VR po pierwszym `ZALOGUJ` jest komunikat „OTRZYMANO DANE I UŻYTO ICH DO ZALOGOWANIA SIĘ W ORYGINALNYM SYSTEMIE MAILOWYM” i `WEJDŹ DO SYSTEMU`, a pole kodu SMS jest na fałszywej stronie. W grze oryginalny panel żąda kodu (`PODAJ KOD SMS:`), kod jest przenoszony z fałszywej strony tak jak login i hasło, a `WEJDŹ DO SYSTEMU` pojawia się po drugim `ZALOGUJ`. Raporty pobiera gracz przyciskami `POBIERZ`, które aktywują się po zakończeniu rozmowy (`ROZŁĄCZONO`).
+- `[ZMIANA WZGLĘDEM VR]` **D1 i D2** (uwagi właściciela 30.11.2026): karty opcji bez opisów pod domeną/numerem — opisy zdradzały plusy i minusy opcji; podpowiedzią jest oryginalny adres (D1) i szablon numeracji (D2) nad kartami.
+- `[ZMIANA WZGLĘDEM VR]` **Ekrany przygotowań i rozmowa** (uwagi właściciela 30.11.2026, runda 2): dokument OSINT nie każe zapamiętywać — informuje, że notatki będą na prawym monitorze; zadania domeny i numeru w trybie rozkazującym (`WYBIERZ DOMENĘ…`, `KORZYSTAJĄC ZE SPOOFINGU, PODSZYJ SIĘ…`). W fazie 1 rozmowy bez paska ZADANIE, niskie karty odpowiedzi, wyróżniona ostatnia kwestia Filipa; gdy pytanie decyzji jest cytatem Filipa, nad kartami stoi `ODPOWIEDZ FILIPOWI:` zamiast powtórzenia jego kwestii.
+- `[ZMIANA WZGLĘDEM VR]` **Rozmowa z Filipem** (uwaga właściciela 30.11.2026): kwestie w dymkach rozmowy zapisane zwykłą pisownią zamiast samych wielkich liter.
 - `[ZMIANA WZGLĘDEM VR]` **Mostki etapów 1–5**: VR milczy na tych granicach; dodane krótkie kwestie gracza oznaczone `[SPÓJNIK]` (QA R1-04, decyzja właściciela 27.11.2026).
 - `[ZMIANA WZGLĘDEM VR]` **Drobne teksty (QA R1-20, R1-21, R1-23, decyzja właściciela 27.11.2026)**: raporty `RAPORT FINANSOWY 2024` i `2025` (w VR 2021 i 2022 — nie pasowały do daty 19.05.2026); `MOŻESZ ZAPYTAĆ SANDRĘ` (w VR „SANDRY”); Filip przedstawia się „BANK BCORP” (w VR „BCORP BANK”; stopka stron logowania zostaje `BCORP BANK © 2024`); intro „JEDEN Z DYREKTORÓW”, „POPROSZĘ DYREKTORA BANKU” (w VR „MENEDŻER”); kafelek `//ROZMOWA` w kolorze `#ef4444` (w kodzie wcześniej ten sam kolor co czat).
-- `[ZMIANA WZGLĘDEM VR]` **Opisy kart D1 i D2**: teksty pod etykietami kart (`— "…"`) dodane w implementacji; właściciel zostawił je bez zmian (QA R1-16).
 - `[ZMIANA WZGLĘDEM VR]` **Mostek końcowy**: dodane 3 warianty końcowej rozmowy z BYTE_MASTEREM (100% bez odrzuceń / ≥ 70% / < 70%), zgodnie ze standardem misji 2+.
+- `[ZMIANA WZGLĘDEM VR]` **Raport (uwaga właściciela 30.11.2026)**: lekcje w nowym, krótkim formacie — tytuł decyzji, atak w 1 zdaniu, obrona w 1–3 zdaniach, „co było źle” przy słabszych odpowiedziach.

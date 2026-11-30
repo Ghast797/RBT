@@ -581,7 +581,7 @@ const senderEmailKwiatkowski: PhishingStepChoice = {
       label: 'DARKSUN.JAKUB@GMAIL.COM',
       tier: 'suboptimal',
       feedback:
-        'Jawna nazwa grupy hakerskiej i publiczny Gmail nie pasują do służbowej korespondencji – taki adres ryzykuje blokadę przez filtr antyspamowy i zwraca uwagę ofiary.',
+        'Gmail z nazwą grupy hakerskiej nie wygląda na służbowy adres i od razu zwróci uwagę ofiary.',
       reject: {
         mentorLine: 'DARKSUN TO JAWNA NAZWA GRUPY, A GMAIL NIE WYGLĄDA JAK SŁUŻBOWY ADRES. ZMIEŃ ADRES NA TAKI, KTÓRY ANITA UZNA ZA FIRMOWY. WYBIERZ INACZEJ.'
       }
@@ -591,7 +591,7 @@ const senderEmailKwiatkowski: PhishingStepChoice = {
       label: 'K.KWIATKOWSKI@HACK.COM',
       tier: 'suboptimal',
       feedback:
-        'Obca domena zewnętrzna, łatwa do wykrycia przy uważnej weryfikacji nagłówków.'
+        'Domena HACK.COM nie ma nic wspólnego z PetroLog, więc uważna ofiara od razu to zauważy.'
     },
     {
       id: 'kwiatkowski_petrolog',
@@ -614,7 +614,7 @@ const senderEmailBuczek: PhishingStepChoice = {
       label: 'DARKSUN.BUCZEK@GMAIL.COM',
       tier: 'suboptimal',
       feedback:
-        'Jawna nazwa grupy hakerskiej i publiczny Gmail nie pasują do korespondencji prezesa firmy – taki adres ryzykuje blokadę przez filtr antyspamowy i zwraca uwagę ofiary.',
+        'Prezes nie pisze z Gmaila pod nazwą grupy hakerskiej, więc Anita od razu nabierze podejrzeń.',
       reject: {
         mentorLine: 'PREZES PISZE Z FIRMOWEJ POCZTY, A NIE Z GMAILA POD NAZWĄ GRUPY HAKERSKIEJ. ZMIEŃ ADRES NA TAKI, KTÓRY ANITA UZNA ZA FIRMOWY. WYBIERZ INACZEJ.'
       }
@@ -624,7 +624,7 @@ const senderEmailBuczek: PhishingStepChoice = {
       label: 'P.BUCZEK@HACK.COM',
       tier: 'suboptimal',
       feedback:
-        'Obca domena zewnętrzna, łatwa do wykrycia przy uważnej weryfikacji nagłówków – prezes nie pisze z zewnętrznego serwera.'
+        'Prezes nie pisze z obcej domeny HACK.COM, więc adres zdradza podróbkę.'
     },
     {
       id: 'buczek_petrolog',
@@ -659,7 +659,7 @@ export const phishingBuilderConfig: PhishingBuilderConfig = {
         tags: ['KUCHNIA', 'WYPIEKI', 'BLOG'],
         tier: 'suboptimal',
         feedback:
-          'Nawiązuje do pieczenia ciast, ale Anita publicznie szukała porad do biegania, więc przynęta kulinarna nie trafia w jej aktualną potrzebę.'
+          'Anita szukała porad do biegania, a nie przepisów, więc kulinarna przynęta jej nie zainteresuje.'
       },
       {
         id: 'medikarz_iq',
@@ -668,7 +668,7 @@ export const phishingBuilderConfig: PhishingBuilderConfig = {
         tags: ['MEDYCYNA', 'ZDROWIE', 'SPAM'],
         tier: 'suboptimal',
         feedback:
-          'Tematyka medyczna nie ma związku z zainteresowaniami ofiary – Anita nie szuka porad lekarskich, więc taki portal nie przyciągnie jej uwagi.',
+          'Anita nie szuka porad lekarskich, więc portal medyczny jej nie przyciągnie.',
         reject: {
           mentorLine: 'MEDYCYNA? ANITA NIE SZUKA LEKARZA, TYLKO PORAD DO SWOJEJ PASJI. PRZYPOMNIJ SOBIE, CO JĄ PRZYCIĄGA W SIECI, I WYBIERZ INACZEJ.'
         }
@@ -695,7 +695,7 @@ export const phishingBuilderConfig: PhishingBuilderConfig = {
         tags: ['GRAFIKA', 'TAPETY', 'ZIP'],
         tier: 'suboptimal',
         feedback:
-          'Mało angażujący zasób, który nie odpowiada potrzebie zdobycia merytorycznej wiedzy.'
+          'Tapety nie odpowiadają na pytanie Anity o porady treningowe, więc kuszą słabo.'
       },
       {
         id: 'source_code',
@@ -704,7 +704,7 @@ export const phishingBuilderConfig: PhishingBuilderConfig = {
         tags: ['KOD', 'DEV', 'ARCHIWUM'],
         tier: 'suboptimal',
         feedback:
-          'Kod źródłowy nie odpowiada na żadną potrzebę ofiary – księgowa szuka porad, a nie plików do przeglądania.',
+          'Księgowa szuka porad, a nie kodu strony. Nikt nie pobierze takiego pliku.',
         reject: {
           mentorLine: 'KOD ŹRÓDŁOWY? ANITA NIE BĘDZIE PRZEGLĄDAĆ SZABLONU STRONY. PRZYPOMNIJ SOBIE, CZEGO SZUKAŁA NA JOININ, I WYBIERZ INACZEJ.'
         }
@@ -732,7 +732,7 @@ export const phishingBuilderConfig: PhishingBuilderConfig = {
           tags: ['GRAFIKA', 'TAPETY', 'ZIP'],
           tier: 'suboptimal',
           feedback:
-            'Mało angażujący zasób, który nie odpowiada potrzebie zdobycia merytorycznej wiedzy.'
+            'Tapety nie odpowiadają na pytanie Anity o porady treningowe, więc kuszą słabo.'
         },
         {
           id: 'source_code',
@@ -741,7 +741,7 @@ export const phishingBuilderConfig: PhishingBuilderConfig = {
           tags: ['KOD', 'DEV', 'ARCHIWUM'],
           tier: 'suboptimal',
           feedback:
-            'Kod źródłowy nie odpowiada na żadną potrzebę ofiary – księgowa szuka porad, a nie plików do przeglądania.',
+            'Księgowa szuka porad, a nie kodu strony. Nikt nie pobierze takiego pliku.',
           reject: {
             mentorLine: 'KOD ŹRÓDŁOWY? ANITA NIE BĘDZIE PRZEGLĄDAĆ SZABLONU STRONY. PRZYPOMNIJ SOBIE, CZEGO SZUKAŁA NA JOININ, I WYBIERZ INACZEJ.'
           }
@@ -769,7 +769,7 @@ export const phishingBuilderConfig: PhishingBuilderConfig = {
           tags: ['GRAFIKA', 'TAPETY', 'ZIP'],
           tier: 'suboptimal',
           feedback:
-            'Mało angażujący zasób – zdjęcia babeczek są ładne, ale nie dają żadnej praktycznej wartości kulinarnej ani przepisów.'
+            'Same zdjęcia babeczek nie dają nic praktycznego, więc plik kusi słabo.'
         },
         {
           id: 'source_code_muffins',
@@ -778,7 +778,7 @@ export const phishingBuilderConfig: PhishingBuilderConfig = {
           tags: ['KOD', 'DEV', 'ARCHIWUM'],
           tier: 'suboptimal',
           feedback:
-            'Kod źródłowy bloga nie daje ofierze nic, czego szuka – miłośniczka wypieków chce przepisów, a nie szablonu strony.',
+            'Miłośniczka wypieków chce przepisów, a nie szablonu strony.',
           reject: {
             mentorLine: 'KOD ŹRÓDŁOWY BLOGA? OFIARA NIE POBIERA SZABLONÓW, TYLKO COŚ DO UŻYCIA. WYBIERZ INACZEJ.'
           }
@@ -814,7 +814,7 @@ export const phishingBuilderConfig: PhishingBuilderConfig = {
         tags: ['ZARZĄD', 'PREZES', 'DYREKCJA'],
         tier: 'suboptimal',
         feedback:
-          'Wiadomość o takiej tematyce od zarządu firmy wyda się ofierze wysoce podejrzana.'
+          'Prezes nie pisze do księgowej o takich sprawach, więc wiadomość wyda się podejrzana.'
       },
       {
         id: 'twoj_synek',
@@ -822,7 +822,7 @@ export const phishingBuilderConfig: PhishingBuilderConfig = {
         desc: 'Tożsamość podszywająca się pod dziecko ofiary.',
         tags: ['RODZINA', 'DZIECKO'],
         tier: 'suboptimal',
-        feedback: 'Wiadomość od dziecka nie pasuje do służbowej korespondencji PetroLog, więc ofiara nie uzna jej za wiarygodną.',
+        feedback: 'Dziecko nie pisze na służbowy adres w PetroLog, więc Anita nie uzna wiadomości za wiarygodną.',
         reject: {
           mentorLine: 'DZIECKO NIE PISZE DO KSIĘGOWEJ MAILI Z WEWNĘTRZNEJ DOMENY. ANITA UFA SWOIM WSPÓŁPRACOWNIKOM, WYBIERZ KOGOŚ Z JEJ OTOCZENIA.'
         }

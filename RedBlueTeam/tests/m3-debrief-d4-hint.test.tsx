@@ -19,7 +19,7 @@ const show = (d3: DecisionChoice) => {
     expandedChoiceIndex: 0,
     decisionChoices: { 3: d3, 4: { answer: 'ZGUBIONE DOKUMENTY', tier: 'suboptimal' } }
   });
-  return render(<DebriefApp />);
+  return render(<DebriefApp initialView="summary" />);
 };
 
 describe('M3: podpowiedź raportu D4 zależy od planu D3', () => {

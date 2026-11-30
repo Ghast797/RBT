@@ -42,7 +42,7 @@ Ekrany: <po kolei, np. "wybór → skaner (flavor)"> — jeśli minigra ma kilka
 Oceniane: <D<k>, …>  |  Flavor (nieoceniane): <ekrany bez oceny>
 
 Decyzja D<k>: "<pytanie na ekranie>"
-- <opcja dosłownie> | <ideal | suboptimal | critical> | <1 zdanie feedbacku do debriefu>
+- <opcja dosłownie> | <ideal | suboptimal | critical> | <feedback: przy opcji słabszej to „CO BYŁO ŹLE” w raporcie — 1 zdanie>
 - <opcja dosłownie> | <poziom> | <feedback>
 - <opcja dosłownie> | <poziom> | <feedback>
 
@@ -74,12 +74,12 @@ Reguły:
 ## Debrief
 Lekcje przy decyzjach (rozwijane w raporcie pooperacyjnym):
 
-D<k>:
-- Atak: <jaka to technika i dlaczego zadziałała na tę ofiarę — 1–2 zdania>
-- Obrona: <po czym ofiara mogła to rozpoznać i co powinna zrobić — 1–2 zdania>
+D<k> — <TYTUŁ, 2–4 słowa>:
+- Atak: <co zrobiłeś i dlaczego zadziałało na ofiarę — 1 zdanie>
+- Obrona: <co pracownik robi w pracy, żeby to rozpoznać i odeprzeć — 1–3 krótkie zdania>
 ```
 
-Tabela wyborów do debriefu powstaje automatycznie z decyzji etapów — nie przepisuje się jej. Lekcje trafiają do `step6.choices[].attack` / `.defense` i pojawiają się po rozwinięciu decyzji obok feedbacku wybranej opcji.
+Tabela wyborów do debriefu powstaje automatycznie z decyzji etapów — nie przepisuje się jej. Tytuł i lekcje trafiają do `step6.choices[].title` / `.attack` / `.defense`. Raport pokazuje przy decyzji: tytuł, wybór gracza, przy słabszej opcji jej feedback jako „CO BYŁO ŹLE” i odpowiedź idealną jako „LEPIEJ”, potem atak i obronę. Długości, ton i wzorzec: `mission-standard.md`, punkt „Raport końcowy”.
 
 Ogólna baza wiedzy (pojęcia, checklisty, pytania kontrolne) **nie trafia do gry** — powstaje jako `docs/moodle-baza-wiedzy.md` w folderze misji i prowadzący wkleja ją do kursu Moodle pod aktywnością SCORM. Student w Moodle widzi tylko ocenę, nie swoje decyzje, więc wszystko, co odnosi się do wyborów gracza, zostaje w debriefie.
 

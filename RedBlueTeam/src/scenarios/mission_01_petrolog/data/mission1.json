@@ -201,15 +201,17 @@
       {
         "num": 1,
         "question": "Wybór strony WWW",
+        "title": "FAŁSZYWA STRONA",
         "answer": "DALEKBIEG.INFO",
         "correct": true,
         "details": "Bezpośrednie odwołanie do pasji do biegów długodystansowych i poszukiwania porad przez ofiarę.",
-        "attack": "Strona-pułapka trafia w temat, którego ofiara sama szuka w sieci. Adres pasujący do jej pasji (bieganie) wygląda jak zwykły blog z poradami, więc nie budzi podejrzeń.",
-        "defense": "Sygnały: nieznana strona podsunięta w mailu, nietypowa końcówka adresu (.info, .iq), serwis bez historii. Co zrobić: przed kliknięciem najedź kursorem na link i sprawdź adres, a porad szukaj sam w wyszukiwarce lub na znanych serwisach — nie przez link z wiadomości."
+        "attack": "Zakładasz stronę o bieganiu, bo Anita sama szuka takich porad. Wygląda jak zwykły blog, więc nie budzi podejrzeń.",
+        "defense": "Przed kliknięciem najedź kursorem na link i sprawdź adres. Porad szukaj sam w wyszukiwarce lub na znanych serwisach, a nie przez link z maila."
       },
       {
         "num": 2,
         "question": "Wybór pliku do pobrania",
+        "title": "PRZYNĘTA DO POBRANIA",
         "answer": "PORADNIK DLA BIEGACZY DŁUGODYSTANSOWYCH - 10 PORAD JAK POPRAWIĆ SWÓJ WYNIK",
         "answerVariants": [
           {
@@ -219,21 +221,23 @@
         ],
         "correct": true,
         "details": "Precyzyjna odpowiedź na publiczne zapytanie Anity z portalu Joinin.",
-        "attack": "Przynęta odpowiada na pytanie, które ofiara sama zadała publicznie na portalu Joinin. Kto dostaje dokładnie to, czego szukał, rzadko zastanawia się, skąd plik się wziął.",
-        "defense": "Sygnały: plik „za dobry, żeby był prawdziwy”, idealnie dopasowany do Twojego niedawnego wpisu; poradnik do pobrania zamiast zwykłej strony. Co zrobić: nie pobieraj plików z nieznanych stron na komputer służbowy i pamiętaj, że Twoje publiczne wpisy czyta też atakujący."
+        "attack": "Dajesz plik, o który Anita sama prosiła na portalu Joinin. Kto dostaje dokładnie to, czego szukał, rzadko pyta, skąd plik pochodzi.",
+        "defense": "Nie pobieraj plików z nieznanych stron na komputer służbowy. Pamiętaj, że twoje publiczne wpisy czyta też atakujący."
       },
       {
         "num": 3,
         "question": "Wybór nadawcy wiadomości",
+        "title": "PODSZYCIE POD ZNAJOMEGO",
         "answer": "JAKUB KWIATKOWSKI",
         "correct": true,
         "details": "Zaufany współpracownik z tego samego pokoju oraz partner z wieczornych biegów.",
-        "attack": "Podszycie się pod osobę, której ofiara ufa: kolegę z pokoju, z którym biega po pracy. Zaufanie do nadawcy usypia czujność — wiadomości od „swoich” zwykle się nie sprawdza.",
-        "defense": "Sygnały: znajoma osoba pisze nietypowo — link do nieznanej strony, inny styl, pośpiech. Co zrobić: zapytaj nadawcę innym kanałem (telefon, rozmowa przy biurku), czy naprawdę to wysłał. Nie odpisuj na podejrzany mail, bo odpowiedź trafi do atakującego."
+        "attack": "Podszywasz się pod Kubę, kolegę z pokoju, z którym Anita biega po pracy. Wiadomości od „swoich” zwykle się nie sprawdza.",
+        "defense": "Jeśli znajomy wysyła dziwny link, zapytaj go innym kanałem (telefon, rozmowa przy biurku), czy to on. Nie odpisuj na podejrzany mail."
       },
       {
         "num": 4,
         "question": "Wybór adresu e-mail nadawcy",
+        "title": "DOMENA-SOBOWTÓR",
         "answer": "K.KWIATKOWSKI@PETR0LOG.COM",
         "answerVariants": [
           {
@@ -243,8 +247,8 @@
         ],
         "correct": true,
         "details": "Fałszywa domena łudząco podobna do firmowej PetroLog (zero zamiast litery „o”): adres wygląda jak służbowy adres pracownika i usypia czujność ofiary.",
-        "attack": "Domena-sobowtór (typosquatting): PETR0LOG.COM, z zerem zamiast litery „o”, na pierwszy rzut oka wygląda jak firmowa, więc mail od „kolegi” nie budzi podejrzeń. Atakujący nie musi włamywać się na serwer pocztowy – wystarczy zarejestrować podobną domenę.",
-        "defense": "Sygnały: adres nadawcy różni się od firmowego jednym znakiem (0 zamiast o), mail przychodzi z domeny spoza firmy. Co zrobić: czytaj adres nadawcy znak po znaku i zgłoś podejrzany mail do IT. Firma powinna oznaczać wiadomości z zewnątrz, blokować domeny łudząco podobne do firmowej i rejestrować najbardziej oczywiste warianty własnej domeny."
+        "attack": "Rejestrujesz adres PETR0LOG.COM z zerem zamiast litery „o”. Na pierwszy rzut oka wygląda jak firmowy, więc mail od „kolegi” nie budzi podejrzeń.",
+        "defense": "Czytaj adres nadawcy znak po znaku. Jeśli różni się od firmowego choćby jedną literą lub cyfrą, nie klikaj i zgłoś mail do IT."
       }
     ]
   }

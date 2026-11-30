@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import {
   DEFAULT_DRAG_THRESHOLD,
@@ -9,6 +9,22 @@ import {
   type DropZoneRect,
   type PointerDragState
 } from '../core/pointerDrag';
+
+/** Migawka przeciąganego elementu zrobiona w chwili wciśnięcia (przed przyciemnieniem źródła). */
+export interface DragSource {
+  /** Rozmiar elementu NA EKRANIE (po skalowaniu przodków). */
+  rect: { width: number; height: number };
+  /** Rozmiar układu elementu (przed transformacją), w px CSS. */
+  width: number;
+  height: number;
+  /** Miejsce chwytu wewnątrz elementu, w px ekranu: ten punkt zostaje pod kursorem. */
+  offsetX: number;
+  offsetY: number;
+  /** Kopia elementu (bez id / data-testid). */
+  node: HTMLElement;
+  /** Odziedziczone style tekstu, których kopia pozbawiona przodków by nie miała. */
+  inherited: React.CSSProperties;
+}
 
 export interface PointerDropEvent<T extends string = string> {
   itemId: T;
@@ -39,7 +55,7 @@ export interface UsePointerDragOptions<T extends string = string> {
 
 export interface PointerDragApi<T extends string = string> {
   /** Trwające przeciąganie (po przekroczeniu progu): id elementu, pozycja kursora i strefa pod nim. */
-  dragging: { itemId: T; x: number; y: number; overZone: string | null } | null;
+  dragging: { itemId: T; x: number; y: number; overZone: string | null; source: DragSource | null } | null;
   /** Id elementu, który jest teraz przeciągany (do przyciemnienia źródła), albo `null`. */
   draggedId: T | null;
   /** Rozwiń na przeciąganym elemencie: `<div {...drag.getDragProps(id)} />`. */
@@ -82,6 +98,7 @@ export function usePointerDrag<T extends string = string>(options: UsePointerDra
   // Ostatni stan w ref — handlery okna czytają go bez zależności od renderu.
   const stateRef = useRef<PointerDragState<T> | null>(null);
   const pointerIdRef = useRef<number | null>(null);
+  const sourceRef = useRef<DragSource | null>(null);
   const active = state !== null;
 
   const commit = (next: PointerDragState<T> | null) => {
@@ -169,6 +186,7 @@ export function usePointerDrag<T extends string = string>(options: UsePointerDra
         } catch {
           /* niektóre przeglądarki odmawiają przechwycenia — okno i tak nasłuchuje */
         }
+        sourceRef.current = captureSource(e.currentTarget as HTMLElement, e.clientX, e.clientY);
         commit(pressDrag(itemId, e.clientX, e.clientY));
       },
       onDragStart: (e: React.DragEvent) => e.preventDefault(),
@@ -190,7 +208,7 @@ export function usePointerDrag<T extends string = string>(options: UsePointerDra
     return cb;
   }, []);
 
-  const dragging = state && state.moved ? { itemId: state.itemId, x: state.x, y: state.y, overZone: state.overZone } : null;
+  const dragging = state && state.moved ? { itemId: state.itemId, x: state.x, y: state.y, overZone: state.overZone, source: sourceRef.current } : null;
 
   return {
     dragging,
@@ -203,17 +221,76 @@ export function usePointerDrag<T extends string = string>(options: UsePointerDra
   };
 }
 
+function captureSource(el: HTMLElement, clientX: number, clientY: number): DragSource | null {
+  try {
+    const r = el.getBoundingClientRect();
+    if (!r.width || !r.height) return null;
+    const node = el.cloneNode(true) as HTMLElement;
+    [node, ...Array.from(node.querySelectorAll<HTMLElement>('[id],[data-testid]'))].forEach((n) => {
+      n.removeAttribute('id');
+      n.removeAttribute('data-testid');
+    });
+    const cs = getComputedStyle(el);
+    return {
+      rect: { width: r.width, height: r.height },
+      width: el.offsetWidth || r.width,
+      height: el.offsetHeight || r.height,
+      offsetX: clientX - r.left,
+      offsetY: clientY - r.top,
+      node,
+      inherited: { color: cs.color, fontFamily: cs.fontFamily, fontSize: cs.fontSize, fontWeight: cs.fontWeight, lineHeight: cs.lineHeight }
+    };
+  } catch {
+    return null;
+  }
+}
+
+const CloneHost: React.FC<{ node: HTMLElement }> = ({ node }) => {
+  const ref = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    ref.current?.replaceChildren(node.cloneNode(true));
+  }, [node]);
+  return <div ref={ref} style={{ width: '100%', height: '100%' }} />;
+};
+
 /**
- * „Duch” przy kursorze: dowolna zawartość podążająca za wskaźnikiem w trakcie przeciągania.
- * Renderowany portalem do `document.body`, więc nie obcina go ani `overflow`, ani transformacja
- * (skalowanie ekranu) przodków.
+ * „Duch” przy kursorze podczas przeciągania. Domyślnie to wierna kopia przeciąganego elementu
+ * w jego prawdziwym rozmiarze na ekranie, trzymana za ten sam punkt, który chwycił gracz
+ * (wygląda, jakby przesuwał sam element). Gdy nie ma migawki (`dragging.source`), pokazuje
+ * `children` (opcjonalnie ostylowane `className`). Renderowany portalem do `document.body`,
+ * więc nie obcina go ani `overflow`, ani transformacja (skalowanie ekranu) przodków.
  */
 export const DragGhost: React.FC<{
-  dragging: { x: number; y: number } | null;
-  children: React.ReactNode;
+  dragging: { x: number; y: number; source?: DragSource | null } | null;
+  children?: React.ReactNode;
   className?: string;
 }> = ({ dragging, children, className }) => {
   if (!dragging || typeof document === 'undefined') return null;
+  const src = dragging.source;
+  if (src) {
+    const scale = src.rect.width / src.width;
+    return createPortal(
+      <div
+        style={{
+          position: 'fixed',
+          zIndex: 9999,
+          pointerEvents: 'none',
+          left: dragging.x - src.offsetX,
+          top: dragging.y - src.offsetY,
+          width: src.width,
+          height: src.height,
+          transform: `scale(${scale})`,
+          transformOrigin: 'top left',
+          boxShadow: '0 10px 30px rgba(0,0,0,0.5)',
+          opacity: 0.95,
+          ...src.inherited
+        }}
+      >
+        <CloneHost node={src.node} />
+      </div>,
+      document.body
+    );
+  }
   return createPortal(
     <div
       className={className ?? 'px-3 py-2 rounded-lg border-2 border-white/40 bg-[#07131a] font-mono text-xs font-bold text-white shadow-xl'}

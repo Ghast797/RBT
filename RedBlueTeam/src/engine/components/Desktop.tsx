@@ -72,6 +72,7 @@ export const Desktop: React.FC = () => {
   } = useMissionStore();
 
   const [isHelpOpen, setIsHelpOpen] = useState<boolean>(false);
+  const isDebriefOpen = activeApp === 'debrief_app';
   // Podpowiedzi po bezczynności: T1 (1) pulsuje następny krok, T2 (2) otwiera podpowiedź operacyjną.
   const idleLevel = useIdleHint();
   React.useEffect(() => {
@@ -154,7 +155,8 @@ export const Desktop: React.FC = () => {
               <ShieldAlert size={14} className="animate-pulse" />
               <span className="font-bold tracking-widest">{activeMission.mission.systemOs || '//HACKERS.OS'}</span>
 
-              {/* VR Style Blue Context Help Button */}
+              {/* VR Style Blue Context Help Button — bez niej na raporcie końcowym (koniec gry, nic do podpowiadania) */}
+              {!isDebriefOpen && (
               <button
                 onClick={() => setIsHelpOpen((prev) => !prev)}
                 className={`ml-2 px-2 py-0.5 rounded flex items-center space-x-1 font-bold text-[0.625rem] tracking-wider transition-all border ${
@@ -168,6 +170,7 @@ export const Desktop: React.FC = () => {
                 <HelpCircle size={12} />
                 <span>WSKAZÓWKA [?]</span>
               </button>
+              )}
 
               {isDevMode && (
                 <span
@@ -205,7 +208,7 @@ export const Desktop: React.FC = () => {
           </div>
 
           {/* Context Help Banner */}
-          {isHelpOpen && (
+          {isHelpOpen && !isDebriefOpen && (
             <div className="px-4 py-2 bg-gradient-to-r from-blue-950/80 via-cyan-950/90 to-blue-950/80 border-b border-[#00f0ff]/40 text-blue-200 text-xs flex items-center justify-between shadow-inner animate-in fade-in slide-in-from-top-1 duration-150 relative z-20">
               <div className="flex items-center space-x-2">
                 <span className="w-2 h-2 rounded-full bg-[#00f0ff] animate-ping shrink-0" />

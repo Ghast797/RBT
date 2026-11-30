@@ -37,14 +37,14 @@ Oceniane: D1, D2 | Flavor (nieoceniane): import listy adresatów
 
 Decyzja D1: "WYBIERZ SZABLON FORMULARZA:"
 - POODLE FORMS (TWOJA ANKIETA | WYPEŁNIJ FORMULARZ) | ideal | Profesjonalny szablon formularza ankietowego idealnie pasuje do planu wysłania fałszywej ankiety pracowniczej.
-- Quickgram (OBSERWUJ | SPRAWDŹ TO) | suboptimal | Szablon sieci społecznościowej działa, ale w firmowej skrzynce wzbudza więcej podejrzeń niż zwykła ankieta, więc część pracowników nie kliknie.
-- Kneenook (TWÓJ POST | ZOBACZ NA KNEENOOK) | suboptimal, odrzucany przez mentora (B2) | Szablon postu na forum jest niespójny z formatem ankiety.
+- Quickgram (OBSERWUJ | SPRAWDŹ TO) | suboptimal | Szablon z portalu społecznościowego w firmowej skrzynce budzi podejrzenia, więc część pracowników nie kliknie.
+- Kneenook (TWÓJ POST | ZOBACZ NA KNEENOOK) | suboptimal, odrzucany przez mentora (B2) | Post na forum nie wygląda jak ankieta od firmy, więc nikt go nie wypełni.
   - mentor: POST NA FORUM NIE WYGLĄDA JAK ANKIETA OD FIRMY. NIKT TEGO NIE WYPEŁNI. WYBIERZ INACZEJ.
 
 Decyzja D2: "WYBIERZ TEMAT I PRZYNĘTĘ ANKIETY:"
 - OBOWIĄZKOWA ANKIETA DOTYCZĄCA SPOTKANIA INTEGRACYJNEGO | ideal | Przymus w połączeniu z tematem integracji tworzy idealną presję socjotechniczną.
-- ANKIETA DOTYCZĄCA ĆWICZEŃ PRZECIWPOŻAROWYCH | suboptimal | Ankieta zadziała, ale temat jest formalny i nikogo nie ekscytuje, więc część pracowników odłoży wypełnienie na później.
-- ULUBIONE OWOCE Z OWOCOWEGO CZWARTKU | suboptimal, odrzucany przez mentora (B2) | Błahy temat zostanie zignorowany przez większość personelu.
+- ANKIETA DOTYCZĄCA ĆWICZEŃ PRZECIWPOŻAROWYCH | suboptimal | Temat jest nudny i formalny, więc część pracowników odłoży ankietę na później.
+- ULUBIONE OWOCE Z OWOCOWEGO CZWARTKU | suboptimal, odrzucany przez mentora (B2) | Błahy temat nikogo nie poruszy, więc większość pracowników go zignoruje.
   - mentor: OWOCOWY CZWARTEK NIKOGO NIE PORUSZY. NIE KLIKNĄ W TO, A MY POTRZEBUJEMY KLIKNIĘĆ. WYBIERZ INACZEJ.
 
 Opcje w każdej decyzji wyświetlają się w losowej kolejności (konwencja silnika).
@@ -73,7 +73,7 @@ Oceniane: D3 | Flavor (nieoceniane): modyfikacja kodu i kompilacja
 
 Decyzja D3: "WYBIERZ ODPOWIEDNIEGO WIRUSA:"
 - ROBAK | ideal | Robak samodzielnie powiela się w sieci i formuje botnet.
-- KEYLOGGER | suboptimal, odrzucany przez mentora (B2) | Przechwytuje dane na jednej stacji, nie tworzy botnetu.
+- KEYLOGGER | suboptimal, odrzucany przez mentora (B2) | Keylogger zbiera dane tylko z jednej stacji i nie tworzy botnetu, którego potrzebujesz.
   - mentor: KEYLOGGER ZBIERA DANE Z JEDNEJ STACJI, NIE DA NAM BOTNETU, A POTRZEBUJEMY ZASŁONY DYMNEJ. WYBIERZ INACZEJ.
 - RANSOMWARE | critical (wykrycie) | Szyfrowanie plików natychmiast alarmuje administratorów CarbonFlow: operacja zostaje wykryta i spalona.
 
@@ -90,8 +90,8 @@ Oceniane: D4 | Flavor (nieoceniane): podgląd i wysyłka
 
 Decyzja D4: "WYBIERZ ADRES, Z KTÓREGO WYŚLESZ MAILA:"
 - KADRY@CARDONFLOW.COM | ideal | Typosquatting (podmiana 'b' na 'd' w nazwie domeny) połączony z wiarygodnym działem kadr.
-- MARKETING@CARBON.COM | suboptimal | Adres zadziała, ale marketing rzadko pisze w sprawach kadrowych, więc wiadomość wzbudzi więcej podejrzeń niż od kadr.
-- KATERING@OILFLOW.COM | suboptimal, odrzucany przez mentora (B2) | Zupełnie obca domena zewnętrznej firmy kateringowej zostanie zablokowana lub zignorowana.
+- MARKETING@CARBON.COM | suboptimal | Marketing rzadko pisze w sprawach kadrowych, więc wiadomość wzbudzi więcej podejrzeń niż od kadr.
+- KATERING@OILFLOW.COM | suboptimal, odrzucany przez mentora (B2) | Obca domena firmy kateringowej zostanie zablokowana albo zignorowana.
   - mentor: OBCA FIRMA KATERINGOWA W POLU NADAWCY? FILTR TO ZABLOKUJE ALBO PRACOWNICY ZIGNORUJĄ. WYBIERZ INACZEJ.
 
 Mostek (rozmowa do kolejnego etapu):
@@ -118,20 +118,24 @@ Lekcje przy decyzjach (rozwijane w raporcie pooperacyjnym):
 
 
 D1:
-- Atak: Szablon udający serwis do ankiet pasuje do pretekstu: pracownicy dostają ankiety od działów i przywykli do linków do formularzy. Dzięki temu strona-pułapka wygląda zwyczajnie.
-- Obrona: Sygnały: formularz hostowany w zewnętrznym serwisie, a nie w firmowym systemie; adres strony nie należy do firmy. Co zrobić: sprawdź, czy dana ankieta naprawdę została rozesłana (zapytaj dział lub administratora) i nie wypełniaj formularzy z nieznanych serwisów w pracy.
+- Tytuł: SZABLON FORMULARZA
+- Atak: Wybierasz szablon udający serwis ankiet. Pracownicy przywykli do linków do formularzy, więc strona-pułapka wygląda zwyczajnie.
+- Obrona: Nie wypełniaj formularzy z nieznanych serwisów. Zapytaj dział lub administratora, czy taka ankieta naprawdę została rozesłana.
 
 D2:
-- Atak: Przynęta łączy dwa bodźce: temat, który ludzi obchodzi (wspólny wyjazd), i słowo „obowiązkowa”, które wymusza szybką reakcję. Presja zmniejsza ostrożność, a nikt nie chce być tym, kto nie wypełnił.
-- Obrona: Sygnały: obowiązek i termin w mailu, nacisk na pośpiech, temat spoza codziennych zadań. Co zrobić: zatrzymaj się, gdy wiadomość naciska na natychmiastowe działanie, sprawdź jej prawdziwość innym kanałem i zgłoś ją, zanim klikniesz.
+- Tytuł: PRZYNĘTA I PRESJA
+- Atak: Łączysz temat, który ludzi obchodzi, ze słowem „obowiązkowa”. Presja zmniejsza ostrożność, a nikt nie chce być tym, który nie wypełnił.
+- Obrona: Gdy wiadomość ponagla albo zmusza do natychmiastowego działania, zatrzymaj się. Sprawdź ją innym kanałem i zgłoś, zanim klikniesz.
 
 D3:
-- Atak: Robak powiela się sam i przechodzi z komputera na komputer bez udziału użytkownika. Jedno kliknięcie jednego pracownika wystarcza, by zbudować sieć zainfekowanych maszyn (botnet) i dać atakującemu zasłonę dymną. Wersja 0-day wykorzystuje jeszcze nieznaną lukę, więc antywirus oparty na znanych sygnaturach jej nie rozpozna, a nieaktualizowany serwer pocztowy CarbonFlow ułatwia wejście.
-- Obrona: Sygnały: nagłe spowolnienie stacji, nietypowy ruch sieciowy, alerty antywirusa na kilku komputerach naraz. Co zrobić: odłącz zainfekowaną stację od sieci, zgłoś incydent, segmentuj sieć i regularnie aktualizuj oprogramowanie (systemy i serwer pocztowy), by robak nie miał luk do wykorzystania.
+- Tytuł: ROBAK 0-DAY
+- Atak: Wypuszczasz robaka, który sam przechodzi z komputera na komputer. Wykorzystuje nieznaną lukę, więc antywirus go nie rozpozna.
+- Obrona: Gdy stacja nagle zwalnia albo alarmy pojawiają się na kilku komputerach, odłącz ją od sieci i zgłoś incydent. Aktualizuj systemy i serwer pocztowy.
 
 D4:
-- Atak: Podmiana jednej litery w nazwie domeny (cardonflow zamiast carbonflow) daje adres, który na szybki rzut oka wygląda jak firmowy. Dział kadr to nadawca, któremu pracownicy ufają i na którego ankiety odpowiadają.
-- Obrona: Sygnały: domena różni się o jeden znak od firmowej, wiadomość od działu, który zwykle pisze inaczej. Co zrobić: czytaj cały adres nadawcy, litera po literze, najeżdżaj kursorem na linki i zgłaszaj wątpliwe wiadomości; firma powinna dodatkowo wykrywać domeny łudząco podobne do własnej.
+- Tytuł: ADRES PODOBNY DO FIRMOWEGO
+- Atak: Podmieniasz jedną literę w domenie (cardonflow zamiast carbonflow). Nadawca z działu kadr wygląda wiarygodnie.
+- Obrona: Czytaj cały adres nadawcy litera po literze i nie ufaj samej nazwie działu. Wątpliwe wiadomości zgłaszaj do IT.
 
 ## Odchylenia od VR / do decyzji
 - [SPÓJNIK] Po intro VR nie ma kwestii gracza odblokowującej pierwszy kafelek. Dodana: „DO ROBOTY. ZACZYNAM OD PRZYGOTOWANIA KAMPANII.”
@@ -143,6 +147,8 @@ D4:
 - [ZMIANA WZGLĘDEM VR] Usunięta decyzja VR D1 („WYBIERZ RODZAJ AKCJI”: WIRUS 0-DAY / SZKOLENIE Z BEZPIECZEŃSTWA IT / ZBIERANIE WRAŻLIWYCH DANYCH), bo dublowała wybór wirusa (ROBAK). Decyzja właściciela D-03. Kreator zaczyna od szablonu; pomysł ankiety z wirusem 0-day gracz podaje w intro. Pozostałe decyzje przenumerowane: VR D2–D5 = D1–D4.
 - [ZMIANA WZGLĘDEM VR] Zły wybór bez wykrycia (szablon Kneenook, temat owocowy, KEYLOGGER, nadawca KATERING@OILFLOW.COM) nie kończy misji: mentor odrzuca go (B2, `reject.mentorLine`), kara to pół udziału decyzji, gracz wybiera ponownie. Krytyczny (wykrycie) zostaje RANSOMWARE.
 - [NIEPEWNE] Pytania w VR-owej tabeli debriefu różnią się od ekranowych (np. „WYBIERZ SZABLON MAILA” vs „WYBIERZ SZABLON FORMULARZA:”). W grze raport używa pytań z ekranu.
+- Raport (uwaga właściciela 30.11.2026): lekcje w nowym, krótkim formacie — tytuł decyzji, atak w 1 zdaniu, obrona w 1–3 zdaniach, „co było źle” przy słabszych odpowiedziach.
+- Raport (uwaga właściciela 30.11.2026): lekcje w nowym, krótkim formacie — tytuł decyzji, atak w 1 zdaniu, obrona w 1–3 zdaniach, „co było źle” przy słabszych odpowiedziach.
 - [DO ZAPROJEKTOWANIA] Lekcje atak/obrona w debriefie (D1–D4) nie istnieją w VR; propozycja do recenzji właściciela.
 - Opisy i tagi opcji spoza VR usunięto (oceniały opcje); zostawiono podtytuły szablonów z VR.
 - [DO DECYZJI] S04, krok 2: przycisk „KOMPILUJ ŁADUNEK 0-DAY” (aktywny po przeciągnięciu wszystkich 5 segmentów) to dodatek kodu (nieoceniany). Segmenty są na prawym monitorze, a strefą upuszczania jest podgląd assemblera na lewym ekranie (VR: „na grafikę robaka”).

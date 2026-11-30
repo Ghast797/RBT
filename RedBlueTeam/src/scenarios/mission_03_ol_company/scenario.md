@@ -28,7 +28,7 @@ Oceniane: D1 | Flavor (nieoceniane): matryca kompilacji
 Decyzja D1: "WYBIERZ ODPOWIEDNIEGO WIRUSA"
 - RAT: REMOTE ACCESS TROJAN — "PROGRAM POZWALAJĄCY ZDALNIE STEROWAĆ ZAINFEKOWANYM KOMPUTEREM, JAK GDYBY SIEDZIAŁO SIĘ PRZY NIM" | ideal | Daje bezpośredni, interaktywny wgląd w pulpit stacji roboczej pracownika i pozwala na swobodną eksplorację zasobów korporacyjnych bez wszczynania alarmu.
 - RANSOMWARE — "PROGRAM SZYFRUJĄCY DANE NA KOMPUTERZE I W SIECI, ŻEBY ZAŻĄDAĆ OKUPU ZA ICH ODBLOKOWANIE" | critical | Zaszyfrowanie danych na stacji ofiary od razu postawi na nogi dział IT, który wykryje włamanie, odetnie stację od sieci i zablokuje możliwość cichego wykradzenia dokumentacji Freevolt (ekran wykrycia).
-- KEYLOGGER — "PROGRAM REJESTRUJĄCY WSZYSTKIE KLAWISZE WCIŚNIĘTE NA ZAINFEKOWANYM KOMPUTERZE" | suboptimal | Samo przechwytywanie wciśnięć klawiszy nie gwarantuje dostępu do zgromadzonych na dyskach plików projektowych i schematów. Odrzucenie (B2), mentor: "KEYLOGGER ZAPISZE TYLKO WCIŚNIĘTE KLAWISZE, A MY POTRZEBUJEMY DOSTĘPU DO PLIKÓW. PRZEMYŚL TO JESZCZE RAZ." Gracz wybiera ponownie, decyzja nie jest zgłaszana.
+- KEYLOGGER — "PROGRAM REJESTRUJĄCY WSZYSTKIE KLAWISZE WCIŚNIĘTE NA ZAINFEKOWANYM KOMPUTERZE" | suboptimal | Keylogger zapisuje tylko wciśnięte klawisze, a potrzebny był dostęp do plików na dyskach. Odrzucenie (B2), mentor: "KEYLOGGER ZAPISZE TYLKO WCIŚNIĘTE KLAWISZE, A MY POTRZEBUJEMY DOSTĘPU DO PLIKÓW. PRZEMYŚL TO JESZCZE RAZ." Gracz wybiera ponownie, decyzja nie jest zgłaszana.
 
 Opcje wyświetlają się w losowej kolejności (konwencja silnika). Po wyborze Ransomware gra toczy się dalej jak z RAT (werdykt w debriefie).
 
@@ -47,8 +47,8 @@ Pracownicy: JAN ŁUKASIEWICZ (CEO), SŁAWOMIR BIAŁEK (SZEF DZIAŁU CYBERBEZPIEC
 
 Decyzja D2: "KTÓRĄ OSOBĘ ZAMIERZASZ ZHAKOWAĆ?"
 - MATEUSZ KLIMOWICZ | ideal | Nowo zatrudniony pracownik na juniorskim stanowisku charakteryzuje się najmniejszym doświadczeniem, brakiem obycia z procedurami bezpieczeństwa i najwyższą podatnością na socjotechnikę.
-- WIKTORIA GAŁECKA | suboptimal | Wiktoria pracuje w O&L od sześciu lat i zna procedury, więc nieznany pendrive najpewniej zaniesie do IT zamiast go podłączyć. Odrzucenie (B2), mentor: "WIKTORIA PRACUJE TU OD SZEŚCIU LAT I ZNA PROCEDURY. NIEZNANY PENDRIVE RACZEJ ZANIESIE DO IT. WYBIERZ KOGOŚ INNEGO."
-- AGNIESZKA LEMAN | suboptimal | Agnieszka kieruje zespołem i od 11 lat zna firmę; zgłosi podejrzaną rzecz zamiast ją sprawdzać na swoim komputerze. Odrzucenie (B2), mentor: "AGNIESZKA KIERUJE ZESPOŁEM I ZGŁOSI KAŻDĄ PODEJRZANĄ RZECZ. TO ZBYT OSTROŻNA OSOBA NA TAKI ATAK. SPRÓBUJ JESZCZE RAZ."
+- WIKTORIA GAŁECKA | suboptimal | Wiktoria pracuje tu sześć lat i zna procedury, więc nieznany pendrive zaniesie do IT. Odrzucenie (B2), mentor: "WIKTORIA PRACUJE TU OD SZEŚCIU LAT I ZNA PROCEDURY. NIEZNANY PENDRIVE RACZEJ ZANIESIE DO IT. WYBIERZ KOGOŚ INNEGO."
+- AGNIESZKA LEMAN | suboptimal | Agnieszka kieruje zespołem i zgłosi każdą podejrzaną rzecz zamiast ją sprawdzać. Odrzucenie (B2), mentor: "AGNIESZKA KIERUJE ZESPOŁEM I ZGŁOSI KAŻDĄ PODEJRZANĄ RZECZ. TO ZBYT OSTROŻNA OSOBA NA TAKI ATAK. SPRÓBUJ JESZCZE RAZ."
 - SŁAWOMIR BIAŁEK | critical | Szef cyberbezpieczeństwa od razu rozpozna próbę ataku i zgłosi incydent, więc cała operacja zostaje spalona.
 - JAN ŁUKASIEWICZ | critical | CEO jest pod stałą opieką działu bezpieczeństwa; każda podejrzana przesyłka do niego trafi do IT, a incydent zostanie zgłoszony i operacja spalona.
 
@@ -56,7 +56,7 @@ Karty celu mają tylko imię i nazwisko (stanowisko trafia do raportu jako odpow
 
 Decyzja D3: "JAK GO OSZUKASZ?"
 - MAM ZDJĘCIA I INFORMACJE O OSTATNIEJ IMPREZIE DZIAŁU SPRZEDAŻY. PODRZUCĘ MU PENDRIVE Z KILKOMA KOMPROMITUJĄCYMI ZDJĘCIAMI. WIRUSA UKRYJĘ W ARCHIWUM ZIP | ideal | Idealnie wykorzystuje świeże wydarzenie firmowe oraz naturalną ludzką ciekawość i strach przed kompromitacją, a spakowanie złośliwego kodu do ZIP omija proste skanery antywirusowe.
-- PODRZUCĘ MU PENDRIVE Z DOKUMENTAMI HR DOTYCZĄCYMI ZWOLNIEŃ | suboptimal | Wzbudza silny lęk, lecz junior w dziale wsparcia może uznać to za pomyłkę i odnieść nośnik prosto do kadr.
+- PODRZUCĘ MU PENDRIVE Z DOKUMENTAMI HR DOTYCZĄCYMI ZWOLNIEŃ | suboptimal | Dokumenty o zwolnieniach budzą lęk, ale junior może uznać to za pomyłkę i odnieść pendrive do kadr.
 - PO PROSTU ZOSTAWIĘ PUSTY PENDRIVE Z PODPISEM KEYLOGGER | critical | Całkowity brak kamuflażu socjotechnicznego natychmiast zaalarmuje pracownika i spowoduje zablokowanie nośnika przez administratora.
 
 Mostek (rozmowa do kolejnego etapu):
@@ -74,16 +74,16 @@ Ekrany: „POBIERZ ZAŁĄCZNIKI” (trzy pliki: IMG_00034521.JPG X3, DOKUMENTY_H
 Oceniane: D4 (poziom D4 = gorszy z dwóch kroków: nazwa dysku, podpis) | Flavor (nieoceniane): wybór pliku, pakowanie RAT do archiwum
 
 Nazwa dysku (krok w ramach D4; VR podaje tylko wybór idealny `IMPREZA`). Poziomy zależą od planu z D3 (`forPlans`/`byPlan`, M3-06):
-- plan zdjęć z imprezy (D3 ideal): KEYLOGGER | critical | „KEYLOGGER” zdradza nośnik (odpowiedź w raporcie: „NAZWA DYSKU: KEYLOGGER”, zgłaszane od razu); ZDJĘCIA B&O COMPANY | suboptimal | błędna nazwa firmy; IMPREZA | ideal; NOWY DYSK | suboptimal | zbyt ogólna nazwa.
-- plan HR (D3 suboptimal, dokumenty HR): KEYLOGGER | critical; DOKUMENTY HR | ideal; DOKUMENTY B&O COMPANY | suboptimal | błędna nazwa firmy; NOWY DYSK | suboptimal | zbyt ogólna nazwa.
+- plan zdjęć z imprezy (D3 ideal): KEYLOGGER | critical | „KEYLOGGER” zdradza nośnik (odpowiedź w raporcie: „NAZWA DYSKU: KEYLOGGER”, zgłaszane od razu); ZDJĘCIA B&O COMPANY | suboptimal | Nazwa pasuje do zdjęć, ale firma nazywa się O&L, nie B&O. Taki błąd może zaalarmować ofiarę.; IMPREZA | ideal; NOWY DYSK | suboptimal | Ogólna nazwa nie nawiązuje do zdjęć z imprezy (przy planie HR: do dokumentów HR) i nie budzi ciekawości.
+- plan HR (D3 suboptimal, dokumenty HR): KEYLOGGER | critical; DOKUMENTY HR | ideal; DOKUMENTY B&O COMPANY | suboptimal | Nazwa pasuje do dokumentów HR, ale firma nazywa się O&L, nie B&O. Taki błąd może zaalarmować ofiarę.; NOWY DYSK | suboptimal | Ogólna nazwa nie nawiązuje do zdjęć z imprezy (przy planie HR: do dokumentów HR) i nie budzi ciekawości.
 
 Decyzja D4: "WYBIERZ PODPIS NA KOPERCIE" (poziom zależy od planu z D3, `byPlan`; poziom D4 = gorszy z nazwy dysku i podpisu)
 - plan zdjęć z imprezy: ZDJĘCIA Z AFTERPARTY O&L COMPANY! | ideal | Precyzyjnie nawiązuje do właściwej nazwy koncernu i nieformalnego charakteru imprezy, wzbudzając maksymalne zaufanie i motywację do natychmiastowego otwarcia.
-- plan zdjęć: PENDRIVE ZE ZDJĘCIAMI B&O COMPANY | suboptimal | Błędna nazwa firmy („B&O” zamiast „O&L”) wprowadza dysonans i może skłonić ofiarę do zignorowania nośnika jako cudzej własności.
+- plan zdjęć: PENDRIVE ZE ZDJĘCIAMI B&O COMPANY | suboptimal | Firma nazywa się O&L, nie B&O. Błędna nazwa wygląda na cudzą własność i ofiara może zignorować nośnik.
 - plan zdjęć: ZGUBIONE DOKUMENTY | critical | Etykieta stoi w całkowitej sprzeczności ze spakowanymi zdjęciami i przygotowaną legendą socjotechniczną, prowokując oddanie koperty do ochrony.
 - plan zdjęć: WYPOWIEDZENIE UMOWY | critical | Etykieta stoi w całkowitej sprzeczności ze spakowanymi zdjęciami i przygotowaną legendą socjotechniczną, prowokując oddanie koperty do ochrony.
 
-Plan HR (D3 suboptimal): ZDJĘCIA Z AFTERPARTY O&L COMPANY! | critical (na pendrive'ie są dokumenty HR); PENDRIVE ZE ZDJĘCIAMI B&O COMPANY | critical; ZGUBIONE DOKUMENTY | suboptimal; WYPOWIEDZENIE UMOWY | ideal.
+Plan HR (D3 suboptimal): ZDJĘCIA Z AFTERPARTY O&L COMPANY! | critical (na pendrive'ie są dokumenty HR); PENDRIVE ZE ZDJĘCIAMI B&O COMPANY | critical; ZGUBIONE DOKUMENTY | suboptimal | Podpis pasuje do dokumentów HR, ale jest zbyt ogólny. Junior może oddać kopertę do kadr zamiast ją otworzyć.; WYPOWIEDZENIE UMOWY | ideal.
 
 Mostek (rozmowa do kolejnego etapu):
 - GRACZ: "GOTOWE. ZDJĘCIA PODRZUCĘ PRZY POMOCY DRONA I ZOSTAWIĘ PODPISANĄ KOPERTĘ NA SAMOCHODZIE OFIARY. ZMINIMALIZUJE TO RYZYKO WPADKI, A NAM PODBIJE TROCHĘ DRAMATURGIĘ CAŁEJ SYTUACJI"
@@ -117,7 +117,7 @@ Decyzja D6: "WYBIERZ MIEJSCE NA PARKINGU, GDZIE OFIARA NA PEWNO ZNAJDZIE KOPERT�
 Gracz wskazuje auto na scenie (nie z listy); poniżej etykiety aut. Odpowiedź w raporcie dla ideal: „BIAŁY SAMOCHÓD Z CZERWONYM DACHEM – SAMOCHÓD OFIARY”.
 - BIAŁY SAMOCHÓD Z CZERWONYM DACHEM | ideal | Koperta zostaje precyzyjnie umieszczona na samochodzie Mateusza, gwarantując jej odnalezienie przed wyjazdem do biura.
 - CIEMNY SUV / BIAŁY SEDAN Z BIAŁYM DACHEM / ZIELONY HATCHBACK / SREBRNY SEDAN / CZERWONY HATCHBACK Z BIAŁYM DACHEM / POMARAŃCZOWY VAN / CZARNE KOMBI (po jednej opcji na auto) | critical | Ekran "KOPERTA U PRZYPADKOWEGO SĄSIADA": koperta trafia do przypadkowego sąsiada, nośnik nie dotrze do biura O&L Company.
-- PUSTY ASFALT MIĘDZY MIEJSCAMI PARKINGOWYMI (kliknięcie w tło sceny) | suboptimal | Koperta leży na ziemi, a nie na aucie ofiary: Mateusz może ją podnieść, ale może też ją ominąć, więc powodzenie operacji jest niepewne.
+- PUSTY ASFALT MIĘDZY MIEJSCAMI PARKINGOWYMI (kliknięcie w tło sceny) | suboptimal | Koperta leży na asfalcie, nie na aucie Mateusza. Może ją podnieść albo ominąć, więc powodzenie jest niepewne.
 
 Mostek (rozmowa do kolejnego etapu):
 - GRACZ: "OK. DAM CI ZNAĆ, KIEDY MATEUSZ PODŁĄCZY PENDRIVE I AKTYWUJE WIRUSA"
@@ -144,28 +144,34 @@ Mostek (rozmowa końcowa):
 Lekcje przy decyzjach (rozwijane w raporcie pooperacyjnym; treść w `data/mission3.json`, `step6.choices[].attack` / `.defense`). Tabela wyborów powstaje z decyzji etapów; zamiast osobnej karuzeli „CO POWINIENEŚ ZAPAMIĘTAĆ?” z dokumentu wskazówki obronne niosą lekcje.
 
 D1:
-- Atak: RAT (Remote Access Trojan) daje atakującemu zdalny pulpit na stacji pracownika. Działa w tle jak zwykła usługa systemowa, więc nie wywołuje alarmu, a z jednego komputera można sięgnąć do dokumentacji w sieci firmy. Ransomware zablokowałby stację i od razu postawił na nogi dział IT, a keylogger pokazałby tylko wciskane klawisze, bez dostępu do plików projektowych i schematów.
-- Obrona: Sygnały: nieznany proces lub usługa startująca razem z systemem, nietypowy ruch wychodzący na obcy adres, pulpit, który „sam się rusza”. Co zrobić: ogranicz uprawnienia kont (zasada najmniejszych uprawnień), korzystaj z EDR i monitoringu ruchu wychodzącego, a przy podejrzeniu infekcji odłącz stację od sieci i zgłoś incydent do IT.
+- Tytuł: WYBÓR WIRUSA
+- Atak: Wybierasz RAT, czyli program do zdalnego sterowania komputerem. Działa po cichu w tle, więc nikt nie widzi alarmu.
+- Obrona: Uważaj na nieznane programy startujące razem z systemem i na pulpit, który „sam się rusza”. Gdy coś takiego zobaczysz, odłącz komputer od sieci i zgłoś to do IT.
 
 D2:
-- Atak: Atakujący wybiera najsłabsze ogniwo, a nie najważniejszą osobę. Strona firmy pokazywała, że Mateusz pracuje w O&L od dwóch tygodni i obsługuje klientów, więc najpewniej nie zna jeszcze procedur i chce zrobić dobre wrażenie. CEO i szef cyberbezpieczeństwa zgłosiliby incydent od razu, a Wiktoria (6 lat w firmie) i Agnieszka (szefowa działu) znają procedury i są ostrożniejsze wobec nietypowych nośników.
-- Obrona: Sygnały: publicznie widoczny staż, stanowisko i zakres obowiązków każdej osoby na stronie firmy. Wszystkie informacje o Tobie w sieci mogą zostać użyte przeciwko Tobie. Co zrobić: szkolenie z cyberbezpieczeństwa już pierwszego dnia pracy (przed dostępem do systemów), jasna procedura zgłaszania podejrzanych rzeczy i kultura, w której nikt nie boi się zapytać IT. Warto też nie ujawniać na stronie firmy zbędnych szczegółów o stażu i obowiązkach osób.
+- Tytuł: NAJSŁABSZE OGNIWO
+- Atak: Wybierasz Mateusza, który pracuje w firmie od dwóch tygodni. Ze strony firmy wiesz, że jeszcze nie zna procedur i chce zrobić dobre wrażenie.
+- Obrona: Nowy pracownik to cel numer jeden. Przeszkol go z cyberbezpieczeństwa pierwszego dnia, przed dostępem do systemów, i pokaż, komu zgłaszać dziwne rzeczy. Nie wystawiaj na stronie firmy stażu i obowiązków ludzi.
 
 D3:
-- Atak: To baiting: fizyczny nośnik z przynętą, która nawiązuje do prawdziwego wydarzenia (impreza działu sprzedaży, znana z publicznych wpisów firmy). Zdjęcia z imprezy chce obejrzeć każdy, a ładunek ukryty w archiwum ZIP omija proste skanery antywirusowe. Dokumenty HR o zwolnieniach mogłyby trafić prosto do kadr, a pusty pendrive z podpisem KEYLOGGER zaalarmowałby pracownika i administratora.
-- Obrona: Sygnały: nośnik USB, którego nikt nie zamawiał i który „przypadkiem” trafił do Ciebie; przynęta pasująca do niedawnego wydarzenia; archiwum ZIP lub RAR z nieznanego źródła. Co zrobić: wirusy mogą kryć się w dowolnym pliku, szczególnie w archiwach .zip i .rar. Jeśli nie masz pewności, skąd pochodzi plik i czy jest bezpieczny, poproś o pomoc administratora lub dział IT. Firma powinna też ograniczyć zdjęcia z wydarzeń publikowane w sieci.
+- Tytuł: PRZYNĘTA NA PENDRIVE
+- Atak: Podrzucasz pendrive ze zdjęciami z niedawnej imprezy, które każdy chce obejrzeć. Wirus siedzi w archiwum ZIP, więc prosty skaner go nie zauważy.
+- Obrona: Nie podłączaj pendrive'a, którego nikt ci nie dał, nawet jeśli kusi zawartością. Archiwum ZIP z nieznanego źródła może ukrywać wirusa. Oddaj nośnik do IT.
 
 D4:
-- Atak: Nazwa dysku („IMPREZA”) i podpis na kopercie budują legendę nośnika: „zdjęcia z afterparty” z poprawną nazwą firmy sugerują, że ktoś zgubił coś bliskiego pracownikowi i warto to sprawdzić. Błędna nazwa firmy (B&O zamiast O&L) wprowadza dysonans, a podpis „WYPOWIEDZENIE UMOWY” lub „ZGUBIONE DOKUMENTY” sprzeczny ze zdjęciami skłoniłby do oddania koperty ochronie. Nazwa „KEYLOGGER” zdradziłaby nośnik od razu.
-- Obrona: Sygnały: koperta z pendrive'em zostawiona tam, gdzie na pewno ją znajdziesz, z podpisem skłaniającym do ciekawości. Co zrobić: nie wkładaj znalezionych ani podejrzanych pendrive'ów do swojego komputera, bo każdy nośnik pamięci to potencjalne ryzyko infekcji. Nazwa dysku i podpis niczego nie dowodzą, bo każdy może je ustawić. Zanieś kopertę do IT lub ochrony, a w programie antywirusowym włącz skanowanie dysków przenośnych.
+- Tytuł: OPIS NA KOPERCIE
+- Atak: Nazwa dysku i podpis na kopercie pasują do zdjęć w środku i do nazwy firmy, więc nic nie budzi podejrzeń. Ciekawość robi resztę.
+- Obrona: Napis na kopercie ani nazwa dysku niczego nie dowodzą, bo każdy może je ustawić. Nie wkładaj takiego pendrive'a do komputera, zanieś go do IT lub ochrony.
 
 D5:
-- Atak: Atak sięgnął poza sieć: dron dostarcza przynętę pod dom ofiary, bo adres da się ustalić z publicznych źródeł i danych zdobytych w rozpoznaniu. Zostawienie koperty przy samochodzie, którym ofiara jedzie do pracy, przenosi zainfekowany nośnik prosto do firmy. Pomyłka adresu oznaczałaby koniec operacji, a w rejonie obiektów użyteczności publicznej nośnik przechwyciłyby osoby trzecie.
-- Obrona: Sygnały: tajemnicza przesyłka lub drobny przedmiot pozostawiony przy domu albo samochodzie bez nadawcy. Co zrobić: ogranicz publikowanie adresu, zdjęć domu i auta w mediach społecznościowych (higiena OSINT) i traktuj niezamówione przesyłki jako podejrzane. Firma powinna uczyć, że ataki mogą zacząć się poza biurem i że znaleziony nośnik niezależnie od miejsca to zagrożenie.
+- Tytuł: ADRES POD DOMEM
+- Atak: Dron zostawia kopertę pod domem Mateusza. Adres ustaliłeś z rozpoznania, więc przynęta dociera do niego poza firmą.
+- Obrona: Nie publikuj w sieci adresu ani zdjęć swojego domu i auta. Niezamówioną przesyłkę znalezioną pod domem traktuj jak podejrzaną i zgłoś do IT.
 
 D6:
-- Atak: Dokładne rozpoznanie pojazdu ofiary na parkingu pokazuje, jak szczegółowe jest przygotowanie takiego ataku. Wystarczy opis auta z rozmowy lub zdjęcie z mediów społecznościowych. Koperta na złym samochodzie trafia do przypadkowego sąsiada i zdradza próbę ataku, a koperta upuszczona na asfalt może zostać zgubiona lub zniszczona.
-- Obrona: Sygnały: obce przedmioty lub koperty pozostawione na szybie albo pod wycieraczką, szczególnie bez wiadomego nadawcy. Co zrobić: nie sprawdzaj takiej przesyłki w komputerze, zgłoś ją ochronie lub IT. Nie wrzucaj zdjęć, na których widać swój samochód i tablice, i zachowaj zasadę ograniczonego zaufania do podrzuconych rzeczy na parkingu.
+- Tytuł: AUTO OFIARY
+- Atak: Z opisu auta rozpoznajesz samochód Mateusza i zostawiasz kopertę właśnie na nim. Znajdzie ją, zanim pojedzie do biura.
+- Obrona: Kopertę lub przedmiot zostawiony na szybie albo pod wycieraczką traktuj jak podejrzany. Nie sprawdzaj go w komputerze, zgłoś ochronie lub IT.
 
 ## Odchylenia od VR / do decyzji
 Zbiorcza lista odstępstw od dokumentu scenariusza (O1–O15 i rozstrzygnięcia właściciela P1–P10 z `docs/rebuild-plan.md`, sekcja 8) oraz zmian z implementacji.
@@ -202,3 +208,4 @@ Zbiorcza lista odstępstw od dokumentu scenariusza (O1–O15 i rozstrzygnięcia 
 - [DO DECYZJI] D3 w czacie (VR) → wiersze w //TOR: w VR wektor to wybór w rozmowie z BYTE_MASTER; w webie to trzy wiersze (jedno zdanie każdy) na ostatnim ekranie //TOR, a pytanie mentora zastępuje etykieta strefy „JAK GO OSZUKASZ?”. Wybrany wektor trafia do wspólnego stanu (`customState.m3_plan` = id opcji), z którego //DYSK E dobiera plik pasujący do planu (wcześniej dopasowanie po tekście odpowiedzi z `playerChoices`).
 - [DO ZAPROJEKTOWANIA, częściowo zrobione NEW-04] Mostki z VR zakładają ścieżkę idealną: po wyborze suboptymalnym (np. D3 „dokumenty HR”, D4 inna nazwa dysku) mentor w mostkach nadal mówi o archiwum i zdjęciach, a kwestie gracza mówią o zdjęciach i podpisanej kopercie. To świadome (wierność VR; właściciel: „zakładamy, że gracz przechodzi dobrze”). Kandydat na przyszły mechanizm konsekwencji: mostki zależne od poziomu decyzji (silnik: warianty `conversation` wg `reportedDecisions`).
 - [DO DECYZJI] Zmiany z tury poprawek po teście w przeglądarce: (1) plan z D3 we wspólnym stanie `m3_plan`; (2) raport D4 z nazwą dysku, gdy ona obniżyła ocenę; (3) neutralne opisy D1; (4) zdrapka z nazwą składanego programu i wariantami RAT/Ransomware; (5) //TOR: daty wydarzeń, krótszy hero, działająca strzałka; (6) //DYSK E: przypomnienie planu i blokada po critical; (7) //DRON: adres i opis auta razem na dole czatu; (8) //WIRUS: RAT: przycisk podsumowania po ponownym otwarciu, klawiatura, większa karta alertu; (9) podtytuły, nagłówek na ekranach ładowania, kolejność kafelków, min. `text-xs`; (10) jedno źródło pytania (usunięte pola `choiceLabel`: etykieta strefy to `question`, to samo w raporcie), grafiki drona z configu podłączone do `DroneMap`/`DroneCamera`, `answerOf` zastąpione wspólnym `reportAnswerOf`, teksty alternatywne grafik w configu (zdrapka, koperta, tapeta).
+- Raport (uwaga właściciela 30.11.2026): lekcje w nowym, krótkim formacie — tytuł decyzji, atak w 1 zdaniu, obrona w 1–3 zdaniach, „co było źle” przy słabszych odpowiedziach.

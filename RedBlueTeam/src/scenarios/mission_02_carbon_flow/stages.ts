@@ -76,7 +76,7 @@ export const wormBuilderConfig: WormBuilderConfig = {
         label: 'KEYLOGGER',
         desc: 'Program rejestrujący wszystkie naciśnięcia klawiszy na komputerze ofiary.',
         tier: 'suboptimal',
-        feedback: 'Przechwytuje dane na jednej stacji, nie tworzy botnetu.',
+        feedback: 'Keylogger zbiera dane tylko z jednej stacji i nie tworzy botnetu, którego potrzebujesz.',
         reject: {
           mentorLine:
             'KEYLOGGER ZBIERA DANE Z JEDNEJ STACJI, NIE DA NAM BOTNETU, A POTRZEBUJEMY ZASŁONY DYMNEJ. WYBIERZ INACZEJ.'
@@ -131,7 +131,7 @@ export const phishingCampaignConfig: PhishingCampaignConfig = {
         desc: 'OBSERWUJ | SPRAWDŹ TO',
         tier: 'suboptimal',
         feedback:
-          'Szablon sieci społecznościowej działa, ale w firmowej skrzynce wzbudza więcej podejrzeń niż zwykła ankieta, więc część pracowników nie kliknie.'
+          'Szablon z portalu społecznościowego w firmowej skrzynce budzi podejrzenia, więc część pracowników nie kliknie.'
       },
       {
         id: 'kneenook',
@@ -139,7 +139,7 @@ export const phishingCampaignConfig: PhishingCampaignConfig = {
         desc: 'TWÓJ POST | ZOBACZ NA KNEENOOK',
         tier: 'suboptimal',
         feedback:
-          'Szablon postu na forum jest niespójny z formatem ankiety.',
+          'Post na forum nie wygląda jak ankieta od firmy, więc nikt go nie wypełni.',
         reject: {
           mentorLine: 'POST NA FORUM NIE WYGLĄDA JAK ANKIETA OD FIRMY. NIKT TEGO NIE WYPEŁNI. WYBIERZ INACZEJ.'
         }
@@ -162,14 +162,14 @@ export const phishingCampaignConfig: PhishingCampaignConfig = {
         label: 'ANKIETA DOTYCZĄCA ĆWICZEŃ PRZECIWPOŻAROWYCH',
         tier: 'suboptimal',
         feedback:
-          'Ankieta zadziała, ale temat jest formalny i nikogo nie ekscytuje, więc część pracowników odłoży wypełnienie na później.'
+          'Temat jest nudny i formalny, więc część pracowników odłoży ankietę na później.'
       },
       {
         id: 'fruit_thursday',
         label: 'ULUBIONE OWOCE Z OWOCOWEGO CZWARTKU',
         tier: 'suboptimal',
         feedback:
-          'Błahy temat zostanie zignorowany przez większość personelu.',
+          'Błahy temat nikogo nie poruszy, więc większość pracowników go zignoruje.',
         reject: {
           mentorLine: 'OWOCOWY CZWARTEK NIKOGO NIE PORUSZY. NIE KLIKNĄ W TO, A MY POTRZEBUJEMY KLIKNIĘĆ. WYBIERZ INACZEJ.'
         }
@@ -199,13 +199,13 @@ export const phishingDispatchConfig: PhishingDispatchConfig = {
         id: 'marketing_carbon',
         label: 'MARKETING@CARBON.COM',
         tier: 'suboptimal',
-        feedback: 'Adres zadziała, ale marketing rzadko pisze w sprawach kadrowych, więc wiadomość wzbudzi więcej podejrzeń niż od kadr.'
+        feedback: 'Marketing rzadko pisze w sprawach kadrowych, więc wiadomość wzbudzi więcej podejrzeń niż od kadr.'
       },
       {
         id: 'catering_oilflow',
         label: 'KATERING@OILFLOW.COM',
         tier: 'suboptimal',
-        feedback: 'Zupełnie obca domena zewnętrznej firmy kateringowej zostanie zablokowana lub zignorowana.',
+        feedback: 'Obca domena firmy kateringowej zostanie zablokowana albo zignorowana.',
         reject: {
           mentorLine: 'OBCA FIRMA KATERINGOWA W POLU NADAWCY? FILTR TO ZABLOKUJE ALBO PRACOWNICY ZIGNORUJĄ. WYBIERZ INACZEJ.'
         }

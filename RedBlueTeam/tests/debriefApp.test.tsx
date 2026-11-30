@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
-import { render, screen, cleanup } from '@testing-library/react';
+import { render, screen, cleanup, fireEvent } from '@testing-library/react';
 import { DebriefApp } from '../src/engine/apps/DebriefApp';
 import { useMissionStore } from '../src/engine/store/useMissionStore';
 import { mission2Definition } from '../src/scenarios/mission_02_carbon_flow';
@@ -32,21 +32,33 @@ describe('DebriefApp (komponent)', () => {
 
   const show = (c: PlayerChoiceRecord) => {
     useMissionStore.setState({ playerChoices: [c], expandedChoiceIndex: 0 });
-    return render(<DebriefApp />);
+    return render(<DebriefApp initialView="summary" />);
   };
 
-  it('ENG-16: przy wyborze innym niż idealny nagłówek lekcji to „CO ZADZIAŁAŁOBY LEPIEJ” z idealną odpowiedzią', () => {
+  it('ENG-16: przy wyborze innym niż idealny raport mówi „CO BYŁO ŹLE” i „LEPIEJ” z idealną odpowiedzią', () => {
     show(choice({}));
-    expect(screen.getByText('CO ZADZIAŁAŁOBY LEPIEJ')).toBeTruthy();
+    expect(screen.getByText('Co było źle:')).toBeTruthy();
+    expect(screen.getByText('LEPIEJ')).toBeTruthy();
     expect(screen.getByText(/IDEALNA ODPOWIEDŹ/)).toBeTruthy();
     expect(screen.queryByText(/dlaczego to zadziałało/)).toBeNull();
     expect(screen.getByText('Dlaczego to działa.')).toBeTruthy();
   });
 
-  it('ENG-16: przy idealnym wyborze lekcja ma dotychczasowe nagłówki', () => {
+  it('ENG-16: przy idealnym wyborze bez „co było źle” i „lepiej”, same lekcje', () => {
     show(choice({ outcome: 'ideal', isCorrect: true, answer: 'IDEALNA ODPOWIEDŹ' }));
-    expect(screen.queryByText('CO ZADZIAŁAŁOBY LEPIEJ')).toBeNull();
-    expect(screen.getByText(/Atak — dlaczego to zadziałało:/)).toBeTruthy();
+    expect(screen.queryByText('LEPIEJ')).toBeNull();
+    expect(screen.queryByText('Co było źle:')).toBeNull();
+    expect(screen.getByText(/Atak — jak to zadziałało:/)).toBeTruthy();
+  });
+
+  it('tytuł decyzji z lekcji zastępuje pytanie z ekranu', () => {
+    useMissionStore.getState().loadMission({
+      ...def,
+      step6: { ...def.step6, choices: def.step6.choices.map((c) => ({ ...c, title: 'FAŁSZYWA DOMENA' })) }
+    } as typeof def);
+    show(choice({}));
+    expect(screen.getByText('DECYZJA 1 · FAŁSZYWA DOMENA')).toBeTruthy();
+    expect(screen.queryByText('Pytanie 1')).toBeNull();
   });
 
   it('NEW-07: feedback odrzuconej opcji pod linią „odrzucone przez BYTE_MASTERA”', () => {
@@ -78,7 +90,7 @@ describe('DebriefApp: blokada powtórki po wysłaniu wyniku (NEW-01)', () => {
 
   it('po Terminate zamiast „POWTÓRZ ZADANIE” jest komunikat o zamknięciu okna', () => {
     useMissionStore.setState({ playerChoices: [choice({})], expandedChoiceIndex: 0, isScormTerminated: true });
-    render(<DebriefApp />);
+    render(<DebriefApp initialView="summary" />);
     expect(screen.getByTestId('scorm-sent-notice').textContent).toBe(
       'WYNIK ZOSTAŁ WYSŁANY DO MOODLE. ABY ZAGRAĆ PONOWNIE, ZAMKNIJ TO OKNO I URUCHOM AKTYWNOŚĆ W MOODLE JESZCZE RAZ.'
     );
@@ -87,8 +99,43 @@ describe('DebriefApp: blokada powtórki po wysłaniu wyniku (NEW-01)', () => {
 
   it('bez wysłanego wyniku przycisk „POWTÓRZ ZADANIE” jest dostępny', () => {
     useMissionStore.setState({ playerChoices: [choice({})], expandedChoiceIndex: 0 });
-    render(<DebriefApp />);
+    render(<DebriefApp initialView="summary" />);
     expect(screen.queryByTestId('scorm-sent-notice')).toBeNull();
     expect(screen.getAllByText('POWTÓRZ ZADANIE').length).toBeGreaterThan(0);
+  });
+});
+
+describe('DebriefApp: omówienie decyzji przed podsumowaniem', () => {
+  beforeEach(() => useMissionStore.getState().loadMission(def));
+  afterEach(cleanup);
+
+  const two = () => {
+    useMissionStore.setState({
+      playerChoices: [choice({ num: 1 }), choice({ num: 2, question: 'Pytanie 2', answer: 'DRUGA', outcome: 'ideal', isCorrect: true })],
+      expandedChoiceIndex: null
+    });
+    return render(<DebriefApp />);
+  };
+
+  it('domyślnie pokazuje omówienie pierwszej decyzji bez wyniku, BTC i wyjścia do Moodle', () => {
+    const { container } = two();
+    expect(container.querySelector('[data-debrief-view="review"]')).toBeTruthy();
+    expect(screen.getByText('DECYZJA 1 Z 2')).toBeTruthy();
+    expect(screen.getByText('Dlaczego to działa.')).toBeTruthy();
+    expect(screen.queryByText(/OTRZYMANE BITCOINY/)).toBeNull();
+    expect(screen.queryByText(/ZAKOŃCZ I WRÓĆ DO MOODLE/)).toBeNull();
+    expect(screen.queryByText('POWTÓRZ ZADANIE')).toBeNull();
+  });
+
+  it('DALEJ przechodzi do kolejnej decyzji, a po ostatniej do podsumowania', () => {
+    const { container } = two();
+    fireEvent.click(container.querySelector('[data-review-next]')!);
+    expect(screen.getByText('DECYZJA 2 Z 2')).toBeTruthy();
+    fireEvent.click(container.querySelector('[data-review-prev]')!);
+    expect(screen.getByText('DECYZJA 1 Z 2')).toBeTruthy();
+    fireEvent.click(container.querySelector('[data-review-next]')!);
+    fireEvent.click(screen.getByText('PRZEJDŹ DO PODSUMOWANIA'));
+    expect(container.querySelector('[data-debrief-view="summary"]')).toBeTruthy();
+    expect(screen.getByText(/ZAKOŃCZ I WRÓĆ DO MOODLE/)).toBeTruthy();
   });
 });

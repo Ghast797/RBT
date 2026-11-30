@@ -8,7 +8,7 @@ export type IdleHintLevel = 0 | 1 | 2;
 /**
  * Wspólny licznik bezczynności gracza. Zeruje go aktywność (klik, klawisz, kółko, dotyk)
  * oraz postęp gry (zmiana aplikacji, etapu, decyzji, wiadomość czatu, odblokowanie).
- * Nie działa podczas intro/BIOS, okien modalnych, przeskoku czasu ani rozmowy mostkującej
+ * Nie działa podczas intro/BIOS, okien modalnych, przeskoku czasu, raportu końcowego ani rozmowy mostkującej
  * odgrywanej automatycznie (czekanie na wybór gracza w mostku liczy się jako bezczynność).
  */
 export function useIdleHint(): IdleHintLevel {
@@ -19,6 +19,8 @@ export function useIdleHint(): IdleHintLevel {
       s.isDetectedModalOpen ||
       s.isRetryModalOpen ||
       s.timeJump !== null ||
+      // Raport końcowy to koniec gry — nie ma już kolejnego kroku do podpowiadania.
+      s.activeApp === 'debrief_app' ||
       // Mostek gra sam; gdy czeka na odpowiedź gracza (beat z wyborem), bezczynność liczy się normalnie.
       (s.pendingBridge !== null && s.chatAvailableChoices.length === 0) ||
       s.isByteMasterTyping

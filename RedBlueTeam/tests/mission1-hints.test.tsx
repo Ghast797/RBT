@@ -41,7 +41,7 @@ const showReport = (ids: { 1: string; 2: string; 3: string; 4: string }, openIdx
     decisionChoices,
     expandedChoiceIndex: openIdx
   } as any);
-  return render(<DebriefApp />);
+  return render(<DebriefApp initialView="summary" />);
 };
 
 describe('M1: podpowiedź D2 w raporcie zależy od domeny z D1', () => {

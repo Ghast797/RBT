@@ -39,10 +39,10 @@ describe('M3: złe wybory wg D-06 (B2 / critical / suboptimal)', () => {
   it('D2: feedback zgodny z faktami z danych pracowników (staż, stanowisko)', () => {
     const byId = Object.fromEntries(osintBrowserConfig.target.options.map((o) => [o.id, o]));
     expect(byId.choose_logistics.feedback).toBe(
-      'Wiktoria pracuje w O&L od sześciu lat i zna procedury, więc nieznany pendrive najpewniej zaniesie do IT zamiast go podłączyć.'
+      'Wiktoria pracuje tu sześć lat i zna procedury, więc nieznany pendrive zaniesie do IT.'
     );
     expect(byId.choose_sales.feedback).toBe(
-      'Agnieszka kieruje zespołem i od 11 lat zna firmę; zgłosi podejrzaną rzecz zamiast ją sprawdzać na swoim komputerze.'
+      'Agnieszka kieruje zespołem i zgłosi każdą podejrzaną rzecz zamiast ją sprawdzać.'
     );
     expect(byId.choose_ciso.feedback).toBe(
       'Szef cyberbezpieczeństwa od razu rozpozna próbę ataku i zgłosi incydent, więc cała operacja zostaje spalona.'

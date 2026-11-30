@@ -64,7 +64,7 @@ export const virusLabConfig: VirusLabConfig = {
         desc: 'PROGRAM REJESTRUJĄCY WSZYSTKIE KLAWISZE WCIŚNIĘTE NA ZAINFEKOWANYM KOMPUTERZE',
         tier: 'suboptimal',
         feedback:
-          'Samo przechwytywanie wciśnięć klawiszy nie gwarantuje dostępu do zgromadzonych na dyskach plików projektowych i schematów.',
+          'Keylogger zapisuje tylko wciśnięte klawisze, a potrzebny był dostęp do plików na dyskach.',
         reject: {
           mentorLine: 'KEYLOGGER ZAPISZE TYLKO WCIŚNIĘTE KLAWISZE, A MY POTRZEBUJEMY DOSTĘPU DO PLIKÓW. PRZEMYŚL TO JESZCZE RAZ.'
         }
@@ -224,7 +224,7 @@ export const osintBrowserConfig: OsintBrowserConfig = {
         reportAnswer: 'SPECJALISTKA DS. LOGISTYKI',
         tier: 'suboptimal',
         feedback:
-          'Wiktoria pracuje w O&L od sześciu lat i zna procedury, więc nieznany pendrive najpewniej zaniesie do IT zamiast go podłączyć.',
+          'Wiktoria pracuje tu sześć lat i zna procedury, więc nieznany pendrive zaniesie do IT.',
         reject: {
           mentorLine:
             'WIKTORIA PRACUJE TU OD SZEŚCIU LAT I ZNA PROCEDURY. NIEZNANY PENDRIVE RACZEJ ZANIESIE DO IT. WYBIERZ KOGOŚ INNEGO.'
@@ -236,7 +236,7 @@ export const osintBrowserConfig: OsintBrowserConfig = {
         reportAnswer: 'SZEFOWA DZIAŁU SPRZEDAŻY',
         tier: 'suboptimal',
         feedback:
-          'Agnieszka kieruje zespołem i od 11 lat zna firmę; zgłosi podejrzaną rzecz zamiast ją sprawdzać na swoim komputerze.',
+          'Agnieszka kieruje zespołem i zgłosi każdą podejrzaną rzecz zamiast ją sprawdzać.',
         reject: {
           mentorLine:
             'AGNIESZKA KIERUJE ZESPOŁEM I ZGŁOSI KAŻDĄ PODEJRZANĄ RZECZ. TO ZBYT OSTROŻNA OSOBA NA TAKI ATAK. SPRÓBUJ JESZCZE RAZ.'
@@ -283,7 +283,7 @@ export const osintBrowserConfig: OsintBrowserConfig = {
         reportAnswer: 'PODRZUCĘ PENDRIVE Z DOKUMENTAMI HR O ZWOLNIENIACH',
         tier: 'suboptimal',
         feedback:
-          'Wzbudza silny lęk, lecz junior w dziale wsparcia może uznać to za pomyłkę i odnieść nośnik prosto do kadr.'
+          'Dokumenty o zwolnieniach budzą lęk, ale junior może uznać to za pomyłkę i odnieść pendrive do kadr.'
       },
       {
         id: 'vector_empty_keylogger',
@@ -380,7 +380,7 @@ export const pendriveConfig: PendriveConfig = {
         forPlans: [PLAN_PARTY],
         tier: 'suboptimal',
         feedback:
-          'Na pendrive\'ie są zdjęcia z imprezy, więc nazwa pasuje do zawartości, ale błędna nazwa firmy („B&O” zamiast „O&L”) może zaalarmować użytkownika lub analityka.'
+          'Nazwa pasuje do zdjęć, ale firma nazywa się O&L, nie B&O. Taki błąd może zaalarmować ofiarę.'
       },
       {
         id: 'vol_impreza',
@@ -403,19 +403,19 @@ export const pendriveConfig: PendriveConfig = {
         forPlans: [PLAN_HR],
         tier: 'suboptimal',
         feedback:
-          'Nazwa pasuje do zawartości (dokumenty HR), ale błędna nazwa firmy („B&O” zamiast „O&L”) może zaalarmować użytkownika lub analityka.'
+          'Nazwa pasuje do dokumentów HR, ale firma nazywa się O&L, nie B&O. Taki błąd może zaalarmować ofiarę.'
       },
       {
         id: 'vol_new_disk',
         label: 'NOWY DYSK',
         tier: 'suboptimal',
         feedback:
-          'Zbyt ogólna nazwa nie wzmacnia przynęty (na pendrive\'ie są zdjęcia z imprezy) i może budzić obojętność.',
+          'Ogólna nazwa nie nawiązuje do zdjęć z imprezy i nie budzi ciekawości.',
         byPlan: {
           [PLAN_HR]: {
             tier: 'suboptimal',
             feedback:
-              'Zbyt ogólna nazwa nie wzmacnia przynęty (na pendrive\'ie są dokumenty HR o zwolnieniach) i może budzić obojętność.'
+              'Ogólna nazwa nie nawiązuje do dokumentów HR i nie budzi ciekawości.'
           }
         }
       }
@@ -448,7 +448,7 @@ export const pendriveConfig: PendriveConfig = {
         label: 'PENDRIVE ZE ZDJĘCIAMI B&O COMPANY',
         tier: 'suboptimal',
         feedback:
-          'Błędna nazwa firmy („B&O” zamiast „O&L”) wprowadza dysonans i może skłonić ofiarę do zignorowania nośnika jako cudzej własności.',
+          'Firma nazywa się O&L, nie B&O. Błędna nazwa wygląda na cudzą własność i ofiara może zignorować nośnik.',
         byPlan: {
           [PLAN_HR]: {
             tier: 'critical',
@@ -467,7 +467,7 @@ export const pendriveConfig: PendriveConfig = {
           [PLAN_HR]: {
             tier: 'suboptimal',
             feedback:
-              'Podpis pasuje do zawartości (na pendrive\'ie są dokumenty HR), ale jest ogólny i nie budzi lęku o zwolnienia. Junior może uznać, że to cudza pomyłka, i odnieść kopertę do kadr albo ochrony zamiast ją otworzyć.'
+              'Podpis pasuje do dokumentów HR, ale jest zbyt ogólny. Junior może oddać kopertę do kadr zamiast ją otworzyć.'
           }
         }
       },
@@ -546,7 +546,7 @@ const CAR_FEEDBACK = {
   wrong:
     'Koperta trafiła do przypadkowego sąsiada: nośnik nie dotrze do Mateusza i biura O&L Company, a podejrzana przesyłka może zostać zgłoszona.',
   asphalt:
-    'Koperta leży na ziemi między miejscami parkingowymi, a nie na aucie Mateusza. Mateusz może ją zauważyć i podnieść, ale równie dobrze może ją ominąć, więc powodzenie operacji jest niepewne.'
+    'Koperta leży na asfalcie, nie na aucie Mateusza. Może ją podnieść albo ominąć, więc powodzenie jest niepewne.'
 };
 
 const CAR_FAIL_TITLE = 'KOPERTA U PRZYPADKOWEGO SĄSIADA';

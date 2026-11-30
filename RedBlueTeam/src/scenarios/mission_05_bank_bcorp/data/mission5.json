@@ -180,92 +180,102 @@
       {
         "num": 1,
         "question": "WYBIERZ DOMENĘ, KTÓRĄ WYKUPISZ DLA PODSTAWIONEJ STRONY SYSTEMU ARCHIWIZACJI:",
+        "title": "FAŁSZYWA DOMENA",
         "answer": "ARCHIWUMBCORP.BIZ",
         "correct": true,
         "details": "Domena zawiera nazwę firmy, końcówkę .biz identyczną z oryginalną pocztą oraz słowo „archiwum” pasujące do pretekstu testów.",
-        "attack": "Domena z doklejonym słowem (combosquatting): archiwumbcorp.biz łączy nazwę firmy, tę samą końcówkę .biz i słowo „archiwum”. Na pierwszy rzut oka wygląda jak firmowy adres banku.",
-        "defense": "Sygnały: nazwa firmy sklejona z innym słowem (archiwumbcorp zamiast bcorp) albo inna końcówka (.pl zamiast .biz). Co zrobić: czytaj adres od końca, bo liczy się nazwa tuż przed końcówką. W mail.bcorp.biz to „bcorp”, a w mail.archiwumbcorp.biz to „archiwumbcorp”, czyli zupełnie inny właściciel. Kłódka w pasku tego nie rozstrzyga, bo fałszywe strony też ją mają. Podejrzany adres zgłoś do IT."
+        "attack": "Doklejasz słowo do nazwy firmy (archiwumbcorp.biz) i obcy adres wygląda jak firmowy.",
+        "defense": "Sprawdź, co stoi tuż przed końcówką adresu. Firmowy to bcorp.biz — każdy inny to obca strona. Nie loguj się, zgłoś adres do IT."
       },
       {
         "num": 2,
         "question": "WYBIERZ NUMER TELEFONU, POD KTÓRY SIĘ PODSZYJESZ:",
+        "title": "PODROBIONY NUMER",
         "answer": "891 002 162",
         "correct": true,
         "details": "Numer zgadza się z firmowym szablonem (891) i prefiksem działu IT (002), uwiarygadniając połączenie od pracownika IT.",
-        "attack": "Podszywanie się pod numer (spoofing) pozwala wyświetlić na telefonie ofiary numer, który wygląda na firmowy. Tu jest to numer działu IT (891 002 162). Ofiara rozpoznaje znajomy prefiks i odruchowo obniża czujność.",
-        "defense": "Sygnały: telefon z „firmowego” numeru, a rozmówca prosi o logowanie albo dane. Co zrobić: pamiętaj, że numer na ekranie da się podrobić. Rozłącz się i oddzwoń na numer z firmowej książki adresowej lub intranetu, a nie na ten, który się wyświetlił, ani na ten, który poda rozmówca."
+        "attack": "Numer na wyświetlaczu da się podrobić. Dzwonisz z numeru, który wygląda jak numer działu IT.",
+        "defense": "Nie ufaj numerowi na ekranie. Gdy ktoś prosi o logowanie albo dane, rozłącz się i oddzwoń na numer z firmowej książki adresowej. Nawet jeżeli to ten sam, tym razem dodzwonisz się do właściciela numeru."
       },
       {
         "num": 3,
         "question": "DZIEŃ DOBRY, FILIP WÓJCIK, BANK BCORP. W CZYM MOGĘ POMÓC?",
-        "answer": "DZIEŃ DOBRY PANIE FILIPIE.",
+        "title": "PIERWSZE SŁOWA ROZMOWY",
+        "answer": "Dzień dobry, panie Filipie.",
         "correct": true,
         "details": "Uprzejme, formalne powitanie z użyciem właściwego imienia buduje profesjonalne pierwsze wrażenie.",
-        "attack": "Uprzejmy, formalny ton i poprawne imię rozmówcy budują od pierwszych sekund wrażenie zwykłego, służbowego połączenia wewnątrz firmy.",
-        "defense": "Sygnały: dzwoni „IT”, choć niczego nie zgłaszałeś, i od razu zwraca się do Ciebie po imieniu. Co zrobić: uprzejmość i znajomość Twojego imienia niczego nie dowodzą, bo takie dane są w sieci. Zapytaj o numer zgłoszenia i powiedz, że oddzwonisz przez helpdesk. Prawdziwy pracownik IT się na to zgodzi."
+        "attack": "Uprzejmy ton i imię rozmówcy sprawiają, że telefon brzmi jak zwykła sprawa służbowa.",
+        "defense": "To, że ktoś zna twoje imię, niczego nie dowodzi. Zapytaj o numer zgłoszenia i oddzwoń przez helpdesk."
       },
       {
         "num": 4,
         "question": "PRZEDSTAW SIĘ ROZMÓWCY:",
-        "answer": "TU MICHAŁ, MICHAŁ MITNIK",
+        "title": "PODSZYCIE POD PRACOWNIKA",
+        "answer": "Tu Michał, Michał Mitnik",
         "correct": true,
         "details": "Poprawne imię i nazwisko nowego pracownika IT zgadzają się z białym wywiadem i wytrzymują ewentualną weryfikację.",
-        "attack": "Podszycie się pod prawdziwego, niedawno zatrudnionego pracownika (Michała Mitnika z białego wywiadu) tłumaczy, dlaczego ofiara nie rozpoznaje głosu ani nazwiska rozmówcy.",
-        "defense": "Sygnały: dzwoni ktoś, kogo nie znasz, choć przedstawia się nazwiskiem pracownika firmy; coś w nazwisku Ci nie pasuje. Co zrobić: nazwisko w książce adresowej nie potwierdza, kto naprawdę dzwoni, bo oszust podszywa się właśnie pod prawdziwą osobę. Rozłącz się i oddzwoń na numer tej osoby z książki albo napisz do niej przez firmowy komunikator. Gdy coś nie pasuje, nie zgadzaj się dla świętego spokoju, tylko przerwij i sprawdź."
+        "attack": "Przedstawiasz się jako prawdziwy, nowy pracownik IT. Ofiara nie zna jego głosu, więc nie ma jak tego sprawdzić.",
+        "defense": "Nazwisko z książki adresowej nie dowodzi, kto dzwoni. Gdy coś nie pasuje, rozłącz się i oddzwoń na numer tej osoby z książki albo napisz do niej na firmowym komunikatorze."
       },
       {
         "num": 5,
         "question": "O CO CHODZI?",
-        "answer": "PRACUJĘ W DZIALE IT",
+        "title": "POWOŁANIE NA DZIAŁ IT",
+        "answer": "Pracuję w dziale IT",
         "correct": true,
         "details": "Dział IT zgadza się z wybranym numerem telefonu (002), białym wywiadem i pretekstem testów systemu archiwizacji poczty.",
-        "attack": "Powołanie się na dział IT spójny z numerem telefonu i pretekstem „testów systemu” nadaje prośbie pozory rutynowej procedury technicznej.",
-        "defense": "Sygnały: „IT” dzwoni bez zapowiedzi i prosi o logowanie na nowej stronie. Co zrobić: IT nigdy nie prosi o hasło ani kod, a prace techniczne zapowiada wcześniej oficjalnymi kanałami. Odmów, rozłącz się i zgłoś próbę przez helpdesk. Zgłoś ją także wtedy, gdy nic nie podałeś, bo oszust zadzwoni do kolejnej osoby."
+        "attack": "Mówisz, że pracujesz w IT i testujesz system archiwizacji. Brzmi to jak rutynowa sprawa techniczna.",
+        "defense": "IT nigdy nie prosi o hasło ani kod. Odmów, rozłącz się i zgłoś próbę przez helpdesk — także wtedy, gdy nic nie podałeś, bo oszust zadzwoni do kolejnej osoby."
       },
       {
         "num": 6,
         "question": "ZA CHWILĘ MAM SPOTKANIE. MOŻE PÓŹNIEJ?",
-        "answer": "PRZEPRASZAM, ALE TO PILNE. MUSIMY SKOŃCZYĆ TO DZISIAJ MAKSYMALNIE DO KOŃCA DNIA",
+        "title": "PRESJA CZASU",
+        "answer": "Przepraszam, ale to pilne. Musimy skończyć to dzisiaj maksymalnie do końca dnia",
         "correct": true,
         "details": "Uprzejma presja czasu („pilne, do końca dnia”) skłania ofiarę do szybkiego działania bez dokładnego sprawdzania szczegółów.",
-        "attack": "Presja czasu („pilne, musimy skończyć dzisiaj”) ma odciąć ofiarę od spokojnej analizy. Atakujący celowo dzwoni, gdy ofiara się spieszy, tu tuż przed spotkaniem.",
-        "defense": "Sygnały: rozmówca naciska („pilne”, „do końca dnia”), a Ty właśnie się spieszysz. Co zrobić: pośpiech to jeden z najczęstszych sygnałów oszustwa telefonicznego (vishingu). Powiedz „oddzwonię po spotkaniu przez helpdesk” i sprawdź sprawę na spokojnie."
+        "attack": "Mówisz, że sprawa jest pilna, i dzwonisz, gdy ofiara się spieszy. Nie ma czasu na spokojne sprawdzenie.",
+        "defense": "Pośpiech to typowy sygnał oszustwa telefonicznego. Powiedz „oddzwonię po spotkaniu przez helpdesk” i sprawdź sprawę na spokojnie."
       },
       {
         "num": 7,
         "question": "MÓJ PRZEŁOŻONY NIE WSPOMINAŁ NIC O ŻADNYM NOWYM SYSTEMIE ANI TESTACH...",
-        "answer": "Z TEGO CO WIEM, TO DAWID JEST NA URLOPIE. MOŻESZ ZAPYTAĆ SANDRĘ, KTÓRA DAŁA MI TAK KRÓTKI DEADLINE",
+        "title": "URLOP PRZEŁOŻONEGO",
+        "answer": "Z tego co wiem, to Dawid jest na urlopie. Możesz zapytać Sandrę, która dała mi tak krótki deadline",
         "correct": true,
         "details": "Połączenie faktu o urlopie Dawida z powołaniem się na autorytet Sandry (szefowej IT) skutecznie rozbraja wątpliwości ofiary.",
-        "attack": "Atakujący wie z białego wywiadu, że przełożony jest na urlopie, więc nie da się go zapytać. Dorzuca „możesz zapytać Sandrę”: propozycja sprawdzenia brzmi uczciwie, a on liczy, że nikt tego nie zrobi.",
-        "defense": "Sygnały: rozmówca powołuje się na kogoś, kogo nie da się teraz zapytać, albo sam proponuje „zapytaj X”. Co zrobić: zrób to. Zadzwoń do tej osoby na numer z książki adresowej, a gdy jej nie ma, do jej zastępcy albo na helpdesk, zanim cokolwiek wpiszesz. Nie publikuj w sieci informacji o urlopach i strukturze zespołu."
+        "attack": "Wiesz, że przełożony jest na urlopie, więc nie da się go zapytać. Wskazujesz kogoś innego, licząc, że ofiara tego nie sprawdzi.",
+        "defense": "Gdy rozmówca mówi „zapytaj X”, zrób to naprawdę. Zadzwoń na numer z książki adresowej albo na helpdesk, zanim cokolwiek wpiszesz. Nie publikuj w sieci informacji o urlopach."
       },
       {
         "num": 8,
         "question": "DOMKNIJ PERSWAZJĘ:",
-        "answer": "SZCZERZE MÓWIĄC, ZOSTAŁEŚ MI TYLKO TY DO PRZETESTOWANIA. TO NAPRAWDĘ WAŻNE DLA BEZPIECZEŃSTWA FIRMY",
+        "title": "POCZUCIE OBOWIĄZKU",
+        "answer": "Szczerze mówiąc, zostałeś mi tylko ty do przetestowania. To naprawdę ważne dla bezpieczeństwa firmy",
         "correct": true,
         "details": "Połączenie społecznego dowodu słuszności („zostałeś mi tylko ty”) z troską o bezpieczeństwo firmy skutecznie przełamuje opór ofiary.",
-        "attack": "Gra na poczuciu obowiązku („zostałeś mi tylko ty”, „to ważne dla bezpieczeństwa firmy”) wywołuje poczucie winy i chęć szybkiego „odhaczenia” sprawy.",
-        "defense": "Sygnały: rozmówca przekonuje, że tylko Ty zostałeś, albo zasłania się bezpieczeństwem firmy. Co zrobić: odpowiedz „sprawdzę to i oddzwonię”. Prawdziwy pracownik IT to zaakceptuje, a dalszy nacisk to sygnał ataku."
+        "attack": "Mówisz, że ofiara została ostatnia i że chodzi o bezpieczeństwo firmy. Ofiara chce szybko odhaczyć sprawę.",
+        "defense": "Odpowiedz „sprawdzę to i oddzwonię”. Prawdziwy pracownik IT to zaakceptuje, a dalszy nacisk to sygnał ataku."
       },
       {
         "num": 9,
         "question": "POWIEDZ FILIPOWI, CO MA ZROBIĆ:",
-        "answer": "ZALOGUJ SIĘ NA NASZĄ NOWĄ STRONĘ ARCHIWIZACJI POCZTY",
+        "title": "LINK W TRAKCIE ROZMOWY",
+        "answer": "Zaloguj się na naszą nową stronę archiwizacji poczty",
         "correct": true,
         "details": "Jasne, służbowe polecenie spójne z całym pretekstem testów systemu archiwizacji.",
-        "attack": "Link wysłany w trakcie rozmowy i nazwany „nową stroną archiwizacji” prowadzi ofiarę prosto na skopiowany panel logowania, bez czasu na sprawdzenie adresu.",
-        "defense": "Sygnały: link do logowania dostajesz w trakcie nieoczekiwanego telefonu, a rozmówca prosi, żebyś zalogował się na „nową stronę”. Co zrobić: nie oceniaj strony po wyglądzie, bo kopię robi się w kilka minut i wygląda identycznie. Nie loguj się z linku od rozmówcy. Wejdź na pocztę z własnej zakładki albo wpisz adres sam, a link zgłoś do IT."
+        "attack": "Podajesz link do „nowej strony archiwizacji”. Prowadzi do kopii panelu logowania, a ofiara nie ma czasu sprawdzić adresu.",
+        "defense": "Nie loguj się z linku od rozmówcy. Wejdź na pocztę z własnej zakładki albo wpisz adres sam, a link zgłoś do IT. Wygląd strony niczego nie dowodzi — kopię zrobi się w kilka minut."
       },
       {
         "num": 10,
         "question": "WYJAŚNIJ FILIPOWI, JAK MA SIĘ ZALOGOWAĆ:",
-        "answer": "SPRAWDZAMY CZY NOWY SYSTEM JEST SPÓJNY Z POPRZEDNIM. UŻYJ DANYCH ZE SWOJEJ POCZTY FIRMOWEJ",
+        "title": "PRZECHWYCENIE KODU SMS",
+        "answer": "Sprawdzamy czy nowy system jest spójny z poprzednim. Użyj danych ze swojej poczty firmowej",
         "correct": true,
         "details": "Wiarygodne, techniczne uzasadnienie („test spójności”) skłania ofiarę do wpisania prawdziwych danych logowania na fałszywej stronie.",
-        "attack": "Atak „pośrednika” (Adversary-in-the-Middle): fałszywa strona na bieżąco przekazuje wpisane hasło i kod SMS do prawdziwej poczty, więc atakujący loguje się mimo logowania dwuetapowego (2FA).",
-        "defense": "Sygnały: kod SMS przychodzi zaraz po logowaniu z linku od rozmówcy; ktoś prosi, żebyś wpisał lub podał kod; po zalogowaniu skrzynka jest pusta. Co zrobić: kod wpisuj tylko na stronie, którą sam otworzyłeś, i nigdy nikomu go nie podawaj, bo IT go nie potrzebuje. Jeśli już wpisałeś hasło lub kod na podejrzanej stronie, od razu zmień hasło (z własnej zakładki) i zgłoś to do IT. Logowanie dwuetapowe dalej warto mieć, bo mocno chroni konto, choć kod SMS da się wyłudzić."
+        "attack": "Fałszywa strona na bieżąco przekazuje hasło i kod SMS do prawdziwej poczty, więc wchodzisz na konto mimo logowania dwuetapowego.",
+        "defense": "Kod wpisuj tylko na stronie, którą sam otworzyłeś, i nikomu go nie podawaj. Jeśli wpisałeś dane na podejrzanej stronie, zmień hasło z własnej zakładki i zgłoś to do IT."
       }
     ]
   }

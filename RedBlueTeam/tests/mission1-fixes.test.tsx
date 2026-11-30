@@ -57,7 +57,8 @@ describe('M1-01/NEW-08: raport D4', () => {
   it('odpowiedź, szczegóły, atak i obrona mówią o domenie-sobowtórze', () => {
     expect(d4.answer).toBe('K.KWIATKOWSKI@PETR0LOG.COM');
     expect(d4.answerVariants).toEqual([{ when: { decision: 3, optionId: 'prezes_buczek' }, answer: 'P.BUCZEK@PETR0LOG.COM' }]);
-    expect(d4.attack).toMatch(/typosquatting/);
+    // Nowy format lekcji (30.11.2026): bez żargonu, ale atak nazywa podrobioną domenę.
+    expect(d4.attack).toMatch(/PETR0LOG\.COM/);
     expect(JSON.stringify(d4)).not.toMatch(/SPF|DKIM|DMARC|[Ss]poofing/);
   });
 });

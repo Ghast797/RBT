@@ -36,7 +36,13 @@ import { scorm2004 } from '../scorm/scorm2004';
 export const SCORM_SENT_MESSAGE =
   'WYNIK ZOSTAŁ WYSŁANY DO MOODLE. ABY ZAGRAĆ PONOWNIE, ZAMKNIJ TO OKNO I URUCHOM AKTYWNOŚĆ W MOODLE JESZCZE RAZ.';
 
-export const DebriefApp: React.FC = () => {
+/**
+ * Widok raportu: `review` — najpierw przeklikanie każdej decyzji z omówieniem atak/obrona (red/blue),
+ * bez wyniku, BTC i przycisków; `summary` — pełne podsumowanie z wynikiem i wyjściem do Moodle.
+ */
+export type DebriefView = 'review' | 'summary';
+
+export const DebriefApp: React.FC<{ initialView?: DebriefView }> = ({ initialView = 'review' }) => {
   const {
     activeMission,
     score,
@@ -65,6 +71,10 @@ export const DebriefApp: React.FC = () => {
   const [hasExited, setHasExited] = useState<boolean>(false);
   const [isCloseAttempted, setIsCloseAttempted] = useState<boolean>(false);
   const [transcriptNum, setTranscriptNum] = useState<number | null>(null);
+  // Omówienie decyzji po kolei przed podsumowaniem. Zwykły stan Reacta: po zamknięciu i ponownym
+  // otwarciu raportu gracz wraca do tego samego kroku (zasada „aplikacje pamiętają stan”).
+  const [view, setView] = useState<DebriefView>(initialView);
+  const [reviewIdx, setReviewIdx] = useState(0);
 
   const handleCloseTab = () => {
     // 1. Focus the opener window (Moodle course page)
@@ -205,8 +215,11 @@ export const DebriefApp: React.FC = () => {
     setHasExited(true);
   };
 
-  // Szczegóły wybranej decyzji (prawy panel raportu).
-  const renderDetail = () => {
+  // Szczegóły decyzji: prawy panel podsumowania (`large = false`) albo ekran omówienia (`large = true`,
+  // większy tekst, atak i obrona obok siebie, bez przycisku powtórki).
+  const renderDetail = (selected: (typeof choices)[number] | undefined, large = false) => {
+    const fs = large ? 'text-sm md:text-base' : 'text-xs';
+    const fsLabel = large ? 'text-xs md:text-sm' : 'text-xs';
     if (!selected) {
       return (
         <div className="flex-1 flex items-center justify-center text-xs text-gray-400 text-center p-4">
@@ -222,12 +235,19 @@ export const DebriefApp: React.FC = () => {
     const lesson = lessonFor(selected.num);
     const hasLesson = !!(lesson?.attack || lesson?.defense);
     const transcript = visibleTurns(selected.negotiationTranscript || lesson?.negotiationTranscript);
+    // Krótki tytuł decyzji (np. „FAŁSZYWA DOMENA”) zastępuje pytanie z ekranu gry — mniej do czytania.
+    const title = lesson?.title;
 
     return (
-      <div className={`flex-1 min-h-0 px-2.5 py-2 rounded-lg border flex flex-col gap-1 overflow-y-auto ${t.bg} ${t.border}`}>
+      <div
+        data-debrief-detail={large ? 'review' : 'summary'}
+        className={`flex-1 min-h-0 rounded-lg border flex flex-col overflow-y-auto ${t.bg} ${t.border} ${
+          large ? 'px-4 py-3 md:px-5 md:py-4 gap-2.5' : 'px-2.5 py-2 gap-1'
+        }`}
+      >
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className={`text-xs font-black uppercase tracking-wider ${t.text}`}>
-            {hasLesson ? 'WYBÓR' : 'SZCZEGÓŁY: WYBÓR'} {selected.num}
+          <span className={`${fsLabel} font-black uppercase tracking-wider ${t.text}`}>
+            {large && title ? '' : title ? `DECYZJA ${selected.num} · ${title}` : `${hasLesson ? 'WYBÓR' : 'SZCZEGÓŁY: WYBÓR'} ${selected.num}`}
           </span>
           <span className={`px-2 py-0.5 rounded text-xs font-bold border flex items-center gap-1.5 ${t.badge}`}>
             {outcomeIcon(shown, 12)}
@@ -240,14 +260,14 @@ export const DebriefApp: React.FC = () => {
           </span>
         </div>
 
-        <div className="text-xs text-gray-200 font-bold leading-snug">{selected.question}</div>
+        {!title && <div className={`${fs} text-gray-200 font-bold leading-snug`}>{selected.question}</div>}
 
-        <div className={`text-xs font-bold pl-3 border-l-2 leading-snug ${t.answerBorder}`}>
-          TWOJA ODPOWIEDŹ: <span className={t.text}>{selected.answer}</span>
+        <div className={`${fs} font-bold pl-3 border-l-2 leading-snug ${t.answerBorder}`}>
+          TWÓJ WYBÓR: <span className={t.text}>{selected.answer}</span>
         </div>
 
         {(selected.followUps || []).map((reply, i) => (
-          <div key={i} data-follow-up="true" className="text-xs text-gray-300 leading-snug pl-6">
+          <div key={i} data-follow-up="true" className={`${fs} text-gray-300 leading-snug pl-6`}>
             → {reply}
           </div>
         ))}
@@ -264,20 +284,23 @@ export const DebriefApp: React.FC = () => {
           </div>
         ))}
 
+        {/* Przy idealnym wyborze bez uzasadnienia — od tego jest lekcja atak/obrona. Przy słabszym: co było źle. */}
+        {!isIdeal && (
         <div
-          className={`px-2 py-1.5 rounded border text-xs leading-snug flex flex-col sm:flex-row sm:items-center justify-between gap-2 ${
-            shown === 'ideal'
-              ? 'bg-[#050a0f] border-slate-800 text-gray-300'
-              : shown === 'suboptimal'
+          data-what-wrong="true"
+          className={`px-2 py-1.5 rounded border ${fs} leading-snug flex flex-col sm:flex-row sm:items-center justify-between gap-2 ${
+            shown === 'suboptimal'
                 ? 'bg-[#1b1708] border-[#facc15]/30 text-amber-100'
                 : 'bg-[#1b080f] border-[#ff3366]/30 text-red-100'
           }`}
         >
           <div className="flex-1">
-            <span className="mr-1.5 font-black uppercase text-xs text-gray-400">Twoja decyzja:</span>
+            <span className={`mr-1.5 font-black uppercase ${fsLabel} ${shown === 'suboptimal' ? 'text-[#facc15]' : 'text-[#ff3366]'}`}>
+              Co było źle:
+            </span>
             <span className="font-sans">{selected.details}</span>
           </div>
-          {!selected.isCorrect && !isScormTerminated && (
+          {!large && !selected.isCorrect && !isScormTerminated && (
             <button
               onClick={openRetryModal}
               className="self-start sm:self-auto px-2.5 py-1 bg-yellow-500/20 hover:bg-yellow-500/30 border border-yellow-500 text-yellow-300 rounded font-bold text-xs uppercase tracking-wider transition-all flex items-center space-x-1 shrink-0 shadow-sm"
@@ -287,10 +310,11 @@ export const DebriefApp: React.FC = () => {
             </button>
           )}
         </div>
+        )}
 
         {!isIdeal && hasLesson && (
-          <div data-better-header="true" className="text-xs leading-snug">
-            <span className="font-black uppercase text-xs text-[#60a5fa]">CO ZADZIAŁAŁOBY LEPIEJ</span>
+          <div data-better-header="true" className={`${fs} leading-snug`}>
+            <span className={`font-black uppercase ${fsLabel} text-[#60a5fa]`}>LEPIEJ</span>
             {answerFor(lesson) && (
               <span className="font-sans text-gray-100">
                 {': '}
@@ -300,12 +324,18 @@ export const DebriefApp: React.FC = () => {
           </div>
         )}
 
+        <div className={large && lesson?.attack && lesson?.defense ? 'grid grid-cols-1 md:grid-cols-2 gap-2.5' : 'contents'}>
         {lesson?.attack && (
-          <div className="px-2 py-1.5 rounded border border-[#ff3366]/40 bg-[#ff3366]/10 text-red-100 flex items-start gap-2 text-xs leading-snug">
-            <Crosshair size={14} className="text-[#ff3366] shrink-0 mt-0.5" />
+          <div
+            data-lesson="attack"
+            className={`rounded border border-[#ff3366]/40 bg-[#ff3366]/10 text-red-100 flex items-start gap-2 ${fs} leading-snug ${
+              large ? 'p-3' : 'px-2 py-1.5'
+            }`}
+          >
+            <Crosshair size={large ? 18 : 14} className="text-[#ff3366] shrink-0 mt-0.5" />
             <div>
-              <span className="mr-1.5 font-black uppercase text-xs text-[#ff3366]">
-                {isIdeal ? 'Atak — dlaczego to zadziałało:' : 'Atak (wariant idealny):'}
+              <span className={`mr-1.5 font-black uppercase ${fsLabel} text-[#ff3366] ${large ? 'block mb-1' : ''}`}>
+                {isIdeal ? 'Atak — jak to zadziałało:' : 'Atak — jak działa lepszy wybór:'}
               </span>
               <span className="font-sans">{lesson.attack}</span>
             </div>
@@ -313,16 +343,22 @@ export const DebriefApp: React.FC = () => {
         )}
 
         {lesson?.defense && (
-          <div className="px-2 py-1.5 rounded border border-[#3b82f6]/50 bg-[#3b82f6]/10 text-blue-100 flex items-start gap-2 text-xs leading-snug">
-            <ShieldCheck size={14} className="text-[#3b82f6] shrink-0 mt-0.5" />
+          <div
+            data-lesson="defense"
+            className={`rounded border border-[#3b82f6]/50 bg-[#3b82f6]/10 text-blue-100 flex items-start gap-2 ${fs} leading-snug ${
+              large ? 'p-3' : 'px-2 py-1.5'
+            }`}
+          >
+            <ShieldCheck size={large ? 18 : 14} className="text-[#3b82f6] shrink-0 mt-0.5" />
             <div>
-              <span className="mr-1.5 font-black uppercase text-xs text-[#60a5fa]">
-                {isIdeal ? 'Obrona — jak to rozpoznać i co zrobić:' : 'Obrona (przy wariancie idealnym):'}
+              <span className={`mr-1.5 font-black uppercase ${fsLabel} text-[#60a5fa] ${large ? 'block mb-1' : ''}`}>
+                Obrona — co robisz w pracy:
               </span>
               <span className="font-sans">{lesson.defense}</span>
             </div>
           </div>
         )}
+        </div>
 
         {transcript && transcript.length > 0 && (
           <div>
@@ -395,8 +431,77 @@ export const DebriefApp: React.FC = () => {
     );
   };
 
+  // Ekran omówienia: jedna decyzja na raz, tylko lekcja atak/obrona — bez wyniku, BTC i wyjścia.
+  if (view === 'review' && choices.length > 0) {
+    const idx = Math.min(reviewIdx, choices.length - 1);
+    const current = choices[idx];
+    const isLast = idx === choices.length - 1;
+    const go = (next: number) => {
+      setReviewIdx(next);
+      setTranscriptNum(null);
+    };
+    return (
+      <div
+        data-debrief-view="review"
+        className="relative flex flex-col h-full bg-[#050b10] rounded-lg overflow-hidden font-mono select-none border border-[#00ff66]/30 shadow-2xl p-3 gap-2.5"
+      >
+        <div className="flex flex-wrap items-center justify-between gap-2 shrink-0">
+          <div className="min-w-0">
+            <div className="text-xs text-[#00ff66]/70 uppercase tracking-widest font-black">
+              {summary.company} // OMÓWIENIE TWOICH DECYZJI
+            </div>
+            <h1 data-review-progress="true" className="text-base md:text-lg font-black text-[#00ff66] tracking-wider leading-tight">
+              DECYZJA {idx + 1} Z {choices.length}
+              {lessonFor(current.num)?.title && <span className="text-white">{` · ${lessonFor(current.num)?.title}`}</span>}
+            </h1>
+          </div>
+          <div className="flex items-center gap-1.5" aria-hidden="true">
+            {choices.map((c, i) => (
+              <span
+                key={c.num}
+                className={`h-2 rounded-full transition-all ${
+                  i === idx ? 'w-6 bg-[#00f0ff]' : i < idx ? 'w-2 bg-[#00ff66]/70' : 'w-2 bg-gray-700'
+                }`}
+              />
+            ))}
+          </div>
+        </div>
+
+        <div className="relative flex-1 min-h-0 flex flex-col">
+          {renderDetail(current, true)}
+          {transcriptNum !== null && renderTranscript()}
+        </div>
+
+        <div className="pt-2 border-t border-[#00ff66]/20 flex items-center justify-between gap-2 shrink-0">
+          <button
+            type="button"
+            data-review-prev="true"
+            onClick={() => go(idx - 1)}
+            disabled={idx === 0}
+            className="px-4 py-2 rounded-lg border border-gray-600 bg-black/30 text-gray-200 hover:bg-white/5 font-bold text-xs md:text-sm uppercase tracking-wider flex items-center gap-1.5 cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed"
+          >
+            <ChevronLeft size={16} />
+            <span>WSTECZ</span>
+          </button>
+          <button
+            type="button"
+            data-review-next="true"
+            onClick={() => (isLast ? setView('summary') : go(idx + 1))}
+            className="px-5 py-2 rounded-lg bg-[#00ff66] text-[#05080c] hover:brightness-110 font-black text-xs md:text-sm uppercase tracking-wider flex items-center gap-1.5 cursor-pointer shadow-[0_0_15px_rgba(0,255,102,0.35)]"
+          >
+            <span>{isLast ? 'PRZEJDŹ DO PODSUMOWANIA' : 'DALEJ'}</span>
+            <ChevronRight size={16} />
+          </button>
+        </div>
+      </div>
+    );
+  }
+
   return (
-    <div className="relative flex flex-col h-full bg-[#050b10] rounded-lg overflow-hidden font-mono select-none border border-[#00ff66]/30 shadow-2xl p-2 gap-1.5">
+    <div
+      data-debrief-view="summary"
+      className="relative flex flex-col h-full bg-[#050b10] rounded-lg overflow-hidden font-mono select-none border border-[#00ff66]/30 shadow-2xl p-2 gap-1.5"
+    >
       {/* Nagłówek: tytuł raportu + liczniki wyników w jednej linii */}
       <div className="px-3 py-1.5 bg-gradient-to-r from-[#00ff66]/15 via-[#081219] to-[#00ff66]/15 border-2 border-[#00ff66] rounded-xl flex flex-col sm:flex-row items-center justify-between gap-2 shadow-[0_0_25px_rgba(0,255,102,0.25)] shrink-0">
         <div className="min-w-0">
@@ -505,7 +610,7 @@ export const DebriefApp: React.FC = () => {
                     <span>{c.num}</span>
                   </span>
                   <span className="min-w-0 flex-1 leading-tight">
-                    <span className="block text-xs text-gray-300 truncate">{c.question}</span>
+                    <span className="block text-xs text-gray-300 truncate">{lessonFor(c.num)?.title || c.question}</span>
                     <span className={`block text-xs font-bold truncate ${t.text}`}>{c.answer}</span>
                   </span>
                   <ChevronRight size={14} className={`shrink-0 ${isSel ? 'text-[#00f0ff]' : 'text-gray-600'}`} />
@@ -514,7 +619,7 @@ export const DebriefApp: React.FC = () => {
             })}
           </div>
 
-          <div className="min-h-0 flex flex-col">{renderDetail()}</div>
+          <div className="min-h-0 flex flex-col">{renderDetail(selected)}</div>
         </div>
 
         {transcriptNum !== null && renderTranscript()}

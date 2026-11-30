@@ -105,6 +105,20 @@ export interface VishingLinkStep {
   calleeReactionSuboptimal: string;
 }
 
+export interface VishingFollowUpOption {
+  id: string;
+  label: string;
+}
+
+export interface VishingFollowUp {
+  /** Opcje do kliknięcia (zwykle jedna). Każda wysyła swoją treść jako kwestię gracza. */
+  options: VishingFollowUpOption[];
+  /** Podpis nad kartami (domyślnie: `TWOJA ODPOWIEDŹ`). */
+  label?: string;
+  /** Odpowiedź Filipa po wysłaniu kwestii gracza. */
+  calleeLine?: string;
+}
+
 export interface VishingTurn {
   id?: string;
   decisionNum: number;
@@ -112,10 +126,11 @@ export interface VishingTurn {
   /** Prompt rozmówcy (jeśli nie wynika bezpośrednio z poprzedniej tury). */
   prompt?: string;
   options: VishingTurnOption[];
-  /** Kwestia gracza wstawiana po tej decyzji (np. po D5). */
-  afterPlayerLine?: string;
-  /** Odpowiedź Filipa po kwestii gracza (np. po D5). */
-  afterCalleeLine?: string;
+  /**
+   * Niewartościowana kwestia gracza po tej decyzji (np. po D5). Gracz musi ją kliknąć
+   * (karta z jedną lub kilkoma opcjami) — nic nie wysyła się samo. Nie zgłasza decyzji.
+   */
+  followUp?: VishingFollowUp;
   /** Wysłanie linku do fałszywej strony (po D9). */
   linkStep?: VishingLinkStep;
 }

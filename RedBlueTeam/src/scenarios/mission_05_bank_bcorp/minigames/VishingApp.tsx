@@ -21,7 +21,7 @@ import {
   Send
 } from 'lucide-react';
 import { AppHeader } from '../../../engine/components/AppHeader';
-import { ChoiceRows, ChoiceZone } from '../../../engine/components/ChoiceZone';
+import { ChoiceCardGrid, ChoiceZone } from '../../../engine/components/ChoiceZone';
 import { ConfirmButton } from '../../../engine/components/ConfirmButton';
 import { LOADER_MS, ModuleLoader } from '../../../engine/components/ModuleLoader';
 import { SideMonitor } from '../../../engine/components/SideMonitor';
@@ -37,8 +37,11 @@ import type { VishingCallConfig, VishingTurnOption } from './types';
 import { ImageSlot } from './ui';
 
 const DEFAULT_ACCENT = '#00ff66';
-const REPLY_DELAY_MS = 1300;
-const AUTO_PLAYER_DELAY_MS = 500;
+const REPLY_DELAY_MS = 1800;
+// Animacja pisania Filipa na fałszywej stronie (login -> hasło -> kod SMS).
+const TYPE_CHAR_MS = 150;
+const TYPE_FIRST_FIELD_PAUSE_MS = 1000;
+const TYPE_NEXT_FIELD_PAUSE_MS = 1400;
 const PHASE2_TRANSITION_MS = 1200;
 // Loadery Fazy 2 (pasek + licznik, standard 1,5–2,5 s): weryfikacja logowania i otwarcie skrzynki.
 const LOGIN_LOADER_MS = LOADER_MS;
@@ -91,6 +94,8 @@ export const VishingApp: React.FC<BlockProps<VishingCallConfig>> = ({ config, on
   const [selectedOptionId, setSelectedOptionId] = useState<string | null>(null);
   const [isBusy, setIsBusy] = useState(false);
   const [awaitingLink, setAwaitingLink] = useState(false);
+  const [awaitingFollowUp, setAwaitingFollowUp] = useState(false);
+  const [followUpSelectedId, setFollowUpSelectedId] = useState<string | null>(null);
   const [locked, setLocked] = useState(false);
 
   // --- Stan Fazy 2 (AiTM + skrzynka) ---
@@ -100,6 +105,8 @@ export const VishingApp: React.FC<BlockProps<VishingCallConfig>> = ({ config, on
     password: false,
     sms: false
   });
+  // Ile znaków każdej wartości Filip już „wpisał” (animacja pisania; zapamiętane przy zamknięciu aplikacji).
+  const [typedLen, setTypedLen] = useState<Record<TokenId, number>>({ login: 0, password: 0, sms: 0 });
   const [selectedToken, setSelectedToken] = useState<TokenId | null>(null);
   const [bounceSlot, setBounceSlot] = useState<TokenId | null>(null);
   const [slotWarning, setSlotWarning] = useState<string | null>(null);
@@ -162,7 +169,7 @@ export const VishingApp: React.FC<BlockProps<VishingCallConfig>> = ({ config, on
 
   // --- Faza 1: zatwierdzenie odpowiedzi (D3–D10) ---
   const handleConfirmTurn = () => {
-    if (!currentTurn || !selectedOptionId || isBusy || locked || awaitingLink) return;
+    if (!currentTurn || !selectedOptionId || isBusy || locked || awaitingLink || awaitingFollowUp) return;
     const option: VishingTurnOption | undefined = currentTurn.options.find((o) => o.id === selectedOptionId);
     if (!option) return;
 
@@ -190,23 +197,11 @@ export const VishingApp: React.FC<BlockProps<VishingCallConfig>> = ({ config, on
     setIsBusy(true);
 
     const runAfterCalleeAndLink = () => {
-      // D5 (lub inna tura z sekwencją po decyzji): kwestia gracza -> odpowiedź Filipa.
-      if (currentTurn.afterPlayerLine) {
-        timerBag.later(() => {
-          sounds.playClick();
-          setLines((prev) => [...prev, { sender: 'TY', text: currentTurn.afterPlayerLine!, isPlayer: true }]);
-          if (currentTurn.afterCalleeLine) {
-            setIsCalleeTyping(true);
-            timerBag.later(() => {
-              setIsCalleeTyping(false);
-              sounds.playNotification();
-              setLines((prev) => [...prev, { sender: config.calleeName, text: currentTurn.afterCalleeLine!, isPlayer: false }]);
-              finishTurnAdvance();
-            }, REPLY_DELAY_MS);
-          } else {
-            finishTurnAdvance();
-          }
-        }, AUTO_PLAYER_DELAY_MS);
+      // D5 (lub inna tura z kwestią gracza po decyzji): gracz musi ją kliknąć — nic nie wysyła się samo.
+      if (currentTurn.followUp) {
+        setIsBusy(false);
+        setFollowUpSelectedId(null);
+        setAwaitingFollowUp(true);
         return;
       }
 
@@ -233,6 +228,30 @@ export const VishingApp: React.FC<BlockProps<VishingCallConfig>> = ({ config, on
     }
   };
 
+  // --- Faza 1: wysłanie klikanej kwestii gracza po decyzji (np. po D5) ---
+  const handleSendFollowUp = () => {
+    const followUp = currentTurn?.followUp;
+    if (!followUp || !awaitingFollowUp || isBusy || locked || !followUpSelectedId) return;
+    const picked = followUp.options.find((o) => o.id === followUpSelectedId);
+    if (!picked) return;
+    sounds.playClick();
+    setAwaitingFollowUp(false);
+    setFollowUpSelectedId(null);
+    setLines((prev) => [...prev, { sender: 'TY', text: picked.label, isPlayer: true }]);
+    setIsBusy(true);
+    if (followUp.calleeLine) {
+      setIsCalleeTyping(true);
+      timerBag.later(() => {
+        setIsCalleeTyping(false);
+        sounds.playNotification();
+        setLines((prev) => [...prev, { sender: config.calleeName, text: followUp.calleeLine!, isPlayer: false }]);
+        finishTurnAdvance();
+      }, REPLY_DELAY_MS);
+    } else {
+      finishTurnAdvance();
+    }
+  };
+
   // --- Faza 1: wysłanie linku w D9 (skutek odroczony D1) ---
   const handleSendLink = () => {
     if (!currentTurn?.linkStep || !awaitingLink || isBusy || locked) return;
@@ -253,8 +272,40 @@ export const VishingApp: React.FC<BlockProps<VishingCallConfig>> = ({ config, on
   };
 
   // --- Faza 2: logika przeciągania i klik-klik ---
+  const tokenValue = (id: TokenId): string =>
+    id === 'login'
+      ? config.phase2.capturedLogin
+      : id === 'password'
+        ? config.phase2.capturedPasswordMasked
+        : config.phase2.capturedSmsCode;
+  const isTyped = (id: TokenId): boolean => typedLen[id] >= tokenValue(id).length;
+
+  // Animacja pisania: jeden znak na raz, z pauzą między polami. Każdy znak planuje następny z bieżącego
+  // stanu, a porzucony timer jest czyszczony — przerwanie niczego nie psuje, a skończona animacja nie rusza od nowa.
+  useEffect(() => {
+    if (phase !== 'phase2') return;
+    const seq: TokenId[] =
+      phase2Step === 'transfer_creds' || phase2Step === 'logging_in_1'
+        ? ['login', 'password']
+        : phase2Step === 'transfer_2fa'
+          ? ['sms']
+          : [];
+    const next = seq.find((id) => typedLen[id] < tokenValue(id).length);
+    if (!next) return;
+    const startOfField = typedLen[next] === 0;
+    const delay = startOfField
+      ? seq[0] === next
+        ? TYPE_FIRST_FIELD_PAUSE_MS
+        : TYPE_NEXT_FIELD_PAUSE_MS
+      : TYPE_CHAR_MS;
+    const t = setTimeout(() => setTypedLen((prev) => ({ ...prev, [next]: prev[next] + 1 })), delay);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [phase, phase2Step, typedLen]);
+
   const canUseToken = (tokenId: TokenId): boolean => {
     if (phase !== 'phase2') return false;
+    if (!isTyped(tokenId)) return false;
     if (placedTokens[tokenId]) return false;
     if (phase2Step === 'transfer_creds') return tokenId === 'login' || tokenId === 'password';
     if (phase2Step === 'transfer_2fa') return tokenId === 'sms';
@@ -466,20 +517,37 @@ export const VishingApp: React.FC<BlockProps<VishingCallConfig>> = ({ config, on
   }, [phase, phase2Step, allReportsDownloaded, callDisconnected, showCompletionBanner, timerBag]);
 
   // --- Render pomocniczy: historia rozmowy z Filipem ---
+  // Ostatnia kwestia Filipa jest wyróżniona — na nią gracz właśnie odpowiada.
+  const lastCalleeIdx = (() => {
+    for (let i = lines.length - 1; i >= 0; i--) if (!lines[i].isPlayer) return i;
+    return -1;
+  })();
+
   const renderCallMessages = (compact = false) => (
     <div className={compact ? 'space-y-2.5' : 'space-y-3'}>
-      {lines.map((line, i) => (
+      {lines.map((line, i) => {
+        const isLatestCallee = i === lastCalleeIdx && !isCalleeTyping;
+        return (
         <div key={i} className={`flex ${line.isPlayer ? 'justify-end' : 'justify-start'}`}>
           <div
+            data-latest-callee={isLatestCallee ? 'true' : undefined}
             className={`max-w-[88%] px-3 py-2 rounded-xl leading-relaxed font-sans ${
-              compact ? 'text-xs' : 'text-xs sm:text-sm'
+              compact ? 'text-sm' : 'text-sm sm:text-base'
             } ${
               line.isPlayer
                 ? 'bg-[#0b1a26] border border-gray-700 text-gray-100'
-                : 'bg-black/55 border border-gray-800 text-gray-200'
+                : isLatestCallee
+                  ? 'border-2 text-white'
+                  : 'bg-black/55 border border-gray-800 text-gray-200'
             }`}
+            style={isLatestCallee ? { borderColor: accent, backgroundColor: `${accent}1a`, boxShadow: `0 0 14px ${accent}33` } : undefined}
           >
-            <div className="text-xs font-bold font-mono mb-0.5 opacity-75">{line.sender}</div>
+            <div
+              className={`text-xs font-bold font-mono mb-0.5 ${isLatestCallee ? '' : 'opacity-75'}`}
+              style={isLatestCallee ? { color: accent } : undefined}
+            >
+              {line.sender}
+            </div>
             {line.isLink ? (
               <span className="font-mono font-bold underline break-all" style={{ color: accent }}>
                 {line.text}
@@ -489,7 +557,8 @@ export const VishingApp: React.FC<BlockProps<VishingCallConfig>> = ({ config, on
             )}
           </div>
         </div>
-      ))}
+        );
+      })}
       {isCalleeTyping && (
         <div className="flex justify-start">
           <div className="max-w-[85%] px-3 py-2 rounded-xl bg-black/55 border border-gray-800">
@@ -546,7 +615,7 @@ export const VishingApp: React.FC<BlockProps<VishingCallConfig>> = ({ config, on
                 type="button"
                 data-testid="phase2-reply-btn"
                 onClick={phase2Step === 'exfiltrate' ? handleClosingReply : handlePhase2Reply}
-                className="w-full text-left px-3 py-2.5 rounded-lg border-2 bg-[#0b1724] hover:bg-[#102438] text-xs font-sans font-bold text-white transition-all flex items-center justify-between gap-2 cursor-pointer"
+                className="w-full text-left px-3 py-2.5 rounded-lg border-2 bg-[#0b1724] hover:bg-[#102438] text-sm md:text-base font-sans font-bold text-white transition-all flex items-center justify-between gap-2 cursor-pointer"
                 style={{ borderColor: accent, boxShadow: `0 0 12px ${accent}33` }}
               >
                 <span className="leading-snug">{currentPhase2ReplyText}</span>
@@ -581,7 +650,9 @@ export const VishingApp: React.FC<BlockProps<VishingCallConfig>> = ({ config, on
 
   // --- Zadanie w pasku AppHeader ---
   const headerTask = (() => {
-    if (phase === 'ready' || phase === 'phase1') return config.taskPhase1;
+    if (phase === 'ready') return config.taskPhase1;
+    // W trakcie rozmowy bez paska ZADANIE — widać więcej dialogu (uwaga właściciela 30.11.2026).
+    if (phase === 'phase1') return undefined;
     if (phase2Step === 'transfer_creds' || phase2Step === 'logging_in_1') return config.taskPhase2;
     if (phase2Step === 'phase2_dialogue') return 'ODPOWIEDZ FILIPOWI NA PRAWYM MONITORZE, ABY PODAŁ KOD 2FA.';
     if (phase2Step === 'transfer_2fa' || phase2Step === 'ready_to_enter' || phase2Step === 'entering_mailbox') {
@@ -611,6 +682,8 @@ export const VishingApp: React.FC<BlockProps<VishingCallConfig>> = ({ config, on
     const draggable = canUseToken(id);
     const isSelected = selectedToken === id;
     const dragProps = drag.getDragProps(id);
+    const typing = !used && !isTyped(id);
+    const shown = used ? value : value.slice(0, typedLen[id]);
 
     return (
       <div
@@ -644,7 +717,10 @@ export const VishingApp: React.FC<BlockProps<VishingCallConfig>> = ({ config, on
       >
         <div className="min-w-0">
           <div className="text-xs font-black tracking-widest text-amber-300/90">{label}</div>
-          <div className="text-sm font-black font-mono text-white truncate">{value}</div>
+          <div className="text-sm font-black font-mono text-white truncate min-h-[1.25rem]">
+            {shown || '\u00a0'}
+            {typing && <span className="inline-block w-1.5 h-3.5 ml-0.5 align-middle bg-amber-300 animate-pulse" />}
+          </div>
         </div>
         {used ? (
           <Check size={16} className="text-[#00ff66] shrink-0" />
@@ -778,9 +854,36 @@ export const VishingApp: React.FC<BlockProps<VishingCallConfig>> = ({ config, on
             </div>
           )}
 
-          {!awaitingLink && currentTurn && !isBusy && !locked && (
+          {awaitingFollowUp && currentTurn?.followUp && !isBusy && !locked && (
+            <div className="shrink-0 flex flex-col gap-2" data-testid="followup-choice">
+              <ChoiceCardGrid
+                accent={accent}
+                options={currentTurn.followUp.options}
+                selectedId={followUpSelectedId}
+                onSelect={(id) => {
+                  sounds.playClick();
+                  setFollowUpSelectedId(id);
+                }}
+                label={currentTurn.followUp.label || 'TWOJA ODPOWIEDŹ'}
+                columns={currentTurn.followUp.options.length > 1 ? 2 : 1}
+                size="sm"
+              />
+              <div className="flex justify-end">
+                <ConfirmButton
+                  accent={accent}
+                  label="WYŚLIJ ODPOWIEDŹ"
+                  enabled={!!followUpSelectedId}
+                  onClick={handleSendFollowUp}
+                  icon={<Send size={15} />}
+                  className="w-auto px-6"
+                />
+              </div>
+            </div>
+          )}
+
+          {!awaitingLink && !awaitingFollowUp && currentTurn && !isBusy && !locked && (
             <div className="shrink-0 flex flex-col gap-2">
-              <ChoiceRows
+              <ChoiceCardGrid
                 accent={accent}
                 options={shuffledOptions}
                 selectedId={selectedOptionId}
@@ -790,6 +893,8 @@ export const VishingApp: React.FC<BlockProps<VishingCallConfig>> = ({ config, on
                 }}
                 label={currentTurn.prompt || currentTurn.question}
                 decisionNum={currentTurn.decisionNum}
+                columns={2}
+                size="sm"
               />
               <div className="flex justify-end">
                 <ConfirmButton
@@ -935,7 +1040,7 @@ export const VishingApp: React.FC<BlockProps<VishingCallConfig>> = ({ config, on
                     </span>
                   </div>
 
-                  <div className="flex-1 min-h-0 p-3 flex flex-col justify-center gap-2.5">
+                  <div className="flex-1 min-h-0 p-3 flex flex-col justify-start gap-2.5">
                     <div className="flex items-center gap-3 px-3 py-2 rounded-lg bg-[#0d192b] border border-amber-500/30 shrink-0">
                       <div className="w-9 h-9 rounded bg-black/50 border border-amber-400/40 overflow-hidden shrink-0">
                         <ImageSlot asset={config.phase2.logoAsset} label={config.phase2.brandTitle} fit="contain" />
@@ -968,7 +1073,9 @@ export const VishingApp: React.FC<BlockProps<VishingCallConfig>> = ({ config, on
                       phase2Step === 'ready_to_enter' ||
                       phase2Step === 'entering_mailbox') && (
                       <div className="space-y-2">
-                        <div className="text-xs font-bold text-amber-300 tracking-wider">PRZECHWYCONY KOD 2FA:</div>
+                        <div className="text-xs font-black tracking-wider text-amber-300 min-h-[2rem] flex items-center">
+                          PRZECHWYCONY KOD 2FA:
+                        </div>
                         {renderSourceToken('sms', 'KOD SMS', config.phase2.capturedSmsCode)}
                       </div>
                     )}
@@ -994,7 +1101,7 @@ export const VishingApp: React.FC<BlockProps<VishingCallConfig>> = ({ config, on
                     </span>
                   </div>
 
-                  <div className="flex-1 min-h-0 p-3 flex flex-col justify-center gap-2.5">
+                  <div className="flex-1 min-h-0 p-3 flex flex-col justify-start gap-2.5">
                     <div className="flex items-center gap-3 px-3 py-2 rounded-lg bg-[#0d192b] border border-sky-500/30 shrink-0">
                       <div className="w-9 h-9 rounded bg-black/50 border border-sky-400/40 overflow-hidden shrink-0">
                         <ImageSlot asset={config.phase2.logoAsset} label={config.phase2.brandTitle} fit="contain" />
@@ -1045,7 +1152,7 @@ export const VishingApp: React.FC<BlockProps<VishingCallConfig>> = ({ config, on
 
                     {(phase2Step === 'phase2_dialogue' || phase2Step === 'transfer_2fa') && (
                       <div className="space-y-2">
-                        <div className="text-xs font-black tracking-wider text-sky-200">
+                        <div className="text-xs font-black tracking-wider text-sky-200 min-h-[2rem] flex items-center">
                           {config.phase2.twoFaPrompt}
                         </div>
                         {renderTargetSlot(

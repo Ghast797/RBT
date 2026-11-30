@@ -183,6 +183,8 @@ export interface DebriefChoiceItem {
   outcome?: ChoiceOutcome;
   btcPenalty?: number;
   negotiationTranscript?: NegotiationTurn[];
+  /** Krótki tytuł decyzji w raporcie (np. „FAŁSZYWA DOMENA”), zamiast pytania z ekranu gry. */
+  title?: string;
   /** Lekcja (red team): jaka to technika i dlaczego zadziałała na ofiarę. */
   attack?: string;
   /** Lekcja (blue team): po czym ofiara mogła rozpoznać atak i co powinna zrobić. */

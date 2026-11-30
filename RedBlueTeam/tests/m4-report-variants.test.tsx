@@ -23,7 +23,7 @@ describe('M4: przebieg negocjacji zależny od odpowiedzi D9', () => {
       expandedChoiceIndex: 0,
       decisionChoices: { 9: { answer: 'X', tier, optionId }, 10: { answer: 'X', tier: 'ideal', optionId: 'btc_demand' } }
     });
-    render(<DebriefApp />);
+    render(<DebriefApp initialView="summary" />);
     fireEvent.click(screen.getByText('POKAŻ PRZEBIEG NEGOCJACJI'));
   };
 

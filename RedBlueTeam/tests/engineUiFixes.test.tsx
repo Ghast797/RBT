@@ -24,7 +24,7 @@ describe('modal wyjścia z raportu po polsku', () => {
 
   it('bez angielskich statusów, z informacją o najlepszym wyniku', () => {
     useMissionStore.setState({ isExitModalOpen: true, isScormSubmitted: true });
-    const { container } = render(<DebriefApp />);
+    const { container } = render(<DebriefApp initialView="summary" />);
     expect(screen.getByText('SESJA ZAKOŃCZONA, WYNIK ZAPISANY')).toBeTruthy();
     expect(screen.getByText('W MOODLE ZOSTAJE TWÓJ NAJLEPSZY WYNIK.')).toBeTruthy();
     expect(container.textContent).not.toMatch(/TERMINATED|COMMITTED|\(FAILED\)|\(PASSED\)/);
@@ -32,7 +32,7 @@ describe('modal wyjścia z raportu po polsku', () => {
 
   it('nieudany zapis ma polski komunikat', () => {
     useMissionStore.setState({ isExitModalOpen: true, isScormSubmitted: false });
-    render(<DebriefApp />);
+    render(<DebriefApp initialView="summary" />);
     expect(screen.getByText('ZAPIS NIEUDANY')).toBeTruthy();
   });
 });

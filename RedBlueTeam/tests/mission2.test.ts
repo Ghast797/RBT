@@ -164,7 +164,7 @@ describe('Mission 2: CarbonFlow Scenario & SCORM Engine', () => {
       expect(find(phishingDispatchConfig.sender.options, 'typosquatting_kadry').reject).toBeUndefined();
     });
 
-    it('feedback opcji suboptimal nie mówi, że opcja nie działa, ani nie chwali ("dobry wybór")', () => {
+    it('feedback opcji suboptimal („co było źle”) nie mówi, że opcja nie działa, ani nie chwali ("dobry wybór")', () => {
       const subs = [
         phishingCampaignConfig.template,
         phishingCampaignConfig.topic,
@@ -174,7 +174,6 @@ describe('Mission 2: CarbonFlow Scenario & SCORM Engine', () => {
         .filter((o) => o.tier === 'suboptimal' && !o.reject);
       expect(subs.length).toBe(3);
       subs.forEach((o) => {
-        expect(o.feedback).toMatch(/zadziała|działa/);
         expect(o.feedback).not.toMatch(/dobry wybór|nie realizuje|nie tworzy/i);
       });
     });

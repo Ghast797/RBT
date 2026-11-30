@@ -31,7 +31,7 @@ const rej = (id: string) => ({ optionId: id, answer: `ZŁA_${id}`, tier: 'subopt
 const show = (def: MissionDefinition, c: PlayerChoiceRecord, state: object = {}) => {
   useMissionStore.getState().loadMission(def);
   useMissionStore.setState({ playerChoices: [c], expandedChoiceIndex: 0, ...state });
-  return render(<DebriefApp />);
+  return render(<DebriefApp initialView="summary" />);
 };
 
 describe('raport: odrzucone próby', () => {
@@ -64,12 +64,12 @@ describe('raport: odrzucone próby', () => {
 
   it('etykiety lekcji: wariant idealny przy słabszym wyborze, długie przy idealnym', () => {
     show(mk(), rec({}));
-    expect(screen.getByText('Atak (wariant idealny):')).toBeTruthy();
-    expect(screen.getByText('Obrona (przy wariancie idealnym):')).toBeTruthy();
+    expect(screen.getByText('Atak — jak działa lepszy wybór:')).toBeTruthy();
+    expect(screen.getByText('Obrona — co robisz w pracy:')).toBeTruthy();
     cleanup();
     show(mk(), rec({ outcome: 'ideal', isCorrect: true }));
-    expect(screen.getByText('Atak — dlaczego to zadziałało:')).toBeTruthy();
-    expect(screen.getByText('Obrona — jak to rozpoznać i co zrobić:')).toBeTruthy();
+    expect(screen.getByText('Atak — jak to zadziałało:')).toBeTruthy();
+    expect(screen.getByText('Obrona — co robisz w pracy:')).toBeTruthy();
   });
 });
 
