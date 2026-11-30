@@ -1,0 +1,24 @@
+---
+name: rbt-scenariusz-z-vr
+description: Krok 1 wdrażania misji HACKERS.OS — z nagrania gry VR (albo z gotowego wyniku Gemini) tworzy `scenariusz-vr.md`, czyli ścieżkę idealną z dosłownymi opcjami z ekranu. Użyj, gdy pojawia się nowe nagranie VR, analiza wideo misji albo trzeba sprawdzić scenariusz z Gemini.
+---
+
+# Nagranie VR → `scenariusz-vr.md`
+
+Zasady analizy i szablon wyniku są w [`instrukcja-analizy.md`](instrukcja-analizy.md). Ten sam plik właściciel wkleja do Gemini, więc to jedyne źródło reguł. Przeczytaj go w całości przed pracą. Kontekst kursu: skill `rbt-kontekst-kursu`.
+
+## Kroki
+
+1. **Folder misji.** Ustal numer i nazwę misji z właścicielem. Folder: `RedBlueTeam/src/scenarios/mission_XX_nazwa/docs/` (utwórz, jeśli go nie ma). Folder bez `index.ts` nie trafia do gry, więc możesz go założyć od razu. Nagrania (`*.mp4`) są w `.gitignore`.
+2. **Tryb pracy.** Sprawdź, co jest w `docs/`:
+   - jest `scenariusz-vr.md` z Gemini → **tryb weryfikacji** (krok 4),
+   - jest tylko nagranie → **tryb analizy** (krok 3).
+3. **Analiza.** Spróbuj obejrzeć nagranie. Gdy nie możesz go odczytać, powiedz to wprost i zaproponuj jedno z dwóch:
+   - wyciągnięcie klatek (`ffmpeg -i nagranie.mp4 -vf fps=1/2 klatki/%04d.png` do katalogu tymczasowego poza repo) i analizę obrazów,
+   - zrobienie kroku w Gemini z `instrukcja-analizy.md` i powrót tutaj w trybie weryfikacji.
+
+   Potem wykonaj kroki 1 i 2 z instrukcji. Wynik zapisz od razu do `docs/scenariusz-vr.md` (bez bloku kodu i bez dzielenia na części).
+4. **Weryfikacja wyniku Gemini.** Porównaj `scenariusz-vr.md` z nagraniem albo klatkami. Szukaj: brakujących opcji, opcji nie dosłownie, pominiętych kwestii w mostkach, materiałów z ekranu (maile, adresy, nazwiska), więcej niż jednej `ideal` w decyzji. Poprawki nanieś w pliku. Każdą zmianę treści, której nie potwierdzasz nagraniem, oznacz `[NIEPEWNE]`. Popraw też artefakty konwersji (`**` w nagłówkach, `\_`, `\-`).
+5. **Zamknięcie.** Krok jest skończony, gdy plik przechodzi „Kontrolę przed oddaniem” z instrukcji. Zaktualizuj `docs/status.md` misji (szablon i zasady: skill `rbt-proces-misji`): krok 1 zrobiony, znaczniki `[DO DECYZJI]` i `[NIEPEWNE]` jako otwarte pozycje.
+
+W odpowiedzi podaj tylko: ścieżkę pliku, liczbę etapów i decyzji, listę znaczników i następny krok (`rbt-dopracowanie-scenariusza`).
