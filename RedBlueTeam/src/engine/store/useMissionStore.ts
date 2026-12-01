@@ -2,6 +2,7 @@ import { create } from 'zustand';
 import type { MissionDefinition, PlayerChoiceRecord, DecisionReport, DecisionRejection, RejectedAttempt, ConversationBeat, ChoiceOutcome, DecisionChoice } from '../types/mission';
 import { scoreFromDecisions, countedTier, btcForScore, resolveDecisionCount, DEFAULT_PASSING_SCORE, roundScore } from '../core/scoring';
 import { beatMatches, beatContextFrom } from '../core/beatCondition';
+import { currentAppStage, isStageReady } from '../core/appStage';
 import { resolveInitialMission, getMission } from '../registry/missionRegistry';
 import { sounds } from '../audio/soundEffects';
 import { createMissionCompletionStatement, MockLRS } from '../scorm/xapi';
@@ -717,6 +718,10 @@ export const useMissionStore = create<MissionState>((set, get) => ({
         if (pb.sound === 'alarm') sounds.playAlarm();
         else if (pb.sound === 'success') sounds.playSuccess();
         else sounds.playNotification();
+        // Aplikacja została otwarta (`closeActiveApp: false`), a mostek odblokował jej kolejny etap:
+        // jego rozmowa przy otwarciu gra od razu, bez wychodzenia na pulpit.
+        const open = get().activeApp;
+        if (open) requestOpeningConversation(open);
       };
       set({ isByteMasterTyping: false, pendingBridge: null });
       // Opóźnienie liczy się od zniknięcia nakładki przeskoku (jeśli był), a nie od końca mostka:
@@ -1006,14 +1011,18 @@ function startOpeningConversation(stageId: string) {
   useMissionStore.getState().advanceBridge();
 }
 
-/** Woływane po otwarciu aplikacji: pierwsza rozmowa etapu startuje od razu albo staje w kolejce. */
+/**
+ * Woływane po otwarciu aplikacji (i po odblokowaniu etapu w otwartej aplikacji): rozmowa
+ * bieżącego, gotowego etapu aplikacji startuje od razu albo staje w kolejce.
+ */
 function requestOpeningConversation(appId: string) {
   const state = useMissionStore.getState();
-  const stage = (state.activeMission.stages || []).find(
-    (st) => st.appId === appId && st.openingConversation && st.openingConversation.length > 0
-  );
-  if (!stage) return;
+  const { stages } = state.activeMission;
+  const stage = currentAppStage(stages, appId, state.completedStages);
+  if (!stage?.openingConversation || stage.openingConversation.length === 0) return;
   if (state.playedOpenings.includes(stage.id) || state.completedStages.includes(stage.id)) return;
+  // Kolejny etap aplikacji czeka na mostek poprzedniego — rozmowa zagra, gdy się odblokuje.
+  if (!isStageReady(stages, stage.id, state.completedStages, state.unlockedIcons)) return;
   useMissionStore.setState({ playedOpenings: [...state.playedOpenings, stage.id] });
   if (state.pendingBridge || state.timeJump) {
     useMissionStore.setState((s) => ({ queuedOpenings: [...s.queuedOpenings, stage.id] }));

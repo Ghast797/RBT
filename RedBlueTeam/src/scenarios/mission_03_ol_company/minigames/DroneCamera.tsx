@@ -12,12 +12,12 @@ import {
   PARKING_SCENE,
   carRoofCenter,
   clientToScene,
-  formatClock,
   parkingSlots,
   type PlacedCar,
   type Point
 } from './droneLogic';
 import { resolveAsset } from './siteAssets';
+import { formatClock } from '../../../engine/blocks/drone';
 
 const RETICLE = '#00ff66';
 

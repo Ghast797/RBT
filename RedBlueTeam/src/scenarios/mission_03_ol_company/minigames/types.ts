@@ -7,6 +7,7 @@
 
 import type { ChoiceOption, ChoiceOutcome, MatrixVariant as EngineMatrixVariant, ScratchMatrixConfig } from '../../../engine/types/mission';
 import type { ReportableOption } from '../../../engine/core/report';
+import type { DroneFlightConfig, DroneFlightTexts, DroneMapLocation } from '../../../engine/blocks/drone';
 
 export type { ReportableOption };
 export type { MatrixPart } from '../../../engine/types/mission';
@@ -279,19 +280,11 @@ export interface PendriveConfig {
 // ---------------------------------------------------------------------------
 
 /**
- * Adres na mapie. Jedno źródło dla pinów mapy i opcji D5: `address`/`district` to etykieta i opis opcji,
- * `tier` poziom decyzji (opcje `config.address.options` są z tej listy generowane w stages.ts).
+ * Adres na mapie: pin klocka drona z silnika (`engine/blocks/drone`). Jedno źródło dla pinów mapy i opcji D5:
+ * `address`/`district` to etykieta i opis opcji, `tier` poziom decyzji (opcje `config.address.options` są z tej
+ * listy generowane w stages.ts).
  */
-export interface DroneMapLocation {
-  id: string;
-  number: number;
-  address: string;
-  district: string;
-  /** Pozycja pinu na planie miasta w procentach (0..100). */
-  x: number;
-  y: number;
-  tier: ChoiceOutcome;
-}
+export type { DroneMapLocation };
 
 /** Kształt nadwozia samochodu na parkingu (rysuje go minigra). */
 export type CarShape = 'suv' | 'sedan' | 'hatchback' | 'van' | 'wagon';
@@ -309,30 +302,20 @@ export interface DroneCar {
   tier: ChoiceOutcome;
 }
 
-export interface DroneConfig {
-  /** Tytuł aplikacji w nagłówku (`//DRON: CONDOR MIT63`). */
-  title: string;
-  /** Podtytuł nagłówka (kontekst aplikacji, nie polecenie). */
-  subtitle: string;
-  /** Ekran 1: specyfikacja z dokumentu. */
-  droneStats: { model: string; video: string; speed: string; connection: string };
-  /** Napisy statusów drona (kolejne ekrany). */
-  statuses: { idle: string; awaitingPayload: string; awaitingCoordinates: string; flying: string };
-  /** Przyciski i polecenia ZADANIE kolejnych ekranów. */
-  texts: {
-    activateLabel: string;
-    prepareLabel: string;
-    confirmLabel: string;
+/**
+ * Config //DRON M3: wspólna część klocka drona (`DroneFlightConfig`: tytuł, specyfikacja, statusy, D5 `address`,
+ * `mapLocations`, teksty aktywacji/ładunku/mapy) plus część po przylocie — kamera nad parkingiem i D6.
+ */
+export interface DroneConfig extends DroneFlightConfig {
+  /** Teksty części wspólnej plus przyciski, ekrany ładowania i ZADANIA kamery i zrzutu. */
+  texts: DroneFlightTexts & {
     cameraLabel: string;
     dropLabel: string;
+    /** Podpis pod kopertą (ładunek). */
     payloadCaption: string;
-    /** Podpis nad kopertą: przeciągnij ją na drona (klik w kopertę robi to samo). */
-    payloadDragHint: string;
-    /** Napisy ekranów ładowania: aktywacja drona, uruchomienie kamery, zrzut ładunku. */
-    loaders: { activate: string; camera: string; drop: string };
-    payloadAttaching: string;
-    flightCaption: string;
-    tasks: { activate: string; payload: string; map: string; camera: string; aim: string; done: string };
+    /** Napisy ekranów ładowania: aktywacja drona (silnik), uruchomienie kamery, zrzut ładunku. */
+    loaders: DroneFlightTexts['loaders'] & { camera: string; drop: string };
+    tasks: DroneFlightTexts['tasks'] & { camera: string; aim: string; done: string };
   };
   /** HUD kamery: bateria w procentach, podpis zegara transmisji. */
   hud: { batteryPercent: number; transmissionLabel: string };
@@ -340,7 +323,6 @@ export interface DroneConfig {
   address: GradedDecision;
   /** D6: pojazd (opcje generowane z `parkingCars` + `asphalt`, id = `car_*` / `asphalt`). */
   car: GradedDecision;
-  mapLocations: DroneMapLocation[];
   parkingCars: DroneCar[];
   /** Pusty asfalt między miejscami parkingowymi (opcja D6 critical, kliknięcie w tło sceny). */
   asphalt: { id: string; label: string; tier: ChoiceOutcome };

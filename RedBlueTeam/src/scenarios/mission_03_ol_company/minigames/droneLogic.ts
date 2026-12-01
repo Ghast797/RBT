@@ -1,13 +1,12 @@
-// //DRON: CONDOR MIT63 — czysta logika (bez UI): geometria parkingu, dopasowanie kliknięcia do opcji D6,
-// lot drona na planie miasta i statusy. Rysuje to DroneCamera/DroneMap, a hit-test liczy się tu na tych
-// samych wymiarach, więc to, co gracz widzi, jest tym, w co trafia (testy: tests/m3-drone.test.ts).
+// //DRON: CONDOR MIT63 — czysta logika części M3 po przylocie (bez UI): geometria parkingu i dopasowanie
+// kliknięcia do opcji D6. Rysuje to DroneCamera, a hit-test liczy się tu na tych samych wymiarach, więc to,
+// co gracz widzi, jest tym, w co trafia (testy: tests/m3-drone.test.ts). Lot, plan miasta i statusy drona są
+// w klocku silnika `engine/blocks/drone` (droneFlightLogic.ts, testy: tests/droneBlock.test.ts).
 
-import type { CarShape, DroneCar, DroneMapLocation } from './types';
+import type { Point } from '../../../engine/blocks/drone';
+import type { CarShape, DroneCar } from './types';
 
-export interface Point {
-  x: number;
-  y: number;
-}
+export type { Point };
 
 export interface Rect {
   x: number;
@@ -120,79 +119,4 @@ export function clientToScene(
   const offsetX = (box.width - scene.width * scale) / 2;
   const offsetY = (box.height - scene.height * scale) / 2;
   return { x: (client.x - box.left - offsetX) / scale, y: (client.y - box.top - offsetY) / scale };
-}
-
-// ---------------------------------------------------------------------------
-// Plan miasta i lot
-// ---------------------------------------------------------------------------
-
-/** Punkt startu drona na planie (pokój hakera), w procentach planu. */
-export const DRONE_ORIGIN: Point = { x: 7, y: 90 };
-
-/** Czas lotu do celu (ms). */
-export const FLIGHT_MS = 2500;
-
-/** Pozycja pinu adresu na planie (procenty). */
-export const locationPoint = (loc: Pick<DroneMapLocation, 'x' | 'y'>): Point => ({ x: loc.x, y: loc.y });
-
-/** Pozycja drona w locie: interpolacja od pokoju hakera do celu; `pct` 0..100 (wartości spoza przycinane). */
-export function flightPosition(from: Point, to: Point, pct: number): Point {
-  const t = Math.min(1, Math.max(0, pct / 100));
-  return { x: from.x + (to.x - from.x) * t, y: from.y + (to.y - from.y) * t };
-}
-
-/** Postęp lotu 0..100 po `elapsedMs` od startu. */
-export const flightProgress = (elapsedMs: number, totalMs: number = FLIGHT_MS): number =>
-  Math.min(100, Math.max(0, Math.round((elapsedMs / totalMs) * 100)));
-
-/** Zegar transmisji `MM:SS` z sekund. */
-export function formatClock(totalSeconds: number): string {
-  const s = Math.max(0, Math.floor(totalSeconds));
-  const mm = String(Math.floor(s / 60)).padStart(2, '0');
-  const ss = String(s % 60).padStart(2, '0');
-  return `${mm}:${ss}`;
-}
-
-// ---------------------------------------------------------------------------
-// Statusy drona
-// ---------------------------------------------------------------------------
-
-/** Ekrany aplikacji (kolejność przebiegu). */
-export type DronePhase =
-  | 'activate'
-  | 'activating'
-  | 'payload'
-  | 'attaching'
-  | 'map'
-  | 'flying'
-  | 'cameraOff'
-  | 'cameraLoading'
-  | 'camera'
-  | 'dropping'
-  | 'done';
-
-/**
- * Napis statusu drona dla ekranu. Cztery statusy z dokumentu; od lądowania nad parkingiem
- * (kamera) dokument nie podaje statusu, więc zwracamy `null` (nagłówek pokazuje wtedy łącze wideo).
- */
-export function droneStatusFor(
-  phase: DronePhase,
-  prepared: boolean,
-  statuses: { idle: string; awaitingPayload: string; awaitingCoordinates: string; flying: string }
-): string | null {
-  switch (phase) {
-    case 'activate':
-    case 'activating':
-      return statuses.idle;
-    case 'payload':
-      return prepared ? statuses.awaitingPayload : statuses.idle;
-    case 'attaching':
-      return statuses.awaitingPayload;
-    case 'map':
-      return statuses.awaitingCoordinates;
-    case 'flying':
-      return statuses.flying;
-    default:
-      return null;
-  }
 }

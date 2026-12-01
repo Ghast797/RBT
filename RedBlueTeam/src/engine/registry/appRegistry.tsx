@@ -27,6 +27,9 @@ import {
 } from 'lucide-react';
 import { useMissionStore } from '../store/useMissionStore';
 import { guardByRun } from '../core/runGuard';
+import { currentAppStage, stageToComplete } from '../core/appStage';
+import { useStageStatus } from '../hooks/useStageStatus';
+import type { StageStatus } from '../types/mission';
 import { ActiveAppProvider } from '../components/SideMonitor';
 import { ChatApp } from '../apps/ChatApp';
 import { DebriefApp } from '../apps/DebriefApp';
@@ -109,11 +112,22 @@ export const AppRenderer: React.FC<{ componentId: string; onClose?: () => void }
   const Component = (missionId && scenarioAppRegistry[missionId]?.[componentId]) || appComponentRegistry[componentId];
 
   const config = (activeMission?.blocks as Record<string, unknown> | undefined)?.[tileId];
-  const stage = (activeMission?.stages || []).find(s => s.appId === tileId);
 
+  // Bieżący etap aplikacji (aplikacja może mieć kilka etapów — docs/scenario-engine.md, sekcja 5).
+  const stageId = useMissionStore(s => currentAppStage(s.activeMission?.stages, tileId, s.completedStages)?.id);
+  const stageStatus = useStageStatus(stageId ?? '');
+  const stage = React.useMemo<StageStatus | undefined>(
+    () => (stageId ? { id: stageId, ready: stageStatus.ready, completed: stageStatus.completed } : undefined),
+    [stageId, stageStatus.ready, stageStatus.completed]
+  );
+
+  // Etap liczony w chwili wywołania (nie z domknięcia), więc opóźnione onComplete minigry
+  // trafia w aktualny etap; przed gotowością kolejnego etapu działa jak ponowne onComplete zaliczonego.
   const handleComplete = React.useCallback(() => {
-    if (stage) completeStage(stage.id);
-  }, [stage, completeStage]);
+    const s = useMissionStore.getState();
+    const target = stageToComplete(s.activeMission?.stages, tileId, s.completedStages, s.unlockedIcons);
+    if (target) completeStage(target.id);
+  }, [tileId, completeStage]);
 
   if (!Component) {
     return (
@@ -132,7 +146,7 @@ export const AppRenderer: React.FC<{ componentId: string; onClose?: () => void }
     );
   }
 
-  return <Component config={config} onDecision={guardedDecision} onComplete={handleComplete} />;
+  return <Component config={config} onDecision={guardedDecision} onComplete={handleComplete} stage={stage} />;
 };
 
 /**

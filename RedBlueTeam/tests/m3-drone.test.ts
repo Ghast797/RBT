@@ -3,22 +3,19 @@ import { droneConfig } from '../src/scenarios/mission_03_ol_company/stages';
 import {
   CAR_DIMS,
   CAR_HIT_MARGIN,
-  DRONE_ORIGIN,
   PARKING_SCENE,
   carAt,
   carRoofCenter,
   clientToScene,
-  droneStatusFor,
-  flightPosition,
-  flightProgress,
-  formatClock,
   parkingSlots,
   placeCars,
   resolveDropOptionId
 } from '../src/scenarios/mission_03_ol_company/minigames/droneLogic';
+import { droneStatusFor } from '../src/engine/blocks/drone';
 import { shuffled } from '../src/engine/core/shuffle';
 
-// Logika //DRON (porcja F): mapowanie kliknięcia na opcję D6, geometria parkingu, lot i statusy.
+// Logika //DRON M3: mapowanie kliknięcia na opcję D6 i geometria parkingu (część po przylocie), statusy z danymi M3.
+// Lot, plan miasta i zegar (klocek silnika engine/blocks/drone): tests/droneBlock.test.ts.
 
 const { parkingCars, asphalt } = droneConfig;
 const placed = placeCars(parkingCars);
@@ -135,34 +132,13 @@ describe('dane parkingu (źródło: stages.ts)', () => {
   });
 });
 
-describe('współrzędne i lot', () => {
+describe('współrzędne sceny parkingu', () => {
   it('clientToScene uwzględnia puste pasy przy skalowaniu meet', () => {
     // kontener 1600x390, scena 800x390 w skali 1:1, wyśrodkowana (pas 400 px z lewej)
     const box = { left: 100, top: 50, width: 1600, height: 390 };
     const p = clientToScene({ x: 100 + 400 + 10, y: 50 + 20 }, box);
     expect(p.x).toBeCloseTo(10);
     expect(p.y).toBeCloseTo(20);
-  });
-
-  it('flightPosition interpoluje i przycina postęp', () => {
-    const to = { x: 60, y: 10 };
-    expect(flightPosition(DRONE_ORIGIN, to, 0)).toEqual(DRONE_ORIGIN);
-    expect(flightPosition(DRONE_ORIGIN, to, 100)).toEqual(to);
-    expect(flightPosition({ x: 0, y: 0 }, { x: 100, y: 50 }, 50)).toEqual({ x: 50, y: 25 });
-    expect(flightPosition({ x: 0, y: 0 }, { x: 100, y: 50 }, 250)).toEqual({ x: 100, y: 50 });
-    expect(flightPosition({ x: 0, y: 0 }, { x: 100, y: 50 }, -5)).toEqual({ x: 0, y: 0 });
-  });
-
-  it('flightProgress rośnie i kończy się na 100', () => {
-    expect(flightProgress(0, 2000)).toBe(0);
-    expect(flightProgress(1000, 2000)).toBe(50);
-    expect(flightProgress(9999, 2000)).toBe(100);
-  });
-
-  it('formatClock zwraca MM:SS', () => {
-    expect(formatClock(0)).toBe('00:00');
-    expect(formatClock(75)).toBe('01:15');
-    expect(formatClock(-3)).toBe('00:00');
   });
 });
 
@@ -175,9 +151,8 @@ describe('statusy drona', () => {
     expect(droneStatusFor('map', true, statuses)).toBe('CZEKA NA WSPÓŁRZĘDNE');
     expect(droneStatusFor('flying', true, statuses)).toBe('LECI Z WYSOKĄ PRĘDKOŚCIĄ');
   });
-  it('przy kamerze brak statusu (dokument go nie podaje)', () => {
-    expect(droneStatusFor('camera', true, statuses)).toBeNull();
-    expect(droneStatusFor('done', true, statuses)).toBeNull();
+  it('po przylocie (kamera) brak statusu (dokument go nie podaje)', () => {
+    expect(droneStatusFor('arrived', true, statuses)).toBeNull();
   });
 });
 

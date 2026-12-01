@@ -466,10 +466,14 @@ describe('Misja 3 — spójność interfejsu z M2 (nagłówki, kafelki, czytelno
 
   it('każda minigra przekazuje podtytuł do AppHeader (ekrany ładowania mają ten sam nagłówek)', () => {
     const dir = fileURLToPath(new URL('../src/scenarios/mission_03_ol_company/minigames/', import.meta.url));
-    for (const f of ['VirusLabApp', 'OsintBrowserApp', 'PendriveApp', 'DroneApp', 'RatSessionApp']) {
+    for (const f of ['VirusLabApp', 'OsintBrowserApp', 'PendriveApp', 'RatSessionApp']) {
       const src = fs.readFileSync(`${dir}${f}.tsx`, 'utf8');
       expect(src, f).toMatch(/subtitle=/);
     }
+    // //DRON: nagłówek rysuje klocek silnika DroneFlight (także w części M3 po przylocie, przez ctx.screen).
+    const droneFlight = fileURLToPath(new URL('../src/engine/blocks/drone/DroneFlight.tsx', import.meta.url));
+    expect(fs.readFileSync(droneFlight, 'utf8')).toMatch(/subtitle=\{config\.subtitle\}/);
+    expect(fs.readFileSync(`${dir}DroneApp.tsx`, 'utf8')).toMatch(/<DroneFlight[\s\S]*config=\{config\}/);
   });
 
   it('tekst nie jest mniejszy niż text-xs (0,75 rem) w minigrach M3 (poza zastępnikiem grafiki w trybie dev)', () => {

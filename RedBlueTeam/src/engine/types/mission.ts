@@ -261,8 +261,23 @@ export interface BlockProps<TConfig = unknown> {
   config: TConfig;
   /** Zgłoszenie ocenianej decyzji. */
   onDecision: (report: DecisionReport) => void;
-  /** Zgłoszenie ukończenia etapu (również po ostatniej decyzji). */
+  /** Zgłoszenie ukończenia etapu (również po ostatniej decyzji). Zamyka bieżący etap aplikacji. */
   onComplete: () => void;
+  /**
+   * Bieżący etap aplikacji (kilka etapów w jednej aplikacji, docs/scenario-engine.md, sekcja 5).
+   * Brak, gdy aplikacja nie ma etapu (czat, raport). Zmienia się reaktywnie: po zaliczeniu etapu
+   * i po odblokowaniu kolejnego (`ready`).
+   */
+  stage?: StageStatus;
+}
+
+/** Stan etapu widziany przez klocek/minigrę. */
+export interface StageStatus {
+  id: string;
+  /** Etap dostępny: pierwszy etap aplikacji zawsze, kolejny — gdy jego `id` jest w `unlockedIcons`. */
+  ready: boolean;
+  /** Etap zaliczony (`completedStages`). */
+  completed: boolean;
 }
 
 // ---------------------------------------------------------------------------

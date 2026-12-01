@@ -6,7 +6,7 @@ Dokument dla agentów implementujących misje szkoleniowe (SCORM 2004 dla Moodle
 
 ## 0. Jak zbudować misję (krok po kroku)
 
-1. Przeczytaj scenariusz (`scenario.md`) i rozbij go na **etapy** — jeden etap = jedna aplikacja pulpitu.
+1. Przeczytaj scenariusz (`scenario.md`) i rozbij go na **etapy** — każdy etap rozgrywa się w jednej aplikacji pulpitu (zwykle jedna aplikacja = jeden etap; aplikacja może mieć ich kilka, sekcja 5).
 2. Dla każdego etapu wybierz element: **klocek** z katalogu (sekcja 6) albo **minigra** misji w `scenarios/mission_XX/minigames/` wg kontraktu (sekcja 5).
 3. Wypisz dane do `blocks{}` (opcje, poziomy, feedback) i etapy do `stages[]` (odblokowania, badge, wiadomość mentora, następny krok).
 4. Ustaw prowadzenie wg [`player-guidance.md`](player-guidance.md): w każdej chwili jeden jasny następny krok.
@@ -23,7 +23,7 @@ Wzorcowy, działający przykład w kodzie: negocjacje M4 — `scenarios/mission_
 
 ## 1. Model w jednym zdaniu
 
-Misja to **lista etapów**. Każdy etap to jedna aplikacja na pulpicie HACKERS.OS, zbudowana z **klocka** z katalogu albo z **minigry** napisanej dla tej misji. Klocek i minigra zgłaszają silnikowi **wynik decyzji** lub **ukończenie**; silnik liczy punkty, odblokowuje następny etap i prowadzi dialog z BYTE_MASTEREM.
+Misja to **lista etapów**. Każdy etap rozgrywa się w jednej aplikacji na pulpicie HACKERS.OS (aplikacja może mieć kilka etapów po kolei), zbudowanej z **klocka** z katalogu albo z **minigry** napisanej dla tej misji. Klocek i minigra zgłaszają silnikowi **wynik decyzji** lub **ukończenie**; silnik liczy punkty, odblokowuje następny etap i prowadzi dialog z BYTE_MASTEREM.
 
 ## 2. Struktura folderów (docelowa)
 
@@ -98,6 +98,7 @@ Element **dostaje** (props):
 - `config` — dane z `mission.ts` (opcje, teksty, parametry minigry).
 - `onDecision(record)` — zgłasza ocenianą decyzję: `{ num, question, answer, tier, feedback }`. Silnik przelicza na punkty, zapisuje do debriefu, a przy `critical` odpala ekran wykrycia.
 - `onComplete()` — zgłasza ukończenie etapu bez oceny (np. przerywnik). Silnik odblokowuje następny etap.
+- `stage?: { id, ready, completed }` — bieżący etap aplikacji (brak w aplikacji bez etapu, np. czat). Potrzebny tylko w aplikacji z kilkoma etapami (niżej).
 
 Element **nie robi** samodzielnie: nie liczy punktów, nie odblokowuje ikon, nie pisze wiadomości BYTE_MASTERA, nie dotyka SCORM. To wszystko należy do silnika i do definicji etapów.
 
@@ -128,6 +129,16 @@ Zasady: BYTE_MASTER nie ma dostępu do komputera gracza, więc **nie podaje apli
 - Ponowne `onComplete()` w zaliczonym etapie (`completedStages`) tylko zamyka okno — mostek, punkty i odblokowania nie powtarzają się.
 - Stan czyści wyłącznie powtórka misji (`retryFromChoices`, `retryFromScratch`, `loadMission`), która zmienia `appRunId`.
 - Minigra nie dokłada własnego „zamknij, zacznij od nowa”. Własny przycisk powrotu może jedynie wołać `closeApp()`.
+
+**Kilka etapów w jednej aplikacji.** Etap ma `appId`; kilka etapów może mieć ten sam `appId` (M6: `jammer_pair` → … → `jammer_wifi` → … → `jammer_freq` → `jammer_alert`), a między nimi grają etapy innych aplikacji. Jedna aplikacja = jeden komponent i jeden `config` (`blocks[appId]`); minigra sama przełącza ekrany wg etapu.
+- **Bieżący etap** aplikacji to pierwszy jej etap (w kolejności `stages[]`) spoza `completedStages`; gdy wszystkie są zaliczone — ostatni. `onComplete()` zamyka bieżący etap (`currentAppStage`, `core/appStage.ts`).
+- **Gotowość.** Pierwszy etap aplikacji jest gotowy zawsze (kafelek odblokowany = etap dostępny). Kolejny — gdy jego `id` jest w `unlockedIcons`: mostek poprzedniego etapu wpisuje go w `completion.unlockIcons` (np. `unlockIcons: ['jammer_wifi'], badges: { jammer: 1 }, highlightTile: 'jammer'`). Zanim kolejny etap jest gotowy, `onComplete()` działa jak ponowne `onComplete()` zaliczonego etapu (tylko zamyka okno) — minigra pokazuje wtedy ekran czekania. `?dev=1` odblokowuje id wszystkich etapów.
+- **Minigra** dostaje prop `stage: { id, ready, completed }` (reaktywnie: po odblokowaniu otwarta aplikacja się przerenderuje) albo pyta o dowolny etap hookiem `useStageStatus(stageId)` (`engine/hooks/useStageStatus.ts`) → `{ ready, completed }`.
+- **`closeActiveApp: false`** w `completion` zostawia aplikację otwartą: mostek gra (np. `time_jump`), a po jego końcu w tej samej aplikacji gotowy staje się kolejny etap.
+- `openingConversation` gra dla bieżącego, gotowego etapu: przy otwarciu aplikacji albo, gdy jest otwarta, zaraz po odblokowaniu etapu.
+- `completeStage(id)` wołane wprost zalicza wskazany etap bez sprawdzania gotowości.
+
+**Wykrycie bez decyzji.** Gdy porażki nie wywołuje wybór (np. upłynął czas ucieczki drona), minigra woła `useMissionStore.getState().triggerDetection(title, details)` — bez `choiceNum`. Otwiera to modal „ZOSTAŁEŚ WYKRYTY!” z powtórką (`retryFromChoices`/`retryFromScratch`); wynik, decyzje i raport się nie zmieniają (nie ma wiersza w raporcie), a powtórka i tak czyści stan. Po `isScormTerminated` modal się nie pokazuje, a powtórka jest zablokowana.
 
 ### 5.1. Pamięć wyborów: `decisionChoices`, `when`, ciąg dalszy rozmowy
 
@@ -161,8 +172,9 @@ Tylko klocki, które **już się powtarzają** w istniejącym kodzie. Katalog ro
 | `PoolSelect` | zaznacz właściwe z puli (cele / śmieci / pułapki) | `items[]` z `{label, role}`, `targetRole` | `onDecision` z trafnością zestawu |
 | `VpnRouter` | dopasowanie oktetów IP (+/- lub asysta AI) pod reguły sieci, opcjonalnie wybór nadawcy | płasko (M2): `initialIp`, `targetIp`, `allowedIps[]`, opcjonalny `decisionNum`; zagnieżdżone: `vpn: {…}` + `sender: {decisionNum, question, options[], confirmLabel?, includeIpInAnswer?}`, `sendLoaderLabel?`, `timeJump?` | krok IP bez `decisionNum` to bramka (zły adres blokuje bez kary, bez raportu); `sender` = jedna decyzja (`answer` = `IP + nadawca` przy `includeIpInAnswer`); po wysyłce `onComplete`, przeskok czasu tylko gdy podano `timeJump` (domyślnie gra go mostek) |
 | `ScratchMatrix` | zdrapka: kursorem odsłania grafikę pod maską, segmentowy pasek i podpisy części zapalają się z postępem | `ScratchMatrixConfig`: `heading`, `revealThreshold`, `segments`, `variants{id: MatrixVariant}`, `doneMessage`, `hint`, `barColor?`, `maskColor?`; `MatrixVariant`: `programName`, `image` (format misji), `imageAlt`, `parts[]`, `barColor?` | fragment ekranu minigry (nie samodzielny etap): props `config`, `variant`, `accent`, `done`, `onRevealed` (raz, przy 100%), `renderImage(variant)` (misja rysuje grafikę swoim `ImageSlot`); bez oceny |
+| `DroneFlight` (`blocks/drone/`) | dron: aktywacja (`AKTYWUJ`), panel (`PRZYGOTUJ DO WYLOTU`), ładunek przeciągnięty (albo kliknięty) na drona, plan miasta z numerowanymi pinami, lot z paskiem postępu; statusy w nagłówku (`STOI W POKOJU HAKERA` → `CZEKA NA ŁADUNEK` → `CZEKA NA WSPÓŁRZĘDNE` → `LECI Z WYSOKĄ PRĘDKOŚCIĄ`) | `DroneFlightConfig`: `title`, `subtitle`, `droneStats{model, video, speed, connection}`, `statuses{idle, awaitingPayload, awaitingCoordinates, flying}`, `texts{activateLabel, prepareLabel, confirmLabel, payloadDragHint, payloadAttaching, flightCaption, loaders.activate, tasks{activate, payload, map}}`, `address{decisionNum, question, options[]}` (opcje = piny po `id`), `mapLocations[]` z `{id, number, address, district?, x, y, tier}` (x, y w % planu); config misji rozszerza go własnymi polami | fragment aplikacji misji: props `config`, `onDecision`, `accent`, `icon?`, `renderPayload()` (ładunek misji, też duch przy kursorze), `renderMapImage?()` (grafika planu z assetów misji; `null` = plan wektorowy), `renderArrived(ctx)` (część misji po przylocie; `ctx = {locationId, accent, screen(task, body), loading(label, onDone)}` — ekran z nagłówkiem drona i ZADANIEM misji). Pin przez `submitDecision` (`optionId`, B2 `reject`, `critical` z `failTitle`/`failText` blokuje plan bez lotu); `onComplete` woła misja
 
-`ChoiceCards` pokrywa dziś 5 decyzji w M4 i część M3 — to pierwszy kandydat do wydzielenia. Intro BYTE_MASTERA i negocjacje to `DialogueTree`. `VpnRouter` obsługuje tunelowanie IP w M2 i M4. `ScratchMatrix` (M3 //BAZA_WIRUSÓW, M4 S02) liczy postęp w `core/matrixLogic.ts` (czysta logika, testy w `tests/matrixLogic.test.ts`).
+`ChoiceCards` pokrywa dziś 5 decyzji w M4 i część M3 — to pierwszy kandydat do wydzielenia. Intro BYTE_MASTERA i negocjacje to `DialogueTree`. `VpnRouter` obsługuje tunelowanie IP w M2 i M4. `ScratchMatrix` (M3 //BAZA_WIRUSÓW, M4 S02) liczy postęp w `core/matrixLogic.ts` (czysta logika, testy w `tests/matrixLogic.test.ts`). `DroneFlight` to wspólna część drona M3 (//DRON: CONDOR MIT63, ładunek: koperta, po przylocie kamera nad parkingiem i D6) i M6 (ładunek: zakłócacz, po przylocie dach hotelu); część po przylocie to komponent misji z własnym `useState` zwracany z `renderArrived` (żyje pod klockiem w `AppHost`, więc pamięta stan), lot i statusy w `blocks/drone/droneFlightLogic.ts` (testy w `tests/droneBlock.test.tsx`).
 
 Wspólne pomocniki minigier (nie klocki):
 - `core/report.ts`: `buildReport(decision, option, overrides?)` → `DecisionReport` (`decision` = `{decisionNum, question}`, `answer` = `reportAnswerOf(option)` = `reportAnswer ?? label`, `overrides` nadpisuje `tier`/`feedback`/`answer`), typ `ReportableOption` (`ChoiceOption` + `reportAnswer?`).
