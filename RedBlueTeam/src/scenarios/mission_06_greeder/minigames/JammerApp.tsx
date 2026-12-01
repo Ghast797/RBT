@@ -328,12 +328,17 @@ const Device: React.FC<{
 // ETAP 1: PAROWANIE I USTAWIANIE ZAKŁÓCEŃ
 // ---------------------------------------------------------------------------
 
-type PairScreen = 'start' | 'loading' | 'power' | 'search' | 'found' | 'paired' | 'jam' | 'done';
+// Krok 2 jak przy Bluetooth: gracz sam wyszukuje (scan), wybiera SUN-03 z listy (found), potwierdza na urządzeniu (confirm).
+type PairScreen = 'start' | 'loading' | 'power' | 'scan' | 'search' | 'found' | 'confirm' | 'paired' | 'jam' | 'done';
+
+const STEP2_SCREENS: PairScreen[] = ['scan', 'search', 'found', 'confirm', 'paired'];
 
 const DEVICE_STATE: Partial<Record<PairScreen, DeviceState>> = {
   power: 'off',
+  scan: 'on',
   search: 'on',
-  found: 'pairable',
+  found: 'on',
+  confirm: 'pairable',
   paired: 'paired'
 };
 
@@ -368,11 +373,15 @@ const PairSection: React.FC<SectionProps> = ({ config, accent, onComplete }) => 
       ? pair.startTask
       : screen === 'power'
         ? pair.step1Task
-        : screen === 'search' || screen === 'found' || screen === 'paired'
-          ? pair.step2Task
-          : screen === 'jam'
-            ? pair.jamTask
-            : config.waitTask;
+        : screen === 'scan' || screen === 'search'
+          ? pair.searchTask
+          : screen === 'found'
+            ? pair.selectTask
+            : screen === 'confirm' || screen === 'paired'
+              ? pair.step2Task
+              : screen === 'jam'
+                ? pair.jamTask
+                : config.waitTask;
 
   const deviceState = DEVICE_STATE[screen];
 
@@ -389,10 +398,10 @@ const PairSection: React.FC<SectionProps> = ({ config, accent, onComplete }) => 
                   state={deviceState}
                   onPowerOn={() => {
                     sounds.playSuccess();
-                    setScreen('search');
+                    setScreen('scan');
                   }}
                   onPair={() => {
-                    if (screen !== 'found') return;
+                    if (screen !== 'confirm') return;
                     sounds.playSuccess();
                     setScreen('paired');
                   }}
@@ -425,7 +434,7 @@ const PairSection: React.FC<SectionProps> = ({ config, accent, onComplete }) => 
         <LoaderArea accent={accent} label={pair.heading} ms={OPEN_LOADER_MS} onDone={() => setScreen('power')} />
       )}
 
-      {(screen === 'power' || screen === 'search' || screen === 'found' || screen === 'paired') && (
+      {(screen === 'power' || STEP2_SCREENS.includes(screen)) && (
         <div className="flex-1 min-h-0 flex items-center">
           <StepCard accent={accent} heading={pair.heading}>
             {screen === 'power' ? (
@@ -436,6 +445,16 @@ const PairSection: React.FC<SectionProps> = ({ config, accent, onComplete }) => 
             ) : (
               <>
                 <p className="text-sm sm:text-base font-bold text-white leading-relaxed">{pair.step2Text}</p>
+                {screen === 'scan' && (
+                  <ConfirmButton
+                    accent={accent}
+                    label={pair.searchLabel}
+                    onClick={() => {
+                      sounds.playClick();
+                      setScreen('search');
+                    }}
+                  />
+                )}
                 {screen === 'search' && (
                   <div className="h-32">
                     <ModuleLoader
@@ -447,16 +466,37 @@ const PairSection: React.FC<SectionProps> = ({ config, accent, onComplete }) => 
                   </div>
                 )}
                 {screen === 'found' && (
+                  <div className="space-y-2">
+                    <p className="text-sm sm:text-base font-black tracking-wider" style={{ color: accent }}>
+                      {pair.foundText}
+                    </p>
+                    <div
+                      className="rounded-lg border px-4 py-3 flex items-center gap-4"
+                      style={{ borderColor: `${accent}66`, backgroundColor: `${accent}0f` }}
+                    >
+                      <RadioTower size={24} className="shrink-0" style={{ color: accent }} />
+                      <span className="flex-1 text-base font-black tracking-widest text-white">{device.name}</span>
+                      <button
+                        type="button"
+                        data-testid="pair-connect"
+                        onClick={() => {
+                          sounds.playClick();
+                          setScreen('confirm');
+                        }}
+                        className="px-5 py-2 rounded-md border-2 font-black text-sm tracking-widest text-white transition-all hover:-translate-y-0.5 active:scale-95"
+                        style={{ borderColor: accent, backgroundColor: `${accent}26` }}
+                      >
+                        {pair.connectLabel}
+                      </button>
+                    </div>
+                  </div>
+                )}
+                {screen === 'confirm' && (
                   <div
                     className="rounded-lg border px-4 py-3 flex items-center gap-4"
                     style={{ borderColor: `${accent}66`, backgroundColor: `${accent}0f` }}
                   >
-                    <div className="flex-1 space-y-1">
-                      <p className="text-sm sm:text-base font-black tracking-wider" style={{ color: accent }}>
-                        {pair.foundText}
-                      </p>
-                      <p className="text-sm text-gray-200 font-bold leading-snug">{pair.confirmHint}</p>
-                    </div>
+                    <p className="flex-1 text-sm sm:text-base text-gray-200 font-bold leading-snug">{pair.confirmHint}</p>
                     <ArrowRight size={36} className="shrink-0 animate-pulse" style={{ color: accent }} />
                   </div>
                 )}
@@ -644,7 +684,9 @@ const NetworkPanel: React.FC<{
   users: number;
   sum: number;
   alarm?: boolean;
-}> = ({ config, accent, users, sum, alarm = false }) => {
+  /** Podpowiedź pod nagłówkiem alarmu (pojawia się po chwili). */
+  hint?: string;
+}> = ({ config, accent, users, sum, alarm = false, hint }) => {
   const { panel, alert } = config;
   const name = networkNameFor(config, useDecisionChoice(config.wifi.decision.decisionNum)?.optionId);
   return (
@@ -660,6 +702,14 @@ const NetworkPanel: React.FC<{
           <div className="space-y-1">
             <p className="text-lg sm:text-xl font-black tracking-widest text-[#ff3366]">{alert.title}</p>
             <p className="text-sm sm:text-base font-bold tracking-wider text-red-100">{alert.text}</p>
+            {hint && (
+              <p
+                data-testid="jammer-alarm-hint"
+                className="pt-1 text-sm sm:text-base font-black tracking-wider text-white animate-in fade-in duration-500"
+              >
+                {hint}
+              </p>
+            )}
           </div>
         </div>
       )}
@@ -954,6 +1004,10 @@ const AlertSection: React.FC<SectionProps & { completed: boolean }> = ({ config,
 
   useAfter(alarm && !completed, ALERT_COMPLETE_MS, complete);
 
+  // Po chwili od alarmu podpowiedź, jak wyjść z zakłócacza (gracz nie wiedział, co dalej — QA R3-06).
+  const [showHint, setShowHint] = useState(completed);
+  useAfter(alarm && !showHint, alert.hintAfterMs, () => setShowHint(true));
+
   // Liczniki rosną od alarmu przez `countUpMs` (także po onComplete — aplikacja zostaje otwarta).
   useEffect(() => {
     if (!alarm || progress >= 1) return;
@@ -971,6 +1025,7 @@ const AlertSection: React.FC<SectionProps & { completed: boolean }> = ({ config,
         users={countAt(counters.users, progress)}
         sum={countAt(counters.sum, progress)}
         alarm={alarm}
+        hint={alarm && showHint ? (escapeReady ? alert.escapeHint : alert.hint) : undefined}
       />
     </Shell>
   );

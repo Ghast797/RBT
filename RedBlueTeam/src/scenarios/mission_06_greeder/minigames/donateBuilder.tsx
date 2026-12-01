@@ -1,12 +1,14 @@
 // Etap 4 (bez oceny): strona do wpłacania datków w //EDYTOR STRON WWW.
 // Podgląd strony po lewej, kroki po kolei po prawej. Po każdym kroku krótkie ładowanie
 // i wyraźna zmiana podglądu: 1 treść i przycisk, 2 grafika + czerwona szata + zakładki, 3 konto odbiorcy.
+// Krok 2 (grafika) gracz robi przeciągnięciem grafiki na podgląd (QA R3-03), pozostałe przyciskiem.
 
 import React, { useState } from 'react';
 import { Check } from 'lucide-react';
 import { ConfirmButton } from '../../../engine/components/ConfirmButton';
 import { LOADER_LONG_MS, LOADER_MS, ModuleLoader } from '../../../engine/components/ModuleLoader';
 import { sounds } from '../../../engine/audio/soundEffects';
+import { DragGhost, usePointerDrag } from '../../../engine/components/usePointerDrag';
 import { resolveAsset } from './siteAssets';
 import { ImageSlot } from './ui';
 import type { WebEditorConfig } from './types';
@@ -29,23 +31,52 @@ const WineHeartDrawing: React.FC<{ label: string }> = ({ label }) => (
 );
 
 /** Podgląd strony zbiórki na poziomie `level` (0 = pusty szablon, 1–3 = po kolejnych krokach). */
-export const DonatePreview: React.FC<{ preview: Preview; level: number; label: string; accent: string }> = ({
-  preview,
-  level,
-  label,
-  accent
-}) => {
+/** Podgląd jako strefa upuszczenia grafiki (krok z `drag`). */
+interface PreviewDrop {
+  ref: (el: HTMLElement | null) => void;
+  /** Grafika wybrana albo w trakcie przeciągania: podgląd czeka na upuszczenie. */
+  active: boolean;
+  over: boolean;
+  label: string;
+  onClick: () => void;
+}
+
+export const DonatePreview: React.FC<{
+  preview: Preview;
+  level: number;
+  label: string;
+  accent: string;
+  drop?: PreviewDrop;
+}> = ({ preview, level, label, accent, drop }) => {
   const red = level >= 2;
   const hasImageFile = !!resolveAsset(preview.image.group, preview.image.name);
   const fresh = 'animate-in fade-in zoom-in-95 duration-500';
   return (
     <section
+      ref={drop?.ref}
       aria-label={label}
       data-testid="donate-preview"
       data-level={level}
-      className="min-h-0 flex flex-col rounded-xl border overflow-hidden"
-      style={{ borderColor: `${accent}66` }}
+      onClick={drop?.active ? drop.onClick : undefined}
+      className={`relative min-h-0 flex flex-col rounded-xl border overflow-hidden transition-all ${drop?.active ? 'cursor-pointer' : ''}`}
+      style={{
+        borderColor: drop?.over ? accent : drop?.active ? `${accent}cc` : `${accent}66`,
+        boxShadow: drop?.active ? `0 0 0 2px ${accent}${drop.over ? '' : '88'}, 0 0 24px ${accent}55` : undefined
+      }}
     >
+      {drop?.active && (
+        <div
+          className="absolute inset-x-0 bottom-3 z-10 flex justify-center pointer-events-none"
+          aria-hidden="true"
+        >
+          <span
+            className="px-3 py-1.5 rounded-md text-xs font-black tracking-widest"
+            style={{ backgroundColor: accent, color: '#05090f' }}
+          >
+            {drop.label}
+          </span>
+        </div>
+      )}
       <div className="shrink-0 px-3 py-1.5 bg-[#0d1624] border-b border-gray-800 flex items-center gap-2">
         <span className="flex gap-1" aria-hidden="true">
           <span className="w-2 h-2 rounded-full bg-red-500/70" />
@@ -159,12 +190,53 @@ export const DonateBuilder: React.FC<DonateBuilderProps> = ({
   setDone
 }) => {
   const [busy, setBusy] = useState<Busy>(null);
+  const [imageSelected, setImageSelected] = useState(false);
   const total = cfg.steps.length;
   const current = done < total ? cfg.steps[done] : null;
+  const dragStep = !busy && current?.drag ? current.drag : null;
+  const hasImageFile = !!resolveAsset(cfg.preview.image.group, cfg.preview.image.name);
+
+  const startStep = () => {
+    setImageSelected(false);
+    setBusy({ kind: 'step', index: done });
+  };
+
+  // Krok z `drag`: grafikę przeciąga się na podgląd strony (albo klik grafiki, potem klik podglądu).
+  const drag = usePointerDrag<'image'>({
+    canDrag: () => !!dragStep,
+    onDrop: () => {
+      sounds.playSuccess();
+      startStep();
+    },
+    onTap: () => {
+      sounds.playClick();
+      setImageSelected((v) => !v);
+    }
+  });
 
   return (
     <div className="flex-1 min-h-0 grid grid-cols-[minmax(0,3fr)_minmax(0,2fr)] gap-3">
-      <DonatePreview preview={cfg.preview} level={done} label={cfg.previewLabel} accent={accent} />
+      <DonatePreview
+        preview={cfg.preview}
+        level={done}
+        label={cfg.previewLabel}
+        accent={accent}
+        drop={
+          dragStep
+            ? {
+                ref: drag.zoneRef('page'),
+                active: imageSelected || drag.isDropTarget('page'),
+                over: drag.isOver('page'),
+                label: dragStep.dropLabel,
+                onClick: () => {
+                  if (!imageSelected) return;
+                  sounds.playSuccess();
+                  startStep();
+                }
+              }
+            : undefined
+        }
+      />
 
       <section className="min-h-0 flex flex-col gap-2">
         {cfg.steps.slice(0, done).map((step) => (
@@ -198,6 +270,39 @@ export const DonateBuilder: React.FC<DonateBuilderProps> = ({
                 }}
               />
             </div>
+          ) : current && dragStep ? (
+            <>
+              <p className="text-sm font-bold text-white leading-snug">{current.text}</p>
+              <div className="flex justify-center">
+                <div
+                  data-testid="donate-image-drag"
+                  role="button"
+                  tabIndex={0}
+                  aria-label={dragStep.itemLabel}
+                  aria-pressed={imageSelected}
+                  {...drag.getDragProps('image')}
+                  className={`w-28 rounded-xl border-2 p-2 flex flex-col items-center gap-1 cursor-grab bg-[#1a0a10] transition-all ${
+                    drag.draggedId === 'image' ? 'opacity-40' : ''
+                  }`}
+                  style={{
+                    ...drag.getDragProps('image').style,
+                    borderColor: accent,
+                    boxShadow: imageSelected ? `0 0 0 3px ${accent}, 0 0 24px ${accent}88` : `0 8px 20px -8px ${accent}`
+                  }}
+                >
+                  <div className="w-20 h-24 pointer-events-none">
+                    {hasImageFile ? (
+                      <ImageSlot asset={cfg.preview.image} label={cfg.preview.imageLabel} fit="contain" />
+                    ) : (
+                      <WineHeartDrawing label={cfg.preview.imageLabel} />
+                    )}
+                  </div>
+                  <span className="text-xs font-black tracking-wider text-white text-center leading-tight">
+                    {dragStep.itemLabel}
+                  </span>
+                </div>
+              </div>
+            </>
           ) : current ? (
             <>
               <p className="text-sm font-bold text-white leading-snug">{current.text}</p>
@@ -206,7 +311,7 @@ export const DonateBuilder: React.FC<DonateBuilderProps> = ({
                 label={current.button}
                 onClick={() => {
                   sounds.playClick();
-                  setBusy({ kind: 'step', index: done });
+                  startStep();
                 }}
               />
             </>
@@ -222,6 +327,7 @@ export const DonateBuilder: React.FC<DonateBuilderProps> = ({
           )}
         </div>
       </section>
+      <DragGhost dragging={drag.dragging}>{dragStep?.itemLabel}</DragGhost>
     </div>
   );
 };

@@ -41,16 +41,16 @@ export const TermsElementView: React.FC<{ element: TermsElement; variant: 'page'
     case 'icon': {
       const Icon = element.icon === 'chat' ? MessageCircle : Wifi;
       return (
-        <div className="flex flex-col items-center justify-center gap-1">
+        // Sama ikona, bez podpisu (uwaga właściciela, QA R3-02); nazwa tylko dla czytnika ekranu.
+        <div className="flex items-center justify-center">
           <span
-            className={`rounded-full flex items-center justify-center text-white ${page ? 'w-12 h-12' : 'w-10 h-10'}`}
+            className="rounded-full flex items-center justify-center text-white w-12 h-12"
             style={{ backgroundColor: PAGE_BLUE }}
             role="img"
             aria-label={element.label}
           >
-            <Icon size={page ? 26 : 22} strokeWidth={2.5} />
+            <Icon size={26} strokeWidth={2.5} />
           </span>
-          {!page && <span className="text-xs font-bold text-slate-600 text-center leading-tight">{element.label}</span>}
         </div>
       );
     }

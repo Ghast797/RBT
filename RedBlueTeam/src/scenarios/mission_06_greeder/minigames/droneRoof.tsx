@@ -1,7 +1,8 @@
 // //DRON M6, etap 6: obraz z kamery drona nad dachem Grand Hotelu. Gracz klika kratkę szybu wentylacyjnego
 // (`ventHotspot` w % obrazu); klik obok nie posuwa gry (komunikat rysuje rodzic). Obraz: `vent.roofImage`
 // z assets/drone/ (najlepiej 16:9 — kadr ma te proporcje), a gdy pliku nie ma — rysunek SVG dachu z kilkoma
-// elementami (lądowisko, klimatyzatory, właz, świetlik, kominki), wśród których kratka nie jest podpisana.
+// elementami (lądowisko, klimatyzatory, właz, świetlik, wywietrznik, kominki); kratka nie jest podpisana,
+// ale tylko ona ma lamele (QA R3-04: dwie podobne kratki myliły).
 // HUD jak w kamerze M3 (`DroneCamera`): REC + napis kamery, bateria, zegar transmisji rosnący co sekundę.
 
 import React, { useEffect, useId, useState } from 'react';
@@ -38,7 +39,7 @@ const AcUnit: React.FC<{ x: number; y: number; w: number; h: number }> = ({ x, y
   );
 };
 
-/** Prostokąt z lamelami (kratka szybu, wylot wyciągu) — ten sam rysunek, żeby szyb nie wyróżniał się sam. */
+/** Prostokąt z lamelami: kratka szybu wentylacyjnego (jedyny taki element na dachu). */
 const Louvre: React.FC<{ x: number; y: number; w: number; h: number; slats: number; body?: string }> = ({
   x,
   y,
@@ -95,8 +96,22 @@ const RoofDrawing: React.FC<{ hotspot: VentConfig['ventHotspot'] }> = ({ hotspot
       <rect x={60} y={62} width={22} height={16} fill="#22465a" stroke="#8a939c" strokeWidth={0.8} />
       <path d="M 71 62 V 78 M 60 70 H 82" stroke="#8a939c" strokeWidth={0.7} />
       <path d="M 62 64 L 68 64 L 62 69 Z" fill="#fff" opacity={0.12} />
-      {/* wylot wyciągu (podobna kratka) */}
-      <Louvre x={127} y={36} w={18} h={13} slats={4} body="#4a5159" />
+      {/* wywietrznik dachowy (okrągły, łopatki) — jedyna kratka z lamelami to szyb (QA R3-04) */}
+      <circle cx={136.8} cy={43.6} r={7} fill="#000" opacity={0.35} />
+      <circle cx={136} cy={42.5} r={7} fill="#8d969f" stroke="#59616a" strokeWidth={0.6} />
+      {Array.from({ length: 8 }, (_, i) => {
+        const a = (i * Math.PI) / 4;
+        return (
+          <path
+            key={i}
+            d={`M ${136 + 1.4 * Math.cos(a)} ${42.5 + 1.4 * Math.sin(a)} Q ${136 + 5 * Math.cos(a + 0.5)} ${42.5 + 5 * Math.sin(a + 0.5)} ${136 + 6.4 * Math.cos(a + 0.2)} ${42.5 + 6.4 * Math.sin(a + 0.2)}`}
+            stroke="#4b535c"
+            strokeWidth={0.7}
+            fill="none"
+          />
+        );
+      })}
+      <circle cx={136} cy={42.5} r={1.4} fill="#4b535c" />
       {/* kratka szybu wentylacyjnego */}
       <Louvre x={vx} y={vy} w={vw} h={vh} slats={6} />
       {/* kominki wywiewne */}

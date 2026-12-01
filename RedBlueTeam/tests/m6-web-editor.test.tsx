@@ -267,8 +267,17 @@ describe('M6 //EDYTOR STRON WWW — WebEditorApp', () => {
     expect(screen.queryByTestId('donate-image')).toBeNull();
 
     // Krok 2: grafika, czerwona szata, zakładki
+    // Krok 2 przeciągnięciem grafiki na podgląd (QA R3-03): klik podglądu bez wybranej grafiki nic nie robi
     expect(screen.getByText(cfg.donate.steps[1].task)).toBeTruthy();
-    fireEvent.click(screen.getByText(cfg.donate.steps[1].button));
+    expect(screen.queryByText(cfg.donate.steps[1].button)).toBeNull();
+    fireEvent.click(screen.getByTestId('donate-preview'));
+    expect(screen.queryByText(cfg.donate.steps[1].loadingLabel)).toBeNull();
+    const img = screen.getByTestId('donate-image-drag');
+    fireEvent.pointerDown(img, { pointerId: 3, clientX: 10, clientY: 10, button: 0 });
+    fireEvent.pointerUp(window, { pointerId: 3, clientX: 10, clientY: 10 });
+    expect(screen.getByText(cfg.donate.steps[1].drag!.dropLabel)).toBeTruthy();
+    fireEvent.click(screen.getByTestId('donate-preview'));
+    expect(screen.getByText(cfg.donate.steps[1].loadingLabel)).toBeTruthy();
     tick(2100);
     expect(page().getAttribute('data-theme')).toBe('red');
     expect(screen.getByTestId('donate-image')).toBeTruthy();
@@ -313,6 +322,24 @@ describe('M6 //EDYTOR STRON WWW — WebEditorApp', () => {
     });
     runDonate();
     expect(screen.getByText(cfg.donate.savedText[OPTION.afterNothing])).toBeTruthy();
+  });
+
+  it('etap donate: grafikę można przeciągnąć na podgląd strony', () => {
+    renderApp(donateReady);
+    fireEvent.click(screen.getByText(cfg.menu.addProjectLabel));
+    tick(2100);
+    fireEvent.click(screen.getByText(cfg.donate.steps[0].button));
+    tick(2100);
+    const preview = screen.getByTestId('donate-preview');
+    preview.getBoundingClientRect = () =>
+      ({ left: 0, top: 0, right: 600, bottom: 400, width: 600, height: 400, x: 0, y: 0, toJSON: () => ({}) }) as DOMRect;
+    const img = screen.getByTestId('donate-image-drag');
+    fireEvent.pointerDown(img, { pointerId: 9, clientX: 700, clientY: 200, button: 0 });
+    fireEvent.pointerMove(window, { pointerId: 9, clientX: 300, clientY: 200 });
+    fireEvent.pointerUp(window, { pointerId: 9, clientX: 300, clientY: 200 });
+    expect(screen.getByText(cfg.donate.steps[1].loadingLabel)).toBeTruthy();
+    tick(2100);
+    expect(screen.getByTestId('donate-page').getAttribute('data-theme')).toBe('red');
   });
 
   it('zaliczony etap donate pokazuje ekran PROJEKTY ZAPISANE bez ponownego onComplete', () => {

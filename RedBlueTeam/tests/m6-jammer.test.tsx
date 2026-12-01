@@ -94,13 +94,21 @@ describe('M6 //ZAKŁÓCACZ: SUN-03 — etap 1 (parowanie i zakłócenia)', () =>
     advance(cfg.device.holdMs + 100);
     expect(screen.queryByText(cfg.device.offHint)).toBeNull();
     expect(screen.getByText(cfg.pair.step2Text)).toBeTruthy();
+    expect(screen.getByText(cfg.pair.searchTask)).toBeTruthy();
+    // Wyszukiwanie uruchamia gracz (QA R3-01), nie startuje samo
+    advance(3000);
+    expect(screen.queryByText(cfg.pair.searchingLabel)).toBeNull();
+    fireEvent.click(screen.getByText(cfg.pair.searchLabel));
     expect(screen.getByText(cfg.pair.searchingLabel)).toBeTruthy();
-    expect(screen.getByText(cfg.pair.step2Task)).toBeTruthy();
     expect(screen.queryByTestId('device-pair')).toBeNull();
 
     advance(1800);
     expect(screen.getByText(cfg.pair.foundText)).toBeTruthy();
+    expect(screen.getByText(cfg.pair.selectTask)).toBeTruthy();
+    expect(screen.queryByTestId('device-pair')).toBeNull();
+    fireEvent.click(screen.getByTestId('pair-connect'));
     expect(screen.getByText(cfg.pair.confirmHint)).toBeTruthy();
+    expect(screen.getByText(cfg.pair.step2Task)).toBeTruthy();
     fireEvent.click(screen.getByTestId('device-pair'));
     expect(screen.getAllByText(cfg.device.pairedLabel).length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByText(cfg.pair.pairedText).length).toBeGreaterThanOrEqual(1);
@@ -138,7 +146,9 @@ describe('M6 //ZAKŁÓCACZ: SUN-03 — etap 1 (parowanie i zakłócenia)', () =>
     advance(1500);
     fireEvent.pointerDown(screen.getByTestId('device-screen'), { pointerId: 1, button: 0 });
     advance(cfg.device.holdMs + 100);
+    fireEvent.click(screen.getByText(cfg.pair.searchLabel));
     advance(1800);
+    fireEvent.click(screen.getByTestId('pair-connect'));
     fireEvent.click(screen.getByTestId('device-pair'));
     advance(1300);
 
@@ -300,9 +310,13 @@ describe('M6 //ZAKŁÓCACZ: SUN-03 — etap 8a (alarm i liczniki)', () => {
     expect(screen.getByText(cfg.alert.task)).toBeTruthy();
     expect(alarmSpy).toHaveBeenCalledTimes(1);
     expect(onComplete).not.toHaveBeenCalled();
+    expect(screen.queryByTestId('jammer-alarm-hint')).toBeNull();
 
     advance(1200);
     expect(onComplete).toHaveBeenCalledTimes(1);
+    // Po chwili od alarmu podpowiedź, jak wyjść z zakłócacza (QA R3-06)
+    advance(cfg.alert.hintAfterMs);
+    expect(screen.getByTestId('jammer-alarm-hint').textContent).toBe(cfg.alert.hint);
     rerender(
       <JammerApp config={cfg} onDecision={vi.fn()} onComplete={onComplete} stage={stage(STAGE.jammerAlert, true, true)} />
     );
@@ -345,6 +359,7 @@ describe('M6 //ZAKŁÓCACZ: SUN-03 — etap 8a (alarm i liczniki)', () => {
     act(() => useMissionStore.setState((s) => ({ unlockedIcons: [...s.unlockedIcons, STAGE.droneEscape] })));
     expect(screen.getByText(cfg.alert.escapeTask)).toBeTruthy();
     expect(screen.queryByText(cfg.alert.task)).toBeNull();
+    expect(screen.getByTestId('jammer-alarm-hint').textContent).toBe(cfg.alert.escapeHint);
   });
 });
 

@@ -62,10 +62,17 @@ export interface JammerConfig {
     step1Text: string;
     step1Task: string;
     step2Text: string;
+    /** Przycisk, którym gracz sam uruchamia wyszukiwanie (QA R3-01). */
+    searchLabel: string;
+    searchTask: string;
     /** Napis ładowania przy wyszukiwaniu urządzeń. */
     searchingLabel: string;
     foundText: string;
+    /** Przycisk przy znalezionym urządzeniu na liście. */
+    connectLabel: string;
+    selectTask: string;
     confirmHint: string;
+    /** ZADANIE, gdy zostało potwierdzić parowanie przyciskiem na urządzeniu. */
     step2Task: string;
     pairedText: string;
     jamHeading: string;
@@ -129,6 +136,11 @@ export interface JammerConfig {
     /** Etap ucieczki dronem: gdy mostek po rozmowie go odblokuje, ZADANIE zmienia się na `escapeTask`. */
     escapeStageId: string;
     escapeTask: string;
+    /** Po ilu ms od alarmu w ramce alarmu pojawia się podpowiedź, jak wyjść z zakłócacza (QA R3-06). */
+    hintAfterMs: number;
+    /** Podpowiedź przed rozmową (do czatu) i po niej (do drona). */
+    hint: string;
+    escapeHint: string;
   };
 }
 
@@ -204,7 +216,14 @@ export interface WebEditorConfig {
   /** Etap 4: strona do wpłacania datków (bez oceny). */
   donate: {
     /** Kroki po kolei; `loadingLabel` — napis krótkiego ładowania po kliknięciu przycisku kroku. */
-    steps: { button: string; text: string; task: string; loadingLabel: string }[];
+    steps: {
+      button: string;
+      text: string;
+      task: string;
+      loadingLabel: string;
+      /** Krok przez przeciągnięcie grafiki wydarzenia na podgląd strony zamiast przycisku (QA R3-03). */
+      drag?: { itemLabel: string; dropLabel: string };
+    }[];
     /** Podpis nad podglądem strony. */
     previewLabel: string;
     preview: {

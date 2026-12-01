@@ -52,3 +52,18 @@ Sprawdzone na ekranie:
 Nie sprawdzone w przeglądarce: mostek końcowy wariant 1 i 3 przy prawdziwej punktacji (pokryte testami `mission6.test.ts`), ucieczka myszą na czas.
 
 **Warunek końca spełniony:** brak otwartych W i S, wszystkie pozycje właściciela rozstrzygnięte.
+
+## Runda 3 (01.12.2026) — ręczne przejście właściciela
+
+Właściciel przeszedł misję w przeglądarce. Poprawki koordynatora sprawdzone w przeglądarce (`?mission=6&dev=1`, 1366×768: parowanie, układanka, strona zbiórki, kamera nad dachem, alarm), konsola bez błędów; testy M6 i `tsc` zielone.
+
+| ID | waga | wymiar | gdzie | co widzi gracz (z cytatem) | typ | status | commit | notatka |
+|---|---|---|---|---|---|---|---|---|
+| R3-01 | S | standard | `JammerApp.tsx` `PairSection`, `stages.ts` `pair` | „KROK 2: WYSZUKAJ DOSTĘPNE URZĄDZENIA:” — wyszukiwanie startuje samo, gracz tylko klika parowanie na urządzeniu; tekst nie zgadza się z tym, co robi | kod | zrobione | | Gracz klika `WYSZUKAJ` → lista „ZNALEZIONO 1 URZĄDZENIE” z `SUN-03` i przyciskiem `PARUJ` → potwierdzenie przyciskiem na urządzeniu. |
+| R3-02 | S | standard | `termsBuilder.tsx` pula | Ikony w puli układanki mają podpisy „IKONA WI-FI”, „IKONA DYMKA CZATU” | kod | zrobione | | Same ikony; nazwa tylko dla czytnika ekranu. Raport nadal nazywa wybór („IKONA DYMKA CZATU + …”). |
+| R3-03 | S | standard | `donateBuilder.tsx`, `stages.ts` `donate.steps[1]` | Strona zbiórki to same kliknięcia przycisków; brak przeniesienia elementu na stronę | kod | zrobione | | Krok 2: przeciągnięcie `GRAFIKA WYDARZENIA` na podgląd strony (albo klik grafiki, potem klik podglądu). |
+| R3-04 | S | standard | `droneRoof.tsx` rysunek dachu | Na obrazie z kamery dwie kratki z lamelami wyglądają jak szyb | kod | zrobione | | Atrapa zamieniona na okrągły wywietrznik z łopatkami; lamele ma tylko szyb. |
+| R3-05 | W | standard | `mazeBoard.tsx`, `mazeLogic.ts` (lot i ucieczka) | Droga drona to prosta trasa po polach, ruch turowy; nie da się zgubić | kod | czeka na właściciela | | Właściciel: labirynt, w którym można się zgubić, i płynny lot dronem zamiast ruchu po polach. Czeka na zrzut labiryntu z VR. Potem ponowna kalibracja limitu 00:49. |
+| R3-06 | S | standard | `JammerApp.tsx` `AlertSection` | Po alarmie „DRON ZOSTAŁ WYKRYTY” gracz nie wiedział, co zrobić | kod | zrobione | | 5 s po alarmie w ramce: przed rozmową „ODPOWIEDZ BYTE_MASTEROWI W CZACIE PO PRAWEJ STRONIE EKRANU.”, po niej „ZAMKNIJ ZAKŁÓCACZ KRZYŻYKIEM X W PRAWYM GÓRNYM ROGU I OTWÓRZ APLIKACJĘ DRONA.” |
+
+Warunek końca niespełniony: R3-05 (W) czeka na zrzut z VR.

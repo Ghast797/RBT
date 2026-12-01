@@ -93,8 +93,12 @@ export const jammerConfig: JammerConfig = {
     step1Text: 'KROK 1: URUCHOM SUN-03 PRZYTRZYMUJĄC EKRAN URZĄDZENIA (SPÓJRZ NA PRAWY MONITOR)',
     step1Task: 'WŁĄCZ ZAKŁÓCACZ SUN-03: PRZYTRZYMAJ JEGO EKRAN NA PRAWYM MONITORZE.',
     step2Text: 'KROK 2: WYSZUKAJ DOSTĘPNE URZĄDZENIA:',
+    searchLabel: 'WYSZUKAJ',
+    searchTask: 'WYSZUKAJ DOSTĘPNE URZĄDZENIA.',
     searchingLabel: 'WYSZUKIWANIE URZĄDZEŃ…',
     foundText: 'ZNALEZIONO 1 URZĄDZENIE',
+    connectLabel: 'PARUJ',
+    selectTask: 'WYBIERZ SUN-03 Z LISTY: KLIKNIJ PARUJ.',
     confirmHint: 'POTWIERDŹ PAROWANIE PRZYCISKIEM NA URZĄDZENIU',
     step2Task: 'SPARUJ ZAKŁÓCACZ: POTWIERDŹ PAROWANIE PRZYCISKIEM NA URZĄDZENIU.',
     pairedText: 'POMYŚLNIE SPAROWANO URZĄDZENIE',
@@ -164,7 +168,10 @@ export const jammerConfig: JammerConfig = {
     text: 'ZALECANE PODJĘCIE AKCJI',
     task: 'DRON ZOSTAŁ WYKRYTY. ODPOWIEDZ BYTE_MASTEROWI W CZACIE.',
     escapeStageId: STAGE.droneEscape,
-    escapeTask: 'OTWÓRZ APLIKACJĘ DRONA I WYPROWADŹ GO Z WENTYLACJI.'
+    escapeTask: 'OTWÓRZ APLIKACJĘ DRONA I WYPROWADŹ GO Z WENTYLACJI.',
+    hintAfterMs: 5000,
+    hint: 'ODPOWIEDZ BYTE_MASTEROWI W CZACIE PO PRAWEJ STRONIE EKRANU.',
+    escapeHint: 'ZAMKNIJ ZAKŁÓCACZ KRZYŻYKIEM X W PRAWYM GÓRNYM ROGU I OTWÓRZ APLIKACJĘ DRONA.'
   }
 };
 
@@ -315,8 +322,9 @@ export const webEditorConfig: WebEditorConfig = {
       {
         button: 'WKLEJ GRAFIKI',
         text: 'KROK 2: WKLEJ GRAFIKI, KTÓRE UWIARYGODNIĄ CEL STRONY',
-        task: 'WKLEJ GRAFIKI WYDARZENIA.',
-        loadingLabel: 'WKLEJANIE GRAFIK…'
+        task: 'PRZECIĄGNIJ GRAFIKĘ WYDARZENIA NA PODGLĄD STRONY.',
+        loadingLabel: 'WKLEJANIE GRAFIK…',
+        drag: { itemLabel: 'GRAFIKA WYDARZENIA', dropLabel: 'UPUŚĆ GRAFIKĘ NA STRONĘ' }
       },
       {
         button: 'PODŁĄCZ KONTO BANKOWE',
