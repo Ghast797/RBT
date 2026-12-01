@@ -68,6 +68,17 @@ Reguły:
 - **Nie podpowiadaj odpowiedzi na ekranie** minigry (np. nie etykietuj puli plików nazwą celu). Gracz identyfikuje cele z fikcji i kwestii mentora.
 - Tempa (loadery, przeskoki czasu, animacje, delaye) **nie opisuj** — daje je silnik (`scenario-engine.md`, sekcja 9).
 
+### Ścieżki poza idealną
+
+Zapis wyników sesji `rbt-dopracowanie-scenariusza` (reguły poziomów są w tym skillu). Wzorce w kodzie: `scenario.md` M2 i M3.
+
+- **Odrzucenie przez mentora (B2):** `- <opcja> | suboptimal, odrzucany przez mentora (B2): "<kwestia mentora>" | <feedback>`. W kodzie `reject.mentorLine`.
+- **Porażka bez wykrycia:** `- <opcja> | critical, failTitle: "<TYTUŁ>" | <feedback>`, a wyjaśnienie na ekranie w kolejnym wierszu `failText: "…"`.
+- **Wariant tekstu zależny od wyboru:** osobny wiersz z warunkiem, np. `- GRACZ (gdy D3 = dokumenty HR): "…"`. Dotyczy mostków, maili, monitorów, raportu („LEPIEJ”) i końcowych kwestii mentora. W kodzie `when`.
+- **Skutek odroczony:** `Skutek odroczony (gdy D<k> ≠ ideal): <co gracz zobaczy później i gdzie>`. Tylko fabularny, punkty silnik odejmuje przy decyzji.
+- **Ideał zależny od wcześniejszego wyboru:** osobna lista opcji pod nagłówkiem `Wariant dla <wybór>:` (wzorzec: M1 D2).
+- **Zakończenie:** końcowe kwestie mentora w trzech wariantach: wszystko idealnie bez odrzuceń / słabiej, ale powyżej progu / poniżej progu.
+
 ### Debrief
 
 ```
@@ -97,7 +108,7 @@ Zbiorcza lista na końcu, nie przy każdym kroku.
 ## Znaczniki
 
 - `[DO DECYZJI]` — mechanika z VR nie przenosi się 1:1 na mysz (gesty, głębia, dwie ręce, minigra zręcznościowa). Opis: na czym polega w VR, dlaczego nie przenosi się wprost, jaki cel dydaktyczny adaptacja musi zachować. **Bez narzucania rozwiązania** — decyduje użytkownik.
-- `[DO ZAPROJEKTOWANIA]` — nagranie pokazuje tylko ścieżkę idealną. Opcje błędne, ich poziomy i punktacja nie istnieją w nagraniu. Skill **proponuje** je jawnie tym znacznikiem, do akceptacji — nie wstawia po cichu jako fakt.
+- `[DO ZAPROJEKTOWANIA]` — nagranie pokazuje tylko ścieżkę idealną. Opcje błędne, ich poziomy i punktacja nie istnieją w nagraniu. W `scenariusz-vr.md` zostają puste z tym znacznikiem; wypełnia je sesja `rbt-dopracowanie-scenariusza`. W zatwierdzonym `scenario.md` tego znacznika już nie ma.
 - `[NIEPEWNE]` — sprzeczność lub luka w materiale źródłowym (np. różna liczba segmentów w dwóch opisach tej samej sceny).
 
 ## Minimalny przykład

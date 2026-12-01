@@ -1,8 +1,12 @@
 # ZASADY PROJEKTU: SILNIK SCENARIUSZY SCORM (HACKERS.OS)
 
+## KONTEKST: KURS OBRONNY
+
+HACKERS.OS to kurs ze świadomości cyberbezpieczeństwa dla pracowników firm (Moodle, SCORM), przeniesienie używanej szkoleniowej gry VR. Kursant gra hakera w fikcyjnej fabule, a raport po każdej misji uczy, jak rozpoznać i odeprzeć pokazany atak. Firmy, osoby i domeny są fikcyjne, „narzędzia” to ekrany wyboru bez działającego kodu. Zasady treści i postępowanie przy odmowie modelu: skill `rbt-kontekst-kursu` (`.agents/skills/`).
+
 ## 🚨 KRYTYCZNE WYTYCZNE ARCHITEKTURY (BEZWZGLĘDNIE PRZESTRZEGAĆ)
 
-> **MODEL DOCELOWY:** `RedBlueTeam/docs/scenario-engine.md` (kontrakt, konwencje, katalog klocków), `scenario-format.md` (format `scenario.md`), `player-guidance.md` (prowadzenie gracza — jak ze scenariusza ustawić, by gracz wiedział, co robić), `mission-standard.md` (lista kontrolna misji 2+ na wzorcu M2 — treść, interfejs, tempo, weryfikacja), `vr-to-scenario-skill.md` (skill). Wszystkie misje (M1–M4) działają na modelu etapów/klocków; stary model `transitions`/widgety został usunięty z silnika.
+> **MODEL DOCELOWY:** `RedBlueTeam/docs/scenario-engine.md` (kontrakt, konwencje, katalog klocków), `scenario-format.md` (format `scenario.md`), `player-guidance.md` (prowadzenie gracza — jak ze scenariusza ustawić, by gracz wiedział, co robić), `mission-standard.md` (lista kontrolna misji 2+ na wzorcu M2 — treść, interfejs, tempo, weryfikacja), `kanon-fabuly.md` (fakty wspólne dla misji). Proces wdrażania misji: skille `rbt-*` w `.agents/skills/`. Wszystkie misje (M1–M4) działają na modelu etapów/klocków; stary model `transitions`/widgety został usunięty z silnika.
 
 ### 1. PODZIAŁ SILNIK / SCENARIUSZE, BEZ DUPLIKATÓW
 - **ZAKAZ**: NIE twórz folderów komponentów/store/typów poza `src/engine/` i `src/scenarios/`.
@@ -59,14 +63,15 @@
 
 ## 🎬 TWORZENIE NOWEGO SCENARIUSZA
 
-1. **Scenariusz** (`scenario.md`) powstaje ze skilla VR→scenariusz. Format: `RedBlueTeam/docs/scenario-format.md`.
-2. **Implementacja** wg `RedBlueTeam/docs/scenario-engine.md` i reguł prowadzenia gracza z `docs/player-guidance.md`:
-   - utwórz katalog `src/scenarios/mission_XX_nazwa/` (Vite wykrywa go automatycznie);
-   - dla każdej decyzji dobierz klocek z `src/engine/blocks/` albo napisz minigrę w `minigames/` misji (kontrakt silnika);
-   - ustaw etapy tak, by w każdej chwili był jeden jasny następny krok (`player-guidance.md`);
-   - spełnij listę kontrolną `docs/mission-standard.md` (misja 2+; M1 to samouczek);
-   - złóż definicję misji (`desktopApps`, `stages`, `blocks`, intro, debrief) i w `index.ts` wyeksportuj standardowy kontrakt: `scenarioDefinition` oraz `scenarioApps`;
-   - dodaj misję do `MISSION_CATALOG` w `scripts/package-scorm.js`.
-3. **Weryfikacja**: `npm test` oraz `node scripts/package-scorm.js --mission=X` (sprawdź czy ZIP w `dist/` zawiera wyłącznie tę misję).
+Nowa misja przechodzi sześć kroków, każdy ze swoim skillem w `.agents/skills/` (te same skille widzą Claude i Antigravity). Mapa procesu i stan misji: skill `rbt-proces-misji`, plik stanu `src/scenarios/mission_XX_nazwa/docs/status.md`.
+
+1. Scenariusz z VR → `rbt-scenariusz-z-vr` (w Gemini: `instrukcja-analizy.md` z tego skilla)
+2. Dopracowanie ścieżek z właścicielem → `rbt-dopracowanie-scenariusza`
+3. Implementacja → `rbt-implementacja-misji`
+4. QA z pętlą poprawek → `rbt-qa-misji`
+5. Książka i quiz do Moodle → `rbt-moodle-ksiazka-quiz`
+6. Wdrożenie i test w firmie → `rbt-wdrozenie-moodle`
+
+Nowy skill albo zmiana opisu skilla: po edycji `.agents/skills/<nazwa>/SKILL.md` uruchom `node .agents/skills/sync-claude-skills.mjs`.
 
 Poziomy decyzji: `ideal` (pełne punkty + BTC), `suboptimal` (część punktów, gra trwa), `critical` (0 pkt, ekran `ZOSTAŁEŚ WYKRYTY!` i powtórka). Punkty liczy silnik z poziomu — nie w widgecie.
