@@ -126,6 +126,9 @@ export interface JammerConfig {
     title: string;
     text: string;
     task: string;
+    /** Etap ucieczki dronem: gdy mostek po rozmowie go odblokuje, ZADANIE zmienia się na `escapeTask`. */
+    escapeStageId: string;
+    escapeTask: string;
   };
 }
 

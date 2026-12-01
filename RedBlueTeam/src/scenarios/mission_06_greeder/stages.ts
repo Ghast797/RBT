@@ -162,7 +162,9 @@ export const jammerConfig: JammerConfig = {
     countUpMs: 12000,
     title: 'DRON ZOSTAŁ WYKRYTY',
     text: 'ZALECANE PODJĘCIE AKCJI',
-    task: 'DRON ZOSTAŁ WYKRYTY. ODPOWIEDZ BYTE_MASTEROWI W CZACIE.'
+    task: 'DRON ZOSTAŁ WYKRYTY. ODPOWIEDZ BYTE_MASTEROWI W CZACIE.',
+    escapeStageId: STAGE.droneEscape,
+    escapeTask: 'OTWÓRZ APLIKACJĘ DRONA I WYPROWADŹ GO Z WENTYLACJI.'
   }
 };
 
@@ -200,7 +202,7 @@ export const webEditorConfig: WebEditorConfig = {
     newProjectLabel: 'NOWY PROJEKT',
     addProjectLabel: 'DODAJ KOLEJNY PROJEKT',
     task: 'UTWÓRZ NOWY PROJEKT STRONY.',
-    waitingTask: 'PROJEKT REGULAMINU ZAPISANY.',
+    waitingTask: 'PROJEKT REGULAMINU ZAPISANY. WRÓĆ DO ROZMOWY Z BYTE_MASTEREM.',
     addTask: 'DODAJ KOLEJNY PROJEKT: STRONĘ ZBIÓRKI DATKÓW.',
     loadingLabel: 'TWORZENIE NOWEGO PROJEKTU…'
   },

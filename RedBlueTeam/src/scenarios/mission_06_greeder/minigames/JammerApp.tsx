@@ -17,6 +17,7 @@ import { SideMonitor } from '../../../engine/components/SideMonitor';
 import { SidePanel } from '../../../engine/components/SidePanel';
 import { DragGhost, usePointerDrag } from '../../../engine/components/usePointerDrag';
 import { sounds } from '../../../engine/audio/soundEffects';
+import { useStageStatus } from '../../../engine/hooks/useStageStatus';
 import { useShuffled } from '../../../engine/core/shuffle';
 import { beatContextFrom } from '../../../engine/core/beatCondition';
 import { submitDecision } from '../../../engine/core/report';
@@ -944,6 +945,7 @@ const AlertSection: React.FC<SectionProps & { completed: boolean }> = ({ config,
   const [alarm, setAlarm] = useState(completed);
   const [progress, setProgress] = useState(completed ? 1 : 0);
   const complete = useOnce(onComplete);
+  const escapeReady = useStageStatus(alert.escapeStageId).ready;
 
   useAfter(!alarm, alert.alertAfterMs, () => {
     sounds.playAlarm();
@@ -962,7 +964,7 @@ const AlertSection: React.FC<SectionProps & { completed: boolean }> = ({ config,
   }, [alarm, progress >= 1]);
 
   return (
-    <Shell config={config} accent={accent} task={alarm ? alert.task : config.panel.task}>
+    <Shell config={config} accent={accent} task={!alarm ? config.panel.task : escapeReady ? alert.escapeTask : alert.task}>
       <NetworkPanel
         config={config}
         accent={accent}

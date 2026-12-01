@@ -14,7 +14,7 @@ import {
   networkNameFor,
   pickCounters
 } from '../src/scenarios/mission_06_greeder/minigames/jammerLogic';
-import { jammerConfig, OPTION, STAGE } from '../src/scenarios/mission_06_greeder/stages';
+import { jammerConfig, mission6Stages, OPTION, STAGE } from '../src/scenarios/mission_06_greeder/stages';
 import type { StageStatus } from '../src/engine/types/mission';
 
 const cfg = jammerConfig;
@@ -336,6 +336,15 @@ describe('M6 //ZAKŁÓCACZ: SUN-03 — etap 8a (alarm i liczniki)', () => {
     expect(screen.getByTestId('network-sum').textContent).toBe('$ 194 100');
     advance(20000);
     expect(onComplete).not.toHaveBeenCalled();
+  });
+
+  it('po rozmowie o wykryciu (ucieczka odblokowana) ZADANIE kieruje do drona', () => {
+    act(() => useMissionStore.setState((s) => ({ activeMission: { ...s.activeMission, stages: mission6Stages } })));
+    render(<JammerApp config={cfg} onDecision={vi.fn()} onComplete={vi.fn()} stage={stage(STAGE.jammerAlert, true, true)} />);
+    expect(screen.getByText(cfg.alert.task)).toBeTruthy();
+    act(() => useMissionStore.setState((s) => ({ unlockedIcons: [...s.unlockedIcons, STAGE.droneEscape] })));
+    expect(screen.getByText(cfg.alert.escapeTask)).toBeTruthy();
+    expect(screen.queryByText(cfg.alert.task)).toBeNull();
   });
 });
 

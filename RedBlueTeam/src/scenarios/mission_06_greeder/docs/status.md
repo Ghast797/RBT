@@ -7,7 +7,7 @@ Plik stanu procesu (skill `rbt-proces-misji`). Każdy krok aktualizuje go na ko�
 - [x] 1. Scenariusz z VR → `docs/scenariusz-vr.md` (źródło: https://youtu.be/fiTD0hDZSQo, narzędzie: Gemini; niezweryfikowany z nagraniem)
 - [x] 2. Dopracowanie → `scenario.md` zatwierdzony przez właściciela (data: 01.12.2026)
 - [x] 3. Implementacja → kod, testy, paczka SCORM (commity: 1e30a63 silnik, dca4c0b misja, kolejny: poprawki po przeglądarce; 01.12.2026)
-- [ ] 4. QA → `docs/qa.md` bez otwartych W i S (rund: …)
+- [ ] 4. QA → `docs/qa.md` bez otwartych W i S (rund: 1 w toku; czekają pytania R1-03–R1-07)
 - [ ] 5. Książka i quiz → `docs/moodle-ksiazki/misja_06/`, `quizy.gift`
 - [ ] 6. Wdrożenie w Moodle i test w firmie (data: …)
 
@@ -23,7 +23,7 @@ Plik stanu procesu (skill `rbt-proces-misji`). Każdy krok aktualizuje go na ko�
 | Zatwierdzenie scenariusza | `scenario.md` | 2 | **ZATWIERDZONE** (01.12.2026) |
 | Zmiany silnika z kroku 3 (dotykają M1–M5) | 1) kilka etapów w jednej aplikacji (prop `stage`, `useStageStatus`, `unlockIcons` z id etapu); 2) dron z M3 przeniesiony do `engine/blocks/drone/` (`DroneFlight`), M3 przepięte bez zmian w zachowaniu (testy regresji, M3 przejrzane w przeglądarce) | 3 | czeka na akceptację (zrobione wg decyzji z 30.11.2026) |
 | Teksty interfejsu dopisane w implementacji | `scenario.md`, „Odchylenia z implementacji”: ZADANIA ekranów czekania, podpisy, ekrany ładowania, tekst ekranu wykrycia po końcu czasu ucieczki | 3 | do akceptacji w QA |
-| ZADANIE po rozmowie o wykryciu | zakłócacz po alarmie dalej pokazuje „DRON ZOSTAŁ WYKRYTY. ODPOWIEDZ BYTE_MASTEROWI W CZACIE.” także po końcu rozmowy (gracz ma już otworzyć drona) — czy zmienić tekst po rozmowie? | 3 | otwarte (QA) |
+| ZADANIE po rozmowie o wykryciu | zakłócacz po alarmie dalej pokazuje „DRON ZOSTAŁ WYKRYTY. ODPOWIEDZ BYTE_MASTEROWI W CZACIE.” także po końcu rozmowy (gracz ma już otworzyć drona) — czy zmienić tekst po rozmowie? | 3 | **ZROBIONE** w QA (R1-01): po rozmowie „OTWÓRZ APLIKACJĘ DRONA I WYPROWADŹ GO Z WENTYLACJI.” |
 
 ## Decyzje właściciela
 
