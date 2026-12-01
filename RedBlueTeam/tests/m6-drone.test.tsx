@@ -8,14 +8,23 @@ import { render, screen, fireEvent, cleanup, act } from '@testing-library/react'
 import { GreederDroneApp } from '../src/scenarios/mission_06_greeder/minigames/GreederDroneApp';
 import { droneConfig, VENT_MAZE, STAGE } from '../src/scenarios/mission_06_greeder/stages';
 import {
-  canMove,
-  isAdjacent,
+  DRONE_HALF,
+  DRONE_SPEED,
+  MAZE_WALL,
+  cellCenter,
+  cellRect,
+  dirsToVector,
+  flyStep,
+  insideCell,
+  isFree,
   keyToDir,
   mazeEndpoints,
+  mazeLayout,
   mazeRoute,
-  openNeighbors,
   shortestPath,
   stepCell,
+  vectorTo,
+  type MazeCell,
   type MazeDir
 } from '../src/scenarios/mission_06_greeder/minigames/mazeLogic';
 import { FLIGHT_MS } from '../src/engine/blocks/drone';
@@ -28,58 +37,82 @@ import type { StageStatus } from '../src/engine/types/mission';
 const { vent, escape } = droneConfig;
 
 describe('M6 labirynt wentylacji: czysta logika', () => {
-  it('wlot S po lewej, cel E po prawej', () => {
+  const layout = mazeLayout(VENT_MAZE);
+
+  it('wlot S po lewej, cel E po prawej; plansza z cienkich ścian i szerokich komór', () => {
     const { entry, target } = mazeEndpoints(VENT_MAZE);
-    expect(entry).toEqual({ row: 3, col: 0 });
-    expect(target).toEqual({ row: 5, col: 14 });
+    expect(entry).toEqual({ row: 5, col: 1 });
+    expect(target).toEqual({ row: 7, col: 15 });
+    expect(layout.width).toBeCloseTo(102.5);
+    expect(layout.height).toBeCloseTo(77.5);
+    expect(cellRect({ row: 0, col: 0 })).toEqual({ x: 0, y: 0, w: MAZE_WALL, h: MAZE_WALL });
+    expect(cellCenter(entry)).toEqual({ x: 7.5, y: 32.5 });
   });
 
-  it('ściany i krawędź blokują ruch, korytarz go przepuszcza', () => {
+  it('siatka: ściany i krawędź blokują krok, przejście go przepuszcza', () => {
     const { entry } = mazeEndpoints(VENT_MAZE);
-    expect(stepCell(VENT_MAZE, entry, 'up')).toEqual(entry); // ściana
-    expect(stepCell(VENT_MAZE, entry, 'left')).toEqual(entry); // krawędź siatki
-    expect(stepCell(VENT_MAZE, entry, 'right')).toEqual({ row: 3, col: 1 });
-    expect(canMove(VENT_MAZE, entry, { row: 3, col: 1 })).toBe(true);
-    expect(canMove(VENT_MAZE, entry, { row: 2, col: 0 })).toBe(false); // ściana
-    expect(canMove(VENT_MAZE, { row: 1, col: 1 }, { row: 1, col: 3 })).toBe(false); // nie sąsiad
-    expect(canMove(VENT_MAZE, { row: 1, col: 1 }, { row: 2, col: 2 })).toBe(false); // skos
+    expect(stepCell(VENT_MAZE, entry, 'left')).toEqual(entry); // ściana zewnętrzna
+    expect(stepCell(VENT_MAZE, entry, 'right')).toEqual(entry); // ściana
+    expect(stepCell(VENT_MAZE, entry, 'up')).toEqual({ row: 4, col: 1 });
   });
 
-  it('sąsiedztwo dla kliku: tylko pola korytarza stykające się bokiem', () => {
-    expect(isAdjacent({ row: 1, col: 1 }, { row: 1, col: 2 })).toBe(true);
-    expect(isAdjacent({ row: 1, col: 1 }, { row: 2, col: 2 })).toBe(false);
-    expect(openNeighbors(VENT_MAZE, { row: 3, col: 1 })).toEqual(
-      expect.arrayContaining([
-        { row: 2, col: 1 },
-        { row: 4, col: 1 },
-        { row: 3, col: 0 }
-      ])
-    );
-    expect(openNeighbors(VENT_MAZE, { row: 3, col: 1 })).toHaveLength(3);
+  it('lot: ściana zatrzymuje drona przy krawędzi, korytarz go przepuszcza', () => {
+    const start = cellCenter(mazeEndpoints(VENT_MAZE).entry);
+    expect(isFree(layout, start)).toBe(true);
+    const left = flyStep(layout, start, { x: -1, y: 0 }, 20);
+    expect(left.x).toBeCloseTo(MAZE_WALL + DRONE_HALF);
+    expect(left.y).toBe(start.y);
+    const right = flyStep(layout, start, { x: 1, y: 0 }, 20);
+    expect(right.x).toBeCloseTo(cellRect({ row: 5, col: 2 }).x - DRONE_HALF);
+    const up = flyStep(layout, start, { x: 0, y: -1 }, 25);
+    expect(up.y).toBeCloseTo(start.y - 25);
   });
 
-  it('klawisze: strzałki i WASD (także wielkie litery), inne nic', () => {
+  it('lot: na zakręcie dron sam wsuwa się w boczny korytarz (luz kilku jednostek)', () => {
+    // Pionowy korytarz (9,1)–(11,1) skręca w prawo w komorze (11,1). Dron jest jeszcze 4 jednostki za wysoko
+    // (w przejściu (10,1)), więc lot w prawo uderza w ścianę (10,2) — pomoc zsuwa go w dół i dron leci dalej.
+    const c = cellCenter({ row: 11, col: 1 });
+    const early = { x: c.x, y: c.y - 4 };
+    expect(isFree(layout, early)).toBe(true);
+    expect(flyStep(layout, early, { x: 1, y: 0 }, 0)).toEqual(early);
+    let p = early;
+    for (let i = 0; i < 20; i++) p = flyStep(layout, p, { x: 1, y: 0 }, 1);
+    expect(p.x).toBeGreaterThan(c.x + 10);
+    expect(p.y).toBeGreaterThan(c.y - 2.5);
+  });
+
+  it('kierunki: klawisze, skos znormalizowany, lot za kursorem ze strefą martwą', () => {
     expect(keyToDir('ArrowUp')).toBe('up');
     expect(keyToDir('s')).toBe('down');
     expect(keyToDir('A')).toBe('left');
     expect(keyToDir('d')).toBe('right');
     expect(keyToDir('Enter')).toBeNull();
+    const diag = dirsToVector(['up', 'right']);
+    expect(Math.hypot(diag.x, diag.y)).toBeCloseTo(1);
+    expect(dirsToVector(['left', 'right'])).toEqual({ x: 0, y: 0 });
+    expect(vectorTo({ x: 0, y: 0 }, { x: 0, y: 5 })).toEqual({ x: 0, y: 1 });
+    expect(vectorTo({ x: 0, y: 0 }, { x: 0.5, y: 0 })).toEqual({ x: 0, y: 0 });
+    expect(insideCell(cellCenter({ row: 7, col: 15 }), { row: 7, col: 15 })).toBe(true);
   });
 
-  it('odwrócenie trasy dla ucieczki i najkrótsza droga (24 ruchy w obie strony)', () => {
+  it('odwrócenie trasy dla ucieczki; najkrótsza droga 20 komór w obie strony (kalibracja czasu)', () => {
     const forward = mazeRoute(VENT_MAZE);
     const back = mazeRoute(VENT_MAZE, true);
     expect(back.from).toEqual(forward.to);
     expect(back.to).toEqual(forward.from);
-    expect(shortestPath(VENT_MAZE, forward.from, forward.to)).toHaveLength(24);
-    expect(shortestPath(VENT_MAZE, back.from, back.to)).toHaveLength(24);
+    expect(shortestPath(VENT_MAZE, forward.from, forward.to)).toHaveLength(40);
+    expect(shortestPath(VENT_MAZE, back.from, back.to)).toHaveLength(40);
+    // Sam lot najkrótszą drogą: 20 komór po 12,5 jednostki ≈ 7,4 s przy DRONE_SPEED — reszta limitu 00:49
+    // to czas na szukanie drogi i ślepe zaułki.
+    expect((20 * 12.5) / DRONE_SPEED).toBeLessThan(escape.timeLimitSec / 4);
   });
 });
 
 const ARROWS: Record<MazeDir, string> = { up: 'ArrowUp', down: 'ArrowDown', left: 'ArrowLeft', right: 'ArrowRight' };
 const WASD: Record<MazeDir, string> = { up: 'w', down: 's', left: 'a', right: 'd' };
 
-describe('M6 //DRON: przebieg aplikacji', () => {
+// Lot płynny = setki taktów fake timers; pod obciążeniem pełnego zestawu domyślne 5 s nie wystarcza.
+describe('M6 //DRON: przebieg aplikacji', { timeout: 20_000 }, () => {
   let triggerDetection: ReturnType<typeof vi.fn<(title: string, details: string, choiceNum?: number) => void>>;
 
   beforeEach(() => {
@@ -96,8 +129,44 @@ describe('M6 //DRON: przebieg aplikacji', () => {
   const wait = (ms: number) => act(() => void vi.advanceTimersByTime(ms));
   const button = (text: string) => screen.getByText(text).closest('button') as HTMLButtonElement;
   const drone = () => screen.getByTestId('maze-drone');
-  const dronePos = () => ({ row: Number(drone().dataset.row), col: Number(drone().dataset.col) });
-  const press = (key: string) => fireEvent.keyDown(window, { key });
+  const dronePt = () => ({ x: Number(drone().dataset.x), y: Number(drone().dataset.y) });
+  const DELTA: Record<MazeDir, MazeCell> = {
+    up: { row: -1, col: 0 },
+    down: { row: 1, col: 0 },
+    left: { row: 0, col: -1 },
+    right: { row: 0, col: 1 }
+  };
+  /** Przytrzymuje klawisz `ms` milisekund (takty lotu po 16 ms). */
+  const hold = (key: string, ms: number) => {
+    fireEvent.keyDown(window, { key });
+    wait(ms);
+    fireEvent.keyUp(window, { key });
+  };
+  /**
+   * Lot najkrótszą drogą: każdy prosty odcinek to przytrzymany klawisz, puszczony, gdy środek drona minie
+   * środek komory zakrętu (jak gracz). Kończy, gdy `done()` (ekran po dolocie).
+   */
+  const flyRoute = (from: MazeCell, to: MazeCell, keys: Record<MazeDir, string>, done: () => boolean) => {
+    const path = shortestPath(VENT_MAZE, from, to)!;
+    let cell = from;
+    let i = 0;
+    while (i < path.length && !done()) {
+      const dir = path[i];
+      let n = 0;
+      while (path[i + n] === dir) n++;
+      i += n;
+      cell = { row: cell.row + DELTA[dir].row * n, col: cell.col + DELTA[dir].col * n };
+      const target = cellCenter(cell);
+      const passed = () => {
+        if (done()) return true;
+        const p = dronePt();
+        return dir === 'right' ? p.x >= target.x - 0.3 : dir === 'left' ? p.x <= target.x + 0.3 : dir === 'down' ? p.y >= target.y - 0.3 : p.y <= target.y + 0.3;
+      };
+      fireEvent.keyDown(window, { key: keys[dir] });
+      for (let guard = 0; guard < 200 && !passed() && !done(); guard++) wait(32);
+      fireEvent.keyUp(window, { key: keys[dir] });
+    }
+  };
 
   const renderApp = (props: { stage?: StageStatus; onDecision?: () => void; onComplete?: () => void; active?: boolean }) => {
     const { active = true, ...rest } = props;
@@ -168,22 +237,27 @@ describe('M6 //DRON: przebieg aplikacji', () => {
     expect(screen.getByText(vent.tasks.maze)).toBeTruthy();
     expect(screen.getByText(vent.controlsHint)).toBeTruthy();
     const { from, to } = mazeRoute(VENT_MAZE);
-    expect(dronePos()).toEqual(from);
-    press('ArrowUp'); // ściana
-    expect(dronePos()).toEqual(from);
-    // Klik w sąsiednie pole korytarza i z powrotem
-    fireEvent.click(screen.getByTestId('maze-cell-3-1'));
-    expect(dronePos()).toEqual({ row: 3, col: 1 });
-    fireEvent.click(screen.getByTestId('maze-cell-1-1')); // nie sąsiad
-    expect(dronePos()).toEqual({ row: 3, col: 1 });
-    fireEvent.click(screen.getByTestId('maze-cell-3-0'));
-    expect(dronePos()).toEqual(from);
-
-    const path = shortestPath(VENT_MAZE, from, to)!;
-    const arrow = fireEvent.keyDown(window, { key: ARROWS[path[0]] });
+    const start = cellCenter(from);
+    expect(dronePt()).toEqual(start);
+    hold('ArrowLeft', 500); // ściana zewnętrzna: dron dolatuje do niej i stoi
+    expect(dronePt().x).toBeCloseTo(MAZE_WALL + DRONE_HALF, 1);
+    expect(dronePt().y).toBe(start.y);
+    hold('ArrowRight', 60); // z powrotem ku środkowi komory
+    const x0 = dronePt().x;
+    const arrow = fireEvent.keyDown(window, { key: 'ArrowUp' });
     expect(arrow).toBe(false); // preventDefault: strzałki nie przewijają strony
-    path.slice(1).forEach((dir) => press(ARROWS[dir]));
-    expect(dronePos()).toEqual(to);
+    wait(160);
+    fireEvent.keyUp(window, { key: 'ArrowUp' });
+    expect(dronePt().y).toBeLessThan(start.y - 3); // lot płynny: przesunięcie zależy od czasu, nie od kroku
+    expect(dronePt().x).toBe(x0);
+    wait(500);
+    const stopped = dronePt();
+    wait(500);
+    expect(dronePt()).toEqual(stopped); // puszczony klawisz = dron stoi
+    hold('ArrowDown', 200); // z powrotem ku środkowi wlotu (bez znaczenia dla trasy)
+
+    flyRoute(from, to, ARROWS, () => screen.queryByText(vent.doneText) !== null);
+    expect(insideCell(dronePt(), to)).toBe(true);
     expect(screen.getByText(vent.doneText)).toBeTruthy();
     expect(screen.getByText(vent.tasks.done)).toBeTruthy();
     expect(onComplete).not.toHaveBeenCalled();
@@ -198,9 +272,9 @@ describe('M6 //DRON: przebieg aplikacji', () => {
     fireEvent.click(screen.getByText(escape.startLabel));
     wait(LOADER_MS + 400);
     const { from } = mazeRoute(VENT_MAZE, true);
-    press('ArrowLeft');
-    press('a');
-    expect(dronePos()).toEqual(from);
+    hold('ArrowUp', 400);
+    hold('w', 400);
+    expect(dronePt()).toEqual(cellCenter(from));
     // Licznik biegnie także przy ukrytym oknie.
     wait(escape.timeLimitSec * 1000 + 300);
     expect(triggerDetection).toHaveBeenCalledTimes(1);
@@ -226,9 +300,9 @@ describe('M6 //DRON: przebieg aplikacji', () => {
     expect(triggerDetection).toHaveBeenCalledWith(escape.detection.title, escape.detection.details);
     expect(screen.getByTestId('escape-timer').textContent).toContain('00:00');
 
-    const before = dronePos();
-    press('ArrowLeft');
-    expect(dronePos()).toEqual(before);
+    const before = dronePt();
+    hold('ArrowLeft', 400);
+    expect(dronePt()).toEqual(before);
     wait(5000);
     expect(triggerDetection).toHaveBeenCalledTimes(1);
     expect(onComplete).not.toHaveBeenCalled();
@@ -248,9 +322,9 @@ describe('M6 //DRON: przebieg aplikacji', () => {
     wait(LOADER_MS + 400);
 
     const { from, to } = mazeRoute(VENT_MAZE, true);
-    expect(dronePos()).toEqual(from);
+    expect(dronePt()).toEqual(cellCenter(from));
     wait(20_000); // połowa czasu na myślenie
-    shortestPath(VENT_MAZE, from, to)!.forEach((dir) => press(WASD[dir]));
+    flyRoute(from, to, WASD, () => screen.queryByText(escape.successText) !== null);
 
     expect(screen.getByText(escape.successText)).toBeTruthy();
     expect(screen.getByText(escape.returnText)).toBeTruthy();
@@ -264,6 +338,30 @@ describe('M6 //DRON: przebieg aplikacji', () => {
     // Etap zaliczony: ten sam ekran sukcesu.
     rerenderStage({ id: STAGE.droneEscape, ready: true, completed: true });
     expect(screen.getByText(escape.successText)).toBeTruthy();
+  });
+
+  it('mysz: przytrzymany przycisk na planszy prowadzi drona w stronę kursora, puszczenie zatrzymuje', () => {
+    renderApp({ stage: { id: STAGE.droneEscape, ready: true, completed: false } });
+    fireEvent.click(screen.getByText(escape.startLabel));
+    wait(LOADER_MS + 400);
+    const { from } = mazeRoute(VENT_MAZE, true);
+    const start = cellCenter(from);
+    // Plansza 4× większa od viewBox (margines 4 jednostki): punkt planszy (x, y) = ekran (4(x + 4), 4(y + 4)).
+    const board = screen.getByTestId('maze-board');
+    const L = mazeLayout(VENT_MAZE);
+    board.getBoundingClientRect = () =>
+      ({ left: 0, top: 0, width: (L.width + 8) * 4, height: (L.height + 8) * 4, right: 0, bottom: 0, x: 0, y: 0, toJSON: () => ({}) }) as DOMRect;
+    const screenOf = (c: MazeCell) => ({ clientX: (cellCenter(c).x + 4) * 4, clientY: (cellCenter(c).y + 4) * 4 });
+    // Komora nad startem (E = (7,15), w górę korytarz do (5,15))
+    fireEvent.pointerDown(board, { pointerId: 5, button: 0, ...screenOf({ row: 5, col: 15 }) });
+    wait(1200);
+    expect(Math.abs(dronePt().y - cellCenter({ row: 5, col: 15 }).y)).toBeLessThanOrEqual(1.1);
+    expect(dronePt().x).toBeCloseTo(start.x, 5);
+    fireEvent.pointerUp(board, { pointerId: 5, ...screenOf({ row: 5, col: 15 }) });
+    const p = dronePt();
+    fireEvent.pointerMove(board, { pointerId: 5, ...screenOf({ row: 11, col: 15 }) });
+    wait(800);
+    expect(dronePt()).toEqual(p);
   });
 
   it('etap ucieczki zaliczony przy świeżym montażu: ekran sukcesu', () => {

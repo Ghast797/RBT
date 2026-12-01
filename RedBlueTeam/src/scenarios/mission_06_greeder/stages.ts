@@ -408,13 +408,21 @@ export const droneDestinationDecision = {
  * Najkrótsza droga: 24 ruchy (test w tests/mission6.test.ts) — ucieczka 49 s z zapasem także myszą.
  */
 export const VENT_MAZE: MazeGrid = [
-  '###############',
-  '#...#.....#...#',
-  '#.#.#.###.#.#.#',
-  'S.#...#.....#.#',
-  '#.#####.###.#.#',
-  '#.......#...#.E',
-  '###############'
+  // Labirynt jak w VR (QA R3-05): cienkie ściany, ślepe zaułki i dwie pętle; parzyste wiersze/kolumny to
+  // linie ścian, nieparzyste — komory. Najkrótsza droga S → E: 20 komór.
+  '#################',
+  '#.#...#.......#.#',
+  '#.#.###.###.#.#.#',
+  '#.#.#...#...#...#',
+  '#.#.#.###.#.###.#',
+  '#S#.....#.....#.#',
+  '#.#####.#####.#.#',
+  '#.....#.....#.#E#',
+  '#####.#######.#.#',
+  '#...#...#.....#.#',
+  '#.###.#.#.#####.#',
+  '#.........#.....#',
+  '#################'
 ];
 
 export const ventConfig: VentConfig = {
@@ -431,7 +439,7 @@ export const ventConfig: VentConfig = {
   inVentText: 'DRON JEST W SYSTEMIE WENTYLACJI HOTELU',
   manualLabel: 'PRZEJDŹ NA STEROWANIE RĘCZNE',
   manualLoader: 'PRZEŁĄCZANIE NA STEROWANIE RĘCZNE…',
-  controlsHint: 'STERUJ DRONEM STRZAŁKAMI LUB WASD ALBO KLIKAJ SĄSIEDNIE POLA KORYTARZA',
+  controlsHint: 'LEĆ STRZAŁKAMI LUB WASD ALBO PRZYTRZYMAJ PRZYCISK MYSZY NA PLANSZY: DRON LECI W STRONĘ KURSORA',
   doneText: 'DRON USTAWIONY W OPTYMALNEJ POZYCJI',
   tasks: {
     camera: 'URUCHOM KAMERĘ DRONA.',

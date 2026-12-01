@@ -222,14 +222,21 @@ describe('Misja 6 — etapy, decyzje D1–D4 i mostki', () => {
     expect(webEditorConfig.donate.savedText[OPTION.afterNothing]).toContain('CZEKA POD WŁASNYM ADRESEM');
   });
 
-  it('labirynt wentylacji: rozwiązywalny, wlot po lewej, cel po prawej, najkrótsza droga 18–30 ruchów', () => {
+  it('labirynt wentylacji: rozwiązywalny, siatka ścian jak w VR, wlot po lewej, cel po prawej, 16–24 komór', () => {
     const width = VENT_MAZE[0].length;
     VENT_MAZE.forEach((row) => expect(row.length).toBe(width));
-    expect(VENT_MAZE.some((row) => row[0] === 'S')).toBe(true);
-    expect(VENT_MAZE.some((row) => row[width - 1] === 'E')).toBe(true);
-    const n = shortestPath(VENT_MAZE);
-    expect(n).toBeGreaterThanOrEqual(18);
-    expect(n).toBeLessThanOrEqual(30);
+    // Nieparzyste wymiary: parzyste wiersze/kolumny to linie ścian, ramka zamknięta.
+    expect(width % 2).toBe(1);
+    expect(VENT_MAZE.length % 2).toBe(1);
+    expect(VENT_MAZE[0]).toMatch(/^#+$/);
+    expect(VENT_MAZE[VENT_MAZE.length - 1]).toMatch(/^#+$/);
+    VENT_MAZE.forEach((row) => expect(row[0] + row[width - 1]).toBe('##'));
+    // Komory wlotu i celu w skrajnych kolumnach komór.
+    expect(VENT_MAZE.some((row) => row[1] === 'S')).toBe(true);
+    expect(VENT_MAZE.some((row) => row[width - 2] === 'E')).toBe(true);
+    const n = shortestPath(VENT_MAZE) / 2;
+    expect(n).toBeGreaterThanOrEqual(16);
+    expect(n).toBeLessThanOrEqual(24);
   });
 
   it('mostki: kafelek / kolejny etap odblokowuje się dopiero po kwestii gracza', () => {

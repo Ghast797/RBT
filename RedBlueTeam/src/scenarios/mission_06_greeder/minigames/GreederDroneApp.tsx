@@ -24,8 +24,8 @@ import {
 import type { GreederDroneConfig } from './types';
 import { resolveAsset } from './siteAssets';
 import { RoofCamera } from './droneRoof';
-import { MazeBoard, useMazeRunner } from './mazeBoard';
-import { mazeRoute, type MazeRoute } from './mazeLogic';
+import { MazeBoard, useMazeFlight } from './mazeBoard';
+import { cellCenter, mazeRoute, type MazeRoute } from './mazeLogic';
 
 /** Akcent = kolor kafelka //DRON na pulpicie (mission6.json, `desktopApps`). */
 const ACCENT = '#22d3ee';
@@ -148,7 +148,7 @@ const ControlsHint: React.FC<{ text: string }> = ({ text }) => (
 const VentDoneBody: React.FC<{ config: GreederDroneConfig; route: MazeRoute }> = ({ config, route }) => (
   <>
     <div className="flex-1 min-h-0">
-      <MazeBoard grid={config.maze} route={route} pos={route.to} accent={ACCENT} />
+      <MazeBoard grid={config.maze} route={route} pos={cellCenter(route.to)} accent={ACCENT} />
     </div>
     <SuccessBar text={config.vent.doneText} />
   </>
@@ -170,7 +170,7 @@ const VentMission: React.FC<{ ctx: DroneArrivedContext; config: GreederDroneConf
   const [ventFound, setVentFound] = useState(false);
   const [missHint, setMissHint] = useState(0);
   const route = useMemo(() => mazeRoute(config.maze), [config.maze]);
-  const runner = useMazeRunner(config.maze, route, phase === 'maze', () => {
+  const runner = useMazeFlight(config.maze, route, phase === 'maze', () => {
     sounds.playSuccess();
     setPhase('done');
   });
@@ -314,7 +314,7 @@ const VentMission: React.FC<{ ctx: DroneArrivedContext; config: GreederDroneConf
         <>
           <ControlsHint text={vent.controlsHint} />
           <div className="flex-1 min-h-0">
-            <MazeBoard grid={config.maze} route={route} pos={runner.pos} accent={ACCENT} onCellClick={runner.moveTo} />
+            <MazeBoard grid={config.maze} route={route} pos={runner.pos} accent={ACCENT} onSteer={runner.steer} />
           </div>
         </>
       )}
@@ -340,7 +340,7 @@ const EscapeStage: React.FC<{ config: GreederDroneConfig; stage: StageStatus; on
   const detectedRef = useRef(false);
   const route = useMemo(() => mazeRoute(config.maze, true), [config.maze]);
   const ventRoute = useMemo(() => mazeRoute(config.maze), [config.maze]);
-  const runner = useMazeRunner(config.maze, route, phase === 'run', () => {
+  const runner = useMazeFlight(config.maze, route, phase === 'run', () => {
     sounds.playSuccess();
     setPhase('success');
   });
@@ -468,7 +468,7 @@ const EscapeStage: React.FC<{ config: GreederDroneConfig; stage: StageStatus; on
           route={route}
           pos={runner.pos}
           accent={ACCENT}
-          onCellClick={failed ? undefined : runner.moveTo}
+          onSteer={failed ? undefined : runner.steer}
           failed={failed}
         />
       </div>
