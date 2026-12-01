@@ -7,7 +7,7 @@ Plik stanu procesu (skill `rbt-proces-misji`). Każdy krok aktualizuje go na ko�
 - [x] 1. Scenariusz z VR → `docs/scenariusz-vr.md` (źródło: https://youtu.be/fiTD0hDZSQo, narzędzie: Gemini; niezweryfikowany z nagraniem)
 - [x] 2. Dopracowanie → `scenario.md` zatwierdzony przez właściciela (data: 01.12.2026)
 - [x] 3. Implementacja → kod, testy, paczka SCORM (commity: 1e30a63 silnik, dca4c0b misja, kolejny: poprawki po przeglądarce; 01.12.2026)
-- [ ] 4. QA → `docs/qa.md` bez otwartych W i S (rund: 1 w toku; czekają pytania R1-03–R1-07)
+- [x] 4. QA → `docs/qa.md` bez otwartych W i S (rund: 2; 01.12.2026; runda 2 w przeglądarce)
 - [ ] 5. Książka i quiz → `docs/moodle-ksiazki/misja_06/`, `quizy.gift`
 - [ ] 6. Wdrożenie w Moodle i test w firmie (data: …)
 
@@ -22,7 +22,7 @@ Plik stanu procesu (skill `rbt-proces-misji`). Każdy krok aktualizuje go na ko�
 | Nowe teksty do akceptacji | `scenario.md`: odpowiedzi mentora `[ODCHYLENIE]` i spójniki, 4 warianty kwestii BM po wykryciu drona, 3 warianty mostka końcowego, feedbacki „CO BYŁO ŹLE”, `failText` D4, lekcje D1–D4, pytanie D2 w raporcie, tekst ekranu zapisu dla D3 = NIC NIE RÓB | 2 | **ZATWIERDZONE** (01.12.2026) |
 | Zatwierdzenie scenariusza | `scenario.md` | 2 | **ZATWIERDZONE** (01.12.2026) |
 | Zmiany silnika z kroku 3 (dotykają M1–M5) | 1) kilka etapów w jednej aplikacji (prop `stage`, `useStageStatus`, `unlockIcons` z id etapu); 2) dron z M3 przeniesiony do `engine/blocks/drone/` (`DroneFlight`), M3 przepięte bez zmian w zachowaniu (testy regresji, M3 przejrzane w przeglądarce) | 3 | czeka na akceptację (zrobione wg decyzji z 30.11.2026) |
-| Teksty interfejsu dopisane w implementacji | `scenario.md`, „Odchylenia z implementacji”: ZADANIA ekranów czekania, podpisy, ekrany ładowania, tekst ekranu wykrycia po końcu czasu ucieczki | 3 | do akceptacji w QA |
+| Teksty interfejsu dopisane w implementacji | `scenario.md`, „Odchylenia z implementacji”: ZADANIA ekranów czekania, podpisy, ekrany ładowania, tekst ekranu wykrycia po końcu czasu ucieczki | 3 | do akceptacji (QA: teksty sprawdzone na ekranie, nowe w R1-01, R1-02) |
 | ZADANIE po rozmowie o wykryciu | zakłócacz po alarmie dalej pokazuje „DRON ZOSTAŁ WYKRYTY. ODPOWIEDZ BYTE_MASTEROWI W CZACIE.” także po końcu rozmowy (gracz ma już otworzyć drona) — czy zmienić tekst po rozmowie? | 3 | **ZROBIONE** w QA (R1-01): po rozmowie „OTWÓRZ APLIKACJĘ DRONA I WYPROWADŹ GO Z WENTYLACJI.” |
 
 ## Decyzje właściciela
@@ -68,3 +68,5 @@ Ta sama sesja: rozstrzygnięte wszystkie mechaniki i poziomy opcji; złożony `s
 Sprawdzone w przeglądarce (1366×768, gra od intro bez trybu dev): ścieżka idealna od parowania do raportu — przytrzymanie urządzenia, parowanie, kostka; D1 z odrzuceniem GREEN_MOTEL; układanka regulaminu (przeciąganie z prawego monitora na makietę, odbicie złego elementu); D3 z odrzuceniem ZAMKNIJ PRZEGLĄDARKĘ; strona zbiórki (3 kroki, podgląd się zmienia, tekst zapisu); dron (ładunek przeciągany, Grand Hotel, kamera, klik obok kratki, szyb, labirynt klawiaturą); częstotliwości (zła kostka odbita); przeskok 20:00 → 22:36, liczniki 191 → 209 / $ 191 200 → $ 194 100, alarm i rozmowa; ucieczka; mostek końcowy wariant 2 (po odrzuceniach); raport (plakietka „IDEALNY PO POPRAWCE”, lekcje). W trybie dev: D4 BEST HOTEL → „OPERACJA NIEUDANA” z tekstem; klik w sąsiednie pole labiryntu; koniec czasu ucieczki → „ZOSTAŁEŚ WYKRYTY!”. Konsola czysta w nowej karcie. Przy 1920×1080 przejrzany edytor (układanka) — bez przewijania. Poprawka po przeglądarce: kontrast ścian i korytarzy labiryntu.
 
 Niesprawdzone w przeglądarce (pokryte testami jednostkowymi): warianty WIFI_GARD_HOTEL i NIC NIE RÓB (nazwa sieci w panelu, liczniki, kwestia BM, tekst zapisu strony), D2 critical i suboptimal, mostek końcowy wariant 1 i 3, ucieczka myszą na czas (tylko szacunek: 24 kliknięcia w 49 s), wszystkie ekrany przy 1920×1080. Następny krok: `rbt-qa-misji`.
+
+01.12.2026 (krok 4): QA w 2 rundach (`qa.md`). Runda 1: 5 recenzentów (Sonnet/Haiku), 20 ustaleń — 2 poprawki kodu (ZADANIA), 5 tekstów przyjętych przez właściciela (lekcje D1, D2, D4; wykrycie D2; porażka D4), 13 odrzuconych z powodem. Runda 2 w przeglądarce: zmienione miejsca, ścieżka GARD + NIC NIE RÓB, raport na słabszej ścieżce. Następny krok: `rbt-moodle-ksiazka-quiz` (uwaga: lekcje D1, D2, D4 zmienione w QA).

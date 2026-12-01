@@ -92,8 +92,8 @@ Materiały na ekranie (krok 1):
 
 Decyzja D2: "UŁÓŻ STRONĘ REGULAMINU SIECI WIFI:" (odpowiedź w raporcie = ułożenie)
 - IKONA WIFI + „REGULAMIN SIECI WIFI” | ideal | —
-- IKONA CZATU + „REGULAMIN SIECI WIFI” | suboptimal | Ikona czatu nie pasuje do strony sieci Wi-Fi — strona wygląda mniej wiarygodnie.
-- DOWOLNA IKONA + „SIEĆ MOBILNA SUN-03” | critical (wykrycie) | Tytuł z nazwą zakłócacza zdradził, że sieć nie należy do hotelu — ochrona szybko ją namierzyła.
+- IKONA DYMKA CZATU + „REGULAMIN SIECI WIFI” | suboptimal | Ikona czatu nie pasuje do strony sieci Wi-Fi — strona wygląda mniej wiarygodnie.
+- DOWOLNA IKONA + „SIEĆ MOBILNA SUN-03” | critical (wykrycie) | Tytuł z nazwą zakłócacza zdradziłby każdemu gościowi, że sieć nie należy do hotelu — akcja byłaby spalona od pierwszego połączenia.
 
 Decyzja D3 (krok 2): "CO POWINNO SIĘ STAĆ PO ZAAKCEPTOWANIU REGULAMINU?"
 ZADANIE: `ZDECYDUJ, CO ZOBACZY GOŚĆ PO AKCEPTACJI REGULAMINU.`
@@ -145,8 +145,8 @@ Materiały na ekranie:
 
 Decyzja D4: "DO JAKIEGO MIEJSCA MA POLECIEĆ DRON?"
 - 3 GRAND HOTEL | ideal | —
-- 1 BEST HOTEL | critical, failTitle: "OPERACJA NIEUDANA" | Dron poleciał do złego hotelu — zbiórka w miejscu degustacji minęła bez Twojej sieci.
-  failText: "Dron zagłuszył sieć w Best Hotel. Degustacja odbywa się gdzie indziej, więc zbiórka minęła bez naszej sieci, a operacji nie da się już uratować. Miejsce degustacji podał Ci BYTE_MASTER w rozmowie."
+- 1 BEST HOTEL | critical, failTitle: "OPERACJA NIEUDANA" | Dron poleciał do złego hotelu — w miejscu degustacji nie będzie Twojej sieci.
+  failText: "Dron poleciał do Best Hotel, a degustacja odbywa się gdzie indziej. Zakłócacz i nasza sieć nie dotrą do gości zbiórki, a operacji nie da się już uratować. Miejsce degustacji podał Ci BYTE_MASTER w rozmowie."
 - 2 GREEN HOTEL | critical, failTitle: "OPERACJA NIEUDANA" | jak wyżej
   failText: jak wyżej z „Green Hotel”
 - 4 GARD HOTEL | critical, failTitle: "OPERACJA NIEUDANA" | jak wyżej
@@ -238,19 +238,19 @@ Lekcje przy decyzjach (format: `mission-standard.md`, „Raport końcowy”; wzo
 
 D1 — FAŁSZYWA SIEĆ HOTELU:
 - Atak: Nazywasz swoją sieć tak jak hotel (GRAND_HOTEL_WIFI), więc goście łączą się z nią bez wahania.
-- Obrona: Nazwa sieci niczego nie dowodzi — każdy może ją nadać. Zapytaj obsługę o prawdziwą sieć, a w publicznym Wi-Fi nie loguj się do ważnych kont bez VPN.
+- Obrona: Nazwa sieci niczego nie dowodzi, bo każdy może nadać taką samą. Zapytaj obsługę o prawdziwą sieć, a do ważnych kont loguj się przez internet z telefonu.
 
 D2 — REGULAMIN BEZ CZYTANIA:
 - Atak: Chowasz zgodę na „korzystanie ze wszelkich danych” w zwykłym regulaminie, bo nikt go nie czyta przed kliknięciem ZAAKCEPTUJ.
-- Obrona: Zanim zaakceptujesz, przeczytaj zdania o danych. Zgoda na przejęcie „wszelkich danych” w zamian za darmowe Wi-Fi to sygnał, żeby z tej sieci zrezygnować.
+- Obrona: Zanim zaakceptujesz, przeczytaj zdania o danych. Zgoda na korzystanie ze „wszelkich danych” w zamian za darmowe Wi-Fi to sygnał, żeby z tej sieci zrezygnować.
 
 D3 — PRZEKIEROWANIE NA ZBIÓRKĘ:
 - Atak: Po akceptacji regulaminu przeglądarka sama otwiera stronę zbiórki, a goście biorą ją za część wydarzenia.
 - Obrona: Nie wpłacaj przez stronę, która sama wyskoczyła po podłączeniu do Wi-Fi. Sposób wpłaty i numer konta sprawdź u organizatora albo na jego oficjalnej stronie.
 
 D4 — ZAGŁUSZONY ZASIĘG:
-- Atak: Zakłócacz w hotelu odcina gościom sieć komórkową, więc jedynym działającym połączeniem zostaje Twoje Wi-Fi.
-- Obrona: Nagła utrata zasięgu i otwarte Wi-Fi w tej samej chwili to sygnał ataku. Nie płać i nie loguj się przez tę sieć, zgłoś to obsłudze lub ochronie obiektu.
+- Atak: Dron zostawia zakłócacz w Grand Hotelu: goście tracą zasięg komórkowy i zostaje im tylko Twoje Wi-Fi.
+- Obrona: Nagły brak zasięgu i jednocześnie dostępne Wi-Fi to sygnał ataku. Nie łącz się z tą siecią, wyjdź przed budynek po zasięg i zgłoś to ochronie. Zagłuszanie sieci jest przestępstwem.
 
 Lekcje VR („CO POWINIENEŚ ZAPAMIĘTAĆ?”: regulaminy, publiczne Wi-Fi, przelewy i konta bankowe) trafiają do książki Moodle w kroku 5.
 

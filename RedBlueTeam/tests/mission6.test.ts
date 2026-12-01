@@ -210,7 +210,7 @@ describe('Misja 6 — etapy, decyzje D1–D4 i mostki', () => {
     const d4 = decisions[4].options.filter((o) => o.tier === 'critical');
     d4.forEach((o) => {
       expect(o.failTitle).toBe('OPERACJA NIEUDANA');
-      expect(o.failText).toMatch(/^Dron zagłuszył sieć w (Best|Green|Gard) Hotel\. /);
+      expect(o.failText).toMatch(/^Dron poleciał do (Best|Green|Gard) Hotel, /);
     });
   });
 

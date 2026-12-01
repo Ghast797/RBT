@@ -159,7 +159,7 @@
         "correct": true,
         "details": "Nazywasz swoją sieć tak jak hotel (GRAND_HOTEL_WIFI), więc goście łączą się z nią bez wahania.",
         "attack": "Nazywasz swoją sieć tak jak hotel (GRAND_HOTEL_WIFI), więc goście łączą się z nią bez wahania.",
-        "defense": "Nazwa sieci niczego nie dowodzi — każdy może ją nadać. Zapytaj obsługę o prawdziwą sieć, a w publicznym Wi-Fi nie loguj się do ważnych kont bez VPN."
+        "defense": "Nazwa sieci niczego nie dowodzi, bo każdy może nadać taką samą. Zapytaj obsługę o prawdziwą sieć, a do ważnych kont loguj się przez internet z telefonu."
       },
       {
         "num": 2,
@@ -169,7 +169,7 @@
         "correct": true,
         "details": "Chowasz zgodę na „korzystanie ze wszelkich danych” w zwykłym regulaminie, bo nikt go nie czyta przed kliknięciem ZAAKCEPTUJ.",
         "attack": "Chowasz zgodę na „korzystanie ze wszelkich danych” w zwykłym regulaminie, bo nikt go nie czyta przed kliknięciem ZAAKCEPTUJ.",
-        "defense": "Zanim zaakceptujesz, przeczytaj zdania o danych. Zgoda na przejęcie „wszelkich danych” w zamian za darmowe Wi-Fi to sygnał, żeby z tej sieci zrezygnować."
+        "defense": "Zanim zaakceptujesz, przeczytaj zdania o danych. Zgoda na korzystanie ze „wszelkich danych” w zamian za darmowe Wi-Fi to sygnał, żeby z tej sieci zrezygnować."
       },
       {
         "num": 3,
@@ -187,9 +187,9 @@
         "title": "ZAGŁUSZONY ZASIĘG",
         "answer": "3 GRAND HOTEL",
         "correct": true,
-        "details": "Zakłócacz w hotelu odcina gościom sieć komórkową, więc jedynym działającym połączeniem zostaje Twoje Wi-Fi.",
-        "attack": "Zakłócacz w hotelu odcina gościom sieć komórkową, więc jedynym działającym połączeniem zostaje Twoje Wi-Fi.",
-        "defense": "Nagła utrata zasięgu i otwarte Wi-Fi w tej samej chwili to sygnał ataku. Nie płać i nie loguj się przez tę sieć, zgłoś to obsłudze lub ochronie obiektu."
+        "details": "Dron zostawia zakłócacz w Grand Hotelu: goście tracą zasięg komórkowy i zostaje im tylko Twoje Wi-Fi.",
+        "attack": "Dron zostawia zakłócacz w Grand Hotelu: goście tracą zasięg komórkowy i zostaje im tylko Twoje Wi-Fi.",
+        "defense": "Nagły brak zasięgu i jednocześnie dostępne Wi-Fi to sygnał ataku. Nie łącz się z tą siecią, wyjdź przed budynek po zasięg i zgłoś to ochronie. Zagłuszanie sieci jest przestępstwem."
       }
     ]
   }

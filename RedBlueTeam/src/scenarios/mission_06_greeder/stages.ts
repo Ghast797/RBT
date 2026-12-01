@@ -182,7 +182,7 @@ const TERMS_ELEMENT = {
 } as const;
 
 const D2_SUN_FEEDBACK =
-  'Tytuł z nazwą zakłócacza zdradził, że sieć nie należy do hotelu — ochrona szybko ją namierzyła.';
+  'Tytuł z nazwą zakłócacza zdradziłby każdemu gościowi, że sieć nie należy do hotelu — akcja byłaby spalona od pierwszego połączenia.';
 
 const termsLayout = (
   id: string,
@@ -254,7 +254,7 @@ export const webEditorConfig: WebEditorConfig = {
           'terms_chat_icon',
           TERMS_ELEMENT.iconChat,
           TERMS_ELEMENT.titleTerms,
-          'IKONA CZATU + „REGULAMIN SIECI WIFI”',
+          'IKONA DYMKA CZATU + „REGULAMIN SIECI WIFI”',
           'suboptimal',
           'Ikona czatu nie pasuje do strony sieci Wi-Fi — strona wygląda mniej wiarygodnie.'
         ),
@@ -270,7 +270,7 @@ export const webEditorConfig: WebEditorConfig = {
           'terms_sun_title_chat_icon',
           TERMS_ELEMENT.iconChat,
           TERMS_ELEMENT.titleSun,
-          'IKONA CZATU + „SIEĆ MOBILNA SUN-03”',
+          'IKONA DYMKA CZATU + „SIEĆ MOBILNA SUN-03”',
           'critical',
           D2_SUN_FEEDBACK
         )
@@ -379,11 +379,11 @@ export const hotelOption = (h: HotelLocation) => ({
   feedback:
     h.tier === 'ideal'
       ? ''
-      : 'Dron poleciał do złego hotelu — zbiórka w miejscu degustacji minęła bez Twojej sieci.',
+      : 'Dron poleciał do złego hotelu — w miejscu degustacji nie będzie Twojej sieci.',
   ...(h.tier === 'critical'
     ? {
         failTitle: 'OPERACJA NIEUDANA',
-        failText: `Dron zagłuszył sieć w ${hotelDisplayName(h)}. Degustacja odbywa się gdzie indziej, więc zbiórka minęła bez naszej sieci, a operacji nie da się już uratować. Miejsce degustacji podał Ci BYTE_MASTER w rozmowie.`
+        failText: `Dron poleciał do ${hotelDisplayName(h)}, a degustacja odbywa się gdzie indziej. Zakłócacz i nasza sieć nie dotrą do gości zbiórki, a operacji nie da się już uratować. Miejsce degustacji podał Ci BYTE_MASTER w rozmowie.`
       }
     : {})
 });
