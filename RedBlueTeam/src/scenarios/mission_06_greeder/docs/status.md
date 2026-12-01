@@ -21,14 +21,15 @@ Plik stanu procesu (skill `rbt-proces-misji`). Każdy krok aktualizuje go na ko�
 | Kanon | data, nagroda, licznik, saldo, zegar | 2 | **ROZSTRZYGNIĘTE** (30.11.2026, poniżej) |
 | Nowe teksty do akceptacji | `scenario.md`: odpowiedzi mentora `[ODCHYLENIE]` i spójniki, 4 warianty kwestii BM po wykryciu drona, 3 warianty mostka końcowego, feedbacki „CO BYŁO ŹLE”, `failText` D4, lekcje D1–D4, pytanie D2 w raporcie, tekst ekranu zapisu dla D3 = NIC NIE RÓB | 2 | **ZATWIERDZONE** (01.12.2026) |
 | Zatwierdzenie scenariusza | `scenario.md` | 2 | **ZATWIERDZONE** (01.12.2026) |
-| Zmiany silnika z kroku 3 (dotykają M1–M5) | 1) kilka etapów w jednej aplikacji (prop `stage`, `useStageStatus`, `unlockIcons` z id etapu); 2) dron z M3 przeniesiony do `engine/blocks/drone/` (`DroneFlight`), M3 przepięte bez zmian w zachowaniu (testy regresji, M3 przejrzane w przeglądarce) | 3 | czeka na akceptację (zrobione wg decyzji z 30.11.2026) |
-| Teksty interfejsu dopisane w implementacji | `scenario.md`, „Odchylenia z implementacji”: ZADANIA ekranów czekania, podpisy, ekrany ładowania, tekst ekranu wykrycia po końcu czasu ucieczki | 3 | do akceptacji (QA: teksty sprawdzone na ekranie, nowe w R1-01, R1-02) |
+| Zmiany silnika z kroku 3 (dotykają M1–M5) | 1) kilka etapów w jednej aplikacji (prop `stage`, `useStageStatus`, `unlockIcons` z id etapu); 2) dron z M3 przeniesiony do `engine/blocks/drone/` (`DroneFlight`), M3 przepięte bez zmian w zachowaniu (testy regresji, M3 przejrzane w przeglądarce) | 3 | **ZAAKCEPTOWANE** (01.12.2026) |
+| Teksty interfejsu dopisane w implementacji | `scenario.md`, „Odchylenia z implementacji”: ZADANIA ekranów czekania, podpisy, ekrany ładowania, tekst ekranu wykrycia po końcu czasu ucieczki | 3 | **ZAAKCEPTOWANE** (01.12.2026) |
 | ZADANIE po rozmowie o wykryciu | zakłócacz po alarmie dalej pokazuje „DRON ZOSTAŁ WYKRYTY. ODPOWIEDZ BYTE_MASTEROWI W CZACIE.” także po końcu rozmowy (gracz ma już otworzyć drona) — czy zmienić tekst po rozmowie? | 3 | **ZROBIONE** w QA (R1-01): po rozmowie „OTWÓRZ APLIKACJĘ DRONA I WYPROWADŹ GO Z WENTYLACJI.” |
 
 ## Decyzje właściciela
 
 | Data | Decyzja | Dotyczy |
 |---|---|---|
+| 01.12.2026 | Zaakceptowane zmiany silnika z kroku 3 (kilka etapów w jednej aplikacji; dron z M3 w `engine/blocks/drone/`) i teksty interfejsu dopisane w implementacji oraz w QA (R1-01, R1-02). | Silnik, `scenario.md` |
 | 01.12.2026 | Scenariusz zatwierdzony w całości, z nowymi tekstami (mentor, feedbacki, lekcje D1–D4). Kwestia BM „NASZA AKCJA BĘDZIE WIĘC PRAKTYCZNIE LEGALNA” zostaje 1:1 z VR, lekcja D2 bez dopisku. | `scenario.md` |
 | 30.11.2026 | 4 oceniane decyzje (nazwa sieci, układanka regulaminu, co po akceptacji, cel drona). 5. wyboru z VR nie odtwarzamy — odchylenie od VR. | Cała misja |
 | 30.11.2026 | Parowanie SUN-03: urządzenie stoi na prawym monitorze jako „rekwizyt na biurku”; przytrzymanie jego ekranu (~1 s) włącza je, przycisk „PARUJ URZĄDZENIE” na urządzeniu, potem przeciągnięcie kostki SUN-03 w pole na głównym ekranie. Bez oceny. | Etap 1 |
