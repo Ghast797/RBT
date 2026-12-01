@@ -128,7 +128,7 @@ export const MazeBoard: React.FC<MazeBoardProps> = ({ grid, route, pos, accent, 
       const key = `${row}-${col}`;
       if (!isOpen(grid, cell)) {
         cells.push(
-          <rect key={key} x={x} y={y} width={CELL} height={CELL} fill="#0a121b" stroke="#16232f" strokeWidth={0.4} />
+          <rect key={key} x={x} y={y} width={CELL} height={CELL} fill="#03060a" stroke="#0b141d" strokeWidth={0.4} />
         );
         continue;
       }
@@ -140,10 +140,10 @@ export const MazeBoard: React.FC<MazeBoardProps> = ({ grid, route, pos, accent, 
           onClick={interactive ? () => onCellClick!(cell) : undefined}
           className={reachable ? 'cursor-pointer' : undefined}
         >
-          <rect x={x} y={y} width={CELL} height={CELL} fill="#1a2633" />
+          <rect x={x} y={y} width={CELL} height={CELL} fill="#33475a" />
           {/* blacha kanału: poprzeczne łączenia */}
-          <line x1={x + 0.6} y1={y + 3.3} x2={x + CELL - 0.6} y2={y + 3.3} stroke="#24323f" strokeWidth={0.4} />
-          <line x1={x + 0.6} y1={y + 6.6} x2={x + CELL - 0.6} y2={y + 6.6} stroke="#24323f" strokeWidth={0.4} />
+          <line x1={x + 0.6} y1={y + 3.3} x2={x + CELL - 0.6} y2={y + 3.3} stroke="#4a6075" strokeWidth={0.4} />
+          <line x1={x + 0.6} y1={y + 6.6} x2={x + CELL - 0.6} y2={y + 6.6} stroke="#4a6075" strokeWidth={0.4} />
           {reachable && (
             <rect
               x={x + 0.6}

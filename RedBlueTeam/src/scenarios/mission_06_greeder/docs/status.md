@@ -6,7 +6,7 @@ Plik stanu procesu (skill `rbt-proces-misji`). Każdy krok aktualizuje go na ko�
 
 - [x] 1. Scenariusz z VR → `docs/scenariusz-vr.md` (źródło: https://youtu.be/fiTD0hDZSQo, narzędzie: Gemini; niezweryfikowany z nagraniem)
 - [x] 2. Dopracowanie → `scenario.md` zatwierdzony przez właściciela (data: 01.12.2026)
-- [ ] 3. Implementacja → kod, testy, paczka SCORM (commit: …)
+- [x] 3. Implementacja → kod, testy, paczka SCORM (commity: 1e30a63 silnik, dca4c0b misja, kolejny: poprawki po przeglądarce; 01.12.2026)
 - [ ] 4. QA → `docs/qa.md` bez otwartych W i S (rund: …)
 - [ ] 5. Książka i quiz → `docs/moodle-ksiazki/misja_06/`, `quizy.gift`
 - [ ] 6. Wdrożenie w Moodle i test w firmie (data: …)
@@ -21,6 +21,9 @@ Plik stanu procesu (skill `rbt-proces-misji`). Każdy krok aktualizuje go na ko�
 | Kanon | data, nagroda, licznik, saldo, zegar | 2 | **ROZSTRZYGNIĘTE** (30.11.2026, poniżej) |
 | Nowe teksty do akceptacji | `scenario.md`: odpowiedzi mentora `[ODCHYLENIE]` i spójniki, 4 warianty kwestii BM po wykryciu drona, 3 warianty mostka końcowego, feedbacki „CO BYŁO ŹLE”, `failText` D4, lekcje D1–D4, pytanie D2 w raporcie, tekst ekranu zapisu dla D3 = NIC NIE RÓB | 2 | **ZATWIERDZONE** (01.12.2026) |
 | Zatwierdzenie scenariusza | `scenario.md` | 2 | **ZATWIERDZONE** (01.12.2026) |
+| Zmiany silnika z kroku 3 (dotykają M1–M5) | 1) kilka etapów w jednej aplikacji (prop `stage`, `useStageStatus`, `unlockIcons` z id etapu); 2) dron z M3 przeniesiony do `engine/blocks/drone/` (`DroneFlight`), M3 przepięte bez zmian w zachowaniu (testy regresji, M3 przejrzane w przeglądarce) | 3 | czeka na akceptację (zrobione wg decyzji z 30.11.2026) |
+| Teksty interfejsu dopisane w implementacji | `scenario.md`, „Odchylenia z implementacji”: ZADANIA ekranów czekania, podpisy, ekrany ładowania, tekst ekranu wykrycia po końcu czasu ucieczki | 3 | do akceptacji w QA |
+| ZADANIE po rozmowie o wykryciu | zakłócacz po alarmie dalej pokazuje „DRON ZOSTAŁ WYKRYTY. ODPOWIEDZ BYTE_MASTEROWI W CZACIE.” także po końcu rozmowy (gracz ma już otworzyć drona) — czy zmienić tekst po rozmowie? | 3 | otwarte (QA) |
 
 ## Decyzje właściciela
 
@@ -47,10 +50,10 @@ Plik stanu procesu (skill `rbt-proces-misji`). Każdy krok aktualizuje go na ko�
 
 | Rodzaj | Co | Gdzie w kodzie / plik | Status |
 |---|---|---|---|
-| grafika | Plan miasta z 4 hotelami (BEST, GREEN, GRAND, GARD); poziomy, jak `city_map` w M3 | `assets/drone/city_map.*` | brak (w dev zastępnik) |
-| grafika | Widok z kamery drona na dach Grand Hotelu z kratką szybu wentylacyjnego; poziomy | `assets/drone/hotel_roof.*` | brak |
-| grafika | Kieliszek czerwonego wina z sercem (strona zbiórki); kwadrat | `assets/site/wine_heart.*` | brak |
-| grafika (opcjonalnie) | Urządzenie SUN-03 na prawym monitorze; pionowe | `assets/device/sun03.*` | brak (może być rysunek w kodzie) |
+| grafika | Plan miasta z 4 hotelami (BEST, GREEN, GRAND, GARD); poziomy, jak `city_map` w M3; piny: BEST (22%, 22%), GREEN (74%, 18%), GRAND (63%, 66%), GARD (30%, 74%) — `DRONE_HOTELS` w `stages.ts` | `assets/drone/city_map.*` | brak (w grze plan wektorowy klocka) |
+| grafika | Widok z kamery drona na dach Grand Hotelu z kratką szybu wentylacyjnego; **16:9**, kratka w kadrze ok. x 58–72%, y 40–58% (`ventConfig.ventHotspot` w `stages.ts` — przestawić, jeśli kratka jest gdzie indziej) | `assets/drone/hotel_roof.*` | brak (w grze rysunek SVG) |
+| grafika | Kieliszek czerwonego wina z sercem (strona zbiórki); kwadrat | `assets/site/wine_heart.*` | brak (w grze rysunek SVG) |
+| grafika (opcjonalnie) | Urządzenie SUN-03 na prawym monitorze; pionowe. Gdy plik jest, interaktywny ekran urządzenia leży na środku obrazu (62% szerokości) — po wrzuceniu sprawdzić położenie | `assets/device/sun03.*` | brak (w grze rysunek CSS) |
 
 ## Notatki z sesji
 
@@ -59,3 +62,9 @@ Plik stanu procesu (skill `rbt-proces-misji`). Każdy krok aktualizuje go na ko�
 Ta sama sesja: rozstrzygnięte wszystkie mechaniki i poziomy opcji; złożony `scenario.md` z propozycjami tekstów (mentor, feedback, lekcje). Ścieżki słabszych opcji (D1 Gard, D2 ikona czatu, D3 nic nie rób) sprawdzone ze wszystkimi późniejszymi tekstami; warianty dopisane (panel sieci, ekran zapisu, liczniki, kwestia BM po wykryciu). Czeka: akceptacja nowych tekstów i zatwierdzenie scenariusza. Do kroku 3: wykrycie bez decyzji (koniec czasu ucieczki) — sprawdzić kontrakt silnika; dron z M3 do silnika; po implementacji dopisać M6 do `docs/kanon-fabuly.md` (Aleksandra Walewska, Greeder, Grand Hotel, SUN-03).
 
 01.12.2026: właściciel zatwierdził scenariusz. Następny krok: `rbt-implementacja-misji` (najpierw dron z M3 do silnika i wykrycie bez decyzji — obie zmiany silnika do zatwierdzenia).
+
+01.12.2026 (krok 3): implementacja. Zmiany silnika: kilka etapów w jednej aplikacji (`core/appStage.ts`, `hooks/useStageStatus.ts`, prop `stage`) i klocek drona `engine/blocks/drone/` (M3 przepięte, testy regresji). Wykrycie bez decyzji (koniec czasu ucieczki) używa istniejącego `triggerDetection` — bez zmiany silnika. Misja: 3 aplikacje, 8 etapów; minigry `JammerApp`, `WebEditorApp`, `GreederDroneApp`; testy `tests/mission6.test.ts`, `m6-jammer`, `m6-web-editor`, `m6-drone`. Weryfikacja: `npx vitest run` 704/704, `tsc` 0, `package-scorm --all` — 6 paczek, M6 bez danych innych misji.
+
+Sprawdzone w przeglądarce (1366×768, gra od intro bez trybu dev): ścieżka idealna od parowania do raportu — przytrzymanie urządzenia, parowanie, kostka; D1 z odrzuceniem GREEN_MOTEL; układanka regulaminu (przeciąganie z prawego monitora na makietę, odbicie złego elementu); D3 z odrzuceniem ZAMKNIJ PRZEGLĄDARKĘ; strona zbiórki (3 kroki, podgląd się zmienia, tekst zapisu); dron (ładunek przeciągany, Grand Hotel, kamera, klik obok kratki, szyb, labirynt klawiaturą); częstotliwości (zła kostka odbita); przeskok 20:00 → 22:36, liczniki 191 → 209 / $ 191 200 → $ 194 100, alarm i rozmowa; ucieczka; mostek końcowy wariant 2 (po odrzuceniach); raport (plakietka „IDEALNY PO POPRAWCE”, lekcje). W trybie dev: D4 BEST HOTEL → „OPERACJA NIEUDANA” z tekstem; klik w sąsiednie pole labiryntu; koniec czasu ucieczki → „ZOSTAŁEŚ WYKRYTY!”. Konsola czysta w nowej karcie. Przy 1920×1080 przejrzany edytor (układanka) — bez przewijania. Poprawka po przeglądarce: kontrast ścian i korytarzy labiryntu.
+
+Niesprawdzone w przeglądarce (pokryte testami jednostkowymi): warianty WIFI_GARD_HOTEL i NIC NIE RÓB (nazwa sieci w panelu, liczniki, kwestia BM, tekst zapisu strony), D2 critical i suboptimal, mostek końcowy wariant 1 i 3, ucieczka myszą na czas (tylko szacunek: 24 kliknięcia w 49 s), wszystkie ekrany przy 1920×1080. Następny krok: `rbt-qa-misji`.
