@@ -222,7 +222,7 @@ describe('Misja 6 — etapy, decyzje D1–D4 i mostki', () => {
     expect(webEditorConfig.donate.savedText[OPTION.afterNothing]).toContain('CZEKA POD WŁASNYM ADRESEM');
   });
 
-  it('labirynt wentylacji: rozwiązywalny, siatka ścian jak w VR, wlot po lewej, cel po prawej, 16–24 komór', () => {
+  it('labirynt wentylacji: rozwiązywalny, siatka ścian jak w VR, wlot po lewej, cel po prawej, 30–40 komór', () => {
     const width = VENT_MAZE[0].length;
     VENT_MAZE.forEach((row) => expect(row.length).toBe(width));
     // Nieparzyste wymiary: parzyste wiersze/kolumny to linie ścian, ramka zamknięta.
@@ -235,8 +235,8 @@ describe('Misja 6 — etapy, decyzje D1–D4 i mostki', () => {
     expect(VENT_MAZE.some((row) => row[1] === 'S')).toBe(true);
     expect(VENT_MAZE.some((row) => row[width - 2] === 'E')).toBe(true);
     const n = shortestPath(VENT_MAZE) / 2;
-    expect(n).toBeGreaterThanOrEqual(16);
-    expect(n).toBeLessThanOrEqual(24);
+    expect(n).toBeGreaterThanOrEqual(30);
+    expect(n).toBeLessThanOrEqual(40);
   });
 
   it('mostki: kafelek / kolejny etap odblokowuje się dopiero po kwestii gracza', () => {

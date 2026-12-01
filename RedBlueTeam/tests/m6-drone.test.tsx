@@ -41,19 +41,19 @@ describe('M6 labirynt wentylacji: czysta logika', () => {
 
   it('wlot S po lewej, cel E po prawej; plansza z cienkich ścian i szerokich komór', () => {
     const { entry, target } = mazeEndpoints(VENT_MAZE);
-    expect(entry).toEqual({ row: 5, col: 1 });
-    expect(target).toEqual({ row: 7, col: 15 });
-    expect(layout.width).toBeCloseTo(102.5);
-    expect(layout.height).toBeCloseTo(77.5);
+    expect(entry).toEqual({ row: 15, col: 1 });
+    expect(target).toEqual({ row: 1, col: 23 });
+    expect(layout.width).toBeCloseTo(152.5);
+    expect(layout.height).toBeCloseTo(102.5);
     expect(cellRect({ row: 0, col: 0 })).toEqual({ x: 0, y: 0, w: MAZE_WALL, h: MAZE_WALL });
-    expect(cellCenter(entry)).toEqual({ x: 7.5, y: 32.5 });
+    expect(cellCenter(entry)).toEqual({ x: 7.5, y: 95 });
   });
 
   it('siatka: ściany i krawędź blokują krok, przejście go przepuszcza', () => {
     const { entry } = mazeEndpoints(VENT_MAZE);
     expect(stepCell(VENT_MAZE, entry, 'left')).toEqual(entry); // ściana zewnętrzna
-    expect(stepCell(VENT_MAZE, entry, 'right')).toEqual(entry); // ściana
-    expect(stepCell(VENT_MAZE, entry, 'up')).toEqual({ row: 4, col: 1 });
+    expect(stepCell(VENT_MAZE, entry, 'up')).toEqual(entry); // ściana
+    expect(stepCell(VENT_MAZE, entry, 'right')).toEqual({ row: 15, col: 2 });
   });
 
   it('lot: ściana zatrzymuje drona przy krawędzi, korytarz go przepuszcza', () => {
@@ -62,22 +62,24 @@ describe('M6 labirynt wentylacji: czysta logika', () => {
     const left = flyStep(layout, start, { x: -1, y: 0 }, 20);
     expect(left.x).toBeCloseTo(MAZE_WALL + DRONE_HALF);
     expect(left.y).toBe(start.y);
-    const right = flyStep(layout, start, { x: 1, y: 0 }, 20);
-    expect(right.x).toBeCloseTo(cellRect({ row: 5, col: 2 }).x - DRONE_HALF);
-    const up = flyStep(layout, start, { x: 0, y: -1 }, 25);
-    expect(up.y).toBeCloseTo(start.y - 25);
+    const up = flyStep(layout, start, { x: 0, y: -1 }, 20);
+    expect(up.y).toBeCloseTo(cellRect({ row: 14, col: 1 }).y + MAZE_WALL + DRONE_HALF);
+    const right = flyStep(layout, start, { x: 1, y: 0 }, 25);
+    expect(right.x).toBeCloseTo(cellRect({ row: 15, col: 4 }).x - DRONE_HALF);
+    const shortHop = flyStep(layout, start, { x: 1, y: 0 }, 5);
+    expect(shortHop.x).toBeCloseTo(start.x + 5);
   });
 
   it('lot: na zakręcie dron sam wsuwa się w boczny korytarz (luz kilku jednostek)', () => {
-    // Pionowy korytarz (9,1)–(11,1) skręca w prawo w komorze (11,1). Dron jest jeszcze 4 jednostki za wysoko
-    // (w przejściu (10,1)), więc lot w prawo uderza w ścianę (10,2) — pomoc zsuwa go w dół i dron leci dalej.
-    const c = cellCenter({ row: 11, col: 1 });
+    // Pionowy korytarz (13,3)–(15,3) skręca w lewo (do wlotu) w komorze (15,3). Dron jest jeszcze 4 jednostki
+    // za wysoko (w przejściu (14,3)), więc lot w lewo uderza w ścianę (14,2) — pomoc zsuwa go w dół i dron leci dalej.
+    const c = cellCenter({ row: 15, col: 3 });
     const early = { x: c.x, y: c.y - 4 };
     expect(isFree(layout, early)).toBe(true);
-    expect(flyStep(layout, early, { x: 1, y: 0 }, 0)).toEqual(early);
+    expect(flyStep(layout, early, { x: -1, y: 0 }, 0)).toEqual(early);
     let p = early;
-    for (let i = 0; i < 20; i++) p = flyStep(layout, p, { x: 1, y: 0 }, 1);
-    expect(p.x).toBeGreaterThan(c.x + 10);
+    for (let i = 0; i < 20; i++) p = flyStep(layout, p, { x: -1, y: 0 }, 1);
+    expect(p.x).toBeLessThan(c.x - 10);
     expect(p.y).toBeGreaterThan(c.y - 2.5);
   });
 
@@ -92,19 +94,19 @@ describe('M6 labirynt wentylacji: czysta logika', () => {
     expect(dirsToVector(['left', 'right'])).toEqual({ x: 0, y: 0 });
     expect(vectorTo({ x: 0, y: 0 }, { x: 0, y: 5 })).toEqual({ x: 0, y: 1 });
     expect(vectorTo({ x: 0, y: 0 }, { x: 0.5, y: 0 })).toEqual({ x: 0, y: 0 });
-    expect(insideCell(cellCenter({ row: 7, col: 15 }), { row: 7, col: 15 })).toBe(true);
+    expect(insideCell(cellCenter({ row: 1, col: 23 }), { row: 1, col: 23 })).toBe(true);
   });
 
-  it('odwrócenie trasy dla ucieczki; najkrótsza droga 20 komór w obie strony (kalibracja czasu)', () => {
+  it('odwrócenie trasy dla ucieczki; najkrótsza droga 36 komór w obie strony (kalibracja czasu)', () => {
     const forward = mazeRoute(VENT_MAZE);
     const back = mazeRoute(VENT_MAZE, true);
     expect(back.from).toEqual(forward.to);
     expect(back.to).toEqual(forward.from);
-    expect(shortestPath(VENT_MAZE, forward.from, forward.to)).toHaveLength(40);
-    expect(shortestPath(VENT_MAZE, back.from, back.to)).toHaveLength(40);
-    // Sam lot najkrótszą drogą: 20 komór po 12,5 jednostki ≈ 7,4 s przy DRONE_SPEED — reszta limitu 00:49
+    expect(shortestPath(VENT_MAZE, forward.from, forward.to)).toHaveLength(72);
+    expect(shortestPath(VENT_MAZE, back.from, back.to)).toHaveLength(72);
+    // Sam lot najkrótszą drogą: 36 komór po 12,5 jednostki ≈ 13 s przy DRONE_SPEED — reszta limitu 00:49
     // to czas na szukanie drogi i ślepe zaułki.
-    expect((20 * 12.5) / DRONE_SPEED).toBeLessThan(escape.timeLimitSec / 4);
+    expect((36 * 12.5) / DRONE_SPEED).toBeLessThan(escape.timeLimitSec / 3);
   });
 });
 
@@ -242,19 +244,22 @@ describe('M6 //DRON: przebieg aplikacji', { timeout: 20_000 }, () => {
     hold('ArrowLeft', 500); // ściana zewnętrzna: dron dolatuje do niej i stoi
     expect(dronePt().x).toBeCloseTo(MAZE_WALL + DRONE_HALF, 1);
     expect(dronePt().y).toBe(start.y);
-    hold('ArrowRight', 60); // z powrotem ku środkowi komory
+    hold('ArrowUp', 300); // ściana nad wlotem
+    expect(dronePt().y).toBeCloseTo(start.y - 2, 1);
+    hold('ArrowDown', 60); // z powrotem ku środkowi komory
     const x0 = dronePt().x;
-    const arrow = fireEvent.keyDown(window, { key: 'ArrowUp' });
+    const y0 = dronePt().y;
+    const arrow = fireEvent.keyDown(window, { key: 'ArrowRight' });
     expect(arrow).toBe(false); // preventDefault: strzałki nie przewijają strony
     wait(160);
-    fireEvent.keyUp(window, { key: 'ArrowUp' });
-    expect(dronePt().y).toBeLessThan(start.y - 3); // lot płynny: przesunięcie zależy od czasu, nie od kroku
-    expect(dronePt().x).toBe(x0);
+    fireEvent.keyUp(window, { key: 'ArrowRight' });
+    expect(dronePt().x).toBeGreaterThan(x0 + 3); // lot płynny: przesunięcie zależy od czasu, nie od kroku
+    expect(dronePt().y).toBe(y0);
     wait(500);
     const stopped = dronePt();
     wait(500);
     expect(dronePt()).toEqual(stopped); // puszczony klawisz = dron stoi
-    hold('ArrowDown', 200); // z powrotem ku środkowi wlotu (bez znaczenia dla trasy)
+    hold('ArrowLeft', 200); // z powrotem do wlotu (bez znaczenia dla trasy)
 
     flyRoute(from, to, ARROWS, () => screen.queryByText(vent.doneText) !== null);
     expect(insideCell(dronePt(), to)).toBe(true);
@@ -352,14 +357,14 @@ describe('M6 //DRON: przebieg aplikacji', { timeout: 20_000 }, () => {
     board.getBoundingClientRect = () =>
       ({ left: 0, top: 0, width: (L.width + 8) * 4, height: (L.height + 8) * 4, right: 0, bottom: 0, x: 0, y: 0, toJSON: () => ({}) }) as DOMRect;
     const screenOf = (c: MazeCell) => ({ clientX: (cellCenter(c).x + 4) * 4, clientY: (cellCenter(c).y + 4) * 4 });
-    // Komora nad startem (E = (7,15), w górę korytarz do (5,15))
-    fireEvent.pointerDown(board, { pointerId: 5, button: 0, ...screenOf({ row: 5, col: 15 }) });
+    // Komora pod startem (E = (1,23), w dół korytarz do (3,23))
+    fireEvent.pointerDown(board, { pointerId: 5, button: 0, ...screenOf({ row: 3, col: 23 }) });
     wait(1200);
-    expect(Math.abs(dronePt().y - cellCenter({ row: 5, col: 15 }).y)).toBeLessThanOrEqual(1.1);
+    expect(Math.abs(dronePt().y - cellCenter({ row: 3, col: 23 }).y)).toBeLessThanOrEqual(1.1);
     expect(dronePt().x).toBeCloseTo(start.x, 5);
-    fireEvent.pointerUp(board, { pointerId: 5, ...screenOf({ row: 5, col: 15 }) });
+    fireEvent.pointerUp(board, { pointerId: 5, ...screenOf({ row: 3, col: 23 }) });
     const p = dronePt();
-    fireEvent.pointerMove(board, { pointerId: 5, ...screenOf({ row: 11, col: 15 }) });
+    fireEvent.pointerMove(board, { pointerId: 5, ...screenOf({ row: 7, col: 23 }) });
     wait(800);
     expect(dronePt()).toEqual(p);
   });

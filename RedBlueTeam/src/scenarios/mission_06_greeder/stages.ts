@@ -408,21 +408,26 @@ export const droneDestinationDecision = {
  * Najkrótsza droga: 24 ruchy (test w tests/mission6.test.ts) — ucieczka 49 s z zapasem także myszą.
  */
 export const VENT_MAZE: MazeGrid = [
-  // Labirynt jak w VR (QA R3-05): cienkie ściany, ślepe zaułki i dwie pętle; parzyste wiersze/kolumny to
-  // linie ścian, nieparzyste — komory. Najkrótsza droga S → E: 20 komór.
-  '#################',
-  '#.#...#.......#.#',
-  '#.#.###.###.#.#.#',
-  '#.#.#...#...#...#',
-  '#.#.#.###.#.###.#',
-  '#S#.....#.....#.#',
-  '#.#####.#####.#.#',
-  '#.....#.....#.#E#',
-  '#####.#######.#.#',
-  '#...#...#.....#.#',
-  '#.###.#.#.#####.#',
-  '#.........#.....#',
-  '#################'
+  // Labirynt jak w VR (QA R3-05, powiększony po ręcznym przejściu właściciela): 12×8 komór, cienkie ściany,
+  // dużo rozwidleń i ślepych zaułków (odnogi przy wlocie i przy celu na 10+ komór) oraz kilka pętli.
+  // Parzyste wiersze/kolumny to linie ścian, nieparzyste — komory. Najkrótsza droga S → E: 36 komór, 21 rozwidleń.
+  '#########################',
+  '#.#.........#.....#.#.#E#',
+  '#.#.#####.#####.#.#.#.#.#',
+  '#.#.....#.....#.#.#.#...#',
+  '#.###.###.###.###.#.###.#',
+  '#...#...#...#.#.#.......#',
+  '#.###.#######.#.###.###.#',
+  '#.......#.....#...#.....#',
+  '###.#.#####.###.#.#.#.#.#',
+  '#...#...#...#...#.#.#.#.#',
+  '###.#.#####.#.###.#.###.#',
+  '#...#.....#...#.#...#...#',
+  '#.###.###.#.###.###.#.#.#',
+  '#.......#.#.#.....#.#...#',
+  '###.#.#.#.#.###.#.#####.#',
+  '#S..#.#.#.#.........#...#',
+  '#########################'
 ];
 
 export const ventConfig: VentConfig = {
