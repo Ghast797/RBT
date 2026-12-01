@@ -39,6 +39,12 @@ const MISSION_CATALOG = [
     id: 'mission-5-bank-bcorp',
     title: 'MISJA 5 – BANK BCORP',
     dataFile: path.resolve(rootDir, 'src', 'scenarios', 'mission_05_bank_bcorp', 'data', 'mission5.json')
+  },
+  {
+    num: '6',
+    id: 'mission-6-greeder',
+    title: 'MISJA 6 – GREEDER',
+    dataFile: path.resolve(rootDir, 'src', 'scenarios', 'mission_06_greeder', 'data', 'mission6.json')
   }
 ];
 

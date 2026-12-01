@@ -1,0 +1,196 @@
+{
+  "mission": {
+    "id": "mission-6-greeder",
+    "title": "MISJA 6 – GREEDER",
+    "subTitle": "Zakłócacz sieci komórkowej, fałszywe Wi-Fi hotelu i podstawiona zbiórka datków",
+    "systemOs": "//HACKERS.OS",
+    "date": "19.05.2026",
+    "accentColor": "#00ff66",
+    "idleHints": { "t1Ms": 30000, "t2Ms": 90000 },
+    "rewardBtc": 2.38,
+    "maxScore": 100,
+    "hideLiveScore": true,
+    "passingScore": 70,
+    "decisionCount": 4,
+    "targetCompany": "Greeder",
+    "description": "Scenariusz szkoleniowy SCORM symulujący atak „evil twin”: zagłuszenie sieci komórkowej, fałszywą sieć Wi-Fi hotelu z podstawionym regulaminem i przekierowanie gości na fałszywą stronę zbiórki datków, w celu podniesienia świadomości zagrożeń w publicznych sieciach Wi-Fi."
+  },
+  "intro": {
+    "callerName": "BYTE_MASTER",
+    "callStatus": "POŁĄCZENIE PRZYCHODZĄCE",
+    "dialogue": [
+      {
+        "id": "node_1",
+        "sender": "BYTE_MASTER",
+        "text": "PUK? PUK?",
+        "playerResponse": "WIDZĘ, ŻE TYM RAZEM TO TOBIE HUMOR DOPISUJE"
+      },
+      {
+        "id": "node_2",
+        "sender": "BYTE_MASTER",
+        "text": "ZGADZA SIĘ, A WSZYSTKO DZIĘKI DOKUMENTOM, KTÓRE OD CIEBIE DOSTAŁEM OSTATNIM RAZEM",
+        "playerResponse": "MOŻE W TAKIM RAZIE POWIESZ MI, KIEDY OFICJALNIE DO WAS DOŁĄCZĘ? SZCZERZE, MAM JUŻ DOŚĆ KOLEJNYCH TESTÓW"
+      },
+      {
+        "id": "node_3",
+        "sender": "BYTE_MASTER",
+        "text": "JESTEŚ JUŻ PRAWIE U CELU. A TERAZ SŁUCHAJ\nZ INFORMACJI, KTÓRE DOSTARCZYŁY RAPORTY BANKU BCORP WYNIKA, ŻE GŁÓWNĄ POMYSŁODAWCZYNIĄ I KOORDYNATORKĄ CAŁEGO PROJEKTU JEST ALEKSANDRA WALEWSKA I JEJ FIRMA GREEDER",
+        "playerResponse": "ONA NIE BYŁA PRZYPADKIEM ZAMIESZANA W AFERĘ Z PIRAMIDĄ FINANSOWĄ?"
+      },
+      {
+        "id": "node_4",
+        "sender": "BYTE_MASTER",
+        "text": "DOKŁADNIE TAK, ALE TO NIE KONIEC. DOWIEDZIAŁEM SIĘ, ŻE DZISIAJ W GRAND HOTEL ODBĘDZIE SIĘ DEGUSTACJA WINA ZE ZBIÓRKĄ FUNDUSZY DLA INWESTORÓW NOWEJ RAFINERII. ORGANIZUJE JĄ NIKT INNY JAK WŁAŚNIE NASZA OLA",
+        "playerResponse": "W GRĘ WCHODZI PEWNIE GRUBA KASA"
+      },
+      {
+        "id": "node_5",
+        "sender": "BYTE_MASTER",
+        "text": "OGROMNA. MUSIMY JĄ PRZECHWYCIĆ",
+        "playerResponse": "TAKA AKCJA NA PEWNO ZNIECHĘCI INWESTORÓW DO WSPIERANIA NOWEJ RAFINERII I BIZNESÓW WALEWSKIEJ. WIESZ COŚ WIĘCEJ?"
+      },
+      {
+        "id": "node_6",
+        "sender": "BYTE_MASTER",
+        "text": "GDY ROZPOCZNIE SIĘ OFICJALNIE ZBIERANIE DATKÓW, MUSIMY ZAKŁÓCIĆ SIEĆ KOMÓRKOWĄ, URUCHOMIĆ SWOJE WIFI I ...",
+        "playerResponse": "... I POPROSIĆ O ZAAKCEPTOWANIE PODSTAWIONEGO REGULAMINU"
+      },
+      {
+        "id": "node_7",
+        "sender": "BYTE_MASTER",
+        "text": "ZACZYNASZ BYĆ ZA DOBRY W TE KLOCKI, ALE - TAK. LUDZIE Z REGUŁY NIE CZYTAJĄ, NA CO WYRAŻAJĄ ZGODĘ, NASZA AKCJA BĘDZIE WIĘC PRAKTYCZNIE LEGALNA",
+        "playerResponse": "CZYLI PO ZAAKCEPTOWANIU REGULAMINU MA SIĘ POJAWIĆ STRONA DO WPŁACANIA DATKÓW Z PRZEKIEROWANIEM NA TWOJE KONTO?"
+      },
+      {
+        "id": "node_8",
+        "sender": "BYTE_MASTER",
+        "text": "ZGADZA SIĘ, WCIĄŻ MASZ TEGO DRONA, PRAWDA?",
+        "playerResponse": "TAK. MAM TEŻ ZAKŁÓCACZ SIECI KOMÓRKOWEJ. POCZEKAJ CHWILĘ, ZARAZ GO SKONFIGURUJĘ"
+      }
+    ],
+    "biosLines": [
+      "HACKERSBIOS 2.0 RELEASE 6.1",
+      "COPYRIGHT 1985-2022 HACKERS COLLECTIVE TECHNOLOGIES",
+      "ALL RIGHTS RESERVED",
+      "BIOS VERSION 2.0 R 6.1",
+      "GATEWAY AS54",
+      "SYSTEM ID # 00528156",
+      "BUILD TIME: 03/09/2022 19:26:54",
+      "CPU - UNKNOWN",
+      "1061 KB SYSTEM RAM PASSED",
+      "512M EXTENDED RAM PASSED",
+      "512K CACHE SRAM PASSED",
+      "SYSTEM BIOS SHADOWED",
+      "VIDEO BIOS SHADOWED",
+      "SEGMENT ADDRESS: E447",
+      "",
+      "WELCOME... HACKER"
+    ],
+    "firstUnlock": {
+      "unlockIcons": ["jammer_unlocked"],
+      "badges": { "jammer": 1 },
+      "highlightTile": "jammer"
+    },
+    "startBadges": { "chat": 1 }
+  },
+  "desktopApps": [
+    {
+      "id": "chat_shortcut",
+      "label": "//CHAT: BYTE_MASTER",
+      "color": "#00ff66",
+      "icon": "MessageSquareCode",
+      "componentId": "chat",
+      "isChatFocus": true
+    },
+    {
+      "id": "jammer",
+      "label": "//ZAKŁÓCACZ: SUN-03",
+      "color": "#f59e0b",
+      "icon": "Radio",
+      "componentId": "gr_jammer",
+      "unlockedOnly": true,
+      "requiredUnlockId": "jammer_unlocked"
+    },
+    {
+      "id": "web_editor",
+      "label": "//EDYTOR STRON WWW",
+      "color": "#ec4899",
+      "icon": "Globe",
+      "componentId": "gr_web_editor",
+      "unlockedOnly": true,
+      "requiredUnlockId": "web_editor_unlocked"
+    },
+    {
+      "id": "drone",
+      "label": "//DRON: CONDOR MIT63",
+      "color": "#22d3ee",
+      "icon": "Crosshair",
+      "componentId": "gr_drone",
+      "unlockedOnly": true,
+      "requiredUnlockId": "drone_unlocked"
+    },
+    {
+      "id": "debrief_app",
+      "label": "//RAPORT POOPERACYJNY",
+      "color": "#facc15",
+      "icon": "Award",
+      "componentId": "debrief_app",
+      "unlockedOnly": true,
+      "requiredUnlockId": "mission_completed"
+    }
+  ],
+  "step6": {
+    "summary": {
+      "title": "ZHAKOWANO GREEDER",
+      "subtitle": "UKOŃCZONO ZADANIE 6",
+      "company": "Greeder",
+      "scorePercent": 100,
+      "perfectChoices": 4,
+      "goodChoices": 0,
+      "criticalErrors": 0,
+      "btcReward": 2.38
+    },
+    "choices": [
+      {
+        "num": 1,
+        "question": "PROSZĘ PODAĆ NAZWĘ DLA SIECI WIFI:",
+        "title": "FAŁSZYWA SIEĆ HOTELU",
+        "answer": "GRAND_HOTEL_WIFI",
+        "correct": true,
+        "details": "Nazywasz swoją sieć tak jak hotel (GRAND_HOTEL_WIFI), więc goście łączą się z nią bez wahania.",
+        "attack": "Nazywasz swoją sieć tak jak hotel (GRAND_HOTEL_WIFI), więc goście łączą się z nią bez wahania.",
+        "defense": "Nazwa sieci niczego nie dowodzi — każdy może ją nadać. Zapytaj obsługę o prawdziwą sieć, a w publicznym Wi-Fi nie loguj się do ważnych kont bez VPN."
+      },
+      {
+        "num": 2,
+        "question": "UŁÓŻ STRONĘ REGULAMINU SIECI WIFI:",
+        "title": "REGULAMIN BEZ CZYTANIA",
+        "answer": "IKONA WI-FI + „REGULAMIN SIECI WIFI”",
+        "correct": true,
+        "details": "Chowasz zgodę na „korzystanie ze wszelkich danych” w zwykłym regulaminie, bo nikt go nie czyta przed kliknięciem ZAAKCEPTUJ.",
+        "attack": "Chowasz zgodę na „korzystanie ze wszelkich danych” w zwykłym regulaminie, bo nikt go nie czyta przed kliknięciem ZAAKCEPTUJ.",
+        "defense": "Zanim zaakceptujesz, przeczytaj zdania o danych. Zgoda na przejęcie „wszelkich danych” w zamian za darmowe Wi-Fi to sygnał, żeby z tej sieci zrezygnować."
+      },
+      {
+        "num": 3,
+        "question": "CO POWINNO SIĘ STAĆ PO ZAAKCEPTOWANIU REGULAMINU?",
+        "title": "PRZEKIEROWANIE NA ZBIÓRKĘ",
+        "answer": "PRZEJDŹ DO KOLEJNEJ STRONY WWW",
+        "correct": true,
+        "details": "Po akceptacji regulaminu przeglądarka sama otwiera stronę zbiórki, a goście biorą ją za część wydarzenia.",
+        "attack": "Po akceptacji regulaminu przeglądarka sama otwiera stronę zbiórki, a goście biorą ją za część wydarzenia.",
+        "defense": "Nie wpłacaj przez stronę, która sama wyskoczyła po podłączeniu do Wi-Fi. Sposób wpłaty i numer konta sprawdź u organizatora albo na jego oficjalnej stronie."
+      },
+      {
+        "num": 4,
+        "question": "DO JAKIEGO MIEJSCA MA POLECIEĆ DRON?",
+        "title": "ZAGŁUSZONY ZASIĘG",
+        "answer": "3 GRAND HOTEL",
+        "correct": true,
+        "details": "Zakłócacz w hotelu odcina gościom sieć komórkową, więc jedynym działającym połączeniem zostaje Twoje Wi-Fi.",
+        "attack": "Zakłócacz w hotelu odcina gościom sieć komórkową, więc jedynym działającym połączeniem zostaje Twoje Wi-Fi.",
+        "defense": "Nagła utrata zasięgu i otwarte Wi-Fi w tej samej chwili to sygnał ataku. Nie płać i nie loguj się przez tę sieć, zgłoś to obsłudze lub ochronie obiektu."
+      }
+    ]
+  }
+}
