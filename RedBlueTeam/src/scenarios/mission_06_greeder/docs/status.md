@@ -49,12 +49,14 @@ Plik stanu procesu (skill `rbt-proces-misji`). Każdy krok aktualizuje go na ko�
 
 ## Do dostarczenia przez właściciela
 
+Decyzja właściciela 02.12.2026: grafiki odłożone na później. Obecne rysunki w grze mu się podobają i mogą zostać; wrócić po dograniu scenariuszy kolejnych misji (praca niezależna od silnika). Nie blokują kroków 5 i 6.
+
 | Rodzaj | Co | Gdzie w kodzie / plik | Status |
 |---|---|---|---|
-| grafika | Plan miasta z 4 hotelami (BEST, GREEN, GRAND, GARD); poziomy, jak `city_map` w M3; piny: BEST (22%, 22%), GREEN (74%, 18%), GRAND (63%, 66%), GARD (30%, 74%) — `DRONE_HOTELS` w `stages.ts` | `assets/drone/city_map.*` | brak (w grze plan wektorowy klocka) |
-| grafika | Widok z kamery drona na dach Grand Hotelu z kratką szybu wentylacyjnego; **16:9**, kratka w kadrze ok. x 58–72%, y 40–58% (`ventConfig.ventHotspot` w `stages.ts` — przestawić, jeśli kratka jest gdzie indziej) | `assets/drone/hotel_roof.*` | brak (w grze rysunek SVG) |
-| grafika | Kieliszek czerwonego wina z sercem (strona zbiórki); kwadrat | `assets/site/wine_heart.*` | brak (w grze rysunek SVG) |
-| grafika (opcjonalnie) | Urządzenie SUN-03 na prawym monitorze; pionowe. Gdy plik jest, interaktywny ekran urządzenia leży na środku obrazu (62% szerokości) — po wrzuceniu sprawdzić położenie | `assets/device/sun03.*` | brak (w grze rysunek CSS) |
+| grafika | Plan miasta z 4 hotelami (BEST, GREEN, GRAND, GARD); poziomy, jak `city_map` w M3; piny: BEST (22%, 22%), GREEN (74%, 18%), GRAND (63%, 66%), GARD (30%, 74%) — `DRONE_HOTELS` w `stages.ts` | `assets/drone/city_map.*` | brak (w grze plan wektorowy klocka); **odłożone** (02.12.2026) |
+| grafika | Widok z kamery drona na dach Grand Hotelu z kratką szybu wentylacyjnego; **16:9**, kratka w kadrze ok. x 58–72%, y 40–58% (`ventConfig.ventHotspot` w `stages.ts` — przestawić, jeśli kratka jest gdzie indziej) | `assets/drone/hotel_roof.*` | brak (w grze rysunek SVG); **odłożone** (02.12.2026) |
+| grafika | Kieliszek czerwonego wina z sercem (strona zbiórki); kwadrat | `assets/site/wine_heart.*` | brak (w grze rysunek SVG); **odłożone** (02.12.2026) |
+| grafika (opcjonalnie) | Urządzenie SUN-03 na prawym monitorze; pionowe. Gdy plik jest, interaktywny ekran urządzenia leży na środku obrazu (62% szerokości) — po wrzuceniu sprawdzić położenie | `assets/device/sun03.*` | brak (w grze rysunek CSS); **odłożone** (02.12.2026) |
 
 ## Notatki z sesji
 
@@ -71,3 +73,5 @@ Sprawdzone w przeglądarce (1366×768, gra od intro bez trybu dev): ścieżka id
 Niesprawdzone w przeglądarce (pokryte testami jednostkowymi): warianty WIFI_GARD_HOTEL i NIC NIE RÓB (nazwa sieci w panelu, liczniki, kwestia BM, tekst zapisu strony), D2 critical i suboptimal, mostek końcowy wariant 1 i 3, ucieczka myszą na czas (tylko szacunek: 24 kliknięcia w 49 s), wszystkie ekrany przy 1920×1080. Następny krok: `rbt-qa-misji`.
 
 01.12.2026 (krok 4): QA w 2 rundach (`qa.md`). Runda 1: 5 recenzentów (Sonnet/Haiku), 20 ustaleń — 2 poprawki kodu (ZADANIA), 5 tekstów przyjętych przez właściciela (lekcje D1, D2, D4; wykrycie D2; porażka D4), 13 odrzuconych z powodem. Runda 2 w przeglądarce: zmienione miejsca, ścieżka GARD + NIC NIE RÓB, raport na słabszej ścieżce. Następny krok: `rbt-moodle-ksiazka-quiz` (uwaga: lekcje D1, D2, D4 zmienione w QA).
+
+02.12.2026: właściciel uznał misję za gotową ("wszystko jest git"), grafiki odłożone (zastępcze rysunki zostają). Następny krok: `rbt-moodle-ksiazka-quiz`.
