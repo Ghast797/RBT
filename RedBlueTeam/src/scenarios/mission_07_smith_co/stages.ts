@@ -100,6 +100,8 @@ export const torBrowserConfig: TorBrowserConfig = {
   },
   query: 'LISTA POPULARNYCH BANKÓW',
   results: {
+    // [NOWY TEKST — do akceptacji właściciela] ZADANIE na ekranie wyników (QA R1-UI-04)
+    task: 'ZAPAMIĘTAJ BANKI Z LISTY I OTWÓRZ //EDYTOR STRON WWW.',
     brand: 'POODLE.COM',
     heading: 'LISTA POPULARNYCH BANKÓW:',
     banks: SEARCH_BANKS
@@ -180,7 +182,9 @@ export const aiHackerConfig: AiHackerConfig = {
   stageId: STAGE.aiSms,
   vpnWarning: {
     text: 'UWAGA! SYSTEM OPERACYJNY NIE WYKRYŁ DZIAŁANIA APLIKACJI VPN',
-    buttonLabel: 'WŁĄCZ VPN'
+    buttonLabel: 'WŁĄCZ VPN',
+    // [NOWY TEKST — do akceptacji właściciela] ZADANIE na ekranie blokady (QA R1-UI-08)
+    task: 'WŁĄCZ VPN.'
   },
   vpn: {
     title: 'VPN — DOPASUJ SWOJE IP, ABY UNIKNĄĆ WYKRYCIA',
@@ -227,7 +231,9 @@ export const aiHackerConfig: AiHackerConfig = {
   sms: {
     paragraphs: SMS_PARAGRAPHS,
     copyLabel: 'SKOPIUJ WIADOMOŚĆ',
-    task: 'SKOPIUJ WYGENEROWANĄ WIADOMOŚĆ.'
+    task: 'SKOPIUJ WYGENEROWANĄ WIADOMOŚĆ.',
+    // [NOWY TEKST — do akceptacji właściciela] ZADANIE po skopiowaniu (QA R1-UI-05), wzór jak //EDYTOR po zapisie
+    doneTask: 'WIADOMOŚĆ SKOPIOWANA. WRÓĆ DO ROZMOWY Z BYTE_MASTEREM.'
   }
 };
 
@@ -438,7 +444,9 @@ export const scamConfig: ScamConfig = {
     login: 'WYBIERZ BANK OFIARY, PRZENIEŚ LOGIN I HASŁO, A NASTĘPNIE KLIKNIJ ZALOGUJ.',
     amount: 'WYBIERZ KWOTĘ PRZELEWU, KTÓRA NIE WZBUDZI PODEJRZEŃ OFIARY.',
     smsCode: 'PRZENIEŚ PRZECHWYCONY KOD SMS I ZATWIERDŹ PRZELEW.',
-    done: 'OBSŁUŻONO WSZYSTKIE LOGOWANIA. WRÓĆ DO ROZMOWY Z BYTE_MASTEREM.'
+    done: 'OBSŁUŻONO WSZYSTKIE LOGOWANIA. WRÓĆ DO ROZMOWY Z BYTE_MASTEREM.',
+    // [NOWY TEKST — do akceptacji właściciela] automatyczne przejścia //SCAM (QA R1-UI-03)
+    wait: 'POCZEKAJ NA KOLEJNE PRZEJĘTE LOGOWANIE.'
   },
   decision: {
     decisionNum: 3,

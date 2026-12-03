@@ -78,7 +78,7 @@ Uwagi:
 | M5 -> M6 | „Z INFORMACJI, KTÓRE DOSTARCZYŁY RAPORTY BANKU BCORP WYNIKA, ŻE GŁÓWNĄ POMYSŁODAWCZYNIĄ I KOORDYNATORKĄ CAŁEGO PROJEKTU JEST ALEKSANDRA WALEWSKA I JEJ FIRMA GREEDER”; „DZIĘKI DOKUMENTOM, KTÓRE OD CIEBIE DOSTAŁEM OSTATNIM RAZEM” | `M6/json` (intro, node_2, node_3) |
 | M3 -> M6 | „WCIĄŻ MASZ TEGO DRONA, PRAWDA?” — ten sam dron `//DRON: CONDOR MIT63` (klocek silnika `engine/blocks/drone/`) | `M6/json` (intro, node_8) |
 | M6 koniec | „BITCOINY SĄ JUŻ NA TWOIM KONCIE. TYM RAZEM MIAŁEŚ SPORO SZCZĘŚCIA” (wariant idealny); gracz pyta wcześniej w intro „KIEDY OFICJALNIE DO WAS DOŁĄCZĘ?”, mentor: „JESTEŚ JUŻ PRAWIE U CELU” | `M6/stages` (`drone_escape`), `M6/json` (node_2, node_3) |
-| M6 -> M7 | Brak nazwisk z M6. BM: „FIRMY TRACĄ ZAUFANIE KONTRAHENTÓW I PIENIĄDZE, ALE FREEVOLT WCIĄŻ POZOSTAJE TAJEMNICĄ”, „MUSIMY ZADZIAŁAĆ AGRESYWNIEJ”; pierwszy atak na zwykłych pracowników („NIE BIERZEMY JEŃCÓW”) | `M7/json` (intro) |
+| M6 -> M7 | Brak nazwisk z M6. BM: „FIRMY TRACĄ ZAUFANIE KONTRAHENTÓW I PIENIĄDZE, ALE FREEVOLT WCIĄŻ POZOSTAJE TAJEMNICĄ”, „MUSIMY ZADZIAŁAĆ AGRESYWNIEJ”; pierwszy masowy atak na prywatne pieniądze pracowników — wcześniej ludzie byli tylko drogą do firmy (M2–M4) albo gośćmi oszukanej zbiórki (M6) („NIE BIERZEMY JEŃCÓW”) | `M7/json` (intro) |
 | M7 status gracza | „TO TWOJE PRZEDOSTATNIE ZADANIE” (1:1 z VR mimo planowanych misji 8–10, decyzja właściciela 03.12.2026); koniec: gracz „MAM NADZIEJĘ, ŻE TO KONIEC MOJEJ ROZMOWY KWALIFIKACYJNEJ”, BM „BĄDŹ DOBREJ MYŚLI” (wariant idealny) | `M7/json` (intro), `M7/stages` (`scam`) |
 | Plotka w świecie | „W SIECI KRĄŻĄ PLOTKI, ŻE KTOŚ WYKRADŁ PLIKI TECHNOLOGII FREEVOLT” (M4 używa tego jako przykrywki; M1-M3 grupa sama kradnie dokumentację) | `M4/json:37` |
 

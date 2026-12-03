@@ -57,6 +57,8 @@ export interface TorBrowserConfig {
   /** Zapytanie wpisywane po kliknięciu `home.searchLabel`. */
   query: string;
   results: {
+    /** [NOWY TEKST] ZADANIE na ekranie wyników. */
+    task: string;
     brand: string;
     heading: string;
     /** 6 banków w kolejności z VR. */
@@ -129,6 +131,8 @@ export interface AiHackerConfig {
   vpnWarning: {
     text: string;
     buttonLabel: string;
+    /** [NOWY TEKST] ZADANIE na ekranie blokady. */
+    task: string;
   };
   /** Klocek VpnRouter w trybie bramki (bez `decisionNum`); `title` = nagłówek VPN z VR. */
   vpn: VpnRouterConfig;
@@ -149,6 +153,8 @@ export interface AiHackerConfig {
     paragraphs: string[];
     copyLabel: string;
     task: string;
+    /** [NOWY TEKST] ZADANIE po skopiowaniu. */
+    doneTask: string;
   };
 }
 
@@ -313,6 +319,8 @@ export interface ScamConfig {
     amount: string;
     smsCode: string;
     done: string;
+    /** [NOWY TEKST] ZADANIE w automatycznych przejściach (baner serii, odmowa, brak banku, po zatwierdzeniu). */
+    wait: string;
   };
 
   decision: ScamDecision;

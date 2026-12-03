@@ -62,8 +62,8 @@ export const TorBrowserApp: React.FC<BlockProps<TorBrowserConfig>> = ({ config: 
   };
 
   const query = screen === 'home' ? '' : screen === 'typing' ? cfg.query.slice(0, typed) : cfg.query;
-  // ZADANIE na każdym ekranie (mission-standard.md, „Skala M1”), także przy wynikach.
-  const task = cfg.home.task;
+  // ZADANIE na każdym ekranie (mission-standard.md, „Skala M1”); przy wynikach — co dalej.
+  const task = screen === 'results' ? cfg.results.task : cfg.home.task;
 
   return (
     <div className="flex flex-col h-full min-h-0 overflow-hidden bg-[#05090f] text-gray-200 font-mono select-none p-4 gap-3">

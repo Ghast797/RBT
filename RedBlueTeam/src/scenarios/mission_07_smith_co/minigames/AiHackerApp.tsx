@@ -115,14 +115,16 @@ export const AiHackerApp: React.FC<BlockProps<AiHackerConfig>> = ({ config: cfg,
   const task: string = (() => {
     switch (screen) {
       case 'warning':
+        return cfg.vpnWarning.task;
       case 'vpn_loading':
         return cfg.vpn.task ?? '';
       case 'prompt':
       case 'generating':
         return cfg.ai.task;
       case 'sms':
-      case 'copied':
         return cfg.sms.task;
+      case 'copied':
+        return cfg.sms.doneTask;
       default:
         return '';
     }

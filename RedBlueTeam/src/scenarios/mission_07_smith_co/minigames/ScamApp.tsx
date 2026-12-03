@@ -103,6 +103,12 @@ export const ScamApp: React.FC<BlockProps<ScamConfig>> = ({ config: cfg, onDecis
     Object.fromEntries(cfg.victims.map((v) => [v.id, { status: 'pending' as VictimOutcome }]))
   );
   const [finalTransfers, setFinalTransfers] = useState<number | null>(null);
+  // Seria ofiar widoczna w kolejce dopiero po jej komunikacie „WYKRYTO…” (QA R1-UI-01).
+  const [revealedSeries, setRevealedSeries] = useState<number>(() =>
+    wasCompleted ? Math.max(1, ...cfg.victims.map((v) => v.series)) : 1
+  );
+  // 0/5 (critical): bez ekranu „wróć do rozmowy” pod modalem porażki (QA R1-UI-02).
+  const [failed, setFailed] = useState(false);
 
   const timerBag = useRef(createTimerBag()).current;
   const completedRef = useRef(wasCompleted);
@@ -162,6 +168,7 @@ export const ScamApp: React.FC<BlockProps<ScamConfig>> = ({ config: cfg, onDecis
           onDecisionRef.current(buildReport(cfg.decision, { ...outcome, label: answer }));
           if (outcome.tier === 'critical') {
             // Silnik uruchomi modal porażki (OPERACJA NIEUDANA); nie wywołujemy onComplete.
+            setFailed(true);
             completedRef.current = true;
             return;
           }
@@ -226,6 +233,7 @@ export const ScamApp: React.FC<BlockProps<ScamConfig>> = ({ config: cfg, onDecis
       if (currentVictim && nextVictim.series !== currentVictim.series) {
         sounds.playNotification();
         setBannerSeries(nextVictim.series);
+        setRevealedSeries((s) => Math.max(s, nextVictim.series));
         setPhase('series_banner');
         timerBag.later(() => {
           startVictim(nextIdx, updatedRecords);
@@ -313,22 +321,23 @@ export const ScamApp: React.FC<BlockProps<ScamConfig>> = ({ config: cfg, onDecis
   };
 
   // ZADANIE w nagłówku (jedno zdanie, tryb rozkazujący, z configu).
-  const task: string = (() => {
+  const task: string | undefined = (() => {
     if (phase === 'overview') return cfg.tasks.start;
-    if (phase === 'done') return cfg.tasks.done;
-    if (phase === 'series_banner') return cfg.tasks.login;
+    if (phase === 'done') return failed ? undefined : cfg.tasks.done;
+    if (phase === 'series_banner') return cfg.tasks.wait;
     switch (victimStep) {
       case 'login':
       case 'logging_in':
-      case 'bank_missing':
         return cfg.tasks.login;
       case 'amount':
       case 'waiting_code':
-      case 'refused':
         return cfg.tasks.amount;
       case 'sms_code':
-      case 'confirmed':
         return cfg.tasks.smsCode;
+      case 'bank_missing':
+      case 'refused':
+      case 'confirmed':
+        return cfg.tasks.wait;
     }
   })();
 
@@ -348,6 +357,8 @@ export const ScamApp: React.FC<BlockProps<ScamConfig>> = ({ config: cfg, onDecis
   const confirmedCount = cfg.victims.filter((v) => records[v.id]?.status === 'confirmed').length;
   const shownTransfers = finalTransfers ?? confirmedCount;
 
+  const doneColor = failed ? '#ef4444' : accent;
+
   const victimBankVisual = victim ? getBankVisual(victim.bankId) : null;
   const selectedBankVisual = selectedBank ? getBankVisual(selectedBank.bankId) : null;
 
@@ -363,7 +374,7 @@ export const ScamApp: React.FC<BlockProps<ScamConfig>> = ({ config: cfg, onDecis
           sub={`${cfg.labels.transferConfirmed}: ${confirmedCount}/${cfg.decision.total}`}
         >
           <div data-testid="scam-queue" className="flex flex-col gap-2.5">
-            {seriesGroups.map((group) => (
+            {seriesGroups.filter((group) => group.series <= revealedSeries).map((group) => (
               <div key={group.series} className="space-y-1">
                 <div className="text-[11px] font-black tracking-widest text-gray-400">
                   {`${cfg.labels.series} ${group.series}`}
@@ -682,7 +693,8 @@ export const ScamApp: React.FC<BlockProps<ScamConfig>> = ({ config: cfg, onDecis
 
               {/* Zawartość strony banku */}
               <div className="flex-1 min-h-0 p-3 flex flex-col justify-start gap-2.5">
-                {/* Nagłówek wybranego banku (h-14, identyczna wysokość jak po lewej) */}
+                {/* Nagłówek wybranego banku (h-14, identyczna wysokość jak po lewej); bez niego przy braku banku ofiary */}
+                {victimStep !== 'bank_missing' && (
                 <div className="h-14 flex items-center gap-3 px-3 rounded-lg bg-[#0d192b] border border-sky-500/30 shrink-0">
                   <span
                     className="w-9 h-9 rounded-full flex items-center justify-center text-white shrink-0"
@@ -697,6 +709,7 @@ export const ScamApp: React.FC<BlockProps<ScamConfig>> = ({ config: cfg, onDecis
                     <span className="text-xs text-sky-300/80 block">{cfg.labels.bankPageNote}</span>
                   </div>
                 </div>
+                )}
 
                 {victimStep === 'bank_missing' && (
                   <div className="flex-1 min-h-0 flex items-center justify-center text-xs font-bold text-gray-500 text-center px-4">
@@ -860,13 +873,17 @@ export const ScamApp: React.FC<BlockProps<ScamConfig>> = ({ config: cfg, onDecis
           <div
             data-testid="scam-done-summary"
             className="max-w-xl w-full rounded-2xl border-2 p-6 flex flex-col items-center text-center gap-3 animate-in fade-in zoom-in-95 duration-300"
-            style={{ borderColor: accent, backgroundColor: `${accent}12`, boxShadow: `0 0 28px ${accent}33` }}
+            style={{ borderColor: doneColor, backgroundColor: `${doneColor}12`, boxShadow: `0 0 28px ${doneColor}33` }}
           >
-            <CheckCircle2 size={44} style={{ color: accent }} />
-            <h3 className="text-xl font-black tracking-widest" style={{ color: accent }}>
+            {failed ? (
+              <XCircle size={44} style={{ color: doneColor }} />
+            ) : (
+              <CheckCircle2 size={44} style={{ color: doneColor }} />
+            )}
+            <h3 className="text-xl font-black tracking-widest" style={{ color: doneColor }}>
               {`${cfg.labels.transferConfirmed}: ${shownTransfers}/${cfg.decision.total}`}
             </h3>
-            <p className="text-sm font-bold text-white leading-snug">{cfg.tasks.done}</p>
+            {!failed && <p className="text-sm font-bold text-white leading-snug">{cfg.tasks.done}</p>}
           </div>
         </div>
       )}

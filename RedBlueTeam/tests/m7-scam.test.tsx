@@ -223,6 +223,10 @@ describe('M7 //SCAM', () => {
   it('0/5 przelewów → D3 critical z failTitle/failText i bez wywołania onComplete', () => {
     const { onDecision, onComplete } = renderApp();
     fireEvent.click(screen.getByTestId('scam-show-data'));
+    // Kolejka: na starcie tylko seria 1 (seria 2–3 dopiero po swoim komunikacie „WYKRYTO…”, QA R1-UI-01)
+    expect(screen.getByTestId('queue-item-victim_1')).toBeTruthy();
+    expect(screen.queryByTestId('queue-item-victim_3')).toBeNull();
+    expect(screen.queryByTestId('queue-item-victim_5')).toBeNull();
 
     // Każdej ofierze wybieramy odrzucaną kwotę
     const rejectedIdx = [2, 0, 0, 2, 0];
@@ -247,5 +251,8 @@ describe('M7 //SCAM', () => {
     });
     tick(SCAM_DONE_HOLD_MS + 500);
     expect(onComplete).not.toHaveBeenCalled();
+    // Pod modalem porażki nie ma polecenia „wróć do rozmowy” (QA R1-UI-02); kolejka pokazuje już wszystkie serie
+    expect(screen.queryByText(cfg.tasks.done)).toBeNull();
+    expect(screen.getByTestId('queue-item-victim_5')).toBeTruthy();
   }, 15000);
 });
