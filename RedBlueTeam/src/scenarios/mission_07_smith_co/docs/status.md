@@ -20,8 +20,9 @@ Plik stanu procesu (skill `rbt-proces-misji`). Każdy krok aktualizuje go na ko�
 | Skutek słabszego D1 w etapie 4 | | 2 | **ZROBIONE** (03.12.2026, poniżej) |
 | Ofiara `CHERRY_WOLF16` | | 2 | **ZROBIONE**: zawsze odmawia |
 | D3 „ILE PRZELEWÓW UDAŁO SIĘ PRZECHWYCIĆ?” | | 2 | **ZROBIONE** (03.12.2026, poniżej) |
-| `TODO_WŁAŚCICIEL` — lekcja D3 | raport, D3: tytuł, „Atak” (1 zdanie), „Obrona” (1–3 zdania); temat z kart VR „ZABEZPIECZENIA 2FA” i „BANKI” | 2 | właściciel |
-| `TODO_WŁAŚCICIEL` — ZADANIA etapu 4 | szczegółowe polecenia na ekranach `//SCAM` (dopisać w kroku 3 albo właściciel) | 2 | właściciel / krok 3 |
+| `TODO_WŁAŚCICIEL` — lekcja D3 | raport, D3: tytuł, „Atak” (1 zdanie), „Obrona” (1–3 zdania); temat z kart VR „ZABEZPIECZENIA 2FA” i „BANKI” | 2 | **ZATWIERDZONE** (03.12.2026) |
+| `TODO_WŁAŚCICIEL` — ZADANIA etapu 4 | szczegółowe polecenia na ekranach `//SCAM` | 2 | **ZATWIERDZONE** (03.12.2026) |
+| Zmiany silnika przed krokiem 3 | przeniesienie mechanizmu pól z M6 (`termsLogic.ts`) i przenoszenia danych z M5 (`VishingApp.tsx`, faza 2) do `src/engine/`; `//TOR: PRZEGLĄDARKA` w M7 jako dedykowana minigra | 3 | **ZATWIERDZONE** (03.12.2026) |
 | Nowe teksty do akceptacji | `scenario.md`: spójniki gracza i odpowiedź BM przed przeskokiem, poprawiona kwestia BM z załącznikiem („WYSYŁAM…”), 2 warianty kwestii gracza i 3 warianty BM w mostku końcowym, ZADANIA etapów 1–3, lekcje D1–D2 | 2 | **ZATWIERDZONE** (03.12.2026) |
 | Zatwierdzenie scenariusza | `scenario.md` | 2 | **ZATWIERDZONE** (03.12.2026) |
 
@@ -41,6 +42,8 @@ Plik stanu procesu (skill `rbt-proces-misji`). Każdy krok aktualizuje go na ko�
 | 03.12.2026 | Kanon: nagroda `3.07 BTC`, data `19.05.2026`; bez licznika `7/10` i salda `19,52` (jak M5, M6). Kwestia BM „…TO TWOJE PRZEDOSTATNIE ZADANIE” zostaje 1:1 z VR mimo misji 8–10. | Kanon |
 | 03.12.2026 | Waluta: wszystko w zł — kwoty na stronach banków i karty ofiar w zł (te same liczby), SMS i mentor bez zmian. Odchylenie od VR. | Etap 4 |
 | 03.12.2026 | Przeskok czasu po wysyłce SMS: sama wirująca tarcza, bez godzin (VR nie pokazuje zegara). | Etap 3→4 |
+| 03.12.2026 | Lekcja D3 (`KOD SMS I KWOTA PRZELEWU`) i szczegółowe `ZADANIA` etapu 4 (`//SCAM`) zatwierdzone i dopisane do `scenario.md`. | Etap 4, Debrief |
+| 03.12.2026 | Zmiany silnika przed krokiem 3 zatwierdzone: przeniesienie pól szablonu z M6 (`termsLogic.ts`) i przenoszenia danych między stronami z M5 (`VishingApp.tsx`, faza 2) do `src/engine/`; `//TOR: PRZEGLĄDARKA` w M7 jako lekka dedykowana minigra (bez uogólniania `OsintBrowserApp.tsx` z M3). | Silnik, Krok 3 |
 
 ## Notatki z sesji
 
@@ -48,4 +51,21 @@ Plik stanu procesu (skill `rbt-proces-misji`). Każdy krok aktualizuje go na ko�
 
 Reguła dwóch (do kroku 3): `//EDYTOR STRON WWW` był w M6 (`mission_06_greeder/minigames/WebEditorApp.tsx`, układanka z polami `termsLogic.ts`); `//TOR: PRZEGLĄDARKA` w M3 (`OsintBrowserApp.tsx`); przenoszenie loginu, hasła i kodu SMS między stronami w M5 (`VishingApp.tsx`, faza 2). VPN to gotowy klocek `engine/blocks/VpnRouter.tsx`.
 
-03.12.2026: właściciel zatwierdził scenariusz. Etap 4 w `scenario.md` odsyła do `docs/scenariusz-vr.md` (dane ofiar, kwoty w zł) i do decyzji w tym pliku (D3, skutek D1, `CHERRY_WOLF16`). Następny krok: `rbt-implementacja-misji` — najpierw zmiany silnika do zatwierdzenia: mechanizm pól szablonu z M6 (`termsLogic.ts`) i przenoszenie danych między stronami z M5 (`VishingApp.tsx`, faza 2) do `engine/`; rozważyć wspólną przeglądarkę z M3 (`//TOR: PRZEGLĄDARKA`). Otwarte: lekcja D3, ZADANIA etapu 4.
+03.12.2026: właściciel zatwierdził scenariusz. Etap 4 w `scenario.md` odsyła do `docs/scenariusz-vr.md` (dane ofiar, kwoty w zł) i do decyzji w tym pliku (D3, skutek D1, `CHERRY_WOLF16`).
+
+03.12.2026: właściciel zatwierdził pozostałe otwarte punkty — lekcję D3, szczegółowe `ZADANIA` etapu 4 oraz zakres zmian w silniku przed krokiem 3 (M6 `termsLogic.ts` i M5 przenoszenie danych → `src/engine/`; `//TOR: PRZEGLĄDARKA` dedykowana w M7). Brak otwartych `TODO_WŁAŚCICIEL`; gotowe do startu kroku 3 (`rbt-implementacja-misji`), gdy właściciel da sygnał.
+
+## Krok 3: mapa etapów i zmiany silnika
+
+| Etap (id) | Aplikacja (`appId` / `componentId`) | Element | Ocena |
+|---|---|---|---|
+| 1a `tor_search` | `tor_browser` / `sc_tor_browser` | minigra misji `TorBrowserApp` (POODLE.COM, `SZUKAJ BANKÓW` → wyniki); po wynikach odblokowuje edytor bez zamykania przeglądarki | flavor |
+| 1b `web_project` | `web_editor` / `sc_web_editor` | minigra misji `WebEditorApp` (menu → szablon 6 pól + 8 logotypów → `ZAPISZ PROJEKT` → `PROJEKT ZAPISANY`); pola przez silnik `useSlotBoard` | D1 |
+| 2 `ai_sms` | `ai_chat` / `sc_ai_hacker` | minigra misji `AiHackerApp`: ostrzeżenie VPN → klocek `VpnRouter` (bramka IP, bez `decisionNum`) → `AI HAKERA` (karty promptów, B2) → SMS → `SKOPIUJ WIADOMOŚĆ` | D2 |
+| 3a `sms_paste` | `sms` / `sc_sms` | minigra misji `SmsApp` (wklejenie treści); mostek: prośba o numery, BM z załącznikiem, `closeActiveApp: false` | — |
+| 3b `sms_queue` | `sms` | ta sama minigra: plik `LISTA NUMERÓW TELEFONÓW` na prawym monitorze → pole odbiorców → 3 partie; mostek z przeskokiem czasu (sama tarcza) | — |
+| 4 `scam` | `scam` / `sc_scam` | minigra misji `ScamApp`: karta ofiary (lewa) ↔ strona banku z ikonami (prawa), przenoszenie przez silnik `useFieldTransfer`; prawy monitor: kolejka ofiar | D3 |
+
+Zmiany silnika (zatwierdzone 03.12.2026):
+- `engine/core/slotPlacement.ts` + `engine/hooks/useSlotBoard.ts` — pola szablonu z M6 (`termsLogic.ts`, `termsBuilder.tsx`); M6 przechodzi na wersję z silnika.
+- `engine/core/fieldTransfer.ts` + `engine/components/TransferField.tsx` (+ hook pisania znak po znaku) — przenoszenie danych między stronami z M5 (`VishingApp.tsx`, faza 2); M5 przechodzi na wersję z silnika.

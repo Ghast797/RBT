@@ -111,7 +111,12 @@ Poziomy D3, skutek słabszego D1 i ofiara `CHERRY_WOLF16`: **`docs/status.md`, �
 
 Decyzja D3: "ILE PRZELEWÓW UDAŁO SIĘ PRZECHWYCIĆ?" — poziomy i teksty: `docs/status.md`.
 
-ZADANIA (ogólne; szczegółowe do dopisania w kroku 3 jak w M5): `OBSŁUŻ LOGOWANIA Z KOLEJNYCH SERII SMS.`
+ZADANIA:
+- ekran startowy / powiadomienie: `WYŚWIETL PRZEJĘTE DANE LOGOWANIA.`
+- logowanie ofiary: `WYBIERZ BANK OFIARY, PRZENIEŚ LOGIN I HASŁO, A NASTĘPNIE KLIKNIJ ZALOGUJ.`
+- wybór kwoty: `WYBIERZ KWOTĘ PRZELEWU, KTÓRA NIE WZBUDZI PODEJRZEŃ OFIARY.`
+- kod SMS: `PRZENIEŚ PRZECHWYCONY KOD SMS I ZATWIERDŹ PRZELEW.`
+- po zakończeniu serii: `OBSŁUŻONO WSZYSTKIE LOGOWANIA. WRÓĆ DO ROZMOWY Z BYTE_MASTEREM.`
 
 Mostek końcowy:
 - GRACZ (gdy D3 = 4/5): „WSZYSTKO POSZŁO ZGODNIE Z PLANEM. MAM NADZIEJĘ ŻE TO KONIEC MOJEJ ROZMOWY KWALIFIKACYJNEJ” (z VR)
@@ -135,7 +140,9 @@ D2 — SMS PO WYCIEKU DANYCH:
 - Atak: Powołujesz się na prawdziwy wyciek danych w firmie, więc SMS o sprawdzeniu konta wygląda na troskę banku.
 - Obrona: Bank nie prosi SMS-em o weryfikację konta ani o wpłatę. Zadzwoń na numer z karty lub strony banku i zgłoś taki SMS do działu IT.
 
-D3 — TODO_WŁAŚCICIEL (temat z VR: karty „ZABEZPIECZENIA 2FA” i „BANKI” — czytaj kwotę w SMS-ie z kodem, kod tylko na właściwej stronie).
+D3 — KOD SMS I KWOTA PRZELEWU:
+- Atak: Oszust loguje się Twoimi danymi na prawdziwej stronie banku i zleca przelew na dużą kwotę, licząc, że wpiszesz kod SMS bez czytania treści wiadomości.
+- Obrona: Kod 2FA chroni konto tylko na prawdziwej stronie banku — nigdy nie wpisuj go po wejściu z linku w SMS-ie. Przed zatwierdzeniem zawsze przeczytaj treść SMS-a z kodem i sprawdź kwotę oraz odbiorcę przelewu.
 
 Lekcje VR („CO POWINIENEŚ ZAPAMIĘTAĆ?”, „PODSUMOWUJĄC — NA CO NALEŻY UWAŻAĆ”) trafiają do książki Moodle w kroku 5.
 
