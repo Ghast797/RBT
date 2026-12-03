@@ -45,6 +45,12 @@ const MISSION_CATALOG = [
     id: 'mission-6-greeder',
     title: 'MISJA 6 – GREEDER',
     dataFile: path.resolve(rootDir, 'src', 'scenarios', 'mission_06_greeder', 'data', 'mission6.json')
+  },
+  {
+    num: '7',
+    id: 'mission-7-smith-co',
+    title: 'MISJA 7 – SMITH CO',
+    dataFile: path.resolve(rootDir, 'src', 'scenarios', 'mission_07_smith_co', 'data', 'mission7.json')
   }
 ];
 

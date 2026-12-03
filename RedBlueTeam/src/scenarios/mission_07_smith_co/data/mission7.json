@@ -1,0 +1,203 @@
+{
+  "mission": {
+    "id": "mission-7-smith-co",
+    "title": "MISJA 7 – SMITH CO",
+    "subTitle": "Masowy smishing na pracowników po wycieku danych i przejęcie kodów SMS",
+    "systemOs": "//HACKERS.OS",
+    "date": "19.05.2026",
+    "accentColor": "#00ff66",
+    "idleHints": { "t1Ms": 30000, "t2Ms": 90000 },
+    "rewardBtc": 3.07,
+    "maxScore": 100,
+    "hideLiveScore": true,
+    "passingScore": 70,
+    "decisionCount": 3,
+    "targetCompany": "Smith Co.",
+    "description": "Scenariusz szkoleniowy SCORM symulujący atak smishingowy: fałszywą bramkę płatności z logotypami popularnych banków, wiarygodny SMS po wycieku danych i przejmowanie kodów SMS ofiar, w celu podniesienia świadomości zagrożeń związanych z wiadomościami z linkiem do banku."
+  },
+  "intro": {
+    "callerName": "BYTE_MASTER",
+    "callStatus": "POŁĄCZENIE PRZYCHODZĄCE",
+    "dialogue": [
+      {
+        "id": "node_1",
+        "sender": "BYTE_MASTER",
+        "text": "ZNOWU TY?\nA I OWSZEM, WYLUZUJ, TO TWOJE PRZEDOSTATNIE ZADANIE",
+        "playerResponse": "CO TYM RAZEM? MAM DOŚĆ TYCH TESTÓW"
+      },
+      {
+        "id": "node_2",
+        "sender": "BYTE_MASTER",
+        "text": "NASZE DZIAŁANIA NIE PRZYNOSZĄ ZA DUŻYCH REZULTATÓW. FIRMY TRACĄ ZAUFANIE KONTRAHENTÓW I PIENIĄDZE, ALE FREEVOLT WCIĄŻ POZOSTAJE TAJEMNICĄ\nOPINIA PUBLICZNA NIC O TYM NIE WIE. MUSIMY ZADZIAŁAĆ AGRESYWNIEJ",
+        "playerResponse": "TO ZNACZY?"
+      },
+      {
+        "id": "node_3",
+        "sender": "BYTE_MASTER",
+        "text": "PAMIĘTASZ, ŻE NIE BIERZEMY JEŃCÓW? TYM RAZEM MUSIMY MASOWO ZAATAKOWAĆ PRACOWNIKÓW TYCH FIRM. NA PIERWSZY OGIEŃ WEŹMIEMY LUDZI Z SMITH CO.",
+        "playerResponse": "ALE CZEKAJ… MIELIŚMY SZKODZIĆ FIRMOM, A NIE LUDZIOM, CZY NIE TAK SIĘ UMAWIALIŚMY?"
+      },
+      {
+        "id": "node_4",
+        "sender": "BYTE_MASTER",
+        "text": "SŁUCHAJ, NASZA AKCJA BĘDZIE UKIERUNKOWANA NA ZWYKŁYCH LUDZI, ALE OGRANICZYMY SIĘ TYLKO DO OSÓB PRACUJĄCYCH W FIRMACH, KTÓRYCH DANE MUSIMY WYKRAŚĆ\nCHCEMY OSIĄGNĄĆ TAKŻE EFEKT PSYCHOLOGICZNY I ODDOLNIE ZASZKODZIĆ KORPORACJOM. WŚCIEKLI PRACOWNICY MOGĄ NIE TYLKO BOJKOTOWAĆ PRACĘ, ALE TEŻ ZROBIĆ CZARNY PR TYM FIRMOM W SIECI",
+        "playerResponse": "MASZ JAKIŚ POMYSŁ?"
+      },
+      {
+        "id": "node_5",
+        "sender": "BYTE_MASTER",
+        "text": "SMISHING CZYLI SCAM SMS",
+        "playerResponse": "CO MAM ROBIĆ?"
+      },
+      {
+        "id": "node_6",
+        "sender": "BYTE_MASTER",
+        "text": "W SMITH CO. JAKIŚ CZAS TEMU DOSZŁO DO WYCIEKU DANYCH PRACOWNIKÓW FIRMY. WYŚLEMY IM SMS-Y PODSZYWAJĄCE SIĘ POD BANK, KTÓRY CHCE SPRAWDZIĆ, CZY ICH KONTA SĄ DOBRZE ZABEZPIECZONE PO OSTATNIM CYBERATAKU\nDOŁĄCZYMY DO TEGO LINK, KTÓRY ZAPROWADZI ICH DO PODSTAWIONEJ PRZEZ NAS STRONY, NA KTÓREJ BĘDĄ MUSIELI SIĘ ZALOGOWAĆ, PODAJĄC NAM SWOJE DANE DO BANKOWOŚCI\nPOPROSIMY ICH O WYKONANIE PRZELEWU NA SYMBOLICZNĄ ZŁOTÓWKĘ W CELU POTWIERDZENIA TRANSAKCJI… TYLKO, ŻE POSTAWIMY PRZECINEK ODROBINĘ DALEJ",
+        "playerResponse": "MYŚLISZ, ŻE LUDZIE DADZĄ SIĘ NABRAĆ NA TEN LINK W SMS?"
+      },
+      {
+        "id": "node_7",
+        "sender": "BYTE_MASTER",
+        "text": "BĘDZIEMY MASOWO WYSYŁAĆ WIADOMOŚCI I LICZYĆ NA ICH NIEUWAGĘ. SPRAWA Z OSTATNIM WYCIEKIEM DANYCH POWINNA TEŻ ZAGRAĆ NA ICH WYOBRAŹNI I NAKŁONIĆ DO WYKONANIA INSTRUKCJI Z SMS-A\nPO NASZYM ATAKU, KONCERNY PALIWOWE POWINNY BYĆ TROCHĘ MNIEJ PEWNE SIEBIE I BARDZIEJ SKŁONNE DO ROZMÓW",
+        "playerResponse": "OD CZEGO ZACZĄĆ?"
+      },
+      {
+        "id": "node_8",
+        "sender": "BYTE_MASTER",
+        "text": "STWÓRZ STRONĘ, KTÓRA UDAJE MULTISYSTEM PŁATNICZY, COŚ JAK PŁAĆ24. W SIECI ZNAJDZIESZ LISTĘ NAJPOPULARNIEJSZYCH BANKÓW"
+      }
+    ],
+    "biosLines": [
+      "HACKERSBIOS 2.0 RELEASE 6.1",
+      "COPYRIGHT 1985-2022 HACKERS COLLECTIVE TECHNOLOGIES",
+      "ALL RIGHTS RESERVED",
+      "BIOS VERSION 2.0 R 6.1",
+      "GATEWAY AS54",
+      "SYSTEM ID # 00528156",
+      "BUILD TIME: 03/09/2022 19:26:54",
+      "CPU - UNKNOWN",
+      "1061 KB SYSTEM RAM PASSED",
+      "512M EXTENDED RAM PASSED",
+      "512K CACHE SRAM PASSED",
+      "SYSTEM BIOS SHADOWED",
+      "VIDEO BIOS SHADOWED",
+      "SEGMENT ADDRESS: E447",
+      "",
+      "WELCOME... HACKER"
+    ],
+    "firstUnlock": {
+      "unlockIcons": ["tor_unlocked"],
+      "badges": { "tor_browser": 1 },
+      "highlightTile": "tor_browser"
+    },
+    "startBadges": { "chat": 1 }
+  },
+  "desktopApps": [
+    {
+      "id": "chat_shortcut",
+      "label": "//CHAT: BYTE_MASTER",
+      "color": "#00ff66",
+      "icon": "MessageSquareCode",
+      "componentId": "chat",
+      "isChatFocus": true
+    },
+    {
+      "id": "tor_browser",
+      "label": "//TOR: PRZEGLĄDARKA",
+      "color": "#3b82f6",
+      "icon": "Search",
+      "componentId": "sc_tor_browser",
+      "unlockedOnly": true,
+      "requiredUnlockId": "tor_unlocked"
+    },
+    {
+      "id": "web_editor",
+      "label": "//EDYTOR STRON WWW",
+      "color": "#ec4899",
+      "icon": "Globe",
+      "componentId": "sc_web_editor",
+      "unlockedOnly": true,
+      "requiredUnlockId": "web_editor_unlocked"
+    },
+    {
+      "id": "ai_chat",
+      "label": "//CHAT AI HAKERA",
+      "color": "#a855f7",
+      "icon": "Cpu",
+      "componentId": "sc_ai_hacker",
+      "unlockedOnly": true,
+      "requiredUnlockId": "ai_chat_unlocked"
+    },
+    {
+      "id": "sms",
+      "label": "//SMS",
+      "color": "#f59e0b",
+      "icon": "Phone",
+      "componentId": "sc_sms",
+      "unlockedOnly": true,
+      "requiredUnlockId": "sms_unlocked"
+    },
+    {
+      "id": "scam",
+      "label": "//SCAM",
+      "color": "#ef4444",
+      "icon": "ShieldAlert",
+      "componentId": "sc_scam",
+      "unlockedOnly": true,
+      "requiredUnlockId": "scam_unlocked"
+    },
+    {
+      "id": "debrief_app",
+      "label": "//RAPORT POOPERACYJNY",
+      "color": "#facc15",
+      "icon": "Award",
+      "componentId": "debrief_app",
+      "unlockedOnly": true,
+      "requiredUnlockId": "mission_completed"
+    }
+  ],
+  "step6": {
+    "summary": {
+      "title": "ZHAKOWANO SMITH CO.",
+      "subtitle": "UKOŃCZONO ZADANIE 7",
+      "company": "Smith Co.",
+      "scorePercent": 100,
+      "perfectChoices": 3,
+      "goodChoices": 0,
+      "criticalErrors": 0,
+      "btcReward": 3.07
+    },
+    "choices": [
+      {
+        "num": 1,
+        "question": "CZY DO UTWORZENIA SYSTEMU MULTIPŁATNICZEGO WYBRANO NAJBARDZIEJ POPULARNE BANKI?",
+        "title": "FAŁSZYWA BRAMKA PŁATNOŚCI",
+        "answer": "TAK",
+        "correct": true,
+        "details": "Stawiasz na stronie logotypy najpopularniejszych banków, więc prawie każdy znajduje swój bank i nie nabiera podejrzeń.",
+        "attack": "Stawiasz na stronie logotypy najpopularniejszych banków, więc prawie każdy znajduje swój bank i nie nabiera podejrzeń.",
+        "defense": "Nie loguj się do banku z linku w SMS-ie. Wpisz adres banku sam albo otwórz aplikację banku i sprawdź adres przed podaniem hasła."
+      },
+      {
+        "num": 2,
+        "question": "CZY UTWORZONO NAJBARDZIEJ PRZEKONUJĄCĄ TREŚĆ SMS?",
+        "title": "SMS PO WYCIEKU DANYCH",
+        "answer": "NAPISZ WIADOMOŚĆ, W KTÓREJ PO WYCIEKU DANYCH PROSISZ O WERYFIKACJĘ KONTA Z LINKA W CELU OTRZYMANIA RAPORTU BEZPIECZEŃSTWA",
+        "correct": true,
+        "details": "Powołujesz się na prawdziwy wyciek danych w firmie, więc SMS o sprawdzeniu konta wygląda na troskę banku.",
+        "attack": "Powołujesz się na prawdziwy wyciek danych w firmie, więc SMS o sprawdzeniu konta wygląda na troskę banku.",
+        "defense": "Bank nie prosi SMS-em o weryfikację konta ani o wpłatę. Zadzwoń na numer z karty lub strony banku i zgłoś taki SMS do działu IT."
+      },
+      {
+        "num": 3,
+        "question": "ILE PRZELEWÓW UDAŁO SIĘ PRZECHWYCIĆ?",
+        "title": "KOD SMS I KWOTA PRZELEWU",
+        "answer": "4/5",
+        "correct": true,
+        "details": "Oszust loguje się Twoimi danymi na prawdziwej stronie banku i zleca przelew na dużą kwotę, licząc, że wpiszesz kod SMS bez czytania treści wiadomości.",
+        "attack": "Oszust loguje się Twoimi danymi na prawdziwej stronie banku i zleca przelew na dużą kwotę, licząc, że wpiszesz kod SMS bez czytania treści wiadomości.",
+        "defense": "Kod 2FA chroni konto tylko na prawdziwej stronie banku — nigdy nie wpisuj go po wejściu z linku w SMS-ie. Przed zatwierdzeniem zawsze przeczytaj treść SMS-a z kodem i sprawdź kwotę oraz odbiorcę przelewu."
+      }
+    ]
+  }
+}
