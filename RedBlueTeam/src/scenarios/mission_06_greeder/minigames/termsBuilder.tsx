@@ -1,27 +1,19 @@
 // Etap 3, krok 1 (D2): układanka strony regulaminu sieci Wi-Fi w //EDYTOR STRON WWW.
 // Makieta (4 pola od góry) na dużym ekranie, pula 6 elementów (losowa kolejność) na prawym monitorze
 // (`SideMonitor`), żeby długa treść regulaminu mieściła się bez przewijania przy 1366×768.
-// Przeciąganie (usePointerDrag) albo klik elementu, potem klik pola. Zła kategoria = odbicie bez kary.
+// Przeciąganie albo klik elementu, potem klik pola (silnik: useSlotBoard). Zła kategoria = odbicie bez kary.
 // Ocena (D2) zapada w WebEditorApp przy ZAPISZ — tu tylko ułożenie.
 
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useMemo } from 'react';
 import { MessageCircle, Wifi } from 'lucide-react';
 import { ConfirmButton } from '../../../engine/components/ConfirmButton';
 import { SideMonitor } from '../../../engine/components/SideMonitor';
 import { SidePanel } from '../../../engine/components/SidePanel';
-import { DragGhost, usePointerDrag } from '../../../engine/components/usePointerDrag';
-import { sounds } from '../../../engine/audio/soundEffects';
+import { DragGhost } from '../../../engine/components/usePointerDrag';
 import { useShuffled } from '../../../engine/core/shuffle';
-import {
-  clearSlot,
-  isPlacementComplete,
-  placeElement,
-  placedIds,
-  type TermsPlacement
-} from './termsLogic';
+import { useSlotBoard } from '../../../engine/hooks/useSlotBoard';
+import { termsFits, type TermsPlacement } from './termsLogic';
 import type { TermsElement, TermsSlotId, WebEditorConfig } from './types';
-
-const BOUNCE_MS = 1100;
 
 /** Kolor elementów „strony” (przyciski, ikony) — neutralny niebieski typowej strony logowania do Wi-Fi. */
 const PAGE_BLUE = '#2563eb';
@@ -96,74 +88,13 @@ interface TermsBuilderProps {
 
 export const TermsBuilder: React.FC<TermsBuilderProps> = ({ cfg, accent, locked, onSave }) => {
   const pool = useShuffled(cfg.elements);
-  const [placement, setPlacement] = useState<TermsPlacement>({});
-  const [selectedId, setSelectedId] = useState<string | null>(null);
-  const [bounceSlot, setBounceSlot] = useState<TermsSlotId | null>(null);
-  const [warning, setWarning] = useState(false);
-  const bounceTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  useEffect(
-    () => () => {
-      if (bounceTimer.current) clearTimeout(bounceTimer.current);
-    },
-    []
-  );
-
-  const onPage = placedIds(placement);
-  const complete = isPlacementComplete(placement, cfg.slots);
+  const slotIds = useMemo(() => cfg.slots.map((s) => s.id), [cfg.slots]);
+  const fits = useMemo(() => termsFits(cfg.elements), [cfg.elements]);
+  // Stan tablicy pól (ułożenie, zaznaczenie, odbicie, przeciąganie) daje silnik: engine/hooks/useSlotBoard.ts.
+  const board = useSlotBoard<TermsSlotId>({ slotIds, fits, locked });
+  const { placement, selectedId, bounceSlot, warning, complete, drag, toggleSelect, handleSlotClick } = board;
+  const onPage = board.onBoard;
   const byId = (id: string | undefined) => cfg.elements.find((e) => e.id === id);
-
-  const bounce = (slotId: TermsSlotId) => {
-    sounds.playError();
-    setBounceSlot(slotId);
-    setWarning(true);
-    if (bounceTimer.current) clearTimeout(bounceTimer.current);
-    bounceTimer.current = setTimeout(() => {
-      setBounceSlot(null);
-      setWarning(false);
-    }, BOUNCE_MS);
-  };
-
-  const tryPlace = (elementId: string, slotId: TermsSlotId) => {
-    if (locked) return;
-    const result = placeElement(placement, cfg.elements, elementId, slotId);
-    if (!result.ok) {
-      bounce(slotId);
-      return;
-    }
-    if (isPlacementComplete(result.placement, cfg.slots)) sounds.playSuccess();
-    else sounds.playClick();
-    setPlacement(result.placement);
-    setSelectedId(null);
-    setWarning(false);
-    setBounceSlot(null);
-  };
-
-  const toggleSelect = (id: string) => {
-    if (locked || onPage.includes(id)) return;
-    sounds.playClick();
-    setWarning(false);
-    setSelectedId((prev) => (prev === id ? null : id));
-  };
-
-  const drag = usePointerDrag<string>({
-    onDrop: ({ itemId, zoneId }) => tryPlace(itemId, zoneId as TermsSlotId),
-    onTap: toggleSelect,
-    canDrag: (id) => !locked && !onPage.includes(id)
-  });
-
-  const handleSlotClick = (slotId: TermsSlotId) => {
-    if (locked) return;
-    if (selectedId) {
-      tryPlace(selectedId, slotId);
-      return;
-    }
-    // Klik w element na makiecie bez zaznaczenia: element wraca do puli.
-    if (placement[slotId]) {
-      sounds.playClick();
-      setPlacement((prev) => clearSlot(prev, slotId));
-    }
-  };
 
   const draggedElement = byId(drag.draggedId ?? undefined);
 

@@ -12,7 +12,6 @@ import {
   Check,
   Download,
   FileText,
-  GripVertical,
   Lock,
   Mail,
   Phone,
@@ -26,7 +25,13 @@ import { ConfirmButton } from '../../../engine/components/ConfirmButton';
 import { LOADER_MS, ModuleLoader } from '../../../engine/components/ModuleLoader';
 import { SideMonitor } from '../../../engine/components/SideMonitor';
 import { SidePanel } from '../../../engine/components/SidePanel';
-import { DragGhost, usePointerDrag } from '../../../engine/components/usePointerDrag';
+import {
+  TransferGhost,
+  TransferSource,
+  TransferTarget,
+  useFieldTransfer
+} from '../../../engine/components/TransferField';
+import { useTypewriterFields } from '../../../engine/hooks/useTypewriterFields';
 import { sounds } from '../../../engine/audio/soundEffects';
 import { submitDecision } from '../../../engine/core/report';
 import { createTimerBag } from '../../../engine/core/runGuard';
@@ -38,10 +43,8 @@ import { ImageSlot } from './ui';
 
 const DEFAULT_ACCENT = '#00ff66';
 const REPLY_DELAY_MS = 1800;
-// Animacja pisania Filipa na fałszywej stronie (login -> hasło -> kod SMS).
-const TYPE_CHAR_MS = 150;
-const TYPE_FIRST_FIELD_PAUSE_MS = 1000;
-const TYPE_NEXT_FIELD_PAUSE_MS = 1400;
+// Animacja pisania Filipa na fałszywej stronie (login -> hasło -> kod SMS): tempo z silnika
+// (`useTypewriterFields`, TYPEWRITER_TIMINGS w engine/core/fieldTransfer.ts).
 const PHASE2_TRANSITION_MS = 1200;
 // Loadery Fazy 2 (pasek + licznik, standard 1,5–2,5 s): weryfikacja logowania i otwarcie skrzynki.
 const LOGIN_LOADER_MS = LOADER_MS;
@@ -100,16 +103,6 @@ export const VishingApp: React.FC<BlockProps<VishingCallConfig>> = ({ config, on
 
   // --- Stan Fazy 2 (AiTM + skrzynka) ---
   const [phase2Step, setPhase2Step] = useState<Phase2Step>('transfer_creds');
-  const [placedTokens, setPlacedTokens] = useState<Record<TokenId, boolean>>({
-    login: false,
-    password: false,
-    sms: false
-  });
-  // Ile znaków każdej wartości Filip już „wpisał” (animacja pisania; zapamiętane przy zamknięciu aplikacji).
-  const [typedLen, setTypedLen] = useState<Record<TokenId, number>>({ login: 0, password: 0, sms: 0 });
-  const [selectedToken, setSelectedToken] = useState<TokenId | null>(null);
-  const [bounceSlot, setBounceSlot] = useState<TokenId | null>(null);
-  const [slotWarning, setSlotWarning] = useState<string | null>(null);
 
   const [dialogueStepIdx, setDialogueStepIdx] = useState(0);
   const [waitingPhase2Reply, setWaitingPhase2Reply] = useState(false);
@@ -271,91 +264,36 @@ export const VishingApp: React.FC<BlockProps<VishingCallConfig>> = ({ config, on
     }, REPLY_DELAY_MS);
   };
 
-  // --- Faza 2: logika przeciągania i klik-klik ---
-  const tokenValue = (id: TokenId): string =>
-    id === 'login'
-      ? config.phase2.capturedLogin
-      : id === 'password'
-        ? config.phase2.capturedPasswordMasked
-        : config.phase2.capturedSmsCode;
-  const isTyped = (id: TokenId): boolean => typedLen[id] >= tokenValue(id).length;
-
-  // Animacja pisania: jeden znak na raz, z pauzą między polami. Każdy znak planuje następny z bieżącego
-  // stanu, a porzucony timer jest czyszczony — przerwanie niczego nie psuje, a skończona animacja nie rusza od nowa.
-  useEffect(() => {
-    if (phase !== 'phase2') return;
-    const seq: TokenId[] =
-      phase2Step === 'transfer_creds' || phase2Step === 'logging_in_1'
-        ? ['login', 'password']
+  // --- Faza 2: pisanie Filipa i przenoszenie danych (silnik: useTypewriterFields + useFieldTransfer) ---
+  const tokenValues: Record<TokenId, string> = {
+    login: config.phase2.capturedLogin,
+    password: config.phase2.capturedPasswordMasked,
+    sms: config.phase2.capturedSmsCode
+  };
+  // Pola w grze: login i hasło w kroku poświadczeń, kod SMS w kroku 2FA, poza Fazą 2 nic.
+  const credsSeq: TokenId[] = ['login', 'password'];
+  const smsSeq: TokenId[] = ['sms'];
+  const noSeq: TokenId[] = [];
+  const typingSeq =
+    phase !== 'phase2'
+      ? noSeq
+      : phase2Step === 'transfer_creds' || phase2Step === 'logging_in_1'
+        ? credsSeq
         : phase2Step === 'transfer_2fa'
-          ? ['sms']
-          : [];
-    const next = seq.find((id) => typedLen[id] < tokenValue(id).length);
-    if (!next) return;
-    const startOfField = typedLen[next] === 0;
-    const delay = startOfField
-      ? seq[0] === next
-        ? TYPE_FIRST_FIELD_PAUSE_MS
-        : TYPE_NEXT_FIELD_PAUSE_MS
-      : TYPE_CHAR_MS;
-    const t = setTimeout(() => setTypedLen((prev) => ({ ...prev, [next]: prev[next] + 1 })), delay);
-    return () => clearTimeout(t);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [phase, phase2Step, typedLen]);
+          ? smsSeq
+          : noSeq;
+  const transferSeq =
+    phase !== 'phase2'
+      ? noSeq
+      : phase2Step === 'transfer_creds'
+        ? credsSeq
+        : phase2Step === 'transfer_2fa'
+          ? smsSeq
+          : noSeq;
 
-  const canUseToken = (tokenId: TokenId): boolean => {
-    if (phase !== 'phase2') return false;
-    if (!isTyped(tokenId)) return false;
-    if (placedTokens[tokenId]) return false;
-    if (phase2Step === 'transfer_creds') return tokenId === 'login' || tokenId === 'password';
-    if (phase2Step === 'transfer_2fa') return tokenId === 'sms';
-    return false;
-  };
-
-  const triggerSlotMismatch = (zoneId: TokenId) => {
-    sounds.playError();
-    setBounceSlot(zoneId);
-    setSlotWarning('TE DANE NIE PASUJĄ DO TEGO POLA — DOPASUJ WŁAŚCIWE POLE.');
-    timerBag.later(() => {
-      setBounceSlot(null);
-      setSlotWarning(null);
-    }, 1000);
-  };
-
-  const tryPlaceToken = (tokenId: TokenId, zoneId: TokenId) => {
-    if (!canUseToken(tokenId)) return;
-    if (tokenId !== zoneId) {
-      triggerSlotMismatch(zoneId);
-      return;
-    }
-    sounds.playSuccess();
-    setPlacedTokens((prev) => ({ ...prev, [zoneId]: true }));
-    setSelectedToken(null);
-    setBounceSlot(null);
-    setSlotWarning(null);
-  };
-
-  const drag = usePointerDrag<TokenId>({
-    onDrop: ({ itemId, zoneId }) => tryPlaceToken(itemId, zoneId as TokenId),
-    onTap: (itemId) => {
-      if (!canUseToken(itemId)) return;
-      sounds.playClick();
-      setSlotWarning(null);
-      setSelectedToken((prev) => (prev === itemId ? null : itemId));
-    },
-    canDrag: (itemId) => canUseToken(itemId)
-  });
-
-  const handleTargetSlotClick = (zoneId: TokenId) => {
-    if (placedTokens[zoneId]) return;
-    if (phase2Step !== 'transfer_creds' && phase2Step !== 'transfer_2fa') return;
-    if (!selectedToken) {
-      sounds.playClick();
-      setSlotWarning('NAJPIERW KLIKNIJ PRZECHWYCONĄ WARTOŚĆ PO LEWEJ (LUB PRZECIĄGNIJ JĄ TUTAJ).');
-      return;
-    }
-    tryPlaceToken(selectedToken, zoneId);
-  };
+  // Ile znaków każdej wartości Filip już „wpisał” (zapamiętane przy zamknięciu aplikacji).
+  const typer = useTypewriterFields(tokenValues, typingSeq);
+  const transfer = useFieldTransfer<TokenId>({ active: transferSeq, ready: typer.isTyped });
 
   // --- Faza 2: rozmowa na prawym monitorze (krok 2FA) ---
   const playPhase2CalleeStep = (idx: number) => {
@@ -406,10 +344,9 @@ export const VishingApp: React.FC<BlockProps<VishingCallConfig>> = ({ config, on
 
   // --- Faza 2: ZALOGUJ po przeniesieniu loginu i hasła ---
   const handleLoginSubmit = () => {
-    if (phase2Step !== 'transfer_creds' || !placedTokens.login || !placedTokens.password) return;
+    if (phase2Step !== 'transfer_creds' || !transfer.isFilled('login') || !transfer.isFilled('password')) return;
     sounds.playClick();
-    setSelectedToken(null);
-    setSlotWarning(null);
+    transfer.clearSelection();
     setPhase2Step('logging_in_1');
   };
 
@@ -421,10 +358,9 @@ export const VishingApp: React.FC<BlockProps<VishingCallConfig>> = ({ config, on
 
   // --- Faza 2: ZALOGUJ po przeniesieniu kodu 2FA ---
   const handle2faSubmit = () => {
-    if (phase2Step !== 'transfer_2fa' || !placedTokens.sms) return;
+    if (phase2Step !== 'transfer_2fa' || !transfer.isFilled('sms')) return;
     sounds.playSuccess();
-    setSelectedToken(null);
-    setSlotWarning(null);
+    transfer.clearSelection();
     setPhase2Step('ready_to_enter');
   };
 
@@ -666,121 +602,29 @@ export const VishingApp: React.FC<BlockProps<VishingCallConfig>> = ({ config, on
 
   const headerStep = phase === 'phase2' ? 'FAZA 2/2' : 'FAZA 1/2';
 
-  // --- Etykieta ducha przeciągania w Fazie 2 ---
-  const draggedText =
-    drag.draggedId === 'login'
-      ? config.phase2.capturedLogin
-      : drag.draggedId === 'password'
-        ? config.phase2.capturedPasswordMasked
-        : drag.draggedId === 'sms'
-          ? config.phase2.capturedSmsCode
-          : null;
+  // --- Wartość przechwycona (lewa strona) i pole oryginalnej strony (prawa) — komponenty silnika ---
+  const renderSourceToken = (id: TokenId, label: string) => (
+    <TransferSource
+      transfer={transfer}
+      id={id}
+      testId={`fake-token-${id}`}
+      label={label}
+      value={typer.shown(id)}
+      typing={!typer.isTyped(id)}
+    />
+  );
 
-  // --- Pomocniczy render tokenu (login / hasło / kod 2FA) na fałszywej stronie ---
-  const renderSourceToken = (id: TokenId, label: string, value: string) => {
-    const used = placedTokens[id];
-    const draggable = canUseToken(id);
-    const isSelected = selectedToken === id;
-    const dragProps = drag.getDragProps(id);
-    const typing = !used && !isTyped(id);
-    const shown = used ? value : value.slice(0, typedLen[id]);
-
-    return (
-      <div
-        data-testid={`fake-token-${id}`}
-        role={draggable ? 'button' : undefined}
-        aria-label={draggable ? `Przenieś: ${label}` : undefined}
-        tabIndex={draggable ? 0 : undefined}
-        onKeyDown={
-          draggable
-            ? (e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                  e.preventDefault();
-                  sounds.playClick();
-                  setSlotWarning(null);
-                  setSelectedToken((prev) => (prev === id ? null : id));
-                }
-              }
-            : undefined
-        }
-        {...(draggable ? dragProps : {})}
-        style={draggable ? dragProps.style : undefined}
-        className={`rounded-lg border-2 px-3 py-2 flex items-center justify-between gap-2 transition-all ${
-          used
-            ? 'border-[#00ff66]/40 bg-[#00ff66]/10 opacity-60 cursor-default'
-            : draggable
-              ? isSelected
-                ? 'border-[#00ff66] bg-[#00ff66]/15 shadow-[0_0_12px_rgba(0,255,102,0.35)] cursor-grab'
-                : 'border-amber-400/70 bg-[#0b1522] hover:border-amber-300 cursor-grab'
-              : 'border-gray-700 bg-[#0b1522] opacity-60'
-        } ${drag.draggedId === id ? 'opacity-40' : ''}`}
-      >
-        <div className="min-w-0">
-          <div className="text-xs font-black tracking-widest text-amber-300/90">{label}</div>
-          <div className="text-sm font-black font-mono text-white truncate min-h-[1.25rem]">
-            {shown || '\u00a0'}
-            {typing && <span className="inline-block w-1.5 h-3.5 ml-0.5 align-middle bg-amber-300 animate-pulse" />}
-          </div>
-        </div>
-        {used ? (
-          <Check size={16} className="text-[#00ff66] shrink-0" />
-        ) : (
-          draggable && <GripVertical size={16} className="text-amber-300 shrink-0" />
-        )}
-      </div>
-    );
-  };
-
-  // --- Pomocniczy render slotu docelowego na oryginalnej stronie ---
-  const renderTargetSlot = (id: TokenId, label: string, filledValue: string, placeholder: string, interactive: boolean) => {
-    const filled = placedTokens[id];
-    const isBouncing = bounceSlot === id;
-    const isHovered = drag.isOver(id);
-    const isTarget = drag.isDropTarget(id);
-
-    return (
-      <div
-        ref={drag.zoneRef(id)}
-        data-testid={`orig-slot-${id}`}
-        role={interactive && !filled ? 'button' : undefined}
-        tabIndex={interactive && !filled ? 0 : undefined}
-        onClick={() => {
-          if (interactive && !filled) handleTargetSlotClick(id);
-        }}
-        onKeyDown={
-          interactive && !filled
-            ? (e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                  e.preventDefault();
-                  handleTargetSlotClick(id);
-                }
-              }
-            : undefined
-        }
-        className={`rounded-lg border-2 px-3 py-2 flex items-center justify-between gap-2 transition-all ${
-          filled
-            ? 'border-[#00ff66] bg-[#00ff66]/10'
-            : interactive
-              ? isBouncing
-                ? 'border-red-500 bg-red-500/20 animate-pulse cursor-pointer'
-                : isHovered
-                  ? 'border-[#00ff66] bg-[#00ff66]/20 cursor-pointer'
-                  : selectedToken || isTarget
-                    ? 'border-dashed border-sky-400 bg-sky-500/10 cursor-pointer'
-                    : 'border-dashed border-gray-600 bg-[#060c14] cursor-pointer hover:border-sky-400/70'
-              : 'border-dashed border-gray-700 bg-[#060c14] opacity-70'
-        }`}
-      >
-        <div className="min-w-0">
-          <div className="text-xs font-black tracking-widest text-sky-300/90">{label}</div>
-          <div className={`text-sm font-mono truncate ${filled ? 'font-black text-white' : 'text-gray-400'}`}>
-            {filled ? filledValue : placeholder}
-          </div>
-        </div>
-        {filled && <Check size={16} className="text-[#00ff66] shrink-0" />}
-      </div>
-    );
-  };
+  const renderTargetSlot = (id: TokenId, label: string, placeholder: string, interactive: boolean) => (
+    <TransferTarget
+      transfer={transfer}
+      id={id}
+      testId={`orig-slot-${id}`}
+      label={label}
+      value={tokenValues[id]}
+      placeholder={placeholder}
+      interactive={interactive}
+    />
+  );
 
   return (
     <div className="flex flex-col h-full min-h-0 overflow-hidden bg-[#05090f] text-gray-200 font-mono select-none p-3 sm:p-4 gap-2.5">
@@ -1055,8 +899,8 @@ export const VishingApp: React.FC<BlockProps<VishingCallConfig>> = ({ config, on
 
                     {(phase2Step === 'transfer_creds' || phase2Step === 'logging_in_1') && (
                       <div className="space-y-2">
-                        {renderSourceToken('login', 'LOGIN', config.phase2.capturedLogin)}
-                        {renderSourceToken('password', 'HASŁO', config.phase2.capturedPasswordMasked)}
+                        {renderSourceToken('login', 'LOGIN')}
+                        {renderSourceToken('password', 'HASŁO')}
                       </div>
                     )}
 
@@ -1076,7 +920,7 @@ export const VishingApp: React.FC<BlockProps<VishingCallConfig>> = ({ config, on
                         <div className="text-xs font-black tracking-wider text-amber-300 min-h-[2rem] flex items-center">
                           PRZECHWYCONY KOD 2FA:
                         </div>
-                        {renderSourceToken('sms', 'KOD SMS', config.phase2.capturedSmsCode)}
+                        {renderSourceToken('sms', 'KOD SMS')}
                       </div>
                     )}
                   </div>
@@ -1116,24 +960,12 @@ export const VishingApp: React.FC<BlockProps<VishingCallConfig>> = ({ config, on
 
                     {phase2Step === 'transfer_creds' && (
                       <div className="space-y-2">
-                        {renderTargetSlot(
-                          'login',
-                          'LOGIN',
-                          config.phase2.capturedLogin,
-                          'PRZECIĄGNIJ LUB WSTAW LOGIN',
-                          true
-                        )}
-                        {renderTargetSlot(
-                          'password',
-                          'HASŁO',
-                          config.phase2.capturedPasswordMasked,
-                          'PRZECIĄGNIJ LUB WSTAW HASŁO',
-                          true
-                        )}
+                        {renderTargetSlot('login', 'LOGIN', 'PRZECIĄGNIJ LUB WSTAW LOGIN', true)}
+                        {renderTargetSlot('password', 'HASŁO', 'PRZECIĄGNIJ LUB WSTAW HASŁO', true)}
                         <ConfirmButton
                           accent={accent}
                           label="ZALOGUJ"
-                          enabled={placedTokens.login && placedTokens.password}
+                          enabled={transfer.isFilled('login') && transfer.isFilled('password')}
                           onClick={handleLoginSubmit}
                         />
                       </div>
@@ -1158,7 +990,6 @@ export const VishingApp: React.FC<BlockProps<VishingCallConfig>> = ({ config, on
                         {renderTargetSlot(
                           'sms',
                           'KOD',
-                          config.phase2.capturedSmsCode,
                           phase2Step === 'phase2_dialogue'
                             ? 'OCZEKIWANIE NA KOD SMS…'
                             : 'PRZECIĄGNIJ LUB WSTAW KOD SMS',
@@ -1167,7 +998,7 @@ export const VishingApp: React.FC<BlockProps<VishingCallConfig>> = ({ config, on
                         <ConfirmButton
                           accent={accent}
                           label="ZALOGUJ"
-                          enabled={phase2Step === 'transfer_2fa' && placedTokens.sms}
+                          enabled={phase2Step === 'transfer_2fa' && transfer.isFilled('sms')}
                           onClick={handle2faSubmit}
                         />
                       </div>
@@ -1205,13 +1036,13 @@ export const VishingApp: React.FC<BlockProps<VishingCallConfig>> = ({ config, on
                 </div>
               </div>
 
-              {slotWarning && (
+              {transfer.warning && (
                 <div
                   role="alert"
                   className="shrink-0 px-3 py-1.5 rounded-lg border border-red-500/60 bg-red-950/40 text-xs font-bold text-red-200 flex items-center justify-center gap-2"
                 >
                   <AlertCircle size={14} className="shrink-0 text-red-400" />
-                  <span>{slotWarning}</span>
+                  <span>{transfer.warning}</span>
                 </div>
               )}
             </>
@@ -1219,7 +1050,7 @@ export const VishingApp: React.FC<BlockProps<VishingCallConfig>> = ({ config, on
         </div>
       )}
 
-      <DragGhost dragging={drag.dragging}>{draggedText}</DragGhost>
+      <TransferGhost transfer={transfer} valueOf={(id) => tokenValues[id]} />
     </div>
   );
 };
