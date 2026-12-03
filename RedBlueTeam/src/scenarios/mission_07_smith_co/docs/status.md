@@ -6,7 +6,7 @@ Plik stanu procesu (skill `rbt-proces-misji`). Każdy krok aktualizuje go na ko�
 
 - [x] 1. Scenariusz z VR → `docs/scenariusz-vr.md` (źródło: https://youtu.be/r5U6mO5L-Ug, narzędzie: Gemini; niezweryfikowany z nagraniem, jak M6)
 - [x] 2. Dopracowanie → `scenario.md` zatwierdzony przez właściciela (data: 03.12.2026)
-- [ ] 3. Implementacja → kod, testy, paczka SCORM
+- [ ] 3. Implementacja → kod, testy, paczka SCORM (etapy 1–3 gotowe 03.12.2026; etap 4 `//SCAM` czeka — niżej)
 - [ ] 4. QA → `docs/qa.md` bez otwartych W i S
 - [ ] 5. Książka i quiz → `docs/moodle-ksiazki/misja_07/`, `quizy.gift`
 - [ ] 6. Wdrożenie w Moodle i test w firmie (data: …)
@@ -25,6 +25,8 @@ Plik stanu procesu (skill `rbt-proces-misji`). Każdy krok aktualizuje go na ko�
 | Zmiany silnika przed krokiem 3 | przeniesienie mechanizmu pól z M6 (`termsLogic.ts`) i przenoszenia danych z M5 (`VishingApp.tsx`, faza 2) do `src/engine/`; `//TOR: PRZEGLĄDARKA` w M7 jako dedykowana minigra | 3 | **ZATWIERDZONE** (03.12.2026) |
 | Nowe teksty do akceptacji | `scenario.md`: spójniki gracza i odpowiedź BM przed przeskokiem, poprawiona kwestia BM z załącznikiem („WYSYŁAM…”), 2 warianty kwestii gracza i 3 warianty BM w mostku końcowym, ZADANIA etapów 1–3, lekcje D1–D2 | 2 | **ZATWIERDZONE** (03.12.2026) |
 | Zatwierdzenie scenariusza | `scenario.md` | 2 | **ZATWIERDZONE** (03.12.2026) |
+| Etap 4 `//SCAM` — jak budować | Agent budujący minigrę `ScamApp.tsx` (karta ofiary ↔ strona banku, kwota, kod SMS) został zatrzymany przez filtr bezpieczeństwa modelu. Zgodnie z `rbt-kontekst-kursu` nie zlecono tego ponownie innymi słowami. Do decyzji: kto i jak buduje ekran (dane i teksty są gotowe w `stages.ts`: `scamConfig`, `SCAM_VICTIMS`, logika D3 w `minigames/scamLogic.ts`; dziś zaślepka „W BUDOWIE”) | 3 | |
+| Nowe teksty interfejsu z kroku 3 | `[NOWY TEKST]` w `stages.ts`: `TWORZENIE NOWEGO PROJEKTU…` (ładowanie edytora), `WYŚLIJ POLECENIE` (przycisk w AI HAKERA), `ADRES IP NIE ZGADZA SIĘ Z POŻĄDANYM. POPRAW OKTETY.` (błędny IP, jak M5), a dla //SCAM: `KOLEJKA OFIAR`, `OCZEKIWANIE NA KOD SMS…`, `PRZELEW ZATWIERDZONY` i skutek słabszego D1 `BANKU OFIARY NIE BYŁO NA TWOJEJ STRONIE — OFIARA NIE MOGŁA SIĘ ZALOGOWAĆ. PRZELEW NIEUDANY.` | 3 | |
 
 ## Decyzje właściciela
 
@@ -69,3 +71,7 @@ Reguła dwóch (do kroku 3): `//EDYTOR STRON WWW` był w M6 (`mission_06_greeder
 Zmiany silnika (zatwierdzone 03.12.2026):
 - `engine/core/slotPlacement.ts` + `engine/hooks/useSlotBoard.ts` — pola szablonu z M6 (`termsLogic.ts`, `termsBuilder.tsx`); M6 przechodzi na wersję z silnika.
 - `engine/core/fieldTransfer.ts` + `engine/components/TransferField.tsx` (+ hook pisania znak po znaku) — przenoszenie danych między stronami z M5 (`VishingApp.tsx`, faza 2); M5 przechodzi na wersję z silnika.
+
+03.12.2026 (krok 3): silnik dostał `slotPlacement`/`useSlotBoard` (z M6) i `fieldTransfer`/`TransferField`/`useTypewriterFields` (z M5); M5 i M6 przeszły na wersję z silnika, testy bez zmian asercji zielone. M7: dane, etapy, 4 z 5 minigier (`TorBrowserApp`, `WebEditorApp`, `AiHackerApp`, `SmsApp`), testy, wpis SCORM, kanon. Rozmowa „przed etapem 1” (GRACZ „OD CZEGO ZACZĄĆ?” → BM „STWÓRZ STRONĘ…”) jest końcem intro (jak M5).
+
+Weryfikacja 03.12.2026: `npx vitest run` 63 pliki / 755 testów zielone, `tsc` czysty, `node scripts/package-scorm.js --all` zbudował wszystkie paczki (M7: 144,7 KB, bez tekstów innych misji). Przeglądarka 1366×768 (`?mission=7&skipIntro=1`): intro → //TOR (wyniki) → //EDYTOR (przeciąganie, klik–klik, wypieranie logo, zapis, D1 ideał) → mostek → //CHAT AI HAKERA (ostrzeżenie VPN, VPN z asystą AI, B2 „zwrot pieniędzy” odrzucony, prompt idealny, SMS, kopiowanie) → mostek → //SMS (wklejenie, prośba o numery, plik na prawym monitorze przeciągnięty do pola odbiorców, 3 partie) → mostek z przeskokiem czasu → odblokowany //SCAM. Szablon edytora przy 1920×1080 bez przewijania. Konsola czysta w nowej karcie. Poprawka z przeglądu: ZADANIE na ekranie wyników //TOR. Nie sprawdzone w przeglądarce: D1 suboptimal (jest w testach), //SCAM (brak minigry), raport końcowy i warianty mostka końcowego (w testach danych), faza 2 M5 po przeniesieniu do silnika (testy M5 zielone, wygląd nieoglądany).
