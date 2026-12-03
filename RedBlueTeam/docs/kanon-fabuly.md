@@ -1,11 +1,11 @@
-# Kanon fabuły (HACKERS.OS, misje 1-6)
+# Kanon fabuły (HACKERS.OS, misje 1-7)
 
 Ten plik zbiera fakty fabularne, które muszą być spójne między misjami. Każda nowa misja (5-10) czyta go PRZED napisaniem `scenario.md` i po implementacji dopisuje do niego swoje fakty (wiersz w tabelach 2-6, sprzeczności w sekcji 7). QA sprawdza nową misję z tym plikiem: imiona, domeny, daty, godziny, saldo i nazwy aplikacji muszą zgadzać się z kanonem albo zmiana musi być zapisana jako decyzja właściciela.
 
 Źródłem prawdy jest KOD i dane misji, nie `scenario.md` (M1 i M2 bywa nieaktualne; M4 nie ma `scenario.md`). Gdy kod i dokument się różnią, tu stoi wersja z kodu, a rozbieżność jest w sekcji 7. Stan z 27.11.2026.
 
 Skróty ścieżek (wszystko w `RedBlueTeam/src/scenarios/`):
-- `M1/` = `mission_01_petrolog/`, `M2/` = `mission_02_carbon_flow/`, `M3/` = `mission_03_ol_company/`, `M4/` = `mission_04_energy_rock/`, `M5/` = `mission_05_bank_bcorp/`, `M6/` = `mission_06_greeder/`.
+- `M1/` = `mission_01_petrolog/`, `M2/` = `mission_02_carbon_flow/`, `M3/` = `mission_03_ol_company/`, `M4/` = `mission_04_energy_rock/`, `M5/` = `mission_05_bank_bcorp/`, `M6/` = `mission_06_greeder/`, `M7/` = `mission_07_smith_co/`.
 - `M1/json` = `M1/data/mission1.json` (analogicznie `M2/json`, `M3/json`, `M4/json`, `M5/json`), `stages` = `stages.ts` w katalogu misji.
 - `engine/` = `RedBlueTeam/src/engine/`. `doc` = specyfikacja VR w `docs/` misji (NIE źródło prawdy).
 - „brak w kodzie” = fakt występuje tylko w dokumentach, kod go nie zna.
@@ -45,6 +45,7 @@ Skróty ścieżek (wszystko w `RedBlueTeam/src/scenarios/`):
 | 4 | `mission-4-energy-rock` | Energy Rock | Magazynowanie i zarządzanie zapasami paliw | 19.05.2026 | 16:40 -> 09:10 -> 11:35 (lub 16:40 -> 12:25 -> 14:50) | 3,79 | `#FF0033` | 10 | Ransomware w CV (spear-phishing rekrutacyjny), szyfrowanie sieci + eksfiltracja 3 plików Freevolt, szantaż jako przykrywka |
 | 5 | `mission-5-bank-bcorp` | Bank Bcorp | Bankowość / cel: raporty finansowe dot. inwestycji rafinerii w pobliżu Doliny Baryczy | 19.05.2026 | brak przeskoku, zegar pusty | 3,14 | `#00ff66` | 10 | OSINT, VPN, combosquatting `archiwumbcorp.biz`, klonowanie logowania, Caller ID spoofing, vishing + AiTM z 2FA |
 | 6 | `mission-6-greeder` | Greeder (firma Aleksandry Walewskiej, koordynatorki projektu rafinerii) | Cel: zbiórka funduszy dla inwestorów nowej rafinerii na degustacji wina w Grand Hotel | 19.05.2026 | 20:00 -> 22:36 | 2,38 | `#00ff66` | 4 | Zakłócacz sieci komórkowej SUN-03 dostarczony dronem do wentylacji hotelu, fałszywe Wi-Fi `GRAND_HOTEL_WIFI` (evil twin), regulamin z klauzulą o „wszelkich danych”, przekierowanie na fałszywą stronę zbiórki datków |
+| 7 | `mission-7-smith-co` | Smith Co. (pracownicy, 556 numerów telefonów z wycieku) | Koncern paliwowy; po wcześniejszym wycieku danych pracowników | 19.05.2026 | brak zegara; jeden przeskok bez godzin (sama tarcza) po wysyłce SMS | 3,07 | `#00ff66` | 3 | Smishing: fałszywa bramka „SYSTEM MULTIPŁATNICZY” z logotypami 6 popularnych banków, SMS z AI po wycieku danych (link `HTTPS://WERYFIKACJAKONTA.CLOUD`), wysyłka w 3 partiach, przejęcie logowania i kodu SMS, przelew „symbolicznej złotówki” z przesuniętym przecinkiem |
 
 Źródła: nr 1 `M1/json:3-14`, `M1/stages:36`; nr 2 `M2/json:3-16`, `M2/json:37`, `M2/stages:25-42,370`; nr 3 `M3/json:3-15`, `M3/json:49`, `M3/stages:802,837-841`; nr 4 `M4/json:3-16`, `M4/json:31`, `M4/stages:711-712,731-732`; nr 5 `M5/json:3-16,37,43`, `M5/stages:31-559,607-718`; nr 6 `M6/json` (meta, intro), `M6/stages` (`mission6Stages`, przeskok w etapie `jammer_freq`).
 
@@ -55,6 +56,8 @@ Uwagi:
 - M3: wariant spóźniony kończy się o 11:40, gdy któraś z decyzji D3/D4/D6 jest suboptymalna (`M3/stages:840-841`). M4: wariant spóźniony, gdy któraś z D5-D7 jest słabsza (`M4/stages:711-712`).
 - M5: bez przeskoku zegara; mostek końcowy ma 3 rozłączne warianty (100% bez odrzuceń / `>= 70%` z usterkami / `< 70%`, `M5/stages:581-601,673-711`).
 - M6: przeskok `20:00 -> 22:36` (20:00 = start zbiórki, dopisane; 22:36 z VR). Liczniki panelu sieci po przeskoku zależą od D1 i D3 (ideał 191 -> 209 gości, $ 191 200 -> $ 194 100; tabela w `M6/scenario.md`, etap 8; dane `NETWORK_COUNTERS` w `M6/stages`). Mostek końcowy w 3 wariantach jak M5.
+- M7: bez zegara (VR go nie pokazuje); przeskok po wysyłce SMS to sama wirująca tarcza. Wszystkie kwoty w zł (decyzja właściciela 03.12.2026, odchylenie od `$` w VR). Mostek końcowy: 2 warianty kwestii gracza (wg D3) i 3 warianty BM jak M5/M6.
+- Liczba kafelków/etapów: M7 ma 5 aplikacji i 6 etapów (`tor_search`, `web_project`, `ai_sms`, `sms_paste`, `sms_queue`, `scam`; //SMS ma 2 etapy).
 - Liczba kafelków/etapów: M6 ma 3 aplikacje i 8 etapów (kilka etapów w jednej aplikacji: zakłócacz 4, edytor 2, dron 2).
 - Liczba kafelków/etapów: M1 6 etapów, M2 5, M3 5, M4 6, M5 6 (`mission1Stages`…`mission5Stages` w `stages.ts` każdej misji).
 - Branża a opis mentora: PetroLog „firma logistyczna” (`M1/json:59`), CarbonFlow „operator systemu przesyłowego paliw” (`M2/json:37`), O&L „jedna z większych spółek paliwowych” (`M3/json:49`), Energy Rock „magazynowanie i zarządzanie zapasami paliwowymi” (`M4/json:31`), Bank Bcorp „WSZYSTKIE RAPORTY FINANSOWE ZNAJDUJĄ SIĘ W BANKU BCORP” (dot. budowy rafinerii w pobliżu Doliny Baryczy, `M5/json:37,43`).
@@ -75,6 +78,8 @@ Uwagi:
 | M5 -> M6 | „Z INFORMACJI, KTÓRE DOSTARCZYŁY RAPORTY BANKU BCORP WYNIKA, ŻE GŁÓWNĄ POMYSŁODAWCZYNIĄ I KOORDYNATORKĄ CAŁEGO PROJEKTU JEST ALEKSANDRA WALEWSKA I JEJ FIRMA GREEDER”; „DZIĘKI DOKUMENTOM, KTÓRE OD CIEBIE DOSTAŁEM OSTATNIM RAZEM” | `M6/json` (intro, node_2, node_3) |
 | M3 -> M6 | „WCIĄŻ MASZ TEGO DRONA, PRAWDA?” — ten sam dron `//DRON: CONDOR MIT63` (klocek silnika `engine/blocks/drone/`) | `M6/json` (intro, node_8) |
 | M6 koniec | „BITCOINY SĄ JUŻ NA TWOIM KONCIE. TYM RAZEM MIAŁEŚ SPORO SZCZĘŚCIA” (wariant idealny); gracz pyta wcześniej w intro „KIEDY OFICJALNIE DO WAS DOŁĄCZĘ?”, mentor: „JESTEŚ JUŻ PRAWIE U CELU” | `M6/stages` (`drone_escape`), `M6/json` (node_2, node_3) |
+| M6 -> M7 | Brak nazwisk z M6. BM: „FIRMY TRACĄ ZAUFANIE KONTRAHENTÓW I PIENIĄDZE, ALE FREEVOLT WCIĄŻ POZOSTAJE TAJEMNICĄ”, „MUSIMY ZADZIAŁAĆ AGRESYWNIEJ”; pierwszy atak na zwykłych pracowników („NIE BIERZEMY JEŃCÓW”) | `M7/json` (intro) |
+| M7 status gracza | „TO TWOJE PRZEDOSTATNIE ZADANIE” (1:1 z VR mimo planowanych misji 8–10, decyzja właściciela 03.12.2026); koniec: gracz „MAM NADZIEJĘ, ŻE TO KONIEC MOJEJ ROZMOWY KWALIFIKACYJNEJ”, BM „BĄDŹ DOBREJ MYŚLI” (wariant idealny) | `M7/json` (intro), `M7/stages` (`scam`) |
 | Plotka w świecie | „W SIECI KRĄŻĄ PLOTKI, ŻE KTOŚ WYKRADŁ PLIKI TECHNOLOGII FREEVOLT” (M4 używa tego jako przykrywki; M1-M3 grupa sama kradnie dokumentację) | `M4/json:37` |
 
 ---
@@ -93,8 +98,9 @@ Kod NIE przechowuje salda portfela. Silnik zna tylko `rewardBtc` bieżącej misj
 | M4 | 9,52 | 3,79 | 13,31 | `M4/docs/Scenariusz Misja 4 - Energy Rock (Specyfikacja 2D).md:11,333` |
 | M5 | brak w dokumencie VR | 3,14 | brak w dokumencie VR | `M5/docs/scenariusz_misji_05_bank_bcorp.md` (karta 2,96 vs podsumowanie 3,14; przyjęto 3,14, decyzja 27.11.2026) |
 | M6 | VR: 16,45 (pominięte decyzją właściciela 30.11.2026 — nie zgadza się z sumą nagród) | 2,38 | brak | `M6/docs/scenariusz-vr.md`, `M6/docs/status.md` |
+| M7 | brak | 3,07 | VR: 19,52 (pominięte decyzją właściciela 03.12.2026) | `M7/docs/scenariusz-vr.md`, `M7/docs/status.md` |
 
-Suma nagród z kodu: M1+M2 = 5,48; +M3 = 9,50; +M4 = 13,29; +M5 = 16,43; +M6 = 18,81. Zob. sprzeczność S3.
+Suma nagród z kodu: M1+M2 = 5,48; +M3 = 9,50; +M4 = 13,29; +M5 = 16,43; +M6 = 18,81; +M7 = 21,88. Zob. sprzeczność S3.
 
 ### 3b. Licznik certyfikatu / postępu
 
@@ -106,6 +112,7 @@ Suma nagród z kodu: M1+M2 = 5,48; +M3 = 9,50; +M4 = 13,29; +M5 = 16,43; +M6 = 1
 | M4 | „certyfikat ukończenia: 5/9” | `M4/docs/Scenariusz Misja 4 - Energy Rock (Specyfikacja 2D).md:11,334` |
 | M5 | „6/10” — pominięty decyzją właściciela 27.11.2026 (`M5/docs/status.md`) | `M5/docs/scenariusz_misji_05_bank_bcorp.md` |
 | M6 | „6/10” (ten sam co M5 w VR) — pominięty decyzją właściciela 30.11.2026 | `M6/docs/scenariusz-vr.md`, `M6/docs/status.md` |
+| M7 | „7/10” — pominięty decyzją właściciela 03.12.2026 | `M7/docs/scenariusz-vr.md`, `M7/docs/status.md` |
 
 W kodzie: brak (nie ma żadnego pola ani UI). Zob. sprzeczność S4.
 
@@ -193,6 +200,13 @@ Adresy e-mail pracowników M3: brak w kodzie. Kontakt firmy: `sales@olcompany.cl
 | Aleksandra Walewska („Ola”) | Właścicielka firmy Greeder, pomysłodawczyni i koordynatorka projektu rafinerii; wcześniej zamieszana w aferę z piramidą finansową | brak | Cel pośredni: organizatorka degustacji wina ze zbiórką funduszy w Grand Hotel | `M6/json` (intro, node_3, node_4) |
 | Goście degustacji / inwestorzy | Uczestnicy zbiórki w Grand Hotel | brak | Ofiary fałszywego Wi-Fi i strony zbiórki (liczniki w panelu sieci) | `M6/stages` (`NETWORK_COUNTERS`) |
 
+### M7 Smith Co
+
+| Postać | Stanowisko / rola | Login / adres | Rola w misji | Źródło |
+|---|---|---|---|---|
+| Pracownicy Smith Co. | 556 osób z bazy numerów (wyciek danych w firmie) | brak | Adresaci SMS-ów (3 partie: 200, 200, 156) | `M7/stages` (`smsConfig`) |
+| 5 ofiar (bez imion) | Pracownicy, którzy zalogowali się na fałszywej bramce | seria 1: `SEVENSAMURAIVOYAGER2` (Leprechaun BANK), `CHERRY_WOLF16` (Jeffrey Bank, zawsze odmawia); seria 2: `JAMES86` (GREEN BANK), `ALICE_IS_NICE` (Leprechaun BANK); seria 3: `BLUEBERRYKANGAROO` (Jeffrey Bank) | Ofiary przelewów w //SCAM (D3, maks. 4/5) | `M7/stages` (`SCAM_VICTIMS`) |
+
 ---
 
 ## 5. Domeny i adresy
@@ -265,6 +279,15 @@ Adresy e-mail pracowników M3: brak w kodzie. Kontakt firmy: `sales@olcompany.cl
 | Urządzenie | zakłócacz sieci komórkowej `SUN-03`; częstotliwości `900MHZ`, `1720MHZ`, `1770MHZ`, `1710MHZ`, `880MHZ`, `1755MHZ` | `M6/stages` (`jammerConfig`) |
 | Strona zbiórki | `DEGUSTACJA WIN W GRAND HOTEL`, konto odbiorcy zamaskowane `•••• •••• •••• 7314` (bez adresu WWW) | `M6/stages` (`webEditorConfig.donate`) |
 
+### M7
+
+| Kto | Wartość | Źródło |
+|---|---|---|
+| Link w SMS-ie | `HTTPS://WERYFIKACJAKONTA.CLOUD` (fałszywa bramka „SYSTEM MULTIPŁATNICZY”) | `M7/stages` (`SMS_PARAGRAPHS`) |
+| Banki (lista POODLE.COM) | `LEPRECHAUN BANK`, `FUTURE BANK`, `GREEN BANK`, `HOMELY BANK`, `JEFFREY BANK`, `NATIONAL BANK`; dystraktory w edytorze: `PRO Bank`, `Standard bank` | `M7/stages` (`SEARCH_BANKS`, `BANK_LOGOS`) |
+| Strony logowania banków | `//BANK.LEPRECHAUN.BIZ/LOGIN`, `//GREENBANK.CLOUD/LOGIN`, `//BANK.JEFFREY.CLOUD/LOGIN` | `M7/stages` (`scamConfig.banks`) |
+| Wyszukiwarka | `POODLE.COM` (ta sama marka co Poodle Forms w M2) | `M7/stages` (`torBrowserConfig`) |
+
 Wzorzec sobowtórów: M1 zamiana litery „o” na zero (`petr0log.com`), M2 zamiana „b” na „d” (`cardonflow.com`), M3 błędna nazwa „B&O”, M4 domena nie jest sobowtórem (`priv.com` to darmowa domena kandydata), M5 combosquatting (`archiwumbcorp.biz` — dopisane słowo „archiwum” z zachowaniem `.biz`).
 
 ---
@@ -289,7 +312,9 @@ Wzorzec sobowtórów: M1 zamiana litery „o” na zero (`petr0log.com`), M2 zam
 | Monitor ofiary / botnetu | M1 `//MONITOR_OFIARY`, M2 `//MONITOR_BOTNETU` | | `M1/json:170-178`, `M2/json:152-160` |
 | Sesja z ofiarą | M3 `//WIRUS: RAT (C2)`, M4 `//MODUŁ_RANSOMWARE`, `//CZAT_Z_OFIARĄ` | | `M3/json:125-133`, `M4/json:129-146` |
 | `//DRON: CONDOR MIT63` | M3, M6 | Klocek silnika `DroneFlight` (`engine/blocks/drone/`): aktywacja, ładunek, plan miasta z decyzją, lot. M3: koperta z pendrive'em, parking (D5, D6); M6: zakłócacz SUN-03, 4 hotele (D4), wentylacja i labirynt. Parametr łącza: M3 „POŁĄCZENIE Z ODBIORNIKIEM HAKERA”, M6 „POŁĄCZONY Z ODBIORNIKIEM HAKERA” (z VR) | `M3/stages` (`droneConfig`), `M6/stages` (`droneConfig`) |
-| Aplikacje tylko jednej misji | M1: `//BAZA_CELU: PETROLOG`, `//WYSZUKIWARKA: OSINT`, `//SOCIAL_MEDIA`; M3: `//TOR: PRZEGLĄDARKA`, `//DYSK E: PENDRIVE`, `//DRON: CONDOR MIT63`; M4: `//KREATOR: RANSOMWARE`; M5: `//FILIP_WOJCIK_BIALY_WYWIAD.PDF`, `//PRZYGOTOWANIE_DOMENY`, `//PRZYGOTOWANIE_STRONY`, `//PRZYGOTOWANIE_NUMERU`, `//ROZMOWA`; M6: `//ZAKŁÓCACZ: SUN-03`, `//EDYTOR STRON WWW` | | `M1/json:126-151`, `M3/json:98-124`, `M4/json:102-110`, `M5/json:105-112,123-157` |
+| Aplikacje tylko jednej misji | M1: `//BAZA_CELU: PETROLOG`, `//WYSZUKIWARKA: OSINT`, `//SOCIAL_MEDIA`; M3: `//TOR: PRZEGLĄDARKA`, `//DYSK E: PENDRIVE`, `//DRON: CONDOR MIT63`; M4: `//KREATOR: RANSOMWARE`; M5: `//FILIP_WOJCIK_BIALY_WYWIAD.PDF`, `//PRZYGOTOWANIE_DOMENY`, `//PRZYGOTOWANIE_STRONY`, `//PRZYGOTOWANIE_NUMERU`, `//ROZMOWA`; M6: `//ZAKŁÓCACZ: SUN-03`; M7: `//CHAT AI HAKERA`, `//SMS`, `//SCAM` | | `M1/json:126-151`, `M3/json:98-124`, `M4/json:102-110`, `M5/json:105-112,123-157` |
+| `//EDYTOR STRON WWW` | M6, M7 | M6: regulamin Wi-Fi i strona zbiórki; M7: szablon „SYSTEM MULTIPŁATNICZY” z 6 polami `BANK`. Pola przez silnik (`useSlotBoard`) | `M6/stages` (`webEditorConfig`), `M7/stages` (`webEditorConfig`) |
+| `//TOR: PRZEGLĄDARKA` | M3, M7 | M3: OSINT (`OsintBrowserApp`); M7: lekka minigra z wyszukiwarką POODLE.COM (decyzja właściciela 03.12.2026) | `M3/json`, `M7/stages` (`torBrowserConfig`) |
 | Kolor kafelka raportu | M1 i M2 `#10b981`, M3, M4 i M5 `#facc15` | Zob. S9 | `M1/json:182`, `M3/json:137`, `M4/json:150`, `M5/json:161` |
 
 ### Narzędzia i wirusy używane w kilku misjach

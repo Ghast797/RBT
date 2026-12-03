@@ -74,14 +74,14 @@ export const SEARCH_BANKS: SearchBank[] = [
 
 /** 8 logotypów w kolejności z VR; nazwy dokładnie jak w VR. */
 export const BANK_LOGOS: BankLogo[] = [
-  { id: 'pro', name: 'PRO Bank', bankId: 'pro', popular: false },
-  { id: 'leprechaun', name: 'Leprechaun BANK', bankId: 'leprechaun', popular: true },
-  { id: 'homely', name: 'Homely Bank', bankId: 'homely', popular: true },
-  { id: 'green', name: 'GREEN BANK', bankId: 'green', popular: true },
-  { id: 'standard', name: 'Standard bank', bankId: 'standard', popular: false },
-  { id: 'national', name: 'NATIONAL BANK', bankId: 'national', popular: true },
-  { id: 'jeffrey', name: 'Jeffrey Bank', bankId: 'jeffrey', popular: true },
-  { id: 'future', name: 'FUTURE BANK', bankId: 'future', popular: true }
+  { id: 'pro', name: 'PRO Bank', bankId: 'pro', popular: false, color: '#0ea5e9', icon: 'briefcase' },
+  { id: 'leprechaun', name: 'Leprechaun BANK', bankId: 'leprechaun', popular: true, color: '#16a34a', icon: 'clover' },
+  { id: 'homely', name: 'Homely Bank', bankId: 'homely', popular: true, color: '#f59e0b', icon: 'house' },
+  { id: 'green', name: 'GREEN BANK', bankId: 'green', popular: true, color: '#22c55e', icon: 'leaf' },
+  { id: 'standard', name: 'Standard bank', bankId: 'standard', popular: false, color: '#64748b', icon: 'landmark' },
+  { id: 'national', name: 'NATIONAL BANK', bankId: 'national', popular: true, color: '#dc2626', icon: 'flag' },
+  { id: 'jeffrey', name: 'Jeffrey Bank', bankId: 'jeffrey', popular: true, color: '#7c3aed', icon: 'gem' },
+  { id: 'future', name: 'FUTURE BANK', bankId: 'future', popular: true, color: '#06b6d4', icon: 'rocket' }
 ];
 
 // ---------------------------------------------------------------------------
@@ -198,7 +198,9 @@ export const aiHackerConfig: AiHackerConfig = {
   ai: {
     heading: 'AI HAKERA',
     greeting: 'JAK MOGĘ CI POMÓC?',
-    task: 'WYBIERZ POLECENIE DLA AI HAKERA.'
+    task: 'WYBIERZ POLECENIE DLA AI HAKERA.',
+    // [NOWY TEKST — do akceptacji właściciela] przycisk zatwierdzenia polecenia
+    confirmLabel: 'WYŚLIJ POLECENIE'
   },
   decision: {
     decisionNum: 2,

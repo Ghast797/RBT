@@ -30,6 +30,12 @@ export interface BankLogo {
   bankId: string;
   /** `true` = bank z listy najpopularniejszych. Tylko dane — nie wyświetlać graczowi. */
   popular: boolean;
+  /** Wygląd logotypu rysowany z danych: kolor główny (hex). */
+  color?: string;
+  /** Wygląd logotypu: nazwa ikony (patrz `bankLogoIcons` w `bankLogo.tsx`). */
+  icon?: string;
+  /** Docelowa grafika logotypu (`assets/<group>/<name>.*`); bez pliku rysowany jest logotyp z danych. */
+  image?: { group: string; name: string };
 }
 
 // ---------------------------------------------------------------------------
@@ -132,6 +138,8 @@ export interface AiHackerConfig {
     greeting: string;
     /** ZADANIE na ekranie wyboru polecenia. */
     task: string;
+    /** [NOWY TEKST] etykieta przycisku zatwierdzenia polecenia. */
+    confirmLabel: string;
   };
   /** D2: karty promptów bez opisów (druga opcja `suboptimal` z `reject`). */
   decision: GradedDecision;
