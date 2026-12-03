@@ -236,6 +236,8 @@ export interface ScamVictim {
   smsCode: string;
   /** 3 przyciski kwot w kolejności z VR. */
   amounts: ScamAmount[];
+  /** Własny komunikat odmowy (zamiast `messages.refused`), np. ofiara, która przeczytała kwotę w SMS-ie. */
+  refusalMessage?: string;
 }
 
 export interface ScamSystemMessage {
@@ -244,16 +246,13 @@ export interface ScamSystemMessage {
   messages: string[];
 }
 
-/** Poziom wyniku D3 wg liczby udanych przelewów (`minTransfers..maxTransfers`, włącznie). */
-export interface ScamOutcome extends Omit<ReportableOption, 'label'> {
-  minTransfers: number;
-  maxTransfers: number;
-}
+/** Poziom wyniku D3 (po jednym na `ideal` / `suboptimal` / `critical`); regułę progów ma `scamLogic.ts`. */
+export type ScamOutcome = Omit<ReportableOption, 'label'>;
 
 export interface ScamDecision extends ReportableDecision {
   /** Liczba ofiar (mianownik w odpowiedzi `N/total`). */
   total: number;
-  /** Odpowiedź w raporcie = `${udane}/${total}` (np. `4/5`); poziom wybiera liczba udanych przelewów. */
+  /** Odpowiedź w raporcie = `${udane}/${ofiary, które mogły się zalogować}` (np. `4/5`, `3/3`); poziom: `scamLogic.ts`. */
   outcomes: ScamOutcome[];
 }
 
@@ -295,6 +294,8 @@ export interface ScamConfig {
     overviewSeries: string;
     overviewLogins: string;
     victimCardNote: string;
+    /** Podpis karty ofiary, której banku nie było na stronie. */
+    victimCardNoBank: string;
     bankPageNote: string;
     pickAmount: string;
     queueRefused: string;

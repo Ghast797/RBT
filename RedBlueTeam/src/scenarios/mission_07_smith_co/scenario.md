@@ -37,9 +37,9 @@ ZADANIA:
 
 Mechanika: logo przeciągane w pole szablonu albo klik–klik; logo upuszczone na zajęte pole wypiera poprzednie do puli. `ZAPISZ PROJEKT` aktywny, gdy wszystkie 6 pól zajęte. Lista z POODLE.COM **nie** stoi na prawym monitorze (decyzja właściciela) — gracz może wrócić do przeglądarki.
 
-Decyzja D1: "CZY DO UTWORZENIA SYSTEMU MULTIPŁATNICZEGO WYBRANO NAJBARDZIEJ POPULARNE BANKI?" (ocena przy `ZAPISZ PROJEKT`; odpowiedź w raporcie `TAK` / `NIE`)
+Decyzja D1: "CZY DO UTWORZENIA SYSTEMU MULTIPŁATNICZEGO WYBRANO NAJBARDZIEJ POPULARNE BANKI?" (ocena przy `ZAPISZ PROJEKT`; odpowiedź w raporcie opisowa: `6 NAJPOPULARNIEJSZYCH BANKÓW Z LISTY POODLE.COM` / `SZABLON Z LOGOTYPEM PRO BANK LUB STANDARD BANK` — decyzja właściciela 03.12.2026, QA R1-ZW-03; w VR `TAK`)
 - 6 banków z listy POODLE.COM | ideal | —
-- szablon z `PRO Bank` lub `Standard bank` | suboptimal | Na stronie zabrakło części najpopularniejszych banków, więc ich klienci nie mieli gdzie się zalogować.
+- szablon z `PRO Bank` lub `Standard bank` | suboptimal | Wstawiłeś mało znany bank zamiast popularnego, więc klienci pominiętego banku nie mieli gdzie się zalogować.
 
 Skutek odroczony (gdy D1 = suboptimal): w etapie 4 opisany tam (ofiara bez swojego banku na stronie = nieudany przelew).
 
@@ -63,9 +63,9 @@ ZADANIA:
 
 Materiały: adresy IP 1:1 z VR (przykład 1: pożądany `83.44.194.126`, aktualny `90.55.202.120`); treść wygenerowanego SMS-a 1:1 z VR. Karty promptów bez opisów.
 
-Decyzja D2: "CZY UTWORZONO NAJBARDZIEJ PRZEKONUJĄCĄ TREŚĆ SMS?" (na ekranie: `JAK MOGĘ CI POMÓC?`)
+Decyzja D2: "CZY UTWORZONO NAJBARDZIEJ PRZEKONUJĄCĄ TREŚĆ SMS?" (na ekranie: `JAK MOGĘ CI POMÓC?`; odpowiedź w raporcie: `SMS O RAPORCIE BEZPIECZEŃSTWA PO WYCIEKU` / `SMS O ZWROCIE PIENIĘDZY ZA WPŁATĘ` — QA R1-ZW-03, w VR `TAK`)
 - `NAPISZ WIADOMOŚĆ, W KTÓREJ PO WYCIEKU DANYCH PROSISZ O WERYFIKACJĘ KONTA Z LINKA W CELU OTRZYMANIA RAPORTU BEZPIECZEŃSTWA` | ideal | —
-- `NAPISZ SMS, W KTÓRYM PO WYKRADNIĘCIU DANYCH PROSISZ O WPŁATĘ 1,00ZŁ W CELU OTRZYMANIA ZWROTU PIENIĘDZY` | suboptimal, odrzucany przez mentora (B2): "ZWROT PIENIĘDZY? BANK NIE ODDAJE KASY ZA WPŁATĘ, TO OD RAZU BRZMI JAK OSZUSTWO. WYBIERZ INACZEJ." | Obietnica zwrotu pieniędzy za wpłatę brzmi jak oszustwo — SMS byłby mało wiarygodny.
+- `NAPISZ SMS, W KTÓRYM PO WYKRADNIĘCIU DANYCH PROSISZ O WPŁATĘ 1,00ZŁ W CELU OTRZYMANIA ZWROTU PIENIĘDZY` | suboptimal, odrzucany przez mentora (B2): "WPŁATA W ZAMIAN ZA ZWROT TO ZNANY SCHEMAT, LUDZIE GO ROZPOZNAJĄ. WYBIERZ INACZEJ." | Wpłata w zamian za zwrot to znany schemat — ofiary szybko go rozpoznają, więc SMS byłby mało wiarygodny.
 
 Mostek:
 - GRACZ: „WIADOMOŚĆ SKOPIOWANA. CO DALEJ?” [SPÓJNIK]
@@ -134,15 +134,15 @@ Lekcje przy decyzjach (format: `mission-standard.md`, „Raport końcowy”; wzo
 
 D1 — FAŁSZYWA BRAMKA PŁATNOŚCI:
 - Atak: Stawiasz na stronie logotypy najpopularniejszych banków, więc prawie każdy znajduje swój bank i nie nabiera podejrzeń.
-- Obrona: Nie loguj się do banku z linku w SMS-ie. Wpisz adres banku sam albo otwórz aplikację banku i sprawdź adres przed podaniem hasła.
+- Obrona: Nie loguj się do banku z linku w SMS-ie. Wpisz adres banku sam albo użyj aplikacji banku. Strona z logotypami wielu banków naraz to nie jest bank.
 
 D2 — SMS PO WYCIEKU DANYCH:
 - Atak: Powołujesz się na prawdziwy wyciek danych w firmie, więc SMS o sprawdzeniu konta wygląda na troskę banku.
-- Obrona: Bank nie prosi SMS-em o weryfikację konta ani o wpłatę. Zadzwoń na numer z karty lub strony banku i zgłoś taki SMS do działu IT.
+- Obrona: Bank nie każe potwierdzać konta przelewem ani linkiem z SMS-a. SMS bez nazwy banku, z obcym adresem i prośbą o przelew to oszustwo, nawet gdy jest napisany bez błędów: nie klikaj, zadzwoń do banku na numer z karty i zgłoś go do IT.
 
-D3 — KOD SMS I KWOTA PRZELEWU:
-- Atak: Oszust loguje się Twoimi danymi na prawdziwej stronie banku i zleca przelew na dużą kwotę, licząc, że wpiszesz kod SMS bez czytania treści wiadomości.
-- Obrona: Kod 2FA chroni konto tylko na prawdziwej stronie banku — nigdy nie wpisuj go po wejściu z linku w SMS-ie. Przed zatwierdzeniem zawsze przeczytaj treść SMS-a z kodem i sprawdź kwotę oraz odbiorcę przelewu.
+D3 — PODMIENIONA KWOTA:
+- Atak: Logujesz się przejętymi danymi na prawdziwej stronie banku i zlecasz przelew na tysiące, a ofiara myśli, że potwierdza złotówkę i wpisuje kod bez czytania kwoty.
+- Obrona: Kod z SMS-a wpisuj tylko na stronie, którą sam otworzyłeś. Zanim go podasz, przeczytaj cały SMS: kwota i odbiorca muszą się zgadzać z tym, co zlecasz. Jeśli się nie zgadzają albo już podałeś kod, zadzwoń do banku.
 
 Lekcje VR („CO POWINIENEŚ ZAPAMIĘTAĆ?”, „PODSUMOWUJĄC — NA CO NALEŻY UWAŻAĆ”) trafiają do książki Moodle w kroku 5.
 
@@ -160,4 +160,5 @@ Lekcje VR („CO POWINIENEŚ ZAPAMIĘTAĆ?”, „PODSUMOWUJĄC — NA CO NALEŻ
 - `[ZMIANA WZGLĘDEM VR]` **Przeskok czasu**: sama wirująca tarcza, bez godzin.
 - `[ZMIANA WZGLĘDEM VR]` **Zakończenie**: ekrany VR „TWOJE WYBORY” i „CO POWINIENEŚ ZAPAMIĘTAĆ?” zastępuje raport pooperacyjny silnika; zachęta do „PANELU BAZA WIEDZY W DARKNECIE” pominięta (baza wiedzy jest w Moodle).
 - `[ZMIANA WZGLĘDEM VR]` **Kolejność opcji**: idealna pierwsza tylko w scenariuszu; w grze karty i logotypy tasowane.
+- `[ZMIANA WZGLĘDEM VR]` **QA runda 1** (decyzje właściciela 03.12.2026, `docs/qa.md`): ofiary bez banku na stronie (słabsze D1) nie liczą się do D3 — odpowiedź `udane/ofiary, które mogły się zalogować` (np. `3/3`), „LEPIEJ” liczone z osiągalnych przelewów; odpowiedzi D1 i D2 w raporcie opisowe zamiast `TAK`; nowe brzmienie lekcji D1 (obrona), D2 (obrona), D3 (tytuł `PODMIENIONA KWOTA`, atak, obrona), „CO BYŁO ŹLE” D1 i D3 oraz kwestii BM przy odrzuceniu D2; `CHERRY_WOLF16` ma własny komunikat odmowy `OFIARA PRZECZYTAŁA KWOTĘ W SMS-IE I NIE PODAŁA KODU`; karta ofiary bez banku: `OFIARA NIE ZNALAZŁA SWOJEGO BANKU`.
 - `[NIEPEWNE]` Plik z Gemini nie był sprawdzony z nagraniem (jak M6).

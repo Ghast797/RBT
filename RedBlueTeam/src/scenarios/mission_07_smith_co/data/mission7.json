@@ -172,31 +172,31 @@
         "num": 1,
         "question": "CZY DO UTWORZENIA SYSTEMU MULTIPŁATNICZEGO WYBRANO NAJBARDZIEJ POPULARNE BANKI?",
         "title": "FAŁSZYWA BRAMKA PŁATNOŚCI",
-        "answer": "TAK",
+        "answer": "6 NAJPOPULARNIEJSZYCH BANKÓW Z LISTY POODLE.COM",
         "correct": true,
         "details": "Stawiasz na stronie logotypy najpopularniejszych banków, więc prawie każdy znajduje swój bank i nie nabiera podejrzeń.",
         "attack": "Stawiasz na stronie logotypy najpopularniejszych banków, więc prawie każdy znajduje swój bank i nie nabiera podejrzeń.",
-        "defense": "Nie loguj się do banku z linku w SMS-ie. Wpisz adres banku sam albo otwórz aplikację banku i sprawdź adres przed podaniem hasła."
+        "defense": "Nie loguj się do banku z linku w SMS-ie. Wpisz adres banku sam albo użyj aplikacji banku. Strona z logotypami wielu banków naraz to nie jest bank."
       },
       {
         "num": 2,
         "question": "CZY UTWORZONO NAJBARDZIEJ PRZEKONUJĄCĄ TREŚĆ SMS?",
         "title": "SMS PO WYCIEKU DANYCH",
-        "answer": "NAPISZ WIADOMOŚĆ, W KTÓREJ PO WYCIEKU DANYCH PROSISZ O WERYFIKACJĘ KONTA Z LINKA W CELU OTRZYMANIA RAPORTU BEZPIECZEŃSTWA",
+        "answer": "SMS O RAPORCIE BEZPIECZEŃSTWA PO WYCIEKU",
         "correct": true,
         "details": "Powołujesz się na prawdziwy wyciek danych w firmie, więc SMS o sprawdzeniu konta wygląda na troskę banku.",
         "attack": "Powołujesz się na prawdziwy wyciek danych w firmie, więc SMS o sprawdzeniu konta wygląda na troskę banku.",
-        "defense": "Bank nie prosi SMS-em o weryfikację konta ani o wpłatę. Zadzwoń na numer z karty lub strony banku i zgłoś taki SMS do działu IT."
+        "defense": "Bank nie każe potwierdzać konta przelewem ani linkiem z SMS-a. SMS bez nazwy banku, z obcym adresem i prośbą o przelew to oszustwo, nawet gdy jest napisany bez błędów: nie klikaj, zadzwoń do banku na numer z karty i zgłoś go do IT."
       },
       {
         "num": 3,
         "question": "ILE PRZELEWÓW UDAŁO SIĘ PRZECHWYCIĆ?",
-        "title": "KOD SMS I KWOTA PRZELEWU",
+        "title": "PODMIENIONA KWOTA",
         "answer": "4/5",
         "correct": true,
-        "details": "Oszust loguje się Twoimi danymi na prawdziwej stronie banku i zleca przelew na dużą kwotę, licząc, że wpiszesz kod SMS bez czytania treści wiadomości.",
-        "attack": "Oszust loguje się Twoimi danymi na prawdziwej stronie banku i zleca przelew na dużą kwotę, licząc, że wpiszesz kod SMS bez czytania treści wiadomości.",
-        "defense": "Kod 2FA chroni konto tylko na prawdziwej stronie banku — nigdy nie wpisuj go po wejściu z linku w SMS-ie. Przed zatwierdzeniem zawsze przeczytaj treść SMS-a z kodem i sprawdź kwotę oraz odbiorcę przelewu."
+        "details": "Logujesz się przejętymi danymi na prawdziwej stronie banku i zlecasz przelew na tysiące, a ofiara myśli, że potwierdza złotówkę i wpisuje kod bez czytania kwoty.",
+        "attack": "Logujesz się przejętymi danymi na prawdziwej stronie banku i zlecasz przelew na tysiące, a ofiara myśli, że potwierdza złotówkę i wpisuje kod bez czytania kwoty.",
+        "defense": "Kod z SMS-a wpisuj tylko na stronie, którą sam otworzyłeś. Zanim go podasz, przeczytaj cały SMS: kwota i odbiorca muszą się zgadzać z tym, co zlecasz. Jeśli się nie zgadzają albo już podałeś kod, zadzwoń do banku."
       }
     ]
   }

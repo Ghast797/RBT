@@ -45,6 +45,7 @@ Plik stanu procesu (skill `rbt-proces-misji`). Każdy krok aktualizuje go na ko�
 | 03.12.2026 | Waluta: wszystko w zł — kwoty na stronach banków i karty ofiar w zł (te same liczby), SMS i mentor bez zmian. Odchylenie od VR. | Etap 4 |
 | 03.12.2026 | Przeskok czasu po wysyłce SMS: sama wirująca tarcza, bez godzin (VR nie pokazuje zegara). | Etap 3→4 |
 | 03.12.2026 | Lekcja D3 (`KOD SMS I KWOTA PRZELEWU`) i szczegółowe `ZADANIA` etapu 4 (`//SCAM`) zatwierdzone i dopisane do `scenario.md`. | Etap 4, Debrief |
+| 03.12.2026 | QA R1 (`docs/qa.md`): ofiary bez banku na stronie nie liczą się do D3 (słabsze D1 karane raz); odpowiedzi D1/D2 w raporcie opisowe; nowe lekcje D1 (obrona), D2 (obrona), D3 (`PODMIENIONA KWOTA`: atak, obrona); „CO BYŁO ŹLE” D1 i D3; kwestia BM przy odrzuceniu D2 „WPŁATA W ZAMIAN ZA ZWROT TO ZNANY SCHEMAT…”; komunikat odmowy `CHERRY_WOLF16`; podpis karty ofiary bez banku. | Etapy 1–4, Debrief |
 | 03.12.2026 | Zmiany silnika przed krokiem 3 zatwierdzone: przeniesienie pól szablonu z M6 (`termsLogic.ts`) i przenoszenia danych między stronami z M5 (`VishingApp.tsx`, faza 2) do `src/engine/`; `//TOR: PRZEGLĄDARKA` w M7 jako lekka dedykowana minigra (bez uogólniania `OsintBrowserApp.tsx` z M3). | Silnik, Krok 3 |
 
 ## Notatki z sesji

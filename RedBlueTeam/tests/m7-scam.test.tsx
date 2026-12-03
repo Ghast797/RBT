@@ -112,7 +112,7 @@ describe('M7 //SCAM', () => {
     loginVictim('jeffrey');
     fireEvent.click(screen.getByTestId('amount-btn-2'));
     tick(SCAM_WAIT_CODE_MS + 200);
-    expect(screen.getByTestId('scam-refused-banner').textContent).toContain(cfg.messages.refused);
+    expect(screen.getByTestId('scam-refused-banner').textContent).toContain('OFIARA PRZECZYTAŁA KWOTĘ W SMS-IE I NIE PODAŁA KODU');
     tick(SCAM_RESULT_HOLD_MS + 100);
 
     // Baner serii 2
@@ -164,7 +164,7 @@ describe('M7 //SCAM', () => {
     expect(onComplete).toHaveBeenCalledTimes(1);
   }, 15000);
 
-  it('skutek odroczony D1 (brak Leprechaun BANK na stronie): 2 ofiary odpadają automatycznie → max 2/5 (suboptimal)', () => {
+  it('skutek odroczony D1 (brak Leprechaun BANK na stronie): 2 ofiary odpadają automatycznie i nie liczą się do D3 → 2/3 = ideal (QA R1-ZW-01)', () => {
     // W //EDYTORZE zamiast Leprechaun BANK trafił PRO Bank
     useMissionStore.getState().setCustomState(cfg.banksStateKey, ['pro', 'homely', 'green', 'national', 'jeffrey', 'future']);
     const { onDecision, onComplete } = renderApp();
@@ -212,10 +212,11 @@ describe('M7 //SCAM', () => {
     expect(onDecision).toHaveBeenCalledTimes(1);
     expect(onDecision.mock.calls[0][0]).toMatchObject({
       num: 3,
-      answer: '2/5',
-      optionId: OPTION.transfersPartial,
-      tier: 'suboptimal'
+      answer: '2/3',
+      optionId: OPTION.transfersIdeal,
+      tier: 'ideal'
     });
+    expect(screen.getByTestId('scam-done-summary').textContent).toContain('2/3');
     tick(SCAM_DONE_HOLD_MS + 100);
     expect(onComplete).toHaveBeenCalledTimes(1);
   }, 15000);

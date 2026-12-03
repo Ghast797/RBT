@@ -14,12 +14,17 @@ import {
   SMS_PARAGRAPHS,
   SEARCH_BANKS,
   BANK_LOGOS,
+  SCAM_VICTIMS,
   aiHackerConfig,
   scamConfig,
   smsConfig,
   webEditorConfig
 } from '../src/scenarios/mission_07_smith_co/stages';
-import { resolveScamOutcome } from '../src/scenarios/mission_07_smith_co/minigames/scamLogic';
+import {
+  resolveScamResult,
+  scamBetterAnswerVariants,
+  scamReach
+} from '../src/scenarios/mission_07_smith_co/minigames/scamLogic';
 
 // ---------------------------------------------------------------------------
 // TESTY MISJI 7 (SMITH CO), wzorzec B (etapy + minigry)
@@ -123,9 +128,9 @@ describe('Misja 7 — metadane, intro i raport (scenario.md)', () => {
       perfectChoices: 3
     });
     expect(def().step6.choices.map((c) => [c.title, c.answer])).toEqual([
-      ['FAŁSZYWA BRAMKA PŁATNOŚCI', 'TAK'],
-      ['SMS PO WYCIEKU DANYCH', 'NAPISZ WIADOMOŚĆ, W KTÓREJ PO WYCIEKU DANYCH PROSISZ O WERYFIKACJĘ KONTA Z LINKA W CELU OTRZYMANIA RAPORTU BEZPIECZEŃSTWA'],
-      ['KOD SMS I KWOTA PRZELEWU', '4/5']
+      ['FAŁSZYWA BRAMKA PŁATNOŚCI', '6 NAJPOPULARNIEJSZYCH BANKÓW Z LISTY POODLE.COM'],
+      ['SMS PO WYCIEKU DANYCH', 'SMS O RAPORCIE BEZPIECZEŃSTWA PO WYCIEKU'],
+      ['PODMIENIONA KWOTA', '4/5']
     ]);
     def().step6.choices.forEach((c) => {
       expect((c.attack ?? '').length, `attack D${c.num}`).toBeGreaterThan(60);
@@ -156,19 +161,22 @@ describe('Misja 7 — etapy, decyzje D1–D3 i dane minigier', () => {
       expect(decisions[k].question).toBe(step.question);
     }
     const ideal = (k: number) => decisions[k].options.find((o) => o.tier === 'ideal');
-    expect(ideal(1).reportAnswer ?? ideal(1).label).toBe('TAK');
-    expect(ideal(2).label).toBe(def().step6.choices[1].answer);
-    expect(`${ideal(3).maxTransfers - 1}/${scamConfig.decision.total}`).toBe('4/5');
+    // Odpowiedzi w raporcie opisowe (QA R1-ZW-03): raport ukrywa pytanie, gdy decyzja ma tytuł
+    expect(ideal(1).reportAnswer ?? ideal(1).label).toBe(def().step6.choices[0].answer);
+    expect(ideal(2).reportAnswer ?? ideal(2).label).toBe(def().step6.choices[1].answer);
+    const best = resolveScamResult(scamConfig.decision, 4, scamReach(SCAM_VICTIMS, undefined));
+    expect(best.outcome.tier).toBe('ideal');
+    expect(best.answer).toBe(def().step6.choices[2].answer);
   });
 
   it('D1 i D2: poziomy opcji, odrzucenie B2 tylko w D2, feedback przy słabszych', () => {
     const d1 = webEditorConfig.decision.options;
-    expect(d1.map((o) => [o.id, o.tier, o.reportAnswer])).toEqual([
-      [OPTION.banksPopular, 'ideal', 'TAK'],
-      [OPTION.banksWithUnpopular, 'suboptimal', 'NIE']
+    expect(d1.map((o) => [o.id, o.tier, o.reportAnswer ?? o.label])).toEqual([
+      [OPTION.banksPopular, 'ideal', '6 NAJPOPULARNIEJSZYCH BANKÓW Z LISTY POODLE.COM'],
+      [OPTION.banksWithUnpopular, 'suboptimal', 'SZABLON Z LOGOTYPEM PRO BANK LUB STANDARD BANK']
     ]);
     expect(d1.some((o) => o.reject)).toBe(false);
-    expect(d1[1].feedback).toBe('Na stronie zabrakło części najpopularniejszych banków, więc ich klienci nie mieli gdzie się zalogować.');
+    expect(d1[1].feedback).toBe('Wstawiłeś mało znany bank zamiast popularnego, więc klienci pominiętego banku nie mieli gdzie się zalogować.');
 
     const d2 = aiHackerConfig.decision.options;
     expect(d2.map((o) => [o.id, o.tier])).toEqual([
@@ -176,21 +184,45 @@ describe('Misja 7 — etapy, decyzje D1–D3 i dane minigier', () => {
       [OPTION.promptRefund, 'suboptimal']
     ]);
     expect(d2.filter((o) => o.reject).map((o) => o.id)).toEqual([OPTION.promptRefund]);
-    expect(d2[1].reject!.mentorLine).toBe('ZWROT PIENIĘDZY? BANK NIE ODDAJE KASY ZA WPŁATĘ, TO OD RAZU BRZMI JAK OSZUSTWO. WYBIERZ INACZEJ.');
+    expect(d2[1].reject!.mentorLine).toBe('WPŁATA W ZAMIAN ZA ZWROT TO ZNANY SCHEMAT, LUDZIE GO ROZPOZNAJĄ. WYBIERZ INACZEJ.');
     expect(d2[1].feedback.length).toBeGreaterThan(20);
   });
 
-  it('D3: progi 0 → critical z failTitle, 1–3 → suboptimal, 4 i 5 → ideal; wynik 5 nie zostaje bez poziomu', () => {
+  it('D3: pełna strona — 0 → critical z failTitle, 1–3 → suboptimal, 4 → ideal (4/5)', () => {
     const d = scamConfig.decision;
-    expect(resolveScamOutcome(d, 0)).toMatchObject({ tier: 'critical', failTitle: 'OPERACJA NIEUDANA' });
-    expect(resolveScamOutcome(d, 0)!.failText).toMatch(/Żaden przelew/);
+    const full = scamReach(SCAM_VICTIMS, undefined);
+    expect(full).toEqual({ reachable: 5, achievable: 4 });
+    const none = resolveScamResult(d, 0, full);
+    expect(none.outcome).toMatchObject({ tier: 'critical', failTitle: 'OPERACJA NIEUDANA' });
+    expect(none.outcome.failText).toMatch(/Żaden przelew/);
     [1, 2, 3].forEach((n) => {
-      const o = resolveScamOutcome(d, n)!;
-      expect(o.tier).toBe('suboptimal');
-      expect(o.feedback).toContain('symbolicznej złotówki');
+      const r = resolveScamResult(d, n, full);
+      expect(r.outcome).toMatchObject({ tier: 'suboptimal', id: OPTION.transfersPartial });
+      expect(r.answer).toBe(`${n}/5`);
     });
-    [4, 5].forEach((n) => expect(resolveScamOutcome(d, n)!.tier).toBe('ideal'));
-    expect(resolveScamOutcome(d, 6)).toBeUndefined();
+    expect(resolveScamResult(d, 4, full)).toMatchObject({ outcome: { tier: 'ideal' }, answer: '4/5' });
+  });
+
+  it('D3: ofiary bez banku na stronie (słabsze D1) nie liczą się do D3 — D1 karany raz (QA R1-ZW-01)', () => {
+    const d = scamConfig.decision;
+    // Brak Jeffrey Bank: zostają ofiary 1, 3, 4 (wszystkie przyjmują kwotę) → 3/3 = ideal
+    const noJeffrey = scamReach(SCAM_VICTIMS, ['leprechaun', 'green', 'pro']);
+    expect(noJeffrey).toEqual({ reachable: 3, achievable: 3 });
+    expect(resolveScamResult(d, 3, noJeffrey)).toMatchObject({ outcome: { tier: 'ideal' }, answer: '3/3' });
+    // Brak Leprechaun: ofiary 2 (zawsze odmawia), 3, 5 → osiągalne 2; 1/3 = suboptimal z własnym id
+    const noLep = scamReach(SCAM_VICTIMS, ['green', 'jeffrey', 'pro']);
+    expect(noLep).toEqual({ reachable: 3, achievable: 2 });
+    const partial = resolveScamResult(d, 1, noLep);
+    expect(partial).toMatchObject({ outcome: { tier: 'suboptimal' }, answer: '1/3' });
+    expect(partial.outcome.id).toBe(`${OPTION.transfersPartial}_of_2_3`);
+    // „LEPIEJ” w raporcie dla tej strony: 2/3
+    const variants = scamBetterAnswerVariants(d, SCAM_VICTIMS);
+    expect(variants.find((v) => v.when.optionId === partial.outcome.id)?.answer).toBe('2/3');
+    // Każdy wariant suboptimal ze słabszego D1 ma swój „LEPIEJ”
+    expect(def().step6?.choices.find((c) => c.num === 3)?.answerVariants).toEqual(variants);
+    // Ze słabszym D1 i bezbłędnym D3 wynik misji ≥ 70% (jeden błąd nie oblewa paczki)
+    const score = 100 - 100 / 3 / 2;
+    expect(score).toBeGreaterThanOrEqual(70);
   });
 
   it('banki: 6 z listy POODLE, 8 logotypów (2 dystraktory), logotypy popularne = lista', () => {

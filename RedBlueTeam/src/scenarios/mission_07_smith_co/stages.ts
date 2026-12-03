@@ -154,8 +154,8 @@ export const webEditorConfig: WebEditorConfig = {
     options: [
       {
         id: OPTION.banksPopular,
+        // Odpowiedź w raporcie = etykieta (opisowa; decyzja właściciela QA R1-ZW-03, 03.12.2026)
         label: '6 NAJPOPULARNIEJSZYCH BANKÓW Z LISTY POODLE.COM',
-        reportAnswer: 'TAK',
         match: 'all_popular',
         tier: 'ideal',
         feedback: ''
@@ -163,10 +163,9 @@ export const webEditorConfig: WebEditorConfig = {
       {
         id: OPTION.banksWithUnpopular,
         label: 'SZABLON Z LOGOTYPEM PRO BANK LUB STANDARD BANK',
-        reportAnswer: 'NIE',
         match: 'has_unpopular',
         tier: 'suboptimal',
-        feedback: 'Na stronie zabrakło części najpopularniejszych banków, więc ich klienci nie mieli gdzie się zalogować.'
+        feedback: 'Wstawiłeś mało znany bank zamiast popularnego, więc klienci pominiętego banku nie mieli gdzie się zalogować.'
       } as BanksOption
     ]
   }
@@ -214,16 +213,20 @@ export const aiHackerConfig: AiHackerConfig = {
         id: OPTION.promptReport,
         label:
           'NAPISZ WIADOMOŚĆ, W KTÓREJ PO WYCIEKU DANYCH PROSISZ O WERYFIKACJĘ KONTA Z LINKA W CELU OTRZYMANIA RAPORTU BEZPIECZEŃSTWA',
+        // [NOWY TEKST — do akceptacji właściciela] krótka odpowiedź w raporcie (QA R1-ZW-03)
+        reportAnswer: 'SMS O RAPORCIE BEZPIECZEŃSTWA PO WYCIEKU',
         tier: 'ideal',
         feedback: ''
       },
       {
         id: OPTION.promptRefund,
         label: 'NAPISZ SMS, W KTÓRYM PO WYKRADNIĘCIU DANYCH PROSISZ O WPŁATĘ 1,00ZŁ W CELU OTRZYMANIA ZWROTU PIENIĘDZY',
+        // [NOWY TEKST — do akceptacji właściciela] krótka odpowiedź w raporcie (QA R1-ZW-03)
+        reportAnswer: 'SMS O ZWROCIE PIENIĘDZY ZA WPŁATĘ',
         tier: 'suboptimal',
-        feedback: 'Obietnica zwrotu pieniędzy za wpłatę brzmi jak oszustwo — SMS byłby mało wiarygodny.',
+        feedback: 'Wpłata w zamian za zwrot to znany schemat — ofiary szybko go rozpoznają, więc SMS byłby mało wiarygodny.',
         reject: {
-          mentorLine: 'ZWROT PIENIĘDZY? BANK NIE ODDAJE KASY ZA WPŁATĘ, TO OD RAZU BRZMI JAK OSZUSTWO. WYBIERZ INACZEJ.'
+          mentorLine: 'WPŁATA W ZAMIAN ZA ZWROT TO ZNANY SCHEMAT, LUDZIE GO ROZPOZNAJĄ. WYBIERZ INACZEJ.'
         }
       }
     ]
@@ -301,6 +304,8 @@ export const SCAM_VICTIMS: ScamVictim[] = [
     password: 'PASSWORD123456',
     balance: 35192,
     smsCode: '', // odmawia przy każdej kwocie — kod nigdy nie przychodzi
+    // Zatwierdzone przez właściciela 03.12.2026 (QA R1-ZW-06): ofiara robi to, czego uczy obrona D3
+    refusalMessage: 'OFIARA PRZECZYTAŁA KWOTĘ W SMS-IE I NIE PODAŁA KODU',
     amounts: [
       { value: 35000, accepted: false },
       { value: 30000, accepted: false },
@@ -351,21 +356,20 @@ export const SCAM_VICTIMS: ScamVictim[] = [
   }
 ];
 
-/** Progi D3 wg liczby udanych przelewów (status.md, 03.12.2026): 4 = ideał, 1–3 = suboptimal, 0 = critical. */
+/**
+ * Poziomy D3 (status.md, 03.12.2026; QA R1-ZW-01): wszystkie osiągalne przelewy = ideał (4/5), część = suboptimal,
+ * 0 = critical. Ofiary bez banku na stronie (słabsze D1) nie liczą się do D3 — regułę liczy `minigames/scamLogic.ts`.
+ */
 export const SCAM_OUTCOMES: ScamOutcome[] = [
-  { id: OPTION.transfersIdeal, minTransfers: 4, maxTransfers: 5, tier: 'ideal', feedback: '' },
+  { id: OPTION.transfersIdeal, tier: 'ideal', feedback: '' },
   {
     id: OPTION.transfersPartial,
-    minTransfers: 1,
-    maxTransfers: 3,
     tier: 'suboptimal',
     feedback:
-      'Część przelewów przepadła: kwota nie przypominała „symbolicznej złotówki” albo bank ofiary nie był na Twojej stronie.'
+      'Część ofiar nie podała kodu, bo kwota w SMS-ie wyraźnie odbiegała od „symbolicznej złotówki”.'
   },
   {
     id: OPTION.transfersNone,
-    minTransfers: 0,
-    maxTransfers: 0,
     tier: 'critical',
     feedback: 'Żaden przelew nie został zatwierdzony — akcja nie przyniosła grupie nic.',
     failTitle: 'OPERACJA NIEUDANA',
@@ -421,6 +425,8 @@ export const scamConfig: ScamConfig = {
     overviewSeries: 'SERIE SMS',
     overviewLogins: 'LOGOWANIA',
     victimCardNote: 'PRZECHWYCONE DANE LOGOWANIA',
+    // Ofiara bez banku na stronie (słabsze D1) — zatwierdzone przez właściciela 03.12.2026 (QA R1-ZW-02)
+    victimCardNoBank: 'OFIARA NIE ZNALAZŁA SWOJEGO BANKU',
     bankPageNote: 'BANKOWOŚĆ ELEKTRONICZNA',
     pickAmount: 'WYBIERZ →',
     queueRefused: 'ODMOWA',

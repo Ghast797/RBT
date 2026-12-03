@@ -4,4 +4,4 @@ export { WebEditorApp } from './WebEditorApp';
 export { AiHackerApp } from './AiHackerApp';
 export { SmsApp } from './SmsApp';
 export { ScamApp } from './ScamApp';
-export { resolveScamOutcome, scamAnswer } from './scamLogic';
+export { resolveScamResult, scamReach, scamBetterAnswerVariants } from './scamLogic';

@@ -40,7 +40,7 @@ import { useMissionStore } from '../../../engine/store/useMissionStore';
 import type { BlockProps } from '../../../engine/types/mission';
 import { BANK_LOGOS } from '../stages';
 import { bankLogoIcons } from './bankLogo';
-import { formatScamAmount, isBankOnFakeSite, resolveScamOutcome, scamAnswer } from './scamLogic';
+import { formatScamAmount, isBankOnFakeSite, resolveScamResult, scamReach } from './scamLogic';
 import type { ScamAmount, ScamBankPage, ScamConfig, ScamVictim } from './types';
 
 /** Czas banera kolejnej serii SMS (ms). */
@@ -89,6 +89,8 @@ function getBankVisual(bankId: string) {
 export const ScamApp: React.FC<BlockProps<ScamConfig>> = ({ config: cfg, onDecision, onComplete, stage }) => {
   const accent = useMissionStore((s) => s.activeMission.mission?.accentColor) || '#00ff66';
   const savedBanks = useMissionStore((s) => s.customState[cfg.banksStateKey]);
+  // D3 liczy tylko ofiary, które mogły się zalogować (bank na stronie z //EDYTORA).
+  const reach = useMemo(() => scamReach(cfg.victims, savedBanks), [cfg.victims, savedBanks]);
 
   const wasCompleted = !!stage?.completed;
 
@@ -162,16 +164,13 @@ export const ScamApp: React.FC<BlockProps<ScamConfig>> = ({ config: cfg, onDecis
 
       if (!decisionReportedRef.current) {
         decisionReportedRef.current = true;
-        const outcome = resolveScamOutcome(cfg.decision, transfers);
-        if (outcome) {
-          const answer = scamAnswer(cfg.decision, transfers);
-          onDecisionRef.current(buildReport(cfg.decision, { ...outcome, label: answer }));
-          if (outcome.tier === 'critical') {
-            // Silnik uruchomi modal porażki (OPERACJA NIEUDANA); nie wywołujemy onComplete.
-            setFailed(true);
-            completedRef.current = true;
-            return;
-          }
+        const { outcome, answer } = resolveScamResult(cfg.decision, transfers, reach);
+        onDecisionRef.current(buildReport(cfg.decision, { ...outcome, label: answer }));
+        if (outcome.tier === 'critical') {
+          // Silnik uruchomi modal porażki (OPERACJA NIEUDANA); nie wywołujemy onComplete.
+          setFailed(true);
+          completedRef.current = true;
+          return;
         }
       }
 
@@ -183,7 +182,7 @@ export const ScamApp: React.FC<BlockProps<ScamConfig>> = ({ config: cfg, onDecis
         }, SCAM_DONE_HOLD_MS);
       }
     },
-    [cfg.decision, cfg.victims, timerBag]
+    [cfg.decision, cfg.victims, reach, timerBag]
   );
 
   const advanceFromVictimRef = useRef<(idx: number, updated: Record<string, VictimRecord>) => void>(() => {});
@@ -371,7 +370,7 @@ export const ScamApp: React.FC<BlockProps<ScamConfig>> = ({ config: cfg, onDecis
         <SidePanel
           heading={cfg.labels.queueHeading}
           accent={accent}
-          sub={`${cfg.labels.transferConfirmed}: ${confirmedCount}/${cfg.decision.total}`}
+          sub={`${cfg.labels.transferConfirmed}: ${confirmedCount}/${reach.reachable}`}
         >
           <div data-testid="scam-queue" className="flex flex-col gap-2.5">
             {seriesGroups.filter((group) => group.series <= revealedSeries).map((group) => (
@@ -550,7 +549,9 @@ export const ScamApp: React.FC<BlockProps<ScamConfig>> = ({ config: cfg, onDecis
                     <span data-testid="victim-bank-name" className="text-sm font-black tracking-wider text-white block truncate">
                       {victimBankVisual.name}
                     </span>
-                    <span className="text-xs text-amber-300/80 block">{cfg.labels.victimCardNote}</span>
+                    <span className="text-xs text-amber-300/80 block">
+                      {victimStep === 'bank_missing' ? cfg.labels.victimCardNoBank : cfg.labels.victimCardNote}
+                    </span>
                   </div>
                 </div>
 
@@ -633,7 +634,7 @@ export const ScamApp: React.FC<BlockProps<ScamConfig>> = ({ config: cfg, onDecis
                     className="rounded-xl border-2 border-red-500/70 bg-red-950/35 p-4 flex flex-col items-center text-center gap-2"
                   >
                     <XCircle size={28} className="text-red-400" />
-                    <div className="text-sm font-black tracking-wider text-red-200">{cfg.messages.refused}</div>
+                    <div className="text-sm font-black tracking-wider text-red-200">{victim.refusalMessage ?? cfg.messages.refused}</div>
                   </div>
                 )}
               </div>
@@ -848,7 +849,7 @@ export const ScamApp: React.FC<BlockProps<ScamConfig>> = ({ config: cfg, onDecis
 
                 {victimStep === 'refused' && (
                   <div className="rounded-xl border border-red-500/50 bg-red-950/25 p-4 text-center text-xs font-bold text-red-200">
-                    {cfg.messages.refused}
+                    {victim.refusalMessage ?? cfg.messages.refused}
                   </div>
                 )}
               </div>
@@ -881,7 +882,7 @@ export const ScamApp: React.FC<BlockProps<ScamConfig>> = ({ config: cfg, onDecis
               <CheckCircle2 size={44} style={{ color: doneColor }} />
             )}
             <h3 className="text-xl font-black tracking-widest" style={{ color: doneColor }}>
-              {`${cfg.labels.transferConfirmed}: ${shownTransfers}/${cfg.decision.total}`}
+              {`${cfg.labels.transferConfirmed}: ${shownTransfers}/${reach.reachable}`}
             </h3>
             {!failed && <p className="text-sm font-bold text-white leading-snug">{cfg.tasks.done}</p>}
           </div>
