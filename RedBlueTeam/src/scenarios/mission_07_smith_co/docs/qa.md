@@ -55,3 +55,35 @@ Regresja przed poprawkami: `tsc` 0, 759/759 testów, `package-scorm --all` OK (M
 | R1-UI-08 | N | standard | //CHAT AI HAKERA, blokada VPN | Na ekranie „WŁĄCZ VPN” ZADANIE „DOPASUJ SWÓJ ADRES IP…” | kod | zrobione | | `[NOWY TEKST]` ZADANIE „WŁĄCZ VPN.” Tytuł VPN łamiący się do 2 linii: bez zmian (z VR). |
 | R1-UI-09 | N | standard | //EDYTOR, pula | Po przeniesieniu logo zostaje puste miejsce w puli | kod | odrzucone | | Celowo: pozostałe logo nie przeskakują pod kursorem (jak M6). |
 | R1-UI-10 | N | standard | //EDYTOR, tasowana pula | Recenzent zapisał projekt ze złymi logo | kod | odrzucone | | Pula jest tasowana celowo (`useShuffled`). Zapis z obcym logo to D1 suboptimal, nie błąd. |
+
+## Runda 2 (03.12.2026)
+
+Zakres: zmiany z rundy 1 (commity `13e89b6`, `2335c40`) plus regresja.
+
+Recenzent (subagent Sonnet, nie pisał zmian) sprawdzał z kodu. Przeliczył regułę D3 dla wszystkich 7 możliwych stron ze słabszego D1 i dla każdej liczby przelewów. Teksty decyzji właściciela są wdrożone 1:1, starych kopii nie ma.
+
+Koordynator sprawdził w przeglądarce (1366×768, `?mission=7&dev=1`):
+- strona bez Leprechaun: dwie ofiary z podpisem „OFIARA NIE ZNALAZŁA SWOJEGO BANKU”;
+- `CHERRY_WOLF16`: „OFIARA PRZECZYTAŁA KWOTĘ W SMS-IE I NIE PODAŁA KODU”;
+- podsumowanie: „PRZELEW ZATWIERDZONY: 1/3”;
+- mostek: BM „BĄDŹ DOBREJ MYŚLI. ALE NASTĘPNYM RAZEM PILNUJ SZCZEGÓŁÓW”;
+- raport D1: „TWÓJ WYBÓR: 6 NAJPOPULARNIEJSZYCH BANKÓW Z LISTY POODLE.COM” i nowa obrona;
+- raport D3: „PODMIENIONA KWOTA”, „TWÓJ WYBÓR: 1/3”, „LEPIEJ: 2/3”, nowe CO BYŁO ŹLE, atak i obrona;
+- przy 0/5: kolejka 2 → 4 → 5, ZADANIE „POCZEKAJ NA KOLEJNE PRZEJĘTE LOGOWANIE.”, brak „wróć do rozmowy”.
+
+Wyniki z ostatniej przeglądarki: //TOR „ZAPAMIĘTAJ BANKI Z LISTY I OTWÓRZ //EDYTOR STRON WWW.”, //CHAT AI HAKERA „WŁĄCZ VPN.”. Konsola bez błędów w bieżącym wczytaniu.
+
+Regresja: `tsc` 0, 760/760 testów, `package-scorm --all` OK (M7 151,7 KB).
+
+| ID | waga | wymiar | gdzie | co widzi gracz (z cytatem) | typ | status | commit | notatka |
+|---|---|---|---|---|---|---|---|---|
+| R2-01 | S | spójność | `scenario.md` (D1 skutek, D3), `status.md` „Decyzje” | Dokumenty nadal mówią „Słabszy D1 ogranicza więc D3 — świadomie”, „`4/5` = ideal; `1/5`–`3/5` = suboptimal”, a także podają starą kwestię BM i stare CO BYŁO ŹLE | treść | zrobione | | `scenario.md`: reguła D3 opisana wprost (etap 4) i skutek D1 poprawiony. `status.md`: stare wpisy oznaczone „Zastąpione QA R1”. Ważne dla kroku 5 (książka, quiz). |
+| R2-02 | N | spójność | `scenario.md`, mostek końcowy | „GRACZ (gdy D3 = 4/5)” / „(gdy D3 < 4/5)”: przy stronie bez banku ideał to np. `3/3` | treść | zrobione | | „gdy D3 = ideal, np. 4/5” / „gdy D3 nie jest ideal” (tak działa kod). |
+| R2-03 | N | testy | `tests/mission7.test.ts` | Test „LEPIEJ” sprawdzał tylko stronę bez Leprechaun; wynik misji był stałą, a nie wynikiem silnika | kod | zrobione | | Nowy test: każda strona (brak 0–2 banków ofiar) i każda liczba przelewów. Sprawdza poziom, odpowiedź, „LEPIEJ”, wariant gracza, dokładnie jeden wariant BM (punkty z `pointsForTier`) oraz to, że samo słabsze D1 daje ≥ 70%. |
+
+## Warunek końca
+
+Po rundzie 2 w `qa.md` nie ma otwartych pozycji W ani S. Każda pozycja „czeka na właściciela” ma decyzję z 03.12.2026. Krok 4 zamknięty.
+
+Do akceptacji właściciela zostają nowe teksty interfejsu (lista w `status.md`, wiersz „Nowe teksty interfejsu z kroku 3”). Nie blokują QA: to etykiety i ZADANIA oznaczone `[NOWY TEKST]`.
+

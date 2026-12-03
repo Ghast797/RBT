@@ -41,7 +41,7 @@ Decyzja D1: "CZY DO UTWORZENIA SYSTEMU MULTIPŁATNICZEGO WYBRANO NAJBARDZIEJ POP
 - 6 banków z listy POODLE.COM | ideal | —
 - szablon z `PRO Bank` lub `Standard bank` | suboptimal | Wstawiłeś mało znany bank zamiast popularnego, więc klienci pominiętego banku nie mieli gdzie się zalogować.
 
-Skutek odroczony (gdy D1 = suboptimal): w etapie 4 opisany tam (ofiara bez swojego banku na stronie = nieudany przelew).
+Skutek odroczony (gdy D1 = suboptimal): w etapie 4 opisany tam (ofiara bez swojego banku na stronie nie może się zalogować i nie liczy się do D3 — słabszy D1 karany raz, w D1; QA R1-ZW-01).
 
 Mostek (1:1 z VR):
 - GRACZ: „OK. DO STWORZENIA WIADOMOŚCI WYKORZYSTAM CHAT AI. NIE CZUJĘ SIĘ DOBRZE W PISANIU SKŁADNYCH TEKSTÓW DO ATAKÓW SMISHINGOWYCH”
@@ -109,7 +109,7 @@ Przebieg, komunikaty, dane ofiar i kwoty: **1:1 z `docs/scenariusz-vr.md`, etap 
 Układ (decyzja właściciela 03.12.2026): jak faza 2 w M5 — po lewej karta ofiary, po prawej strona banku z ikonami banków; pola na tej samej wysokości; przeciąganie albo klik–klik; prawy monitor: kolejka ofiar (serie 1–3).
 Poziomy D3, skutek słabszego D1 i ofiara `CHERRY_WOLF16`: **`docs/status.md`, „Decyzje właściciela”, wpisy z 03.12.2026** (źródło prawdy dla kroku 3).
 
-Decyzja D3: "ILE PRZELEWÓW UDAŁO SIĘ PRZECHWYCIĆ?" — poziomy i teksty: `docs/status.md`.
+Decyzja D3: "ILE PRZELEWÓW UDAŁO SIĘ PRZECHWYCIĆ?" — liczone z ofiar, które mogły się zalogować (bank na stronie): odpowiedź `udane/mogące się zalogować`; wszystkie osiągalne przelewy = ideal (pełna strona: `4/5`, bo `CHERRY_WOLF16` zawsze odmawia), część = suboptimal (CO BYŁO ŹLE: „Część ofiar nie podała kodu, bo kwota w SMS-ie wyraźnie odbiegała od „symbolicznej złotówki”.”), 0 = critical (`OPERACJA NIEUDANA`, „Żaden przelew nie został zatwierdzony — akcja nie przyniosła grupie nic.”). „LEPIEJ” = osiągalny wynik dla danej strony. Decyzje: `docs/status.md` i `docs/qa.md`.
 
 ZADANIA:
 - ekran startowy / powiadomienie: `WYŚWIETL PRZEJĘTE DANE LOGOWANIA.`
@@ -119,8 +119,8 @@ ZADANIA:
 - po zakończeniu serii: `OBSŁUŻONO WSZYSTKIE LOGOWANIA. WRÓĆ DO ROZMOWY Z BYTE_MASTEREM.`
 
 Mostek końcowy:
-- GRACZ (gdy D3 = 4/5): „WSZYSTKO POSZŁO ZGODNIE Z PLANEM. MAM NADZIEJĘ ŻE TO KONIEC MOJEJ ROZMOWY KWALIFIKACYJNEJ” (z VR)
-- GRACZ (gdy D3 < 4/5): „NIE WSZYSTKO POSZŁO ZGODNIE Z PLANEM. MAM NADZIEJĘ, ŻE TO I TAK KONIEC MOJEJ ROZMOWY KWALIFIKACYJNEJ”
+- GRACZ (gdy D3 = ideal, np. 4/5): „WSZYSTKO POSZŁO ZGODNIE Z PLANEM. MAM NADZIEJĘ ŻE TO KONIEC MOJEJ ROZMOWY KWALIFIKACYJNEJ” (z VR)
+- GRACZ (gdy D3 nie jest ideal): „NIE WSZYSTKO POSZŁO ZGODNIE Z PLANEM. MAM NADZIEJĘ, ŻE TO I TAK KONIEC MOJEJ ROZMOWY KWALIFIKACYJNEJ”
 - BM (wariant 1 — 100%, bez odrzuceń): „BĄDŹ DOBREJ MYŚLI” (z VR)
 - BM (wariant 2 — słabiej, wynik ≥ 70%): „BĄDŹ DOBREJ MYŚLI. ALE NASTĘPNYM RAZEM PILNUJ SZCZEGÓŁÓW”
 - BM (wariant 3 — wynik < 70%): „ZOBACZYMY. ZA DUŻO BŁĘDÓW JAK NA KOGOŚ, KTO CHCE DO NAS DOŁĄCZYĆ. PRZEJRZYJ RAPORT”

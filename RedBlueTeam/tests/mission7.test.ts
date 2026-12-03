@@ -2,7 +2,7 @@ import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { useMissionStore, __setBridgeDelayForTests } from '../src/engine/store/useMissionStore';
 import { getMission } from '../src/engine/registry/missionRegistry';
 import { appComponentRegistry } from '../src/engine/registry/appRegistry';
-import { resolveDecisionCount } from '../src/engine/core/scoring';
+import { pointsForTier, resolveDecisionCount } from '../src/engine/core/scoring';
 import { isStageReady } from '../src/engine/core/appStage';
 import { beatMatches } from '../src/engine/core/beatCondition';
 import { scorm2004 } from '../src/engine/scorm/scorm2004';
@@ -220,9 +220,50 @@ describe('Misja 7 — etapy, decyzje D1–D3 i dane minigier', () => {
     expect(variants.find((v) => v.when.optionId === partial.outcome.id)?.answer).toBe('2/3');
     // Każdy wariant suboptimal ze słabszego D1 ma swój „LEPIEJ”
     expect(def().step6?.choices.find((c) => c.num === 3)?.answerVariants).toEqual(variants);
-    // Ze słabszym D1 i bezbłędnym D3 wynik misji ≥ 70% (jeden błąd nie oblewa paczki)
-    const score = 100 - 100 / 3 / 2;
-    expect(score).toBeGreaterThanOrEqual(70);
+  });
+
+  it('D3: każda strona ze słabszego D1 (brak 0–2 banków ofiar) i każda liczba przelewów — poziom, odpowiedź, „LEPIEJ” i mostek (QA R2-03)', () => {
+    const d = scamConfig.decision;
+    const variants = scamBetterAnswerVariants(d, SCAM_VICTIMS);
+    const victimBanks = [...new Set(SCAM_VICTIMS.map((v) => v.bankId))];
+    const others = ['homely', 'national', 'future'];
+    const pts = (tier: ChoiceOutcome) => pointsForTier(tier, 100, 3);
+    // Szablon ma 6 pól i 2 obce logo, więc brakuje najwyżej 2 banków ofiar.
+    for (let mask = 0; mask < 1 << victimBanks.length; mask++) {
+      const missing = victimBanks.filter((_, i) => mask & (1 << i));
+      if (missing.length > 2) continue;
+      const site = [...victimBanks.filter((b) => !missing.includes(b)), ...others, 'pro', 'standard'].slice(0, 6);
+      const reach = scamReach(SCAM_VICTIMS, site);
+      expect(reach.achievable, `strona bez ${missing}`).toBeGreaterThanOrEqual(1); // critical tylko z własnej winy
+      for (let t = 0; t <= reach.achievable; t++) {
+        const { outcome, answer } = resolveScamResult(d, t, reach);
+        expect(answer).toBe(`${t}/${reach.reachable}`);
+        const tier = t === 0 ? 'critical' : t >= reach.achievable ? 'ideal' : 'suboptimal';
+        expect(outcome.tier, `bez ${missing}, ${t}`).toBe(tier);
+        if (tier === 'suboptimal') {
+          const better = missing.length ? variants.find((v) => v.when.optionId === outcome.id)?.answer : '4/5';
+          expect(better, `LEPIEJ bez ${missing}, ${t}`).toBe(`${reach.achievable}/${reach.reachable}`);
+        }
+        // Mostek: słabsze D1 (jeśli brakuje banku) + D2 ideał + D3 → wariant gracza i BM zgodne z poziomem i wynikiem
+        if (tier === 'critical') continue;
+        const d1Tier: ChoiceOutcome = missing.length ? 'suboptimal' : 'ideal';
+        const score = pts(d1Tier) + pts('ideal') + pts(tier);
+        const c = {
+          choices: { 1: { answer: 'X', tier: d1Tier }, 2: { answer: 'X', tier: 'ideal' }, 3: { answer, tier } } as any,
+          rejected: {} as any,
+          score,
+          passingScore: 70
+        };
+        expect(beatMatches(END_CONDITIONS.d3Ideal, c)).toBe(tier === 'ideal');
+        expect(beatMatches(END_CONDITIONS.d3NotIdeal, c)).toBe(tier !== 'ideal');
+        const bm = [END_CONDITIONS.perfect, END_CONDITIONS.passingWithFlaws, END_CONDITIONS.belowPassing].filter((w) =>
+          beatMatches(w, c)
+        );
+        expect(bm, `jeden wariant BM: bez ${missing}, ${t}`).toHaveLength(1);
+        // Jeden błąd (tylko słabsze D1) nie oblewa misji
+        if (missing.length && tier === 'ideal') expect(score).toBeGreaterThanOrEqual(70);
+      }
+    }
   });
 
   it('banki: 6 z listy POODLE, 8 logotypów (2 dystraktory), logotypy popularne = lista', () => {
