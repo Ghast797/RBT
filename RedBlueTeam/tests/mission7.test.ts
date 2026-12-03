@@ -111,7 +111,8 @@ describe('Misja 7 — metadane, intro i raport (scenario.md)', () => {
   it('intro: 8 węzłów BM 1:1, ostatni bez odpowiedzi gracza, odblokowanie //TOR', () => {
     const intro = def().intro as any;
     expect(intro.dialogue).toHaveLength(8);
-    expect(intro.dialogue[0].text).toBe('ZNOWU TY?\nA I OWSZEM, WYLUZUJ, TO TWOJE PRZEDOSTATNIE ZADANIE');
+    expect(intro.playerOpening).toBe('ZNOWU TY?');
+    expect(intro.dialogue[0].text).toBe('A I OWSZEM, WYLUZUJ, TO TWOJE PRZEDOSTATNIE ZADANIE');
     expect(intro.dialogue[0].playerResponse).toBe('CO TYM RAZEM? MAM DOŚĆ TYCH TESTÓW');
     expect(intro.dialogue[6].text).toMatch(/\nPO NASZYM ATAKU, KONCERNY PALIWOWE/);
     expect(intro.dialogue[6].playerResponse).toBe('OD CZEGO ZACZĄĆ?');

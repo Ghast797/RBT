@@ -18,11 +18,12 @@
   "intro": {
     "callerName": "BYTE_MASTER",
     "callStatus": "POŁĄCZENIE PRZYCHODZĄCE",
+    "playerOpening": "ZNOWU TY?",
     "dialogue": [
       {
         "id": "node_1",
         "sender": "BYTE_MASTER",
-        "text": "ZNOWU TY?\nA I OWSZEM, WYLUZUJ, TO TWOJE PRZEDOSTATNIE ZADANIE",
+        "text": "A I OWSZEM, WYLUZUJ, TO TWOJE PRZEDOSTATNIE ZADANIE",
         "playerResponse": "CO TYM RAZEM? MAM DOŚĆ TYCH TESTÓW"
       },
       {

@@ -114,6 +114,8 @@ export interface WebEditorConfig {
     title: string;
     text: string;
     task: string;
+    /** Przycisk DALEJ (zalicza etap). */
+    nextLabel: string;
   };
 
   decision: GradedDecision<BanksOption>;
@@ -155,6 +157,8 @@ export interface AiHackerConfig {
     task: string;
     /** [NOWY TEKST] ZADANIE po skopiowaniu. */
     doneTask: string;
+    /** Przycisk DALEJ po skopiowaniu (zalicza etap). */
+    nextLabel: string;
   };
 }
 
@@ -202,6 +206,10 @@ export interface SmsConfig {
   queue: {
     label: string;
     task: string;
+    /** [NOWY TEKST] ZADANIE po zakolejkowaniu wszystkich partii. */
+    doneTask: string;
+    /** Przycisk DALEJ po zakolejkowaniu (zalicza etap). */
+    nextLabel: string;
     /** 3 partie: 200, 200, 156 (kolejka musi zsumować się do `recipients.count`). */
     batches: SmsBatch[];
   };
@@ -211,11 +219,26 @@ export interface SmsConfig {
 // //SCAM — etap 4 (D3)
 // ---------------------------------------------------------------------------
 
+/** Wygląd strony logowania banku (`BankLoginPage`): ta sama strona po lewej i po prawej. */
+export interface ScamBankSkin {
+  /** Wzór tła rysowany w kolorach banku. */
+  pattern: 'clovers' | 'leaves' | 'diamonds';
+  /** Drugi kolor strony (pasek pod nagłówkiem, hasło, ilustracja). */
+  accent2: string;
+  /** Ciemny odcień tła strony. */
+  background: string;
+  /** Hasło banku pod nazwą. */
+  tagline: string;
+  /** Pozycje menu w nagłówku (dekoracja). */
+  nav: string[];
+}
+
 /** Strona logowania banku, przełączana ikoną. */
 export interface ScamBankPage {
   bankId: string;
   name: string;
   url: string;
+  skin: ScamBankSkin;
 }
 
 /** Przycisk kwoty przelewu; `accepted` = ofiara wyśle kod SMS (kwota „jak symboliczna złotówka”). */
@@ -296,7 +319,12 @@ export interface ScamConfig {
     victimCardNote: string;
     /** Podpis karty ofiary, której banku nie było na stronie. */
     victimCardNoBank: string;
+    /** Tytuł karty logowania na stronie banku (po obu stronach). */
     bankPageNote: string;
+    /** [NOWY TEKST] linki pod formularzem logowania (dekoracja strony banku). */
+    loginPageLinks: string[];
+    /** Przycisk przejścia dalej po wyniku, banerze serii i podsumowaniu. */
+    next: string;
     pickAmount: string;
     queueRefused: string;
     queueBankMissing: string;
@@ -320,8 +348,10 @@ export interface ScamConfig {
     amount: string;
     smsCode: string;
     done: string;
-    /** [NOWY TEKST] ZADANIE w automatycznych przejściach (baner serii, odmowa, brak banku, po zatwierdzeniu). */
-    wait: string;
+    /** [NOWY TEKST] ZADANIE przy wyniku ofiary (zatwierdzenie, odmowa, brak banku) — czeka na DALEJ. */
+    next: string;
+    /** [NOWY TEKST] ZADANIE na banerze kolejnej serii SMS — czeka na DALEJ. */
+    nextSeries: string;
   };
 
   decision: ScamDecision;

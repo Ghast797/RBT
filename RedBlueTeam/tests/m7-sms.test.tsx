@@ -6,7 +6,6 @@ import { STAGE, smsConfig as cfg } from '../src/scenarios/mission_07_smith_co/st
 import {
   SMS_ADDED_HOLD_MS,
   SMS_BATCH_MS,
-  SMS_DONE_MS,
   SMS_LOAD_MS,
   SMS_PASTED_HOLD_MS,
   SMS_PASTE_MS,
@@ -105,7 +104,11 @@ describe('M7 //SMS — SmsApp', () => {
       expect(batch(i).textContent).toContain(b.status);
     });
     expect(onComplete).not.toHaveBeenCalled();
-    tick(SMS_DONE_MS + 50);
+    // Po zakolejkowaniu ekran czeka na DALEJ
+    tick(10000);
+    expect(onComplete).not.toHaveBeenCalled();
+    expect(screen.getByText(cfg.queue.doneTask)).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: new RegExp(`^${cfg.queue.nextLabel}$`) }));
     expect(onComplete).toHaveBeenCalledTimes(1);
   });
 

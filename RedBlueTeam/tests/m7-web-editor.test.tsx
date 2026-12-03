@@ -3,7 +3,7 @@ import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { useMissionStore } from '../src/engine/store/useMissionStore';
 import { OPTION, STAGE, webEditorConfig as cfg } from '../src/scenarios/mission_07_smith_co/stages';
-import { WebEditorApp, SAVED_SCREEN_MS } from '../src/scenarios/mission_07_smith_co/minigames/WebEditorApp';
+import { WebEditorApp } from '../src/scenarios/mission_07_smith_co/minigames/WebEditorApp';
 
 const POPULAR = ['leprechaun', 'homely', 'green', 'national', 'jeffrey', 'future'];
 
@@ -64,7 +64,10 @@ describe('M7 //EDYTOR STRON WWW', () => {
     tick(2100);
     expect(screen.getByText(cfg.saved.title)).toBeTruthy();
     expect(screen.getByText(cfg.saved.task)).toBeTruthy();
-    tick(SAVED_SCREEN_MS + 100);
+    // Ekran PROJEKT ZAPISANY wisi, dopóki gracz nie kliknie DALEJ
+    tick(10000);
+    expect(onComplete).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole('button', { name: new RegExp(`^${cfg.saved.nextLabel}$`) }));
     expect(onComplete).toHaveBeenCalledTimes(1);
   });
 

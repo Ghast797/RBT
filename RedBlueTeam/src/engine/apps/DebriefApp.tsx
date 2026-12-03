@@ -324,6 +324,11 @@ export const DebriefApp: React.FC<{ initialView?: DebriefView }> = ({ initialVie
           </div>
         )}
 
+        {/* Lekcja atak/obrona w przeglądzie: na środku wolnego miejsca, z odstępem od wyboru (ręczne QA M7, 03.12.2026). */}
+        <div
+          data-lesson-block={large ? 'centered' : undefined}
+          className={large ? 'flex-1 flex flex-col justify-center py-6' : 'contents'}
+        >
         <div className={large && lesson?.attack && lesson?.defense ? 'grid grid-cols-1 md:grid-cols-2 gap-2.5' : 'contents'}>
         {lesson?.attack && (
           <div
@@ -358,6 +363,7 @@ export const DebriefApp: React.FC<{ initialView?: DebriefView }> = ({ initialVie
             </div>
           </div>
         )}
+        </div>
         </div>
 
         {transcript && transcript.length > 0 && (

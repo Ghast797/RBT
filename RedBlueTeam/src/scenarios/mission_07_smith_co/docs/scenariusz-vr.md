@@ -7,7 +7,7 @@
 - źródło: `https://youtu.be/r5U6mO5L-Ug` (`Smith CO`)
 
 ## Intro (rozmowa z BYTE_MASTER)
-- BM: "ZNOWU TY?"
+- GRACZ: "ZNOWU TY?" (poprawka właściciela 03.12.2026: kwestię mówi gracz, nie BM)
 - BM: "A I OWSZEM, WYLUZUJ, TO TWOJE PRZEDOSTATNIE ZADANIE"
 - GRACZ: "CO TYM RAZEM? MAM DOŚĆ TYCH TESTÓW" (jedyna opcja)
 - BM: "NASZE DZIAŁANIA NIE PRZYNOSZĄ ZA DUŻYCH REZULTATÓW. FIRMY TRACĄ ZAUFANIE KONTRAHENTÓW I PIENIĄDZE, ALE FREEVOLT WCIĄŻ POZOSTAJE TAJEMNICĄ"

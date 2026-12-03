@@ -13,7 +13,7 @@ Aplikacje na pulpicie (poza czatem i raportem): `//TOR: PRZEGLĄDARKA`, `//EDYTO
 ---
 
 ## Intro (dialog z BYTE_MASTER)
-1:1 z `docs/scenariusz-vr.md`, sekcja „Intro” (z kwestią „…TO TWOJE PRZEDOSTATNIE ZADANIE” bez zmian — decyzja właściciela 03.12.2026). Każda kwestia gracza ma jedną opcję do kliknięcia.
+1:1 z `docs/scenariusz-vr.md`, sekcja „Intro” (z kwestią „…TO TWOJE PRZEDOSTATNIE ZADANIE” bez zmian — decyzja właściciela 03.12.2026). Każda kwestia gracza ma jedną opcję do kliknięcia. Rozmowę zaczyna gracz: „ZNOWU TY?” to jego kwestia (pole `intro.playerOpening`), BM odpowiada „A I OWSZEM, WYLUZUJ…” (ręczne QA właściciela, 03.12.2026).
 - odblokuj: //TOR: PRZEGLĄDARKA
 
 ---

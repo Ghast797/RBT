@@ -19,7 +19,6 @@ import { BankLogoView } from './bankLogo';
 import type { BankLogo, WebEditorConfig } from './types';
 
 /** Ile ms widać ekran `PROJEKT ZAPISANY` przed zaliczeniem etapu. */
-export const SAVED_SCREEN_MS = 2000;
 /** Ładowanie zapisu (ms). */
 export const SAVE_LOAD_MS = 1500;
 
@@ -46,13 +45,14 @@ export const WebEditorApp: React.FC<BlockProps<WebEditorConfig>> = ({ config: cf
   useEffect(() => {
     if (screen !== 'saved' || completedRef.current) return;
     sounds.playSuccess();
-    const timer = setTimeout(() => {
-      if (completedRef.current) return;
-      completedRef.current = true;
-      onCompleteRef.current();
-    }, SAVED_SCREEN_MS);
-    return () => clearTimeout(timer);
   }, [screen]);
+
+  // DALEJ na ekranie PROJEKT ZAPISANY: zalicza etap (zaliczony wcześniej — silnik tylko zamyka aplikację).
+  const handleSavedNext = () => {
+    sounds.playClick();
+    completedRef.current = true;
+    onCompleteRef.current();
+  };
 
   const handleSave = () => {
     if (!complete || locked) return;
@@ -298,6 +298,7 @@ export const WebEditorApp: React.FC<BlockProps<WebEditorConfig>> = ({ config: cf
               {cfg.saved.title}
             </h3>
             <p className="text-sm sm:text-base font-bold text-white leading-snug">{cfg.saved.text}</p>
+            <ConfirmButton accent={accent} label={cfg.saved.nextLabel} onClick={handleSavedNext} className="mt-1 px-10" />
           </div>
         </div>
       );

@@ -41,6 +41,8 @@ export interface IntroDialogueItem {
 export interface MissionIntro {
   callerName: string; // e.g. "BYTE_MASTER"
   callStatus: string; // e.g. "POŁĄCZENIE PRZYCHODZĄCE"
+  /** Kwestia, którą gracz wysyła jako pierwszy, zanim rozmówca coś napisze (np. „ZNOWU TY?”). */
+  playerOpening?: string;
   dialogue: IntroDialogueItem[];
   biosLines: string[];
 }

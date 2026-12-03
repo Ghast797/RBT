@@ -220,6 +220,7 @@ function resolveOpeningChat(mission: MissionDefinition, introReplies: Record<str
 
   // Rozmowa intro „przenosi się" do logu czatu jako historia (naprzemiennie BYTE_MASTER / gracz).
   const history: ChatMessage[] = [];
+  if (intro.playerOpening) history.push({ id: 'intro_pl_opening', sender: 'PLAYER', text: intro.playerOpening });
   (intro.dialogue || []).forEach((d: any, i: number) => {
     if (d.text) history.push({ id: `intro_bm_${i}`, sender: 'BYTE_MASTER', text: d.text });
     const reply = introReplies[d.id] ?? d.playerResponse ?? d.playerOptions?.[0]?.label;

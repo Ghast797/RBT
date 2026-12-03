@@ -146,7 +146,9 @@ export const webEditorConfig: WebEditorConfig = {
   saved: {
     title: 'PROJEKT ZAPISANY',
     text: 'PO OTWORZENIU LINKU WYŚWIETLI SIĘ ZAPROJEKTOWANY SYSTEM MULTIPŁATNICZY, W KTÓRYM MOŻNA BĘDZIE PODAĆ DANE LOGOWANIA DO BANKU',
-    task: 'PROJEKT ZAPISANY. WRÓĆ DO ROZMOWY Z BYTE_MASTEREM.'
+    // Ekran czeka na DALEJ (ręczne QA właściciela, 03.12.2026)
+    task: 'PROJEKT ZAPISANY. KLIKNIJ DALEJ I WRÓĆ DO ROZMOWY Z BYTE_MASTEREM.',
+    nextLabel: 'DALEJ'
   },
   decision: {
     decisionNum: 1,
@@ -236,7 +238,8 @@ export const aiHackerConfig: AiHackerConfig = {
     copyLabel: 'SKOPIUJ WIADOMOŚĆ',
     task: 'SKOPIUJ WYGENEROWANĄ WIADOMOŚĆ.',
     // [NOWY TEKST — do akceptacji właściciela] ZADANIE po skopiowaniu (QA R1-UI-05), wzór jak //EDYTOR po zapisie
-    doneTask: 'WIADOMOŚĆ SKOPIOWANA. WRÓĆ DO ROZMOWY Z BYTE_MASTEREM.'
+    doneTask: 'WIADOMOŚĆ SKOPIOWANA. KLIKNIJ DALEJ I WRÓĆ DO ROZMOWY Z BYTE_MASTEREM.',
+    nextLabel: 'DALEJ'
   }
 };
 
@@ -265,6 +268,9 @@ export const smsConfig: SmsConfig = {
   queue: {
     label: 'ZAKOLEJKUJ WYSYŁANIE WIADOMOŚCI',
     task: 'ZAKOLEJKUJ WYSYŁKĘ WSZYSTKICH TRZECH PARTII.',
+    // [NOWY TEKST — do akceptacji właściciela] ekran czeka na DALEJ (ręczne QA, 03.12.2026)
+    doneTask: 'WYSYŁKA ZAKOLEJKOWANA. KLIKNIJ DALEJ I WRÓĆ DO ROZMOWY Z BYTE_MASTEREM.',
+    nextLabel: 'DALEJ',
     batches: [
       { label: '1/3', title: 'SMS X200', size: 200, status: 'WYSŁANO' },
       { label: '2/3', title: 'SMS X200', size: 200, status: 'ZOSTANIE WYSŁANA ZA 15 MINUT' },
@@ -398,10 +404,45 @@ export const scamConfig: ScamConfig = {
     heading: 'SYSTEM MULTIPŁATNICZY',
     showLabel: 'WYŚWIETL PRZEJĘTE DANE'
   },
+  // Wygląd stron logowania (ręczne QA właściciela, 03.12.2026): każdy bank ma własne kolory, wzór tła
+  // i hasło — gracz rozpoznaje bank ofiary po wyglądzie strony. [NOWY TEKST — do akceptacji] hasła i menu.
   banks: [
-    { bankId: 'leprechaun', name: 'Leprechaun BANK', url: '//BANK.LEPRECHAUN.BIZ/LOGIN' },
-    { bankId: 'green', name: 'GREEN BANK', url: '//GREENBANK.CLOUD/LOGIN' },
-    { bankId: 'jeffrey', name: 'Jeffrey Bank', url: '//BANK.JEFFREY.CLOUD/LOGIN' }
+    {
+      bankId: 'leprechaun',
+      name: 'Leprechaun BANK',
+      url: '//BANK.LEPRECHAUN.BIZ/LOGIN',
+      skin: {
+        pattern: 'clovers',
+        accent2: '#facc15',
+        background: '#0b3d1f',
+        tagline: 'TWOJE SZCZĘŚCIE, NASZA TROSKA',
+        nav: ['KONTA', 'KARTY', 'KREDYTY', 'POMOC']
+      }
+    },
+    {
+      bankId: 'green',
+      name: 'GREEN BANK',
+      url: '//GREENBANK.CLOUD/LOGIN',
+      skin: {
+        pattern: 'leaves',
+        accent2: '#bef264',
+        background: '#134e4a',
+        tagline: 'EKOLOGICZNA BANKOWOŚĆ',
+        nav: ['OSZCZĘDZANIE', 'EKO-KREDYT', 'KONTAKT']
+      }
+    },
+    {
+      bankId: 'jeffrey',
+      name: 'Jeffrey Bank',
+      url: '//BANK.JEFFREY.CLOUD/LOGIN',
+      skin: {
+        pattern: 'diamonds',
+        accent2: '#f0abfc',
+        background: '#2e1065',
+        tagline: 'PRIVATE BANKING OD 1921',
+        nav: ['PRIVATE', 'INWESTYCJE', 'DORADCA']
+      }
+    }
   ],
   victims: SCAM_VICTIMS,
   currency: 'zł',
@@ -428,6 +469,9 @@ export const scamConfig: ScamConfig = {
     // Ofiara bez banku na stronie (słabsze D1) — zatwierdzone przez właściciela 03.12.2026 (QA R1-ZW-02)
     victimCardNoBank: 'OFIARA NIE ZNALAZŁA SWOJEGO BANKU',
     bankPageNote: 'BANKOWOŚĆ ELEKTRONICZNA',
+    // [NOWY TEKST — do akceptacji właściciela] linki pod formularzem logowania (dekoracja) i przycisk DALEJ
+    loginPageLinks: ['NIE PAMIĘTASZ HASŁA?', 'BEZPIECZEŃSTWO'],
+    next: 'DALEJ',
     pickAmount: 'WYBIERZ →',
     queueRefused: 'ODMOWA',
     queueBankMissing: 'BRAK BANKU',
@@ -450,9 +494,10 @@ export const scamConfig: ScamConfig = {
     login: 'WYBIERZ BANK OFIARY, PRZENIEŚ LOGIN I HASŁO, A NASTĘPNIE KLIKNIJ ZALOGUJ.',
     amount: 'WYBIERZ KWOTĘ PRZELEWU, KTÓRA NIE WZBUDZI PODEJRZEŃ OFIARY.',
     smsCode: 'PRZENIEŚ PRZECHWYCONY KOD SMS I ZATWIERDŹ PRZELEW.',
-    done: 'OBSŁUŻONO WSZYSTKIE LOGOWANIA. WRÓĆ DO ROZMOWY Z BYTE_MASTEREM.',
-    // [NOWY TEKST — do akceptacji właściciela] automatyczne przejścia //SCAM (QA R1-UI-03)
-    wait: 'POCZEKAJ NA KOLEJNE PRZEJĘTE LOGOWANIE.'
+    done: 'OBSŁUŻONO WSZYSTKIE LOGOWANIA. KLIKNIJ DALEJ I WRÓĆ DO ROZMOWY Z BYTE_MASTEREM.',
+    // [NOWY TEKST — do akceptacji właściciela] wynik ofiary i baner serii czekają na DALEJ (ręczne QA, 03.12.2026)
+    next: 'SPRAWDŹ WYNIK I KLIKNIJ DALEJ.',
+    nextSeries: 'KLIKNIJ DALEJ, ŻEBY OBSŁUŻYĆ NOWE LOGOWANIA.'
   },
   decision: {
     decisionNum: 3,

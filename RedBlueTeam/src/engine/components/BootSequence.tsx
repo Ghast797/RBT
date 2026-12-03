@@ -32,15 +32,20 @@ export const BootSequence: React.FC = () => {
   const biosLines = activeMission.intro?.biosLines || [];
   const callerName = activeMission.intro?.callerName || 'BYTE_MASTER';
   const callStatus = activeMission.intro?.callStatus || 'POŁĄCZENIE PRZYCHODZĄCE (TOR v3)';
+  // Kwestia otwierająca gracza (intro.playerOpening): gracz pisze pierwszy, rozmówca odpowiada potem.
+  const playerOpening = (activeMission.intro?.playerOpening || '').trim();
+  const [openingSent, setOpeningSent] = useState<boolean>(false);
+  const awaitingOpening = playerOpening !== '' && !openingSent && introDialogIndex === 0;
 
   // Pokazuje „BYTE_MASTER pisze” przed każdą nową wiadomością rozmówcy.
   useEffect(() => {
     if (bootStage !== 'intro_chat') return;
+    if (awaitingOpening) { setTyping(false); return; }
     setTyping(true);
     const delay = Math.min(3200, 1400 + (introDialogue[introDialogIndex]?.text.length || 0) * 8);
     const timer = setTimeout(() => setTyping(false), delay);
     return () => clearTimeout(timer);
-  }, [bootStage, introDialogIndex]);
+  }, [bootStage, introDialogIndex, awaitingOpening]);
 
 
   // Handle BIOS typewriter effect & progress bar
@@ -107,7 +112,10 @@ export const BootSequence: React.FC = () => {
 
     // Rozmowa budowana z dialogu: dymek rozmówcy (po „pisze…”), potem wysłana odpowiedź gracza.
     const messages: ChatMessage[] = [];
-    introDialogue.slice(0, introDialogIndex + 1).forEach((node, idx) => {
+    if (playerOpening && !awaitingOpening) {
+      messages.push({ id: 'p-opening', sender: 'PLAYER', text: playerOpening });
+    }
+    if (!awaitingOpening) introDialogue.slice(0, introDialogIndex + 1).forEach((node, idx) => {
       const isCurrent = idx === introDialogIndex;
       if (!isCurrent || !typing) {
         messages.push({ id: `m-${node.id}`, sender: 'BYTE_MASTER', text: node.text });
@@ -125,7 +133,9 @@ export const BootSequence: React.FC = () => {
     const replied = sent[currentDialog.id] !== undefined;
     const showStart = isLastDialog && (!needsReply || (replied && !reactionTyping));
 
-    const choices = showStart || replied
+    const choices = awaitingOpening
+      ? [{ id: 'opening', label: playerOpening }]
+      : showStart || replied
       ? []
       : options.length > 0
       ? options.map((o) => ({ id: o.id, label: o.label }))
@@ -133,6 +143,10 @@ export const BootSequence: React.FC = () => {
 
     const choose = (id: string) => {
       sounds.playClick();
+      if (id === 'opening') {
+        setOpeningSent(true);
+        return;
+      }
       const label = choices.find((c) => c.id === id)?.label || '';
       const text = id === 'send' && !sendText ? '' : label;
       setSent((prev) => ({ ...prev, [currentDialog.id]: text }));
@@ -159,7 +173,7 @@ export const BootSequence: React.FC = () => {
           <ChatView
             messages={messages}
             choices={choices}
-            isTyping={typing || reactionTyping}
+            isTyping={!awaitingOpening && (typing || reactionTyping)}
             onChoose={choose}
             title={callerName}
             footer={

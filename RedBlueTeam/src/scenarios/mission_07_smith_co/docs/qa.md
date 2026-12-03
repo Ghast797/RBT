@@ -81,6 +81,18 @@ Regresja: `tsc` 0, 760/760 testów, `package-scorm --all` OK (M7 151,7 KB).
 | R2-02 | N | spójność | `scenario.md`, mostek końcowy | „GRACZ (gdy D3 = 4/5)” / „(gdy D3 < 4/5)”: przy stronie bez banku ideał to np. `3/3` | treść | zrobione | | „gdy D3 = ideal, np. 4/5” / „gdy D3 nie jest ideal” (tak działa kod). |
 | R2-03 | N | testy | `tests/mission7.test.ts` | Test „LEPIEJ” sprawdzał tylko stronę bez Leprechaun; wynik misji był stałą, a nie wynikiem silnika | kod | zrobione | | Nowy test: każda strona (brak 0–2 banków ofiar) i każda liczba przelewów. Sprawdza poziom, odpowiedź, „LEPIEJ”, wariant gracza, dokładnie jeden wariant BM (punkty z `pointsForTier`) oraz to, że samo słabsze D1 daje ≥ 70%. |
 
+## Runda 3: ręczne QA właściciela (03.12.2026)
+
+Właściciel przeszedł misję sam. Pięć uwag, wszystkie wdrożone.
+
+| ID | waga | wymiar | gdzie | co widzi gracz | typ | status | commit | notatka |
+|---|---|---|---|---|---|---|---|---|
+| R3-01 | S | spójność z VR | intro, rozmowa z BM | „ZNOWU TY?” pisze BYTE_MASTER, a w VR to kwestia gracza; BM odpowiada drugą linijką | kod | zrobione | | Nowe pole silnika `intro.playerOpening`: gracz wysyła kwestię, zanim rozmówca coś napisze. Kwestia trafia też do historii czatu. M7: `playerOpening: "ZNOWU TY?"`, pierwszy dymek BM to „A I OWSZEM, WYLUZUJ…”. |
+| R3-02 | S | tempo | //SCAM, wynik ofiary | Po odmowie („ofiara przeczytała i nie podała kodu”), zatwierdzeniu i braku banku ekran sam przechodzi do następnej ofiary, zanim gracz doczyta | kod | zrobione | | Wynik ofiary, baner serii i podsumowanie czekają na przycisk DALEJ. ZADANIE: `SPRAWDŹ WYNIK I KLIKNIJ DALEJ.` / `KLIKNIJ DALEJ, ŻEBY OBSŁUŻYĆ NOWE LOGOWANIA.` |
+| R3-03 | S | UI | //SCAM, strony logowania | Lewa i prawa strona to same pola login/hasło, bez wyglądu strony banku; nie ma czego dopasować | kod | zrobione | | Nowy `BankLoginPage`: każdy bank ma własne kolory, wzór tła, nagłówek z logotypem i hasłem, menu, ilustrację i linki pod formularzem (dane w `scamConfig.banks[].skin`). Lewa strona = wygląd banku ofiary; prawa zaczyna na innym banku — gracz przełącza zakładki, aż wygląda tak samo. Grafiki zastępcze (SVG), docelowe mogą je zastąpić. |
+| R3-04 | S | tempo | komunikaty po wykonaniu zadania (//EDYTOR, //CHAT AI HAKERA, //SMS kolejka, //SCAM podsumowanie) | Komunikat sukcesu znika po 1,5–2 s razem z aplikacją, np. po zebraniu pieniędzy w //SCAM | kod | zrobione | | Każdy z tych ekranów ma przycisk DALEJ, który dopiero zalicza etap (silnik zamyka aplikację i zaczyna rozmowę). ZADANIA: „… KLIKNIJ DALEJ I WRÓĆ DO ROZMOWY Z BYTE_MASTEREM.” |
+| R3-05 | N | UI | raport, przegląd decyzji | Bloki ATAK / OBRONA stoją tuż pod „TWÓJ WYBÓR” | kod | zrobione | | Silnik (`DebriefApp`, widok przeglądu): lekcja atak/obrona na środku wolnego miejsca karty, z odstępem od wyboru. Zmiana dotyczy wszystkich misji. |
+
 ## Warunek końca
 
 Po rundzie 2 w `qa.md` nie ma otwartych pozycji W ani S. Każda pozycja „czeka na właściciela” ma decyzję z 03.12.2026. Krok 4 zamknięty.

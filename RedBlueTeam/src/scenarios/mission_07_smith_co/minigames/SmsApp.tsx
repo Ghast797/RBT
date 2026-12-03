@@ -8,6 +8,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Check, ClipboardPaste, FileText, Loader2, MessageSquareText, Users } from 'lucide-react';
 import { AppHeader } from '../../../engine/components/AppHeader';
+import { ConfirmButton } from '../../../engine/components/ConfirmButton';
 import { SideMonitor } from '../../../engine/components/SideMonitor';
 import { SidePanel } from '../../../engine/components/SidePanel';
 import { DragGhost, usePointerDrag } from '../../../engine/components/usePointerDrag';
@@ -26,8 +27,6 @@ export const SMS_LOAD_MS = 1800;
 export const SMS_ADDED_HOLD_MS = 1200;
 /** Spinner jednej partii. */
 export const SMS_BATCH_MS = 1000;
-/** Od trzeciej partii do `onComplete()` etapu 3b. */
-export const SMS_DONE_MS = 1500;
 
 const TICK_MS = 40;
 const FILE_ID = 'recipients_file';
@@ -115,17 +114,13 @@ export const SmsApp: React.FC<BlockProps<SmsConfig>> = ({ config: cfg, onComplet
     return () => clearTimeout(t);
   }, [recipients, screen]);
 
-  // Trzecia partia → onComplete() etapu 3b (raz).
+  // Trzecia partia → DALEJ → onComplete() etapu 3b (zaliczony wcześniej — silnik tylko zamyka aplikację).
   const allQueued = batches.every((b) => b === 'done');
-  useEffect(() => {
-    if (!allQueued || completedQueue.current) return;
-    const t = setTimeout(() => {
-      if (completedQueue.current) return;
-      completedQueue.current = true;
-      onCompleteRef.current();
-    }, SMS_DONE_MS);
-    return () => clearTimeout(t);
-  }, [allQueued]);
+  const handleQueueNext = () => {
+    sounds.playClick();
+    completedQueue.current = true;
+    onCompleteRef.current();
+  };
 
   const canAddRecipients = queueReady && pasted && recipients === 'empty';
 
@@ -164,7 +159,7 @@ export const SmsApp: React.FC<BlockProps<SmsConfig>> = ({ config: cfg, onComplet
   };
 
   const task: string = (() => {
-    if (screen === 'queue') return cfg.queue.task;
+    if (screen === 'queue') return allQueued ? cfg.queue.doneTask : cfg.queue.task;
     if (!pasted) return cfg.pasteTask;
     if (!queueReady) return cfg.afterPaste.task;
     return recipients === 'empty' ? cfg.recipients.dropTask : cfg.queue.task;
@@ -300,6 +295,9 @@ export const SmsApp: React.FC<BlockProps<SmsConfig>> = ({ config: cfg, onComplet
             );
           })}
         </div>
+        {allQueued && (
+          <ConfirmButton accent={accent} label={cfg.queue.nextLabel} onClick={handleQueueNext} className="self-center px-10" />
+        )}
       </div>
     );
   }

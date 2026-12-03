@@ -34,25 +34,21 @@ import {
 } from '../../../engine/components/TransferField';
 import { sounds } from '../../../engine/audio/soundEffects';
 import { buildReport } from '../../../engine/core/report';
-import { createTimerBag } from '../../../engine/core/runGuard';
 import { useTypewriterFields } from '../../../engine/hooks/useTypewriterFields';
 import { useMissionStore } from '../../../engine/store/useMissionStore';
 import type { BlockProps } from '../../../engine/types/mission';
 import { BANK_LOGOS } from '../stages';
 import { bankLogoIcons } from './bankLogo';
+import { BankLoginPage } from './BankLoginPage';
 import { formatScamAmount, isBankOnFakeSite, resolveScamResult, scamReach } from './scamLogic';
 import type { ScamAmount, ScamBankPage, ScamConfig, ScamVictim } from './types';
 
-/** Czas banera kolejnej serii SMS (ms). */
-export const SCAM_SERIES_BANNER_MS = 1400;
 /** Ładowanie logowania na stronie banku (ms). */
 export const SCAM_LOGIN_MS = 1100;
 /** Oczekiwanie na kod SMS od ofiary (ms). */
 export const SCAM_WAIT_CODE_MS = 1400;
-/** Czas pokazania wyniku (zatwierdzenie / odmowa / brak banku) przed kolejną ofiarą (ms). */
-export const SCAM_RESULT_HOLD_MS = 1800;
-/** Czas pokazania podsumowania etapu przed `onComplete()` (ms). */
-export const SCAM_DONE_HOLD_MS = 1600;
+// Wyniki (zatwierdzenie / odmowa / brak banku), baner serii i podsumowanie czekają na DALEJ —
+// nic nie przełącza się samo (uwaga właściciela z ręcznego QA, 03.12.2026).
 
 const SMS_TYPEWRITER_TIMINGS = {
   charMs: 90,
@@ -111,16 +107,17 @@ export const ScamApp: React.FC<BlockProps<ScamConfig>> = ({ config: cfg, onDecis
   );
   // 0/5 (critical): bez ekranu „wróć do rozmowy” pod modalem porażki (QA R1-UI-02).
   const [failed, setFailed] = useState(false);
+  // Wynik ofiary na ekranie: rekordy do przekazania dalej po kliknięciu DALEJ.
+  const [resultRecords, setResultRecords] = useState<Record<string, VictimRecord> | null>(null);
+  // Baner serii: od której ofiary ruszyć po kliknięciu DALEJ.
+  const [bannerNext, setBannerNext] = useState<{ idx: number; records: Record<string, VictimRecord> } | null>(null);
 
-  const timerBag = useRef(createTimerBag()).current;
   const completedRef = useRef(wasCompleted);
   const decisionReportedRef = useRef(wasCompleted);
   const onCompleteRef = useRef(onComplete);
   onCompleteRef.current = onComplete;
   const onDecisionRef = useRef(onDecision);
   onDecisionRef.current = onDecision;
-
-  useEffect(() => () => timerBag.clear(), [timerBag]);
 
   const victim: ScamVictim | undefined = cfg.victims[victimIndex];
   const selectedBank: ScamBankPage | undefined = cfg.banks.find((b) => b.bankId === selectedBankId) ?? cfg.banks[0];
@@ -174,16 +171,16 @@ export const ScamApp: React.FC<BlockProps<ScamConfig>> = ({ config: cfg, onDecis
         }
       }
 
-      if (!completedRef.current) {
-        timerBag.later(() => {
-          if (completedRef.current) return;
-          completedRef.current = true;
-          onCompleteRef.current();
-        }, SCAM_DONE_HOLD_MS);
-      }
     },
-    [cfg.decision, cfg.victims, reach, timerBag]
+    [cfg.decision, cfg.victims, reach]
   );
+
+  // DALEJ na podsumowaniu: zalicza etap (silnik zamyka aplikację i startuje rozmowę).
+  const handleDoneNext = () => {
+    sounds.playClick();
+    completedRef.current = true;
+    onCompleteRef.current();
+  };
 
   const advanceFromVictimRef = useRef<(idx: number, updated: Record<string, VictimRecord>) => void>(() => {});
 
@@ -196,6 +193,8 @@ export const ScamApp: React.FC<BlockProps<ScamConfig>> = ({ config: cfg, onDecis
       }
       resetTransferRef.current();
       resetTyperRef.current();
+      setResultRecords(null);
+      setBannerNext(null);
       setVictimIndex(idx);
       setWrongBankError(false);
       setSelectedAmount(null);
@@ -209,15 +208,15 @@ export const ScamApp: React.FC<BlockProps<ScamConfig>> = ({ config: cfg, onDecis
           [nextVictim.id]: { status: 'bank_missing' }
         };
         setRecords(updated);
-        timerBag.later(() => {
-          advanceFromVictimRef.current(idx, updated);
-        }, SCAM_RESULT_HOLD_MS);
+        setResultRecords(updated);
         return;
       }
 
+      // Prawa strona startuje na innym banku niż bank ofiary — gracz musi znaleźć stronę wyglądającą jak lewa.
+      setSelectedBankId(cfg.banks.find((b) => b.bankId !== nextVictim.bankId)?.bankId ?? cfg.banks[0]?.bankId ?? '');
       setVictimStep('login');
     },
-    [cfg.victims, savedBanks, finishMissionStage, timerBag]
+    [cfg.victims, cfg.banks, savedBanks, finishMissionStage]
   );
 
   const advanceFromVictim = useCallback(
@@ -233,17 +232,31 @@ export const ScamApp: React.FC<BlockProps<ScamConfig>> = ({ config: cfg, onDecis
         sounds.playNotification();
         setBannerSeries(nextVictim.series);
         setRevealedSeries((s) => Math.max(s, nextVictim.series));
+        setBannerNext({ idx: nextIdx, records: updatedRecords });
         setPhase('series_banner');
-        timerBag.later(() => {
-          startVictim(nextIdx, updatedRecords);
-        }, SCAM_SERIES_BANNER_MS);
       } else {
         startVictim(nextIdx, updatedRecords);
       }
     },
-    [cfg.victims, finishMissionStage, startVictim, timerBag]
+    [cfg.victims, finishMissionStage, startVictim]
   );
   advanceFromVictimRef.current = advanceFromVictim;
+
+  // DALEJ po wyniku ofiary (zatwierdzenie / odmowa / brak banku).
+  const handleResultNext = () => {
+    if (!resultRecords) return;
+    sounds.playClick();
+    const updated = resultRecords;
+    setResultRecords(null);
+    advanceFromVictimRef.current(victimIndex, updated);
+  };
+
+  // DALEJ na banerze kolejnej serii SMS.
+  const handleBannerNext = () => {
+    if (!bannerNext) return;
+    sounds.playClick();
+    startVictim(bannerNext.idx, bannerNext.records);
+  };
 
   const handleShowData = () => {
     if (phase !== 'overview') return;
@@ -298,11 +311,9 @@ export const ScamApp: React.FC<BlockProps<ScamConfig>> = ({ config: cfg, onDecis
         [victim.id]: { status: 'refused' }
       };
       setRecords(updated);
-      timerBag.later(() => {
-        advanceFromVictim(victimIndex, updated);
-      }, SCAM_RESULT_HOLD_MS);
+      setResultRecords(updated);
     }
-  }, [victim, selectedAmount, records, victimIndex, advanceFromVictim, timerBag]);
+  }, [victim, selectedAmount, records]);
 
   const handleConfirmTransfer = () => {
     if (!victim || victimStep !== 'sms_code' || !transfer.isFilled('sms')) return;
@@ -314,16 +325,14 @@ export const ScamApp: React.FC<BlockProps<ScamConfig>> = ({ config: cfg, onDecis
       [victim.id]: { status: 'confirmed', amount: selectedAmount?.value }
     };
     setRecords(updated);
-    timerBag.later(() => {
-      advanceFromVictim(victimIndex, updated);
-    }, SCAM_RESULT_HOLD_MS);
+    setResultRecords(updated);
   };
 
   // ZADANIE w nagłówku (jedno zdanie, tryb rozkazujący, z configu).
   const task: string | undefined = (() => {
     if (phase === 'overview') return cfg.tasks.start;
     if (phase === 'done') return failed ? undefined : cfg.tasks.done;
-    if (phase === 'series_banner') return cfg.tasks.wait;
+    if (phase === 'series_banner') return cfg.tasks.nextSeries;
     switch (victimStep) {
       case 'login':
       case 'logging_in':
@@ -336,7 +345,7 @@ export const ScamApp: React.FC<BlockProps<ScamConfig>> = ({ config: cfg, onDecis
       case 'bank_missing':
       case 'refused':
       case 'confirmed':
-        return cfg.tasks.wait;
+        return cfg.tasks.next;
     }
   })();
 
@@ -359,6 +368,10 @@ export const ScamApp: React.FC<BlockProps<ScamConfig>> = ({ config: cfg, onDecis
   const doneColor = failed ? '#ef4444' : accent;
 
   const victimBankVisual = victim ? getBankVisual(victim.bankId) : null;
+  // Strona banku ofiary (wygląd jak prawdziwy bank); zapas na wypadek banku spoza zakładek.
+  const victimBankPage: ScamBankPage | undefined = victim
+    ? cfg.banks.find((b) => b.bankId === victim.bankId) ?? cfg.banks[0]
+    : undefined;
   const selectedBankVisual = selectedBank ? getBankVisual(selectedBank.bankId) : null;
 
   return (
@@ -505,12 +518,18 @@ export const ScamApp: React.FC<BlockProps<ScamConfig>> = ({ config: cfg, onDecis
                 {msg}
               </div>
             ))}
+            <ConfirmButton
+              accent={accent}
+              label={cfg.labels.next}
+              onClick={handleBannerNext}
+              className="mt-2 px-10"
+            />
           </div>
         </div>
       )}
 
       {/* EKRAN GŁÓWNY: KARTA OFIARY (LEWA) ↔ STRONA BANKU (PRAWA) */}
-      {phase === 'victim' && victim && selectedBank && victimBankVisual && selectedBankVisual && (
+      {phase === 'victim' && victim && selectedBank && victimBankPage && victimBankVisual && selectedBankVisual && (
         <div className="flex-1 min-h-0 flex flex-col gap-2">
           <div className="flex-1 min-h-0 grid grid-cols-1 md:grid-cols-2 gap-3">
             {/* LEWY PANEL: PRZECHWYCONE DANE OFIARY */}
@@ -532,30 +551,26 @@ export const ScamApp: React.FC<BlockProps<ScamConfig>> = ({ config: cfg, onDecis
               {/* Pasek informacyjny — ta sama wysokość co pasek URL po prawej */}
               <div className="h-9 px-3 bg-[#060c14] border-b border-gray-800 flex items-center gap-2 shrink-0">
                 <Radio size={13} className="text-amber-400 shrink-0" />
-                <span className="text-xs font-bold text-gray-300 truncate">{cfg.overview.heading}</span>
+                <span className="text-xs font-bold text-gray-300 truncate">{`${cfg.overview.heading} • ${cfg.labels.victimCardNote}`}</span>
               </div>
 
-              {/* Zawartość karty ofiary */}
-              <div className="flex-1 min-h-0 p-3 flex flex-col justify-start gap-2.5">
-                {/* Karta banku ofiary — ta sama wysokość co nagłówek banku po prawej */}
-                <div className="h-14 flex items-center gap-3 px-3 rounded-lg bg-[#0d192b] border border-amber-500/30 shrink-0">
-                  <span
-                    className="w-9 h-9 rounded-full flex items-center justify-center text-white shrink-0"
-                    style={{ backgroundColor: victimBankVisual.color }}
-                  >
-                    <victimBankVisual.Icon size={18} strokeWidth={2.5} />
-                  </span>
-                  <div className="min-w-0">
-                    <span data-testid="victim-bank-name" className="text-sm font-black tracking-wider text-white block truncate">
-                      {victimBankVisual.name}
+              {/* Zawartość: przy braku banku — karta ofiary z komunikatem; inaczej strona banku, na której ofiara się zalogowała */}
+              {victimStep === 'bank_missing' ? (
+                <div className="flex-1 min-h-0 p-3 flex flex-col justify-start gap-2.5">
+                  <div className="h-14 flex items-center gap-3 px-3 rounded-lg bg-[#0d192b] border border-amber-500/30 shrink-0">
+                    <span
+                      className="w-9 h-9 rounded-full flex items-center justify-center text-white shrink-0"
+                      style={{ backgroundColor: victimBankVisual.color }}
+                    >
+                      <victimBankVisual.Icon size={18} strokeWidth={2.5} />
                     </span>
-                    <span className="text-xs text-amber-300/80 block">
-                      {victimStep === 'bank_missing' ? cfg.labels.victimCardNoBank : cfg.labels.victimCardNote}
-                    </span>
+                    <div className="min-w-0">
+                      <span data-testid="victim-bank-name" className="text-sm font-black tracking-wider text-white block truncate">
+                        {victimBankVisual.name}
+                      </span>
+                      <span className="text-xs text-amber-300/80 block">{cfg.labels.victimCardNoBank}</span>
+                    </div>
                   </div>
-                </div>
-
-                {victimStep === 'bank_missing' && (
                   <div
                     data-testid="scam-bank-missing"
                     role="alert"
@@ -566,78 +581,88 @@ export const ScamApp: React.FC<BlockProps<ScamConfig>> = ({ config: cfg, onDecis
                       {cfg.messages.bankMissing}
                     </div>
                   </div>
-                )}
-
-                {(victimStep === 'login' || victimStep === 'logging_in') && (
-                  <div className="space-y-2">
-                    <TransferSource
-                      transfer={transfer}
-                      id="login"
-                      label={cfg.labels.login}
-                      value={victim.login}
-                      testId="source-login"
-                    />
-                    <TransferSource
-                      transfer={transfer}
-                      id="password"
-                      label={cfg.labels.password}
-                      value={victim.password}
-                      testId="source-password"
-                    />
-                  </div>
-                )}
-
-                {(victimStep === 'amount' || victimStep === 'waiting_code') && (
-                  <div className="space-y-2">
-                    <div className="min-h-[3.5rem] rounded-lg border-2 border-[#00ff66]/40 bg-[#00ff66]/10 px-3 py-2 flex items-center justify-between gap-2">
-                      <div className="min-w-0">
-                        <div className="text-xs font-black tracking-widest text-[#00ff66]">{cfg.labels.login}</div>
-                        <div className="text-sm font-black text-white truncate">{victim.login}</div>
-                      </div>
-                      <Check size={16} className="text-[#00ff66] shrink-0" />
-                    </div>
-                    <div className="min-h-[3.5rem] rounded-lg border-2 border-[#00ff66]/40 bg-[#00ff66]/10 px-3 py-2 flex items-center justify-between gap-2">
-                      <div className="min-w-0">
-                        <div className="text-xs font-black tracking-widest text-[#00ff66]">{cfg.labels.password}</div>
-                        <div className="text-sm font-black text-white truncate">{victim.password}</div>
-                      </div>
-                      <Check size={16} className="text-[#00ff66] shrink-0" />
-                    </div>
-                    {victimStep === 'waiting_code' && (
-                      <div className="rounded-lg border border-amber-400/40 bg-amber-950/20 px-3 py-2 text-xs font-bold text-amber-200">
-                        {cfg.labels.waitingForCode}
+                </div>
+              ) : (
+                <div className="flex-1 min-h-0 p-3 flex flex-col">
+                  <BankLoginPage
+                    bank={victimBankPage}
+                    visual={victimBankVisual}
+                    title={victimStep === 'login' || victimStep === 'logging_in' ? cfg.labels.bankPageNote : undefined}
+                    links={victimStep === 'login' || victimStep === 'logging_in' ? cfg.labels.loginPageLinks : undefined}
+                    testId="victim-bank-page"
+                  >
+                    {(victimStep === 'login' || victimStep === 'logging_in') && (
+                      <div className="space-y-2">
+                        <TransferSource
+                          transfer={transfer}
+                          id="login"
+                          label={cfg.labels.login}
+                          value={victim.login}
+                          testId="source-login"
+                        />
+                        <TransferSource
+                          transfer={transfer}
+                          id="password"
+                          label={cfg.labels.password}
+                          value={victim.password}
+                          testId="source-password"
+                        />
                       </div>
                     )}
-                  </div>
-                )}
 
-                {(victimStep === 'sms_code' || victimStep === 'confirmed') && (
-                  <div className="space-y-2">
-                    <div className="min-h-[2.25rem] flex items-center text-xs font-black tracking-wider text-amber-300">
-                      {cfg.labels.smsCode}
-                    </div>
-                    <TransferSource
-                      transfer={transfer}
-                      id="sms"
-                      label={cfg.labels.smsCode}
-                      value={typer.shown('sms')}
-                      typing={!typer.isTyped('sms')}
-                      testId="source-sms"
-                    />
-                  </div>
-                )}
+                    {(victimStep === 'amount' || victimStep === 'waiting_code') && (
+                      <div className="space-y-2">
+                        <div className="min-h-[3.5rem] rounded-lg border-2 border-[#00ff66]/40 bg-[#00ff66]/10 px-3 py-2 flex items-center justify-between gap-2">
+                          <div className="min-w-0">
+                            <div className="text-xs font-black tracking-widest text-[#00ff66]">{cfg.labels.login}</div>
+                            <div className="text-sm font-black text-white truncate">{victim.login}</div>
+                          </div>
+                          <Check size={16} className="text-[#00ff66] shrink-0" />
+                        </div>
+                        <div className="min-h-[3.5rem] rounded-lg border-2 border-[#00ff66]/40 bg-[#00ff66]/10 px-3 py-2 flex items-center justify-between gap-2">
+                          <div className="min-w-0">
+                            <div className="text-xs font-black tracking-widest text-[#00ff66]">{cfg.labels.password}</div>
+                            <div className="text-sm font-black text-white truncate">{victim.password}</div>
+                          </div>
+                          <Check size={16} className="text-[#00ff66] shrink-0" />
+                        </div>
+                        {victimStep === 'waiting_code' && (
+                          <div className="rounded-lg border border-amber-400/40 bg-amber-950/20 px-3 py-2 text-xs font-bold text-amber-200">
+                            {cfg.labels.waitingForCode}
+                          </div>
+                        )}
+                      </div>
+                    )}
 
-                {victimStep === 'refused' && (
-                  <div
-                    data-testid="scam-refused-banner"
-                    role="alert"
-                    className="rounded-xl border-2 border-red-500/70 bg-red-950/35 p-4 flex flex-col items-center text-center gap-2"
-                  >
-                    <XCircle size={28} className="text-red-400" />
-                    <div className="text-sm font-black tracking-wider text-red-200">{victim.refusalMessage ?? cfg.messages.refused}</div>
-                  </div>
-                )}
-              </div>
+                    {(victimStep === 'sms_code' || victimStep === 'confirmed') && (
+                      <div className="space-y-2">
+                        <div className="min-h-[2.25rem] flex items-center text-xs font-black tracking-wider text-amber-300">
+                          {cfg.labels.smsCode}
+                        </div>
+                        <TransferSource
+                          transfer={transfer}
+                          id="sms"
+                          label={cfg.labels.smsCode}
+                          value={typer.shown('sms')}
+                          typing={!typer.isTyped('sms')}
+                          testId="source-sms"
+                        />
+                      </div>
+                    )}
+
+                    {victimStep === 'refused' && (
+                      <div
+                        data-testid="scam-refused-banner"
+                        role="alert"
+                        className="rounded-xl border-2 border-red-500/70 bg-red-950/35 p-4 flex flex-col items-center text-center gap-2"
+                      >
+                        <XCircle size={28} className="text-red-400" />
+                        <div className="text-sm font-black tracking-wider text-red-200">{victim.refusalMessage ?? cfg.messages.refused}</div>
+                      </div>
+                    )}
+                  </BankLoginPage>
+                </div>
+              )}
             </section>
 
             {/* PRAWY PANEL: STRONA BANKU Z PRZEŁĄCZNIKIEM IKON */}
@@ -692,32 +717,21 @@ export const ScamApp: React.FC<BlockProps<ScamConfig>> = ({ config: cfg, onDecis
                 </span>
               </div>
 
-              {/* Zawartość strony banku */}
-              <div className="flex-1 min-h-0 p-3 flex flex-col justify-start gap-2.5">
-                {/* Nagłówek wybranego banku (h-14, identyczna wysokość jak po lewej); bez niego przy braku banku ofiary */}
-                {victimStep !== 'bank_missing' && (
-                <div className="h-14 flex items-center gap-3 px-3 rounded-lg bg-[#0d192b] border border-sky-500/30 shrink-0">
-                  <span
-                    className="w-9 h-9 rounded-full flex items-center justify-center text-white shrink-0"
-                    style={{ backgroundColor: selectedBankVisual.color }}
-                  >
-                    <selectedBankVisual.Icon size={18} strokeWidth={2.5} />
-                  </span>
-                  <div className="min-w-0">
-                    <span className="text-sm font-black tracking-wider text-white block truncate">
-                      {selectedBank.name}
-                    </span>
-                    <span className="text-xs text-sky-300/80 block">{cfg.labels.bankPageNote}</span>
-                  </div>
+              {/* Zawartość: strona wybranego banku (ten sam wygląd co po lewej, gdy bank się zgadza) */}
+              {victimStep === 'bank_missing' ? (
+                <div className="flex-1 min-h-0 p-3 flex flex-col items-center justify-center gap-4">
+                  <div className="text-xs font-bold text-gray-500 text-center px-4">{cfg.messages.bankMissing}</div>
+                  <ConfirmButton accent={accent} label={cfg.labels.next} onClick={handleResultNext} className="px-10" />
                 </div>
-                )}
-
-                {victimStep === 'bank_missing' && (
-                  <div className="flex-1 min-h-0 flex items-center justify-center text-xs font-bold text-gray-500 text-center px-4">
-                    {cfg.messages.bankMissing}
-                  </div>
-                )}
-
+              ) : (
+              <div className="flex-1 min-h-0 p-3 flex flex-col">
+                <BankLoginPage
+                  bank={selectedBank}
+                  visual={selectedBankVisual}
+                  title={victimStep === 'login' ? cfg.labels.bankPageNote : undefined}
+                  links={victimStep === 'login' ? cfg.labels.loginPageLinks : undefined}
+                  testId="bank-page"
+                >
                 {victimStep === 'login' && (
                   <div className="space-y-2">
                     <TransferTarget
@@ -754,7 +768,6 @@ export const ScamApp: React.FC<BlockProps<ScamConfig>> = ({ config: cfg, onDecis
                     />
                   </div>
                 )}
-
                 {victimStep === 'logging_in' && (
                   <div data-testid="scam-login-loader" className="rounded-lg border border-sky-500/40 overflow-hidden h-40">
                     <ModuleLoader
@@ -852,7 +865,12 @@ export const ScamApp: React.FC<BlockProps<ScamConfig>> = ({ config: cfg, onDecis
                     {victim.refusalMessage ?? cfg.messages.refused}
                   </div>
                 )}
+                {resultRecords && (victimStep === 'confirmed' || victimStep === 'refused') && (
+                  <ConfirmButton accent={accent} label={cfg.labels.next} onClick={handleResultNext} />
+                )}
+                </BankLoginPage>
               </div>
+              )}
             </section>
           </div>
 
@@ -885,6 +903,9 @@ export const ScamApp: React.FC<BlockProps<ScamConfig>> = ({ config: cfg, onDecis
               {`${cfg.labels.transferConfirmed}: ${shownTransfers}/${reach.reachable}`}
             </h3>
             {!failed && <p className="text-sm font-bold text-white leading-snug">{cfg.tasks.done}</p>}
+            {!failed && (
+              <ConfirmButton accent={accent} label={cfg.labels.next} onClick={handleDoneNext} className="mt-1 px-10" />
+            )}
           </div>
         </div>
       )}

@@ -20,8 +20,6 @@ import type { AiHackerConfig } from './types';
 
 /** „Pisanie” odpowiedzi przez AI. */
 export const AI_TYPING_MS = 1800;
-/** Komunikat sukcesu po skopiowaniu, przed `onComplete()`. */
-export const AI_COPIED_MS = 1200;
 
 type Screen = 'warning' | 'vpn_loading' | 'vpn' | 'prompt' | 'generating' | 'sms' | 'copied';
 
@@ -85,13 +83,14 @@ export const AiHackerApp: React.FC<BlockProps<AiHackerConfig>> = ({ config: cfg,
   useEffect(() => {
     if (screen !== 'copied' || completedRef.current) return;
     sounds.playSuccess();
-    const t = setTimeout(() => {
-      if (completedRef.current) return;
-      completedRef.current = true;
-      onCompleteRef.current();
-    }, AI_COPIED_MS);
-    return () => clearTimeout(t);
   }, [screen]);
+
+  // DALEJ po skopiowaniu SMS-a: zalicza etap (zaliczony wcześniej — silnik tylko zamyka aplikację).
+  const handleCopiedNext = () => {
+    sounds.playClick();
+    completedRef.current = true;
+    onCompleteRef.current();
+  };
 
   const handleConfirm = () => {
     const option = cfg.decision.options.find((o) => o.id === selectedId);
@@ -253,13 +252,16 @@ export const AiHackerApp: React.FC<BlockProps<AiHackerConfig>> = ({ config: cfg,
               </Bubble>
               <div className="shrink-0 flex justify-end items-center min-h-[2.5rem]">
                 {screen === 'copied' ? (
-                  <span
-                    data-testid="ai-copied"
-                    className="w-10 h-10 rounded-full flex items-center justify-center animate-in zoom-in duration-200"
-                    style={{ backgroundColor: accent, boxShadow: `0 0 16px ${accent}88` }}
-                  >
-                    <Check size={24} className="text-[#05090f]" />
-                  </span>
+                  <div className="flex items-center gap-3">
+                    <span
+                      data-testid="ai-copied"
+                      className="w-10 h-10 rounded-full flex items-center justify-center animate-in zoom-in duration-200"
+                      style={{ backgroundColor: accent, boxShadow: `0 0 16px ${accent}88` }}
+                    >
+                      <Check size={24} className="text-[#05090f]" />
+                    </span>
+                    <ConfirmButton accent={accent} label={cfg.sms.nextLabel} onClick={handleCopiedNext} className="w-auto px-8" />
+                  </div>
                 ) : (
                   <ConfirmButton
                     accent={accent}

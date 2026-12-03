@@ -3,7 +3,7 @@ import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { useMissionStore } from '../src/engine/store/useMissionStore';
 import { OPTION, STAGE, aiHackerConfig as cfg } from '../src/scenarios/mission_07_smith_co/stages';
-import { AiHackerApp, AI_COPIED_MS, AI_TYPING_MS } from '../src/scenarios/mission_07_smith_co/minigames/AiHackerApp';
+import { AiHackerApp, AI_TYPING_MS } from '../src/scenarios/mission_07_smith_co/minigames/AiHackerApp';
 import type { StageStatus } from '../src/engine/types/mission';
 
 const stage: StageStatus = { id: STAGE.aiSms, ready: true, completed: false };
@@ -66,7 +66,10 @@ describe('M7 //CHAT AI HAKERA — AiHackerApp', () => {
 
     fireEvent.click(screen.getByText(cfg.sms.copyLabel));
     expect(screen.getByTestId('ai-copied')).toBeTruthy();
-    tick(AI_COPIED_MS + 50);
+    // Komunikat wisi, dopóki gracz nie kliknie DALEJ
+    tick(10000);
+    expect(onComplete).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole('button', { name: new RegExp(`^${cfg.sms.nextLabel}$`) }));
     expect(onComplete).toHaveBeenCalledTimes(1);
     tick(5000);
     expect(onComplete).toHaveBeenCalledTimes(1);
@@ -92,7 +95,7 @@ describe('M7 //CHAT AI HAKERA — AiHackerApp', () => {
     expect(onDecision.mock.calls[0][0]).toMatchObject({ num: 2, optionId: OPTION.promptReport, tier: 'ideal' });
     tick(AI_TYPING_MS + 50);
     fireEvent.click(screen.getByText(cfg.sms.copyLabel));
-    tick(AI_COPIED_MS + 50);
+    fireEvent.click(screen.getByRole('button', { name: new RegExp(`^${cfg.sms.nextLabel}$`) }));
     expect(onComplete).toHaveBeenCalledTimes(1);
   });
 
