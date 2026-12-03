@@ -340,6 +340,7 @@ export const ScamApp: React.FC<BlockProps<ScamConfig>> = ({ config: cfg, onDecis
     }
     return groups;
   }, [cfg.victims]);
+  const seriesCount = seriesGroups.length;
 
   const series1Messages = cfg.systemMessages.find((m) => m.series === 1)?.messages ?? [];
   const bannerMessages = cfg.systemMessages.find((m) => m.series === bannerSeries)?.messages ?? [];
@@ -365,7 +366,7 @@ export const ScamApp: React.FC<BlockProps<ScamConfig>> = ({ config: cfg, onDecis
             {seriesGroups.map((group) => (
               <div key={group.series} className="space-y-1">
                 <div className="text-[11px] font-black tracking-widest text-gray-400">
-                  {`SERIA ${group.series}`}
+                  {`${cfg.labels.series} ${group.series}`}
                 </div>
                 <div className="space-y-1.5">
                   {group.victims.map((v) => {
@@ -414,10 +415,10 @@ export const ScamApp: React.FC<BlockProps<ScamConfig>> = ({ config: cfg, onDecis
                             </span>
                           )}
                           {rec.status === 'refused' && (
-                            <span className="font-bold text-red-300 shrink-0">ODMOWA</span>
+                            <span className="font-bold text-red-300 shrink-0">{cfg.labels.queueRefused}</span>
                           )}
                           {rec.status === 'bank_missing' && (
-                            <span className="font-bold text-red-300 shrink-0">BRAK BANKU</span>
+                            <span className="font-bold text-red-300 shrink-0">{cfg.labels.queueBankMissing}</span>
                           )}
                         </div>
                       </div>
@@ -462,7 +463,7 @@ export const ScamApp: React.FC<BlockProps<ScamConfig>> = ({ config: cfg, onDecis
               <div className="text-left">
                 <div className="text-sm sm:text-base font-black text-white">{cfg.subtitle}</div>
                 <div className="text-xs font-bold text-gray-400">
-                  {`SERIE SMS: 1–3 • LOGOWANIA: ${cfg.victims.length}`}
+                  {`${cfg.labels.overviewSeries}: 1–${seriesCount} • ${cfg.labels.overviewLogins}: ${cfg.victims.length}`}
                 </div>
               </div>
             </div>
@@ -504,17 +505,17 @@ export const ScamApp: React.FC<BlockProps<ScamConfig>> = ({ config: cfg, onDecis
           <div className="flex-1 min-h-0 grid grid-cols-1 md:grid-cols-2 gap-3">
             {/* LEWY PANEL: PRZECHWYCONE DANE OFIARY */}
             <section
-              aria-label="Przechwycone dane ofiary"
+              aria-label={cfg.labels.victimPanelAria}
               data-testid="scam-victim-panel"
               className="flex flex-col min-h-0 rounded-xl border border-amber-400/50 bg-[#08101a] overflow-hidden shadow-xl"
             >
               {/* Górny pasek — ta sama wysokość co pasek zakładek banków po prawej */}
               <div className="h-11 px-3 bg-[#0d1624] border-b border-gray-800 flex items-center justify-between shrink-0">
                 <span className="text-xs font-black tracking-wider text-amber-300">
-                  {`OFIARA ${victimIndex + 1}/${cfg.victims.length}`}
+                  {`${cfg.labels.victim} ${victimIndex + 1}/${cfg.victims.length}`}
                 </span>
                 <span className="text-xs font-bold px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40">
-                  {`SERIA ${victim.series}/3`}
+                  {`${cfg.labels.series} ${victim.series}/${seriesCount}`}
                 </span>
               </div>
 
@@ -538,7 +539,7 @@ export const ScamApp: React.FC<BlockProps<ScamConfig>> = ({ config: cfg, onDecis
                     <span data-testid="victim-bank-name" className="text-sm font-black tracking-wider text-white block truncate">
                       {victimBankVisual.name}
                     </span>
-                    <span className="text-xs text-amber-300/80 block">PRZECHWYCONE DANE LOGOWANIA</span>
+                    <span className="text-xs text-amber-300/80 block">{cfg.labels.victimCardNote}</span>
                   </div>
                 </div>
 
@@ -629,7 +630,7 @@ export const ScamApp: React.FC<BlockProps<ScamConfig>> = ({ config: cfg, onDecis
 
             {/* PRAWY PANEL: STRONA BANKU Z PRZEŁĄCZNIKIEM IKON */}
             <section
-              aria-label="Strona logowania banku"
+              aria-label={cfg.labels.bankPanelAria}
               data-testid="scam-bank-panel"
               className="flex flex-col min-h-0 rounded-xl border border-sky-500/50 bg-[#08101a] overflow-hidden shadow-xl"
             >
@@ -693,7 +694,7 @@ export const ScamApp: React.FC<BlockProps<ScamConfig>> = ({ config: cfg, onDecis
                     <span className="text-sm font-black tracking-wider text-white block truncate">
                       {selectedBank.name}
                     </span>
-                    <span className="text-xs text-sky-300/80 block">BANKOWOŚĆ ELEKTRONICZNA</span>
+                    <span className="text-xs text-sky-300/80 block">{cfg.labels.bankPageNote}</span>
                   </div>
                 </div>
 
@@ -710,7 +711,7 @@ export const ScamApp: React.FC<BlockProps<ScamConfig>> = ({ config: cfg, onDecis
                       id="login"
                       label={cfg.labels.login}
                       value={victim.login}
-                      placeholder="PRZECIĄGNIJ LUB WSTAW LOGIN"
+                      placeholder={cfg.labels.placeholders.login}
                       testId="target-login"
                     />
                     <TransferTarget
@@ -718,7 +719,7 @@ export const ScamApp: React.FC<BlockProps<ScamConfig>> = ({ config: cfg, onDecis
                       id="password"
                       label={cfg.labels.password}
                       value={victim.password}
-                      placeholder="PRZECIĄGNIJ LUB WSTAW HASŁO"
+                      placeholder={cfg.labels.placeholders.password}
                       testId="target-password"
                     />
                     {wrongBankError && (
@@ -771,7 +772,7 @@ export const ScamApp: React.FC<BlockProps<ScamConfig>> = ({ config: cfg, onDecis
                             className="w-full py-2.5 px-4 rounded-lg border-2 border-sky-500/50 bg-[#0b1726] hover:border-[#00ff66] hover:bg-[#0e2234] text-sm sm:text-base font-black text-white tracking-wider flex items-center justify-between cursor-pointer transition-all active:scale-[0.99]"
                           >
                             <span>{formatScamAmount(amt.value, cfg.currency)}</span>
-                            <span className="text-xs font-bold text-sky-300">WYBIERZ →</span>
+                            <span className="text-xs font-bold text-sky-300">{cfg.labels.pickAmount}</span>
                           </button>
                         ))}
                       </div>
@@ -803,7 +804,7 @@ export const ScamApp: React.FC<BlockProps<ScamConfig>> = ({ config: cfg, onDecis
                       id="sms"
                       label={cfg.labels.smsCode}
                       value={victim.smsCode}
-                      placeholder="PRZECIĄGNIJ LUB WSTAW KOD SMS"
+                      placeholder={cfg.labels.placeholders.smsCode}
                       testId="target-sms"
                     />
                     <ConfirmButton

@@ -408,7 +408,24 @@ export const scamConfig: ScamConfig = {
     // [NOWY TEKST — do akceptacji właściciela]
     waitingForCode: 'OCZEKIWANIE NA KOD SMS…',
     // [NOWY TEKST — do akceptacji właściciela]
-    transferConfirmed: 'PRZELEW ZATWIERDZONY'
+    transferConfirmed: 'PRZELEW ZATWIERDZONY',
+    // [NOWY TEKST — do akceptacji właściciela] etykiety pomocnicze ekranu //SCAM (bez źródła w VR)
+    series: 'SERIA',
+    victim: 'OFIARA',
+    overviewSeries: 'SERIE SMS',
+    overviewLogins: 'LOGOWANIA',
+    victimCardNote: 'PRZECHWYCONE DANE LOGOWANIA',
+    bankPageNote: 'BANKOWOŚĆ ELEKTRONICZNA',
+    pickAmount: 'WYBIERZ →',
+    queueRefused: 'ODMOWA',
+    queueBankMissing: 'BRAK BANKU',
+    victimPanelAria: 'Przechwycone dane ofiary',
+    bankPanelAria: 'Strona logowania banku',
+    placeholders: {
+      login: 'PRZECIĄGNIJ LUB WSTAW LOGIN',
+      password: 'PRZECIĄGNIJ LUB WSTAW HASŁO',
+      smsCode: 'PRZECIĄGNIJ LUB WSTAW KOD SMS'
+    }
   },
   messages: {
     wrongBank: 'NAZWA UŻYTKOWNIKA NIE WYSTĘPUJE W BAZIE DANYCH BANKU',

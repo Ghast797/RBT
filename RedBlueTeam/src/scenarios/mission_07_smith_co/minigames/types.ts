@@ -283,6 +283,23 @@ export interface ScamConfig {
     waitingForCode: string;
     /** [NOWY TEKST] potwierdzenie przelewu. */
     transferConfirmed: string;
+    /** [NOWY TEKST] etykiety pomocnicze ekranu (bez źródła w VR). */
+    series: string;
+    victim: string;
+    overviewSeries: string;
+    overviewLogins: string;
+    victimCardNote: string;
+    bankPageNote: string;
+    pickAmount: string;
+    queueRefused: string;
+    queueBankMissing: string;
+    victimPanelAria: string;
+    bankPanelAria: string;
+    placeholders: {
+      login: string;
+      password: string;
+      smsCode: string;
+    };
   };
   messages: {
     wrongBank: string;
