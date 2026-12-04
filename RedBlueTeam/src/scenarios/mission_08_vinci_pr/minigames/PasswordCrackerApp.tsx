@@ -44,24 +44,23 @@ export const PasswordCrackerApp: React.FC<BlockProps<PasswordCrackerConfig>> = (
 
   const emailPlaced = alreadyDone || transfer.isFilled(FIELD_ID);
 
+  const logging = cracking && logCount < cfg.logs.length;
   useEffect(() => {
-    if (!cracking) return;
+    if (!logging) return;
     const id = setInterval(() => {
-      setLogCount((n) => {
-        if (n < cfg.logs.length) {
-          sounds.playKeypress();
-          return n + 1;
-        }
-        clearInterval(id);
-        sounds.playSuccess();
-        setCracking(false);
-        setCracked(true);
-        setCustomState(cfg.crackedStateKey, cfg.crackedPassword);
-        return n;
-      });
+      sounds.playKeypress();
+      setLogCount((n) => Math.min(cfg.logs.length, n + 1));
     }, CRACK_STEP_MS);
     return () => clearInterval(id);
-  }, [cracking, cfg.logs.length, cfg.crackedStateKey, cfg.crackedPassword, setCustomState]);
+  }, [logging, cfg.logs.length]);
+
+  useEffect(() => {
+    if (!cracking || logCount < cfg.logs.length) return;
+    sounds.playSuccess();
+    setCracking(false);
+    setCracked(true);
+    setCustomState(cfg.crackedStateKey, cfg.crackedPassword);
+  }, [cracking, logCount, cfg.logs.length, cfg.crackedStateKey, cfg.crackedPassword, setCustomState]);
 
   const startCrack = () => {
     if (!emailPlaced || cracking || cracked) return;
