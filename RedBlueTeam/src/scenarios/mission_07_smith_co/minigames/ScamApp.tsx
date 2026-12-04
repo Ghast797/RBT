@@ -6,7 +6,7 @@
 // Skutek odroczony D1: gdy w `customState[cfg.banksStateKey]` brakuje banku ofiary, przelew przepada automatycznie.
 // Teksty wyłącznie z configu (`stages.ts` → `scamConfig`). Punktów nie liczy (silnik, poziom z `resolveScamOutcome`).
 
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useMemo, useRef, useState } from 'react';
 import {
   AlertCircle,
   AlertTriangle,
