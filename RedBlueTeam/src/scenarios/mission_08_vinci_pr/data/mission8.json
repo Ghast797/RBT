@@ -1,0 +1,176 @@
+{
+  "mission": {
+    "id": "mission-8-vinci-pr",
+    "title": "MISJA 8 – VINCI PR",
+    "subTitle": "Przejęcie skrzynki bez 2FA, filtr przekierowania poczty i podmiana faktury (BEC)",
+    "systemOs": "//HACKERS.OS",
+    "date": "28.05.2026",
+    "accentColor": "#00ff66",
+    "idleHints": { "t1Ms": 30000, "t2Ms": 90000 },
+    "rewardBtc": 2.38,
+    "maxScore": 100,
+    "hideLiveScore": true,
+    "passingScore": 70,
+    "decisionCount": 2,
+    "targetCompany": "Vinci PR",
+    "description": "Scenariusz szkoleniowy SCORM symulujący atak Business Email Compromise (BEC): złamanie prostego hasła do skrzynki bez 2FA, ukryty filtr przekierowania na domenę-sobowtóra i podmianę numeru konta na fakturze, w celu podniesienia świadomości zagrożeń i procedur weryfikacji płatności."
+  },
+  "intro": {
+    "callerName": "BYTE_MASTER",
+    "callStatus": "POŁĄCZENIE PRZYCHODZĄCE",
+    "dialogue": [
+      {
+        "id": "node_1",
+        "sender": "BYTE_MASTER",
+        "text": "TO JUŻ CHYBA BĘDZIE OSTATNI TEST. MOŻEMY ZACZYNAĆ?",
+        "playerResponse": "W KOŃCU, NIE MOGĘ SIĘ JUŻ DOCZEKAĆ"
+      },
+      {
+        "id": "node_2",
+        "sender": "BYTE_MASTER",
+        "text": "NASZA OSTATNIA AKCJA SPRAWIŁA, ŻE KONCERNY PALIWOWE MIAŁY CIĘŻKI ORZECH DO ZGRYZIENIA I DŁUGO ODKRĘCAŁY CAŁĄ SYTUACJĘ Z WYCIEKIEM I KRADZIEŻĄ DANYCH\nJEDNAK NAWET JEŚLI UDA NAM SIĘ UPUBLICZNIĆ FREEVOLT, LUDZIE MOGĄ NIE BYĆ PRZEKONANI DO CAŁEJ IDEI WOLNEJ ENERGII",
+        "playerResponse": "JAK TO?"
+      },
+      {
+        "id": "node_3",
+        "sender": "BYTE_MASTER",
+        "text": "WSZYSTKO PRZEZ AGENCJE TAKIE JAK VINCI PR",
+        "playerResponse": "CO TO ZA FIRMA?"
+      },
+      {
+        "id": "node_4",
+        "sender": "BYTE_MASTER",
+        "text": "TO AGENCJA PR-OWA ZAJMUJĄCA SIĘ GREENWASHINGIEM, WSPIERAJĄCA DZIAŁANIA ALEKSANDRY WALEWSKIEJ I JEJ RAFINERII. OSTATNIO PRZEPROWADZALI DUŻĄ KAMPANIĘ PR-OWĄ Z TYM ZWIĄZANĄ\nZ MOICH ŹRÓDEŁ WYNIKA, ŻE ZA CHWILĘ AGENCJA WYSTAWI OLI GRUBĄ FAKTURĘ ZA TE DZIAŁANIA. MUSIMY ZEPSUĆ TE RELACJE. ZNAMY ICH ADRESY MAILOWE W TEJ TRANSAKCJI",
+        "playerResponse": "ROZUMIEM. MYŚLĘ, ŻE MOŻEMY PRZEJĄĆ NIEPOSTRZEŻENIE KONTROLĘ NAD SKRZYNKĄ AGENCJI I DOKŁADNIE PRZYJRZEĆ SIĘ TEMU PROCESOWI"
+      },
+      {
+        "id": "node_5",
+        "sender": "BYTE_MASTER",
+        "text": "RACZEJ NIE BĘDZIE Z NIMI PROBLEMU. AGENCJA UŻYWA SŁABEGO SERWERA POCZTY BEZ PODWÓJNYCH ZABEZPIECZEŃ. ZARAZ CI PRZEŚLĘ ADRES EMAIL, NA KTÓRY POWINIENEŚ SIĘ WŁAMAĆ\nWBIJ SIĘ NA TEN ADRES:\nMARKETING@VINCIPR.CLOUD",
+        "playerResponse": "ZABIERAM SIĘ ZA PRACĘ. JAK SIĘ UDA, ZNAJDĘ MAILE DOTYCZĄCE TEJ KAMPANII I STARE FAKTURY. DAJ MI TYLKO CHWILĘ NA ZMIANĘ IP"
+      }
+    ],
+    "biosLines": [
+      "HACKERSBIOS 2.0 RELEASE 6.1",
+      "COPYRIGHT 1985-2022 HACKERS COLLECTIVE TECHNOLOGIES",
+      "ALL RIGHTS RESERVED",
+      "BIOS VERSION 2.0 R 6.1",
+      "GATEWAY AS54",
+      "SYSTEM ID # 00528156",
+      "BUILD TIME: 03/09/2022 19:26:54",
+      "CPU - UNKNOWN",
+      "1061 KB SYSTEM RAM PASSED",
+      "512M EXTENDED RAM PASSED",
+      "512K CACHE SRAM PASSED",
+      "SYSTEM BIOS SHADOWED",
+      "VIDEO BIOS SHADOWED",
+      "SEGMENT ADDRESS: E447",
+      "",
+      "WELCOME... HACKER"
+    ],
+    "firstUnlock": {
+      "unlockIcons": ["vpn_unlocked", "vpn_app"],
+      "badges": { "vpn_app": 1 },
+      "highlightTile": "vpn_app"
+    },
+    "startBadges": { "chat": 1 }
+  },
+  "desktopApps": [
+    {
+      "id": "chat_shortcut",
+      "label": "//CHAT: BYTE_MASTER",
+      "color": "#00ff66",
+      "icon": "MessageSquareCode",
+      "componentId": "chat",
+      "isChatFocus": true
+    },
+    {
+      "id": "vpn_app",
+      "label": "//VPN",
+      "color": "#22d3ee",
+      "icon": "Wifi",
+      "componentId": "vpn_router",
+      "unlockedOnly": true,
+      "requiredUnlockId": "vpn_unlocked"
+    },
+    {
+      "id": "mail",
+      "label": "//MAIL",
+      "color": "#38bdf8",
+      "icon": "Mail",
+      "componentId": "vp_mail",
+      "unlockedOnly": true,
+      "requiredUnlockId": "mail_unlocked"
+    },
+    {
+      "id": "password_cracker",
+      "label": "//ŁAMACZ HASEŁ",
+      "color": "#ef4444",
+      "icon": "Key",
+      "componentId": "vp_cracker",
+      "unlockedOnly": true,
+      "requiredUnlockId": "cracker_unlocked"
+    },
+    {
+      "id": "password_manager",
+      "label": "//MENEDŻER HASEŁ",
+      "color": "#f59e0b",
+      "icon": "Lock",
+      "componentId": "vp_passmgr",
+      "unlockedOnly": true,
+      "requiredUnlockId": "passmgr_unlocked"
+    },
+    {
+      "id": "pdf_editor",
+      "label": "//EDYTOR PDF",
+      "color": "#ec4899",
+      "icon": "FileText",
+      "componentId": "vp_pdf_editor",
+      "unlockedOnly": true,
+      "requiredUnlockId": "pdf_editor_unlocked"
+    },
+    {
+      "id": "debrief_app",
+      "label": "//RAPORT POOPERACYJNY",
+      "color": "#facc15",
+      "icon": "Award",
+      "componentId": "debrief_app",
+      "unlockedOnly": true,
+      "requiredUnlockId": "mission_completed"
+    }
+  ],
+  "step6": {
+    "summary": {
+      "title": "ZHAKOWANO VINCI PR",
+      "subtitle": "UKOŃCZONO ZADANIE 8",
+      "company": "Vinci PR",
+      "scorePercent": 100,
+      "perfectChoices": 2,
+      "goodChoices": 0,
+      "criticalErrors": 0,
+      "btcReward": 2.38
+    },
+    "choices": [
+      {
+        "num": 1,
+        "question": "POSIADASZ NASTĘPUJĄCE ADRESY. WYBIERZ TEN, Z POMOCĄ KTÓREGO PRZEPROWADZISZ ATAK:",
+        "title": "PRZEKIEROWANIE I SOBOWTÓR",
+        "answer": "T.ANDERSON@VINCI-PR.CLOUD",
+        "correct": true,
+        "details": "Przekierowujesz pocztę na adres różniący się myślnikiem, więc w ciszy śledzisz rozmowy i podszywasz się pod pracownika.",
+        "attack": "Przekierowujesz pocztę na adres różniący się myślnikiem, więc w ciszy śledzisz rozmowy i podszywasz się pod pracownika.",
+        "defense": "Regularnie sprawdzaj filtry i reguły przekierowania w ustawieniach poczty. Przy fakturach ze zmienionym numerem konta sprawdź dokładnie adres nadawcy znak po znaku i potwierdź zmianę telefonicznie."
+      },
+      {
+        "num": 2,
+        "question": "PODAJ KOD 2FA Z URZĄDZENIA: TABLET HAKERA",
+        "title": "DRUGI SKŁADNIK LOGOWANIA",
+        "answer": "79513",
+        "correct": true,
+        "details": "Na własnym koncie potrzebujesz świeżego kodu z osobnego urządzenia, podczas gdy słabe hasło agencji bez 2FA złamałeś w sekundę.",
+        "attack": "Na własnym koncie potrzebujesz świeżego kodu z osobnego urządzenia, podczas gdy słabe hasło agencji bez 2FA złamałeś w sekundę.",
+        "defense": "Włącz weryfikację dwuskładnikową (aplikacja lub klucz sprzętowy) na poczcie firmowej i ustaw długie, unikalne hasło w menedżerze haseł. Samo hasło, zwłaszcza krótkie, nie chroni skrzynki przed włamaniem."
+      }
+    ]
+  }
+}
