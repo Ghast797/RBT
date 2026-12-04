@@ -218,10 +218,10 @@ Adresy e-mail pracowników M3: brak w kodzie. Kontakt firmy: `sales@olcompany.cl
 
 | Postać | Stanowisko / rola | Login / adres | Rola w misji | Źródło |
 |---|---|---|---|---|
-| Tomasz Anderson | Marketing (Vinci PR) | prawdziwy `T.ANDERSON@VINCIPR.CLOUD`; konto-sobowtór hakera `T.ANDERSON@VINCI-PR.CLOUD` (ideał D1) | Nadawca faktur Vinci PR; wariant z myślnikiem przejmuje przekierowaną korespondencję i wysyła podrobioną fakturę | `M8/stages:54-56` (`HACKER_EMAIL`, `REAL_ANDERSON_EMAIL`) |
-| Sandra Jabłońska | Księgowość (Greeder) | `KSIEGOWOSC@GREEDER.CLOUD` | Księgowa Greeder, odbiera i opłaca podrobioną fakturę, potem zgłasza sprawę na policję | `M8/stages:57` (`GREEDER_EMAIL`), maile w `THREAD_27_05`, `SIGNAL_EMAILS`, `DISPUTE_EMAILS` |
+| Tomasz Anderson | Marketing (Vinci PR) | prawdziwy `T.ANDERSON@VINCIPR.CLOUD`; konto-sobowtór hakera `T.ANDERSON@VINCI-PR.CLOUD` (ideał D1) | Nadawca faktur Vinci PR; wariant z myślnikiem przejmuje przekierowaną korespondencję i wysyła podrobioną fakturę | `M8/stages:53-55` (`HACKER_EMAIL`, `REAL_ANDERSON_EMAIL`) |
+| Sandra Jabłońska | Księgowość (Greeder) | `KSIEGOWOSC@GREEDER.CLOUD` | Księgowa Greeder, odbiera i opłaca podrobioną fakturę, potem zgłasza sprawę na policję | `M8/stages:56` (`GREEDER_EMAIL`), maile w `THREAD_27_05`, `SIGNAL_EMAILS`, `DISPUTE_EMAILS` |
 | Aleksandra Walewska („Ola”) | Właścicielka Greeder (z M6) | brak | Wzmiankowana w intro i mostku etapu 2 („WYSTAWI OLI GRUBĄ FAKTURĘ”, „DO FIRMY OLI”) | `M8/json:43`, `M8/stages:724` |
-| K.A. Moss (postać spoza firm) | Nieznana osoba z obcej domeny | `K.A.MOSS@VPR.CLOUD` | Pułapka D1 (`critical`: natychmiastowe wykrycie próby przejęcia poczty) | `M8/stages:405-411` |
+| K.A. Moss (postać spoza firm) | Nieznana osoba z obcej domeny | `K.A.MOSS@VPR.CLOUD` | Pułapka D1 (`critical`: natychmiastowe wykrycie próby przejęcia poczty) | `M8/stages:404-410` |
 
 ---
 
@@ -308,13 +308,13 @@ Adresy e-mail pracowników M3: brak w kodzie. Kontakt firmy: `sales@olcompany.cl
 
 | Kto | Wartość | Źródło |
 |---|---|---|
-| Skrzynka agencji Vinci PR | `MARKETING@VINCIPR.CLOUD`, hasło złamane brute-force `VINCIPR123`, adres ogólny `GENERAL@VINCIPR.CLOUD` | `M8/stages:51-52,154` |
-| Konto-sobowtór (ideał D1) | `T.ANDERSON@VINCI-PR.CLOUD` (dopisany myślnik względem `T.ANDERSON@VINCIPR.CLOUD`) | `M8/stages:54-56` |
+| Skrzynka agencji Vinci PR | `MARKETING@VINCIPR.CLOUD`, hasło złamane brute-force `VINCIPR123`, adres ogólny `GENERAL@VINCIPR.CLOUD` | `M8/stages:50-51,153` |
+| Konto-sobowtór (ideał D1) | `T.ANDERSON@VINCI-PR.CLOUD` (dopisany myślnik względem `T.ANDERSON@VINCIPR.CLOUD`) | `M8/stages:53-55` |
 | Pułapki D1 | `K.A.MOSS@VPR.CLOUD` (`critical`), `HACKER123@CLOUD.COM` (odrzucony B2) | `M8/stages:404-426` |
-| Klient Greeder i bank | `KSIEGOWOSC@GREEDER.CLOUD`, powiadomienia bankowe `POWIADOMIENIA@BANK.COM`, reklamy `ADS@WEBSITE.COM` | `M8/stages:57,164,323` |
+| Klient Greeder i bank | `KSIEGOWOSC@GREEDER.CLOUD`, powiadomienia bankowe `POWIADOMIENIA@BANK.COM`, reklamy `ADS@WEBSITE.COM` | `M8/stages:56,163,322` |
 | Kody 2FA na tablecie (D2) | `79513` (aktualny, poczta, ideał), `56299` (wygasły 18 min temu, B2); `43658` z `PORTFEL BTC` usunięty w QA R1 | `M8/stages:444-488` |
-| VPN i host łamacza | VPN: `76.129.191.130` -> `77.141.195.139`; target w logach `//ŁAMACZ HASEŁ`: `193.17.41.255` | `M8/stages:73-74,104-109` |
-| Faktury i rachunki bankowe | Stara: `FV/24/04/26/02412` (`25.04.2026`, konto `60 9231 3214 0000 1211 9214`), nowa: `FV/23/05/26/02412` (`28.05.2026`, `$ 400 000`, konto hakera `24 2954 2133 3323 0000 1234`) | `M8/stages:59-64,601` |
+| VPN i host łamacza | VPN: `76.129.191.130` -> `77.141.195.139`; target w logach `//ŁAMACZ HASEŁ`: `193.17.41.255` | `M8/stages:72-73,104-109` |
+| Faktury i rachunki bankowe | Stara: `FV/24/04/26/02412` (`25.04.2026`, konto `60 9231 3214 0000 1211 9214`), nowa: `FV/23/05/26/02412` (`28.05.2026`, `$ 400 000`, konto hakera `24 2954 2133 3323 0000 1234`) | `M8/stages:58-63,601` |
 
 Wzorzec sobowtórów: M1 zamiana litery „o” na zero (`petr0log.com`), M2 zamiana „b” na „d” (`cardonflow.com`), M3 błędna nazwa „B&O”, M4 domena nie jest sobowtórem (`priv.com` to darmowa domena kandydata), M5 combosquatting (`archiwumbcorp.biz` — dopisane słowo „archiwum” z zachowaniem `.biz`), M8 dopisany myślnik w domenie (`T.ANDERSON@VINCI-PR.CLOUD` zamiast `VINCIPR.CLOUD`).
 
@@ -368,7 +368,7 @@ Poniżej tylko to, gdzie dwa miejsca w kodzie lub kod i dokument podają różne
 ### S1. Data fabularna M1 a M2-M8
 - M1: `14.01.2025` (`M1/json:7`; doc `scenariusz_misja_1_petrolog_2d.md:12`).
 - M2, M3, M4, M5, M6, M7: `19.05.2026` (`M2/json:7`, `M3/json:7`, `M4/json:7`, `M5/json:7`, `M6/json:7`, `M7/json:7`).
-- M8: `28.05.2026` (`M8/json:7`) — pierwsza misja po serii `19.05.2026`. ROZSTRZYGNIĘTE (M8, 04.12.2026): właściciel zatwierdził datę `28.05.2026` z VR (`M8/docs/status.md:38`, pasuje do „DŁUGO ODKRĘCAŁY” i dat w skrzynkach).
+- M8: `28.05.2026` (`M8/json:7`) — pierwsza misja po serii `19.05.2026`. ROZSTRZYGNIĘTE (M8, 04.12.2026): właściciel zatwierdził datę `28.05.2026` z VR (`M8/docs/status.md:39`, pasuje do „DŁUGO ODKRĘCAŁY” i dat w skrzynkach).
 - Odstęp M1 -> M2: 16 miesięcy. M2 intro mówi o „dokumentach, które dla nas zdobyłeś” jako o czymś niedawnym (`M2/json:31`), M4 powołuje się na „dane wykradzione z PetroLog” (`M4/json:31`). Nic w kodzie nie tłumaczy przeskoku.
 - Dodatkowo M2, M3, M4 i M5 mają tę samą datę 19.05.2026, więc cztery misje „odbywają się tego samego dnia”, choć M3 trwa od 22:15 przez noc do 06:02 (zob. S2). W M5 brak też bezpośredniej wzmianki o Freevolt ani poprzednich firmach — celem są raporty finansowe dot. inwestycji rafinerii (`M5/json:37,43`). ROZSTRZYGNIĘTE (M5, 27.11.2026): właściciel zatwierdził datę `19.05.2026` dla M5 (`M5/docs/status.md:19,41`).
 
@@ -393,7 +393,7 @@ Poniżej tylko to, gdzie dwa miejsca w kodzie lub kod i dokument podają różne
 - M5: „6/10” w VR; pominięty w grze decyzją właściciela (27.11.2026).
 - M6: „6/10” (ten sam co M5 w VR) — pominięty decyzją właściciela 30.11.2026.
 - M7: „7/10” — pominięty decyzją właściciela 03.12.2026.
-- M8: „7/10” — pominięty decyzją właściciela 04.12.2026 (`M8/docs/status.md:38`), podobnie jak kwestia „TO JUŻ CHYBA BĘDZIE OSTATNI TEST” zostawiona 1:1 z VR mimo „PRZEDOSTATNIE ZADANIE” w M7 (`M8/docs/status.md:40`).
+- M8: „7/10” — pominięty decyzją właściciela 04.12.2026 (`M8/docs/status.md:39`), podobnie jak kwestia „TO JUŻ CHYBA BĘDZIE OSTATNI TEST” zostawiona 1:1 z VR mimo „PRZEDOSTATNIE ZADANIE” w M7 (`M8/docs/status.md:40`).
 - M1: brak licznika. Niespójne zarówno mianowniki (9 vs 10), jak i licznik (M2 4, M3 4, M4 5: M2 i M3 mają ten sam).
 - W kodzie: brak. Doc M4 mówi też o „9 kafelkach bazowych” (`M4/docs/...:329`).
 

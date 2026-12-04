@@ -7,7 +7,7 @@ Plik stanu procesu (skill `rbt-proces-misji`). Każdy krok aktualizuje go na ko�
 - [x] 1. Scenariusz z VR → `docs/scenariusz-vr.md` (źródło: `Assets/8/Vinci_PR.mp4`, https://youtu.be/mJdhGeq8N2g, narzędzie: Gemini; kopia w `Assets/8/`)
 - [x] 2. Dopracowanie → `scenario.md` zatwierdzony przez właściciela (data: 04.12.2026)
 - [x] 3. Implementacja → kod, testy, paczka SCORM (commit: `bced840`, poprawka po QA w przeglądarce: `3ab4b29`)
-- [ ] 4. QA → `docs/qa.md` bez otwartych W i S (rund: …)
+- [x] 4. QA → `docs/qa.md` bez otwartych W i S (rund: 2, zamknięte 04.12.2026, commity `c337ebf`, `3cc49b7` i kolejny)
 - [ ] 5. Książka i quiz → `docs/moodle-ksiazki/misja_08/`, `quizy.gift`
 - [ ] 6. Wdrożenie w Moodle i test w firmie (data: …)
 
@@ -18,7 +18,7 @@ Plik stanu procesu (skill `rbt-proces-misji`). Każdy krok aktualizuje go na ko�
 | Logika adresów w D1 | etap 2, filtr przekierowania: „POSIADASZ NASTĘPUJĄCE ADRESY…”; czyj jest `T.ANDERSON@VINCIPR.CLOUD` i czemu `K.A.MOSS@VPR.CLOUD` wpada | 2 | **ZROBIONE**: sobowtór `T.ANDERSON@VINCI-PR.CLOUD` |
 | Mechaniki `[DO DECYZJI]` (4) | VPN (obręcz), adres i numer konta „z czatu” (rzut kostką), tablet z kodem 2FA, wpisywanie nowego maila | 2 | **ZROBIONE** (04.12.2026, poniżej) |
 | D1 `K.A.MOSS@VPR.CLOUD` — kiedy porażka | VR: wykrycie dopiero po wysłaniu faktury (mail CEO „ATAK NA VINCIPR”); silnik pokazuje `critical` od razu | 2 | **ZROBIONE**: critical od razu |
-| D1 `HACKER123@CLOUD.COM`, D2 `56299`, `43658` | opcje bez skutku w nagraniu | 2 | **ZROBIONE** (D1 B2; D2 B2, kody z innych powiadomień) |
+| D1 `HACKER123@CLOUD.COM`, D2 `56299`, `43658` | opcje bez skutku w nagraniu | 2 | **ZROBIONE** (D1 B2; D2 B2, kody z innych powiadomień). QA R1 (04.12.2026): `43658` usunięty, D2 ma jedną złą opcję `56299`. |
 | Kanon | data `28.05.2026` (M2–M7: `19.05.2026`); „FIRMY AGATY” w mostku etapu 2 (kanon M6: Aleksandra „Ola” Walewska); „OSTATNI TEST” (M7: „PRZEDOSTATNIE ZADANIE”); licznik `7/10` | 2 | **ZROBIONE** (04.12.2026, poniżej) |
 | `TODO_WŁAŚCICIEL` — teksty misji | lista w `scenario.md`, sekcja „TODO_WŁAŚCICIEL”: treść 9 maili z samym podglądem, `failText` K.A.MOSS, kwestie BM przy odrzuceniach D1/D2 (potwierdzenie), CO BYŁO ŹLE, kwestie przejściowe BM, 3 warianty końcowe BM, ZADANIA etapów 2–5, lekcje D1–D2, nowa wersja kwestii z „FIRMY OLI” | 2 | **ZROBIONE** (04.12.2026) |
 | Zatwierdzenie scenariusza | `scenario.md` | 2 | **ZATWIERDZONE** (04.12.2026) |
@@ -75,3 +75,14 @@ Plik stanu procesu (skill `rbt-proces-misji`). Każdy krok aktualizuje go na ko�
 - Brakujące grafiki: brak (wszystkie ekrany zrealizowane komponentami UI bez zewnętrznych bitmap).
 - Zweryfikowano: `tsc -p tsconfig.app.json --noEmit` (kod 0), pełny zestaw testów Vitest (`tests/mission8.test.ts` 16/16, `tests/m8-minigames.test.tsx` 5/5 + regresja M1–M7), budowanie paczek SCORM (`node scripts/package-scorm.js --all` i `--mission=8`, `dist/scorm-mission-8-vinci-pr.zip` 148,7 KB — potwierdzona izolacja wyłącznie z `mission-8-vinci-pr`).
 - Przeglądarka (`?mission=8&dev=1` w 1366×768 i 1920×1080): sprawdzono pełną ścieżkę idealną (100%, `+2.38 ₿`, `DOBRA ROBOTA!` + 3 kwestie końcowe bez odpowiedzi BM), wariant 75% (1 odrzucenie `HACKER123@CLOUD.COM` w D1, `+1.78 ₿`), wariant 25% (odrzucenia B2 `HACKER123@CLOUD.COM`, `56299`, `43658`, `+0.59 ₿`), błąd krytyczny D1 (`K.A.MOSS@VPR.CLOUD` → `ZOSTAŁEŚ WYKRYTY!` z `failText`), brak pionowego przewijania w głównych oknach aplikacji oraz brak błędów React/JS w konsoli po poprawce `PasswordCrackerApp.tsx`. Następny krok: `rbt-qa-misji`.
+
+04.12.2026 (krok 4): QA w 2 rundach (`docs/qa.md`).
+- Runda 1: 5 recenzentów (złe wybory, zgodność, kanon, dydaktyka, standard/UI w przeglądarce).
+  - Poprawki kodu: lista maili bez przewijania, DALEJ w //EDYTOR PDF, tablet, adres w jednej linii, podgląd „…CLOU...”, odnośniki w kanonie (`c337ebf`).
+  - Decyzje właściciela (`3cc49b7`): nowe lekcje D1–D2, `failText` K.A.MOSS, D2 bez `43658`, komunikat poczty po złym kodzie 2FA, mail „NIE OTRZYMALIŚMY JESZCZE PŁATNOŚCI…”, drobne teksty.
+- Runda 2: zmienione miejsca, tylko N.
+- Regresja: `tsc` 0, 782/782, SCORM M8 148,8 KB.
+- Do kroku 5: w książce i quizie omówić zmianę hasła a filtry, alerty o zmianie hasła, wstrzymanie płatności i reakcję po wpłacie na złe konto.
+
+Następny krok: `rbt-moodle-ksiazka-quiz`.
+
