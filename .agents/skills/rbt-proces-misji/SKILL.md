@@ -9,7 +9,7 @@ Każda misja ma jeden plik stanu: `RedBlueTeam/src/scenarios/mission_XX_nazwa/do
 
 | Krok | Skill | Wejście | Wynik | Kto decyduje |
 |---|---|---|---|---|
-| 1. Scenariusz z VR | Gemini z `rbt-scenariusz-z-vr/instrukcja-analizy.md` albo skill `rbt-scenariusz-z-vr` | nagranie VR | `docs/scenariusz-vr.md`: ścieżka idealna + opcje z ekranu | właściciel zatwierdza spis scen |
+| 1. Scenariusz z VR | Gemini z `rbt-scenariusz-z-vr/instrukcja-analizy.md` albo skill `rbt-scenariusz-z-vr` | nagranie VR | `docs/scenariusz-vr.md` (plik do pobrania): ścieżka idealna, złe wybory z nagrania, pełne dialogi, opcje z ekranu | właściciel sprawdza gotowy scenariusz |
 | 2. Dopracowanie | `rbt-dopracowanie-scenariusza` | `scenariusz-vr.md` | `scenario.md`: wszystkie ścieżki | właściciel, sesja na żywo |
 | 3. Implementacja | `rbt-implementacja-misji` | zatwierdzony `scenario.md` | kod misji, testy, paczka | właściciel zatwierdza zmiany silnika |
 | 4. QA | `rbt-qa-misji` | misja w kodzie | `docs/qa.md` bez otwartych W i S | właściciel decyduje o pozycjach „treść” |

@@ -1,6 +1,6 @@
 ---
 name: rbt-dopracowanie-scenariusza
-description: Krok 2 wdrażania misji HACKERS.OS — wspólna sesja z właścicielem, która z `scenariusz-vr.md` (ścieżka idealna) robi `scenario.md` ze wszystkimi ścieżkami — poziomy opcji, odrzucenia mentora, warianty fabuły, lekcje. Użyj, gdy trzeba zaprojektować złe wybory, ścieżki poza idealną albo dopracować scenariusz przed implementacją.
+description: Krok 2 wdrażania misji HACKERS.OS — wspólna sesja z właścicielem, która z `scenariusz-vr.md` (ścieżka idealna i złe wybory z nagrania) robi `scenario.md` ze wszystkimi ścieżkami — poziomy opcji, odrzucenia mentora, warianty fabuły, lekcje. Użyj, gdy trzeba zaprojektować złe wybory, ścieżki poza idealną albo dopracować scenariusz przed implementacją.
 ---
 
 <!-- Wygenerowane przez .agents/skills/sync-claude-skills.mjs. Nie edytuj: zmieniaj .agents/skills/rbt-dopracowanie-scenariusza/SKILL.md. -->

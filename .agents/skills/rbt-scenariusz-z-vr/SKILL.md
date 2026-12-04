@@ -1,6 +1,6 @@
 ---
 name: rbt-scenariusz-z-vr
-description: Krok 1 wdrażania misji HACKERS.OS — z nagrania gry VR (albo z gotowego wyniku Gemini) tworzy `scenariusz-vr.md`, czyli ścieżkę idealną z dosłownymi opcjami z ekranu. Użyj, gdy pojawia się nowe nagranie VR, analiza wideo misji albo trzeba sprawdzić scenariusz z Gemini.
+description: Krok 1 wdrażania misji HACKERS.OS — z nagrania gry VR (albo z gotowego wyniku Gemini) od razu tworzy scenariusz `scenariusz-vr.md`: ścieżkę idealną, złe wybory pokazane w nagraniu, pełne dialogi z aplikacji i dosłowne opcje z ekranu. Użyj, gdy pojawia się nowe nagranie VR, analiza wideo misji albo trzeba sprawdzić scenariusz z Gemini.
 ---
 
 # Nagranie VR → `scenariusz-vr.md`
@@ -17,8 +17,13 @@ Zasady analizy i szablon wyniku są w [`instrukcja-analizy.md`](instrukcja-anali
    - wyciągnięcie klatek (`ffmpeg -i nagranie.mp4 -vf fps=1/2 klatki/%04d.png` do katalogu tymczasowego poza repo) i analizę obrazów,
    - zrobienie kroku w Gemini z `instrukcja-analizy.md` i powrót tutaj w trybie weryfikacji.
 
-   Potem wykonaj kroki 1 i 2 z instrukcji. Wynik zapisz od razu do `docs/scenariusz-vr.md` (bez bloku kodu i bez dzielenia na części).
-4. **Weryfikacja wyniku Gemini.** Porównaj `scenariusz-vr.md` z nagraniem albo klatkami. Szukaj: brakujących opcji, opcji nie dosłownie, pominiętych kwestii w mostkach, materiałów z ekranu (maile, adresy, nazwiska), więcej niż jednej `ideal` w decyzji. Poprawki nanieś w pliku. Każdą zmianę treści, której nie potwierdzasz nagraniem, oznacz `[NIEPEWNE]`. Popraw też artefakty konwersji (`**` w nagłówkach, `\_`, `\-`).
-5. **Zamknięcie.** Krok jest skończony, gdy plik przechodzi „Kontrolę przed oddaniem” z instrukcji. Zaktualizuj `docs/status.md` misji (szablon i zasady: skill `rbt-proces-misji`): krok 1 zrobiony, znaczniki `[DO DECYZJI]` i `[NIEPEWNE]` jako otwarte pozycje.
+   Od razu pisz cały scenariusz według szablonu z instrukcji, bez wcześniejszego spisu scen. Zapisz go do `docs/scenariusz-vr.md` (bez bloku kodu i bez dzielenia na części) i przekaż właścicielowi w czacie jako plik do pobrania (w Claude Code: `SendUserFile`).
+4. **Weryfikacja wyniku Gemini.** Porównaj `scenariusz-vr.md` z nagraniem albo klatkami. Szukaj:
+   - streszczonych albo uciętych dialogów — z BM i w aplikacjach każda kwestia ma być w całości,
+   - złych wyborów z nagrania, których plik nie zapisuje albo oznacza jako `[DO ZAPROJEKTOWANIA]`, i błędnie wskazanej opcji `ideal` (np. wybór z nieudanego podejścia),
+   - brakujących opcji, opcji nie dosłownie, materiałów z ekranu (maile, adresy, nazwiska), więcej niż jednej `ideal` w decyzji.
 
-W odpowiedzi podaj tylko: ścieżkę pliku, liczbę etapów i decyzji, listę znaczników i następny krok (`rbt-dopracowanie-scenariusza`).
+   Poprawki nanieś w pliku. Każdą zmianę treści, której nie potwierdzasz nagraniem, oznacz `[NIEPEWNE]`. Popraw też artefakty konwersji (`**` w nagłówkach, `\_`, `\-`).
+5. **Zamknięcie.** Krok jest skończony, gdy plik przechodzi „Kontrolę przed oddaniem” z instrukcji. Zaktualizuj `docs/status.md` misji (szablon i zasady: skill `rbt-proces-misji`): krok 1 zrobiony, rodzaj nagrania (tylko ścieżka idealna albo także złe wybory), znaczniki `[DO DECYZJI]` i `[NIEPEWNE]` jako otwarte pozycje.
+
+W odpowiedzi podaj tylko: ścieżkę pliku, rodzaj nagrania, liczbę etapów i decyzji, złe wybory z nagrania, listę znaczników i następny krok (`rbt-dopracowanie-scenariusza`).

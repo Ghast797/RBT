@@ -11,7 +11,7 @@ Każdy krok to jedno zdanie do agenta. Agent sam wie, który skill uruchomić. W
 
 | # | Gdzie | Co robisz | Co dostajesz |
 |---|---|---|---|
-| 1 | Gemini (Gem) | Dołączasz nagranie VR i piszesz: „Misja 5, <nazwa firmy>”. Zatwierdzasz spis scen. Kopiujesz blok(i) Markdown do pliku `RedBlueTeam/src/scenarios/mission_05_<nazwa>/docs/scenariusz-vr.md`. | ścieżka idealna + wszystkie opcje z ekranu |
+| 1 | Gemini (Gem) | Dołączasz nagranie VR i piszesz: „Misja 5, <nazwa firmy>”. Gem od razu oddaje plik `scenariusz-vr.md` do pobrania. Zapisujesz go jako `RedBlueTeam/src/scenarios/mission_05_<nazwa>/docs/scenariusz-vr.md`. | ścieżka idealna, złe wybory pokazane w nagraniu, pełne dialogi, wszystkie opcje z ekranu |
 | 2 | Antigravity (opcjonalnie) | „Sprawdź scenariusz-vr.md misji 5 z nagraniem.” Nagranie wrzuć wcześniej do tego samego folderu `docs/`. | poprawiony `scenariusz-vr.md` |
 | 3 | Claude | „Dopracujmy scenariusz misji 5.” Odpowiadasz na pytania o złe wybory. Na końcu piszesz: „Zatwierdzam scenariusz”. | `scenario.md` ze wszystkimi ścieżkami |
 | 4 | Claude | „Zaimplementuj misję 5.” Zatwierdzasz zmiany silnika, gdy agent o nie zapyta. | misja w grze, testy, paczka |

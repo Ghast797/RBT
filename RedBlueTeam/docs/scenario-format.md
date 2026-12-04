@@ -108,7 +108,7 @@ Zbiorcza lista na końcu, nie przy każdym kroku.
 ## Znaczniki
 
 - `[DO DECYZJI]` — mechanika z VR nie przenosi się 1:1 na mysz (gesty, głębia, dwie ręce, minigra zręcznościowa). Opis: na czym polega w VR, dlaczego nie przenosi się wprost, jaki cel dydaktyczny adaptacja musi zachować. **Bez narzucania rozwiązania** — decyduje użytkownik.
-- `[DO ZAPROJEKTOWANIA]` — nagranie pokazuje tylko ścieżkę idealną. Opcje błędne, ich poziomy i punktacja nie istnieją w nagraniu. W `scenariusz-vr.md` zostają puste z tym znacznikiem; wypełnia je sesja `rbt-dopracowanie-scenariusza`. W zatwierdzonym `scenario.md` tego znacznika już nie ma.
+- `[DO ZAPROJEKTOWANIA]` — opcja, której skutku nagranie nie pokazuje. Nagranie pokazuje ścieżkę idealną i czasem część złych wyborów (te `scenariusz-vr.md` zapisuje ze skutkiem z ekranu); poziomy i punktacja pozostałych opcji nie istnieją w nagraniu. W `scenariusz-vr.md` zostają puste z tym znacznikiem; wypełnia je sesja `rbt-dopracowanie-scenariusza`. W zatwierdzonym `scenario.md` tego znacznika już nie ma.
 - `[NIEPEWNE]` — sprzeczność lub luka w materiale źródłowym (np. różna liczba segmentów w dwóch opisach tej samej sceny).
 
 ## Minimalny przykład
