@@ -8,7 +8,6 @@ export type {
   PasswordCrackerConfig,
   PasswordManagerAccount,
   PasswordManagerConfig,
-  PdfEditorConfig,
-  TabletNotification
+  PdfEditorConfig
 } from './types';
-export { M8_AUTOFILLED_KEY, M8_CRACKED_KEY } from './types';
+export { M8_CRACKED_KEY } from './types';

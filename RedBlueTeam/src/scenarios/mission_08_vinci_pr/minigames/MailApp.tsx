@@ -1,7 +1,8 @@
-// //MAIL (Misja 8, 6 etapów w jednej aplikacji: `mail_login` → `mail_agency` (D1) → `mail_2fa` (D2) → `mail_signal` → `mail_compose` → `mail_dispute`):
+// //MAIL (Misja 8, 6 etapów w jednej aplikacji: `mail_login` → `mail_agency` (D1) → `mail_2fa` → `mail_signal` → `mail_compose` → `mail_dispute`):
 //   mail_login:   przeniesienie MARKETING@VINCIPR.CLOUD z prawego monitora + złamane hasło z //ŁAMACZ HASEŁ → ZALOGUJ
 //   mail_agency:  skrzynka agencji, USTAWIENIA → FILTRY → D1 (wybór adresu przekierowania), pobranie faktury z 25.04 → SESJA WYGASŁA
-//   mail_2fa:     logowanie na T.ANDERSON@VINCI-PR.CLOUD z tabletem 2FA na prawym monitorze (D2) → BRAK MAILI → przeskok czasu
+//   mail_2fa:     logowanie na T.ANDERSON@VINCI-PR.CLOUD: ikona klucza → menedżer haseł → UZUPEŁNIJ (login i hasło wpisują się same),
+//                 kod 2FA przeniesiony z tabletu na prawym monitorze (bez oceny) → ZALOGUJ Z KODEM → BRAK MAILI → przeskok czasu
 //   mail_signal:  ODEBRANO NOWE MAILE → odczytanie sygnału o wysyłce faktury → DALEJ
 //   mail_compose: NOWY MAIL (zablokowane OD/DO, klikane TEMAT/TREŚĆ pisane znak po znaku, ZAŁĄCZ FAKTURĘ, WYŚLIJ) → przeskok czasu
 //   mail_dispute: ODEBRANO NOWE MAILE → odczytanie przelewu z banku oraz sporu Greeder i Vinci PR → DALEJ
@@ -16,7 +17,9 @@ import {
   FileText,
   Filter,
   Inbox,
+  KeyRound,
   Loader2,
+  Lock,
   Mail,
   Paperclip,
   Send,
@@ -44,6 +47,7 @@ import { disputeProgress, hasReadSignalEmail, mailSection } from './mailLogic';
 import type { EmailMessage, MailConfig } from './types';
 
 const LOGIN_FIELD_ID = 'agency_login_email' as const;
+const CODE_FIELD_ID = 'two_fa_code' as const;
 
 type AgencyView = 'inbox' | 'settings' | 'filters' | 'forward_choice' | 'filter_done' | 'expired';
 
@@ -158,14 +162,24 @@ export const MailApp: React.FC<BlockProps<MailConfig>> = ({
 
   const d1Options = useShuffled(cfg.agencyInbox.decision.options);
 
-  // --- Etap 3: 2FA (D2) i skrzynka hakera z sygnałem ---
-  const [d2SelectedId, setD2SelectedId] = useState<string | null>(null);
+  // --- Etap 3: logowanie przez menedżer haseł + kod 2FA z tabletu, skrzynka hakera z sygnałem ---
+  const [passMgrOpen, setPassMgrOpen] = useState(false);
+  /** Ile znaków (login, potem hasło) wpisał już menedżer haseł; `null` = jeszcze nie użyto UZUPEŁNIJ. */
+  const [autofillTyped, setAutofillTyped] = useState<number | null>(null);
   const [twoFaLoggedIn, setTwoFaLoggedIn] = useState(false);
-  const [twoFaCodeRejected, setTwoFaCodeRejected] = useState(false);
   const [selectedSignalId, setSelectedSignalId] = useState<string | null>(null);
   const [readSignalIds, setReadSignalIds] = useState<Set<string>>(() => new Set());
-  const d2Options = useShuffled(cfg.twoFa.decision.options);
   const twoFaDoneRef = useRef(false);
+
+  const autofillLoginTotal = cfg.hackerEmail.length;
+  const autofillTotal = autofillLoginTotal + cfg.twoFa.maskedPassword.length;
+  const autofillStarted = autofillTyped !== null;
+  const credentialsFilled = autofillTyped !== null && autofillTyped >= autofillTotal;
+
+  const codeTransfer = useFieldTransfer<typeof CODE_FIELD_ID>({
+    active: section === 'two_fa' && credentialsFilled && !twoFaLoggedIn ? [CODE_FIELD_ID] : []
+  });
+  const codePlaced = codeTransfer.isFilled(CODE_FIELD_ID);
 
   // --- Etap 5: NOWY MAIL i spór ---
   const [subjectTyped, setSubjectTyped] = useState<number | null>(null);
@@ -189,7 +203,18 @@ export const MailApp: React.FC<BlockProps<MailConfig>> = ({
     return () => clearTimeout(t);
   }, [downloading]);
 
-  // Krótka pauza na ekranie `BRAK MAILI` po poprawnym kodzie 2FA → przeskok czasu
+  // Menedżer haseł wpisuje login, a potem hasło znak po znaku (animacja autouzupełniania)
+  const autofillTyping = autofillStarted && !credentialsFilled;
+  useEffect(() => {
+    if (!autofillTyping) return;
+    const id = setInterval(() => {
+      sounds.playKeypress();
+      setAutofillTyped((n) => Math.min(autofillTotal, (n ?? 0) + 1));
+    }, 45);
+    return () => clearInterval(id);
+  }, [autofillTyping, autofillTotal]);
+
+  // Krótka pauza na ekranie `BRAK MAILI` po zalogowaniu z kodem 2FA → przeskok czasu
   useEffect(() => {
     if (!twoFaLoggedIn || twoFaDoneRef.current) return;
     const t = setTimeout(() => {
@@ -268,17 +293,16 @@ export const MailApp: React.FC<BlockProps<MailConfig>> = ({
     setAgencyView('filter_done');
   };
 
-  const handleConfirmD2 = () => {
-    const opt = d2Options.find((o) => o.id === d2SelectedId);
-    if (!opt || twoFaLoggedIn) return;
+  const handleAutofill = () => {
+    if (autofillStarted) return;
     sounds.playClick();
-    if (submitDecision(cfg.twoFa.decision, opt, { onDecision, rejectDecision }) === 'rejected') {
-      setD2SelectedId(null);
-      setTwoFaCodeRejected(true);
-      return;
-    }
+    setPassMgrOpen(false);
+    setAutofillTyped(0);
+  };
+
+  const handleTwoFaLogin = () => {
+    if (!codePlaced || twoFaLoggedIn) return;
     sounds.playSuccess();
-    setTwoFaCodeRejected(false);
     setTwoFaLoggedIn(true);
   };
 
@@ -310,7 +334,8 @@ export const MailApp: React.FC<BlockProps<MailConfig>> = ({
       case 'agency_expired':
         return cfg.agencyInbox.tasks.sessionExpired;
       case 'two_fa':
-        return twoFaLoggedIn ? cfg.twoFa.tasks.emptyInbox : cfg.twoFa.tasks.enterCode;
+        if (twoFaLoggedIn) return cfg.twoFa.tasks.emptyInbox;
+        return credentialsFilled ? cfg.twoFa.tasks.enterCode : cfg.twoFa.tasks.autofill;
       case 'waiting_jump':
         return undefined;
       case 'signal_inbox':
@@ -650,57 +675,156 @@ export const MailApp: React.FC<BlockProps<MailConfig>> = ({
         </div>
       );
     } else {
+      const pm = cfg.twoFa.passwordManager;
+      const typed = autofillTyped ?? 0;
+      const loginShown = cfg.hackerEmail.slice(0, typed);
+      const passwordShown = cfg.twoFa.maskedPassword.slice(0, Math.max(0, typed - autofillLoginTotal));
       body = (
         <>
-          <div className="flex-1 min-h-0 flex flex-col justify-center gap-3 max-w-4xl w-full mx-auto">
-            <div className="rounded-xl border border-gray-800 bg-[#08101a] px-4 py-3 grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
-              <div>
-                <span className="font-black text-gray-400 mr-2">{cfg.twoFa.loginLabel}</span>
-                <span className="font-black text-white">{cfg.hackerEmail}</span>
+          <div className="flex-1 min-h-0 flex flex-col justify-center max-w-xl w-full mx-auto">
+            <div className="rounded-xl border border-gray-800 bg-[#08101a] p-6 space-y-4">
+              <div className="text-sm sm:text-base font-black tracking-widest text-white border-b border-gray-800 pb-2.5">
+                {cfg.twoFa.heading}
               </div>
-              <div>
-                <span className="font-black text-gray-400 mr-2">{cfg.twoFa.passwordLabel}</span>
-                <span className="font-black text-gray-300">{cfg.twoFa.maskedPassword}</span>
+
+              {/* LOGIN z ikoną menedżera haseł (jak rozszerzenie przeglądarki) */}
+              <div className="relative">
+                <div
+                  className="min-h-[3.5rem] rounded-lg border-2 bg-[#060c14] px-3 py-2 flex items-center gap-3 transition-colors"
+                  style={{ borderColor: credentialsFilled ? accent : autofillStarted ? `${accent}99` : '#374151' }}
+                >
+                  <div className="flex-1 min-w-0">
+                    <div className="text-xs font-black tracking-widest text-gray-400">{cfg.twoFa.loginLabel}</div>
+                    <div
+                      data-testid="mail-2fa-login"
+                      className="text-sm font-mono font-black text-white break-all min-h-[1.25rem]"
+                    >
+                      {autofillStarted ? (
+                        loginShown
+                      ) : (
+                        <span className="text-gray-400 font-bold">{cfg.twoFa.loginPlaceholder}</span>
+                      )}
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    data-testid="mail-2fa-passmgr"
+                    disabled={autofillStarted}
+                    aria-expanded={passMgrOpen}
+                    onClick={() => {
+                      sounds.playClick();
+                      setPassMgrOpen((v) => !v);
+                    }}
+                    className={`shrink-0 px-3 py-2 rounded-lg border-2 flex items-center gap-2 text-xs font-black tracking-widest transition-all cursor-pointer disabled:cursor-default disabled:opacity-60 ${
+                      !autofillStarted && !passMgrOpen ? 'animate-pulse' : ''
+                    }`}
+                    style={{
+                      borderColor: accent,
+                      color: accent,
+                      backgroundColor: passMgrOpen ? `${accent}22` : 'transparent'
+                    }}
+                  >
+                    <KeyRound size={16} />
+                    <span>{pm.buttonLabel}</span>
+                  </button>
+                </div>
+
+                {passMgrOpen && !autofillStarted && (
+                  <div
+                    data-testid="mail-2fa-passmgr-popup"
+                    className="absolute left-0 right-0 top-full mt-1.5 z-20 rounded-xl border-2 bg-[#0b1724] shadow-2xl shadow-black/60 p-3 space-y-2"
+                    style={{ borderColor: accent }}
+                  >
+                    <div
+                      className="flex items-center gap-2 text-xs font-black tracking-widest pb-1"
+                      style={{ color: accent }}
+                    >
+                      <Lock size={14} />
+                      <span>{pm.heading}</span>
+                    </div>
+                    {pm.accounts.map((acc) => (
+                      <div
+                        key={acc.id}
+                        data-testid={`mail-2fa-account-${acc.id}`}
+                        className="rounded-lg border px-3 py-2 flex items-center justify-between gap-3"
+                        style={{
+                          borderColor: acc.selectable ? `${accent}88` : '#1f2937',
+                          opacity: acc.selectable ? 1 : 0.6
+                        }}
+                      >
+                        <div className="min-w-0">
+                          <div className="text-sm font-black text-white break-all">{acc.login}</div>
+                          {acc.maskedPassword && (
+                            <div className="text-xs font-bold text-gray-300">{acc.maskedPassword}</div>
+                          )}
+                        </div>
+                        {acc.selectable && (
+                          <button
+                            type="button"
+                            data-testid={`mail-2fa-fill-${acc.id}`}
+                            onClick={handleAutofill}
+                            className="shrink-0 px-4 py-2 rounded-lg font-black text-xs tracking-widest text-[#05090f] cursor-pointer"
+                            style={{ backgroundColor: accent }}
+                          >
+                            {pm.fillLabel}
+                          </button>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                )}
               </div>
-            </div>
 
-            <div className="text-sm sm:text-base font-black text-white text-center">
-              {cfg.twoFa.decision.question}
-            </div>
-
-            {twoFaCodeRejected && (
               <div
-                data-testid="mail-2fa-invalid"
-                role="alert"
-                className="rounded-lg border border-red-500/60 bg-red-950/30 px-3 py-2 text-xs sm:text-sm font-black tracking-wider text-red-300 text-center"
+                className="min-h-[3.5rem] rounded-lg border-2 bg-[#060c14] px-3 py-2 flex flex-col justify-center transition-colors"
+                style={{ borderColor: credentialsFilled ? accent : '#374151' }}
               >
-                {cfg.twoFa.invalidCodeLabel}
+                <div className="text-xs font-black tracking-widest text-gray-400">{cfg.twoFa.passwordLabel}</div>
+                <div data-testid="mail-2fa-password" className="text-sm font-mono font-black text-white min-h-[1.25rem]">
+                  {passwordShown || <span className="text-gray-400 font-bold">{cfg.twoFa.passwordPlaceholder}</span>}
+                </div>
               </div>
-            )}
 
-            <ChoiceCardGrid
-              accent={accent}
-              label={cfg.twoFa.decision.choiceLabel}
-              mono
-              columns={d2Options.length === 2 ? 2 : 3}
-              options={d2Options}
-              decisionNum={cfg.twoFa.decision.decisionNum}
-              selectedId={d2SelectedId}
-              onSelect={(id) => {
-                sounds.playClick();
-                setD2SelectedId(id);
-                setTwoFaCodeRejected(false);
-              }}
-            />
+              {autofillStarted && (
+                <div
+                  data-testid="mail-2fa-autofill-status"
+                  className={`flex items-center gap-2 text-xs font-bold ${
+                    credentialsFilled ? 'text-emerald-300' : 'text-gray-300'
+                  }`}
+                >
+                  {credentialsFilled ? (
+                    <Check size={15} />
+                  ) : (
+                    <Loader2 size={15} className="animate-spin" style={{ color: accent }} />
+                  )}
+                  <span>{credentialsFilled ? pm.filledLabel : pm.fillingLabel}</span>
+                </div>
+              )}
 
-            <div className="flex justify-end">
-              <ConfirmButton
-                accent={accent}
-                label={cfg.twoFa.confirmLabel}
-                enabled={Boolean(d2SelectedId)}
-                onClick={handleConfirmD2}
-                className="w-auto px-8"
-              />
+              {credentialsFilled && (
+                <>
+                  <TransferTarget
+                    transfer={codeTransfer}
+                    id={CODE_FIELD_ID}
+                    label={cfg.twoFa.codeLabel}
+                    value={cfg.twoFa.tabletPanel.code}
+                    placeholder={cfg.twoFa.codePlaceholder}
+                    interactive={!codePlaced}
+                    testId="mail-2fa-code-target"
+                  />
+                  {codeTransfer.warning && (
+                    <div className="text-xs font-bold text-amber-300 bg-amber-500/10 border border-amber-400/40 rounded-lg px-3 py-2">
+                      {codeTransfer.warning}
+                    </div>
+                  )}
+                  <ConfirmButton
+                    accent={accent}
+                    label={cfg.twoFa.confirmLabel}
+                    enabled={codePlaced}
+                    onClick={handleTwoFaLogin}
+                  />
+                </>
+              )}
             </div>
           </div>
 
@@ -711,25 +835,27 @@ export const MailApp: React.FC<BlockProps<MailConfig>> = ({
                   <Tablet size={15} style={{ color: accent }} />
                   <span>{cfg.twoFa.tabletPanel.heading}</span>
                 </div>
-                {cfg.twoFa.notifications.map((notif) => (
-                  <div
-                    key={notif.id}
-                    data-testid={`tablet-notif-${notif.id}`}
-                    className="rounded-lg border border-gray-700 bg-[#0b1724] p-3 space-y-1"
-                  >
-                    <div className="flex items-center justify-between gap-2 text-[0.6875rem]">
-                      <span className="font-black text-gray-200 flex items-center gap-1.5 min-w-0">
-                        <Bell size={12} style={{ color: accent }} className="shrink-0" />
-                        <span className="break-all">{notif.appName}</span>
-                      </span>
-                      <span className="text-gray-400 shrink-0">{notif.timeLabel}</span>
-                    </div>
-                    <div className="text-xs sm:text-sm font-bold text-white font-sans">{notif.message}</div>
+                <div data-testid="tablet-notif" className="rounded-lg border border-gray-700 bg-[#0b1724] p-3 space-y-2">
+                  <div className="flex items-center justify-between gap-2 text-[0.6875rem]">
+                    <span className="font-black text-gray-200 flex items-center gap-1.5 min-w-0">
+                      <Bell size={12} style={{ color: accent }} className="shrink-0" />
+                      <span className="break-all">{cfg.twoFa.tabletPanel.appName}</span>
+                    </span>
+                    <span className="text-gray-400 shrink-0">{cfg.twoFa.tabletPanel.timeLabel}</span>
                   </div>
-                ))}
+                  <TransferSource
+                    transfer={codeTransfer}
+                    id={CODE_FIELD_ID}
+                    label={cfg.twoFa.tabletPanel.codeLabel}
+                    value={cfg.twoFa.tabletPanel.code}
+                    testId="mail-2fa-code-source"
+                    accent="#fbbf24"
+                  />
+                </div>
               </div>
             </SidePanel>
           </SideMonitor>
+          <TransferGhost transfer={codeTransfer} valueOf={() => cfg.twoFa.tabletPanel.code} />
         </>
       );
     }

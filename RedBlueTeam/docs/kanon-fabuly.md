@@ -46,7 +46,7 @@ Skróty ścieżek (wszystko w `RedBlueTeam/src/scenarios/`):
 | 5 | `mission-5-bank-bcorp` | Bank Bcorp | Bankowość / cel: raporty finansowe dot. inwestycji rafinerii w pobliżu Doliny Baryczy | 19.05.2026 | brak przeskoku, zegar pusty | 3,14 | `#00ff66` | 10 | OSINT, VPN, combosquatting `archiwumbcorp.biz`, klonowanie logowania, Caller ID spoofing, vishing + AiTM z 2FA |
 | 6 | `mission-6-greeder` | Greeder (firma Aleksandry Walewskiej, koordynatorki projektu rafinerii) | Cel: zbiórka funduszy dla inwestorów nowej rafinerii na degustacji wina w Grand Hotel | 19.05.2026 | 20:00 -> 22:36 | 2,38 | `#00ff66` | 4 | Zakłócacz sieci komórkowej SUN-03 dostarczony dronem do wentylacji hotelu, fałszywe Wi-Fi `GRAND_HOTEL_WIFI` (evil twin), regulamin z klauzulą o „wszelkich danych”, przekierowanie na fałszywą stronę zbiórki datków |
 | 7 | `mission-7-smith-co` | Smith Co. (pracownicy, 556 numerów telefonów z wycieku) | Koncern paliwowy; po wcześniejszym wycieku danych pracowników | 19.05.2026 | brak zegara; jeden przeskok bez godzin (sama tarcza) po wysyłce SMS | 3,07 | `#00ff66` | 3 | Smishing: fałszywa bramka „SYSTEM MULTIPŁATNICZY” z logotypami 6 popularnych banków, SMS z AI po wycieku danych (link `HTTPS://WERYFIKACJAKONTA.CLOUD`), wysyłka w 3 partiach, przejęcie logowania i kodu SMS, przelew „symbolicznej złotówki” z przesuniętym przecinkiem |
-| 8 | `mission-8-vinci-pr` | Vinci PR (agencja PR) i Greeder (klient agencji) | Agencja PR wspierająca działania Aleksandry Walewskiej i jej rafinerii (greenwashing) | 28.05.2026 | brak zegara; dwa przeskoki bez godzin (sama tarcza) w `//MAIL` | 2,38 | `#00ff66` | 2 | Business Email Compromise (BEC): VPN, brute-force słabego hasła bez 2FA (`MARKETING@VINCIPR.CLOUD` / `VINCIPR123`), ukryty filtr przekierowania na sobowtóra z myślnikiem (`T.ANDERSON@VINCI-PR.CLOUD`), logowanie 2FA z tabletu, podmiana faktury w `//EDYTOR PDF` (data, numer i rachunek `24 2954 2133 3323 0000 1234`), wyłudzenie płatności $ 400 000 |
+| 8 | `mission-8-vinci-pr` | Vinci PR (agencja PR) i Greeder (klient agencji) | Agencja PR wspierająca działania Aleksandry Walewskiej i jej rafinerii (greenwashing) | 28.05.2026 | brak zegara; dwa przeskoki bez godzin (sama tarcza) w `//MAIL` | 2,38 | `#00ff66` | 1 | Business Email Compromise (BEC): VPN, brute-force słabego hasła bez 2FA (`MARKETING@VINCIPR.CLOUD` / `VINCIPR123`), ukryty filtr przekierowania na sobowtóra z myślnikiem (`T.ANDERSON@VINCI-PR.CLOUD`), logowanie przez menedżer haseł z kodem 2FA z tabletu (bez oceny), podmiana faktury w `//EDYTOR PDF` (data, numer i rachunek `24 2954 2133 3323 0000 1234`), wyłudzenie płatności $ 400 000 |
 
 Źródła: nr 1 `M1/json:3-14`, `M1/stages:36`; nr 2 `M2/json:3-16`, `M2/json:37`, `M2/stages:25-42,370`; nr 3 `M3/json:3-15`, `M3/json:49`, `M3/stages:802,837-841`; nr 4 `M4/json:3-16`, `M4/json:31`, `M4/stages:711-712,731-732`; nr 5 `M5/json:3-16,37,43`, `M5/stages:31-559,607-718`; nr 6 `M6/json` (meta, intro), `M6/stages` (`mission6Stages`, przeskok w etapie `jammer_freq`); nr 7 `M7/json:2-16`, `M7/stages`; nr 8 `M8/json:2-16`, `M8/stages`.
 
@@ -58,7 +58,7 @@ Uwagi:
 - M5: bez przeskoku zegara; mostek końcowy ma 3 rozłączne warianty (100% bez odrzuceń / `>= 70%` z usterkami / `< 70%`, `M5/stages:581-601,673-711`).
 - M6: przeskok `20:00 -> 22:36` (20:00 = start zbiórki, dopisane; 22:36 z VR). Liczniki panelu sieci po przeskoku zależą od D1 i D3 (ideał 191 -> 209 gości, $ 191 200 -> $ 194 100; tabela w `M6/scenario.md`, etap 8; dane `NETWORK_COUNTERS` w `M6/stages`). Mostek końcowy w 3 wariantach jak M5.
 - M7: bez zegara (VR go nie pokazuje); przeskok po wysyłce SMS to sama wirująca tarcza. Wszystkie kwoty w zł (decyzja właściciela 03.12.2026, odchylenie od `$` w VR). Mostek końcowy: 2 warianty kwestii gracza (wg D3) i 3 warianty BM jak M5/M6.
-- M8: data `28.05.2026` (pierwsza po `19.05.2026`), bez zegara godzinowego — dwa przeskoki bez godzin (sama tarcza) w `//MAIL` (`mail_2fa` i `mail_compose`). Mostek końcowy w 3 wariantach BM jak M5–M7 (100% / ≥ 70% z odrzuceniem / < 70%; jedno odrzucenie = 75%, dwa = 50%), po czym gracz wysyła 3 kwestie, a BM rozłącza się bez odpowiedzi.
+- M8: data `28.05.2026` (pierwsza po `19.05.2026`), bez zegara godzinowego — dwa przeskoki bez godzin (sama tarcza) w `//MAIL` (`mail_2fa` i `mail_compose`). Mostek końcowy w 3 wariantach BM jak M5–M7 (100% / ≥ 70% z odrzuceniem / < 70%); od 04.12.2026 M8 ma jedną decyzję, więc odrzucenie w D1 = 50% (wariant 3, niezaliczone), a wariant 2 jest nieosiągalny, po czym gracz wysyła 3 kwestie, a BM rozłącza się bez odpowiedzi.
 - Liczba kafelków/etapów: M8 ma 5 aplikacji i 11 etapów (`vpn`, `cracker`, `mail_login`, `mail_agency`, `pass_manager`, `mail_2fa`, `mail_signal`, `pdf_fields`, `pdf_account`, `mail_compose`, `mail_dispute`; `//MAIL` ma 6 etapów, `//EDYTOR PDF` 2).
 - Liczba kafelków/etapów: M7 ma 5 aplikacji i 6 etapów (`tor_search`, `web_project`, `ai_sms`, `sms_paste`, `sms_queue`, `scam`; //SMS ma 2 etapy).
 - Liczba kafelków/etapów: M6 ma 3 aplikacje i 8 etapów (kilka etapów w jednej aplikacji: zakłócacz 4, edytor 2, dron 2).
@@ -83,8 +83,8 @@ Uwagi:
 | M6 koniec | „BITCOINY SĄ JUŻ NA TWOIM KONCIE. TYM RAZEM MIAŁEŚ SPORO SZCZĘŚCIA” (wariant idealny); gracz pyta wcześniej w intro „KIEDY OFICJALNIE DO WAS DOŁĄCZĘ?”, mentor: „JESTEŚ JUŻ PRAWIE U CELU” | `M6/stages` (`drone_escape`), `M6/json` (node_2, node_3) |
 | M6 -> M7 | Brak nazwisk z M6. BM: „FIRMY TRACĄ ZAUFANIE KONTRAHENTÓW I PIENIĄDZE, ALE FREEVOLT WCIĄŻ POZOSTAJE TAJEMNICĄ”, „MUSIMY ZADZIAŁAĆ AGRESYWNIEJ”; pierwszy masowy atak na prywatne pieniądze pracowników — wcześniej ludzie byli tylko drogą do firmy (M2–M4) albo gośćmi oszukanej zbiórki (M6) („NIE BIERZEMY JEŃCÓW”) | `M7/json` (intro) |
 | M7 status gracza | „TO TWOJE PRZEDOSTATNIE ZADANIE” (1:1 z VR mimo planowanych misji 8–10, decyzja właściciela 03.12.2026); koniec: gracz „MAM NADZIEJĘ, ŻE TO KONIEC MOJEJ ROZMOWY KWALIFIKACYJNEJ”, BM „BĄDŹ DOBREJ MYŚLI” (wariant idealny) | `M7/json` (intro), `M7/stages` (`scam`) |
-| M6 -> M8 | Nawiązanie wprost do Aleksandry Walewskiej i Greeder („AGENCJA WYSTAWI OLI GRUBĄ FAKTURĘ”, „DO FIRMY OLI”); po M7 BM wspomina „OSTATNIĄ AKCJĘ” z wyciekiem i kradzieżą danych, a celem jest skłócenie Vinci PR z Greeder (nie kradzież Freevolt) | `M8/json:22-45`, `M8/stages:724` |
-| M8 status gracza | BM w intro: „TO JUŻ CHYBA BĘDZIE OSTATNI TEST” (1:1 z VR mimo M7 „PRZEDOSTATNIE”); koniec: gracz „JESTEM JUŻ OFICJALNIE W SZEREGACH DARKSUN?”, „HALO?”, „JESTEŚ TAM?” — BM rozłącza się bez odpowiedzi (zawieszenie przed M9) | `M8/json:25`, `M8/stages:844-865` |
+| M6 -> M8 | Nawiązanie wprost do Aleksandry Walewskiej i Greeder („AGENCJA WYSTAWI OLI GRUBĄ FAKTURĘ”, „DO FIRMY OLI”); po M7 BM wspomina „OSTATNIĄ AKCJĘ” z wyciekiem i kradzieżą danych, a celem jest skłócenie Vinci PR z Greeder (nie kradzież Freevolt) | `M8/json:22-45`, `M8/stages:702` |
+| M8 status gracza | BM w intro: „TO JUŻ CHYBA BĘDZIE OSTATNI TEST” (1:1 z VR mimo M7 „PRZEDOSTATNIE”); koniec: gracz „JESTEM JUŻ OFICJALNIE W SZEREGACH DARKSUN?”, „HALO?”, „JESTEŚ TAM?” — BM rozłącza się bez odpowiedzi (zawieszenie przed M9) | `M8/json:25`, `M8/stages:822-846` |
 | Plotka w świecie | „W SIECI KRĄŻĄ PLOTKI, ŻE KTOŚ WYKRADŁ PLIKI TECHNOLOGII FREEVOLT” (M4 używa tego jako przykrywki; M1-M3 grupa sama kradnie dokumentację) | `M4/json:37` |
 
 ---
@@ -218,10 +218,10 @@ Adresy e-mail pracowników M3: brak w kodzie. Kontakt firmy: `sales@olcompany.cl
 
 | Postać | Stanowisko / rola | Login / adres | Rola w misji | Źródło |
 |---|---|---|---|---|
-| Tomasz Anderson | Marketing (Vinci PR) | prawdziwy `T.ANDERSON@VINCIPR.CLOUD`; konto-sobowtór hakera `T.ANDERSON@VINCI-PR.CLOUD` (ideał D1) | Nadawca faktur Vinci PR; wariant z myślnikiem przejmuje przekierowaną korespondencję i wysyła podrobioną fakturę | `M8/stages:53-55` (`HACKER_EMAIL`, `REAL_ANDERSON_EMAIL`) |
-| Sandra Jabłońska | Księgowość (Greeder) | `KSIEGOWOSC@GREEDER.CLOUD` | Księgowa Greeder, odbiera i opłaca podrobioną fakturę, potem zgłasza sprawę na policję | `M8/stages:56` (`GREEDER_EMAIL`), maile w `THREAD_27_05`, `SIGNAL_EMAILS`, `DISPUTE_EMAILS` |
-| Aleksandra Walewska („Ola”) | Właścicielka Greeder (z M6) | brak | Wzmiankowana w intro i mostku etapu 2 („WYSTAWI OLI GRUBĄ FAKTURĘ”, „DO FIRMY OLI”) | `M8/json:43`, `M8/stages:724` |
-| K.A. Moss (postać spoza firm) | Nieznana osoba z obcej domeny | `K.A.MOSS@VPR.CLOUD` | Pułapka D1 (`critical`: natychmiastowe wykrycie próby przejęcia poczty) | `M8/stages:404-410` |
+| Tomasz Anderson | Marketing (Vinci PR) | prawdziwy `T.ANDERSON@VINCIPR.CLOUD`; konto-sobowtór hakera `T.ANDERSON@VINCI-PR.CLOUD` (ideał D1) | Nadawca faktur Vinci PR; wariant z myślnikiem przejmuje przekierowaną korespondencję i wysyła podrobioną fakturę | `M8/stages:51-54` (`HACKER_EMAIL`, `REAL_ANDERSON_EMAIL`) |
+| Sandra Jabłońska | Księgowość (Greeder) | `KSIEGOWOSC@GREEDER.CLOUD` | Księgowa Greeder, odbiera i opłaca podrobioną fakturę, potem zgłasza sprawę na policję | `M8/stages:55` (`GREEDER_EMAIL`), maile w `THREAD_27_05`, `SIGNAL_EMAILS`, `DISPUTE_EMAILS` |
+| Aleksandra Walewska („Ola”) | Właścicielka Greeder (z M6) | brak | Wzmiankowana w intro i mostku etapu 2 („WYSTAWI OLI GRUBĄ FAKTURĘ”, „DO FIRMY OLI”) | `M8/json:43`, `M8/stages:702` |
+| K.A. Moss (postać spoza firm) | Nieznana osoba z obcej domeny | `K.A.MOSS@VPR.CLOUD` | Pułapka D1 (`critical`: natychmiastowe wykrycie próby przejęcia poczty) | `M8/stages:414-421` |
 
 ---
 
@@ -308,13 +308,13 @@ Adresy e-mail pracowników M3: brak w kodzie. Kontakt firmy: `sales@olcompany.cl
 
 | Kto | Wartość | Źródło |
 |---|---|---|
-| Skrzynka agencji Vinci PR | `MARKETING@VINCIPR.CLOUD`, hasło złamane brute-force `VINCIPR123`, adres ogólny `GENERAL@VINCIPR.CLOUD` | `M8/stages:50-51,153` |
-| Konto-sobowtór (ideał D1) | `T.ANDERSON@VINCI-PR.CLOUD` (dopisany myślnik względem `T.ANDERSON@VINCIPR.CLOUD`) | `M8/stages:53-55` |
-| Pułapki D1 | `K.A.MOSS@VPR.CLOUD` (`critical`), `HACKER123@CLOUD.COM` (odrzucony B2) | `M8/stages:404-426` |
-| Klient Greeder i bank | `KSIEGOWOSC@GREEDER.CLOUD`, powiadomienia bankowe `POWIADOMIENIA@BANK.COM`, reklamy `ADS@WEBSITE.COM` | `M8/stages:56,163,322` |
-| Kody 2FA na tablecie (D2) | `79513` (aktualny, poczta, ideał), `56299` (wygasły 18 min temu, B2); `43658` z `PORTFEL BTC` usunięty w QA R1 | `M8/stages:444-488` |
-| VPN i host łamacza | VPN: `76.129.191.130` -> `77.141.195.139`; target w logach `//ŁAMACZ HASEŁ`: `193.17.41.255` | `M8/stages:72-73,104-109` |
-| Faktury i rachunki bankowe | Stara: `FV/24/04/26/02412` (`25.04.2026`, konto `60 9231 3214 0000 1211 9214`), nowa: `FV/23/05/26/02412` (`28.05.2026`, `$ 400 000`, konto hakera `24 2954 2133 3323 0000 1234`) | `M8/stages:58-63,601` |
+| Skrzynka agencji Vinci PR | `MARKETING@VINCIPR.CLOUD`, hasło złamane brute-force `VINCIPR123`, adres ogólny `GENERAL@VINCIPR.CLOUD` | `M8/stages:49-50,152` |
+| Konto-sobowtór (ideał D1) | `T.ANDERSON@VINCI-PR.CLOUD` (dopisany myślnik względem `T.ANDERSON@VINCIPR.CLOUD`) | `M8/stages:51-54` |
+| Pułapki D1 | `K.A.MOSS@VPR.CLOUD` (`critical`), `HACKER123@CLOUD.COM` (odrzucony B2) | `M8/stages:414-436` |
+| Klient Greeder i bank | `KSIEGOWOSC@GREEDER.CLOUD`, powiadomienia bankowe `POWIADOMIENIA@BANK.COM`, reklamy `ADS@WEBSITE.COM` | `M8/stages:55,162,321` |
+| Kod 2FA na tablecie (bez oceny) | `79513` (jedyny, jak w VR; przenoszony w pole `KOD 2FA:`). Do 04.12.2026 była to decyzja D2 z kodami `56299` i `43658` | `M8/stages:446-480` |
+| VPN i host łamacza | VPN: `76.129.191.130` -> `77.141.195.139`; target w logach `//ŁAMACZ HASEŁ`: `193.17.41.255` | `M8/stages:71-72,103-106` |
+| Faktury i rachunki bankowe | Stara: `FV/24/04/26/02412` (`25.04.2026`, konto `60 9231 3214 0000 1211 9214`), nowa: `FV/23/05/26/02412` (`28.05.2026`, `$ 400 000`, konto hakera `24 2954 2133 3323 0000 1234`) | `M8/stages:57-62,581-582` |
 
 Wzorzec sobowtórów: M1 zamiana litery „o” na zero (`petr0log.com`), M2 zamiana „b” na „d” (`cardonflow.com`), M3 błędna nazwa „B&O”, M4 domena nie jest sobowtórem (`priv.com` to darmowa domena kandydata), M5 combosquatting (`archiwumbcorp.biz` — dopisane słowo „archiwum” z zachowaniem `.biz`), M8 dopisany myślnik w domenie (`T.ANDERSON@VINCI-PR.CLOUD` zamiast `VINCIPR.CLOUD`).
 

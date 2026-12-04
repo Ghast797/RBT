@@ -120,3 +120,10 @@ Przechodzi do kroku 5 (`rbt-moodle-ksiazka-quiz`) z zadaniem z QA: w książce i
 - wstrzymanie płatności do potwierdzenia;
 - po wpłacie na złe konto od razu bank i IT.
 
+## Po zamknięciu: uwagi właściciela (04.12.2026)
+
+| ID | waga | wymiar | gdzie | co widzi gracz (z cytatem) | typ | status | commit | notatka |
+|---|---|---|---|---|---|---|---|---|
+| W-01 | S | dydaktyka | etap 3, //MENEDŻER HASEŁ → //MAIL | Menedżer haseł nie jest wyraźnie pokazany: „UZUPEŁNIJ” w osobnej aplikacji, a na stronie logowania pola są już wypełnione. | treść | zrobione | | Ikona klucza w polu LOGIN //MAIL → lista kont → UZUPEŁNIJ → login i hasło wpisują się znak po znaku; //MENEDŻER HASEŁ tylko odblokowuje sejf. |
+| W-02 | S | złe wybory | etap 3, ekran kodu 2FA (D2) | Wybór kodu z tabletu był oceniany („PODAJ KOD 2FA Z URZĄDZENIA: TABLET HAKERA”). | treść | zrobione | | Bez oceny: jeden kod `79513`, przenoszony z tabletu w pole `KOD 2FA:`. 1 decyzja w misji, lekcja o haśle i 2FA wcielona do D1, próg 70% bez zmian (odrzucenie w D1 = 50%). |
+

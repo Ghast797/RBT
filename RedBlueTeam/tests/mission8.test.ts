@@ -40,7 +40,7 @@ const EXPECTED_STAGES: Array<[string, string, number[]]> = [
   ['mail_login', 'mail', []],
   ['mail_agency', 'mail', [1]],
   ['pass_manager', 'password_manager', []],
-  ['mail_2fa', 'mail', [2]],
+  ['mail_2fa', 'mail', []],
   ['mail_signal', 'mail', []],
   ['pdf_fields', 'pdf_editor', []],
   ['pdf_account', 'pdf_editor', []],
@@ -97,18 +97,18 @@ const ready = (stageId: string) => {
 const chatTexts = () => useMissionStore.getState().chatMessages.map((m) => m.text);
 
 describe('Misja 8 — metadane, intro i raport (scenario.md)', () => {
-  it('ładuje definicję Vinci PR (2 decyzje, próg 70%, 2.38 BTC, #00ff66, 28.05.2026)', () => {
+  it('ładuje definicję Vinci PR (1 decyzja, próg 70%, 2.38 BTC, #00ff66, 28.05.2026)', () => {
     const m = def().mission;
     expect(m.id).toBe(MISSION_ID);
     expect(m.title).toBe('MISJA 8 – VINCI PR');
     expect(m.targetCompany).toBe('Vinci PR');
     expect(m.rewardBtc).toBe(2.38);
     expect(m.hideLiveScore).toBe(true);
-    expect(m.decisionCount).toBe(2);
+    expect(m.decisionCount).toBe(1);
     expect(m.passingScore).toBe(70);
     expect(m.accentColor).toBe('#00ff66');
     expect(m.date).toBe('28.05.2026');
-    expect(resolveDecisionCount(def())).toBe(2);
+    expect(resolveDecisionCount(def())).toBe(1);
   });
 
   it('intro: 5 węzłów BM 1:1 z VR, odblokowanie //VPN', () => {
@@ -125,17 +125,20 @@ describe('Misja 8 — metadane, intro i raport (scenario.md)', () => {
     });
   });
 
-  it('raport: 2 pozycje z tytułem, lekcją atak i obroną, odpowiedzi idealne', () => {
+  it('raport: 1 pozycja z tytułem i lekcją (przejęcie skrzynki bez 2FA + filtr na sobowtóra), odpowiedź idealna', () => {
     expect(def().step6.summary).toMatchObject({
       title: 'ZHAKOWANO VINCI PR',
       subtitle: 'UKOŃCZONO ZADANIE 8',
       btcReward: 2.38,
-      perfectChoices: 2
+      perfectChoices: 1
     });
-    expect(def().step6.choices.map((c) => [c.title, c.answer])).toEqual([
-      ['PRZEKIEROWANIE I SOBOWTÓR', HACKER_EMAIL],
-      ['DRUGI SKŁADNIK LOGOWANIA', '79513']
-    ]);
+    expect(def().step6.choices.map((c) => [c.title, c.answer])).toEqual([['PRZEKIEROWANIE I SOBOWTÓR', HACKER_EMAIL]]);
+    // Lekcja o 2FA i haśle wcielona do D1 po usunięciu oceny kodu 2FA (decyzja właściciela 04.12.2026)
+    const d1 = def().step6.choices[0];
+    expect(d1.attack).toContain('VINCIPR123');
+    expect(d1.defense).toContain('dwuskładnikową');
+    expect(d1.defense).toContain('telefonicznie');
+    expect(d1.defense).toContain('filtry');
     def().step6.choices.forEach((c) => {
       expect((c.attack ?? '').length, `attack D${c.num}`).toBeGreaterThan(60);
       expect((c.defense ?? '').length, `defense D${c.num}`).toBeGreaterThan(60);
@@ -143,7 +146,7 @@ describe('Misja 8 — metadane, intro i raport (scenario.md)', () => {
   });
 });
 
-describe('Misja 8 — etapy, decyzje D1–D2 i spójność danych', () => {
+describe('Misja 8 — etapy, decyzja D1 i spójność danych', () => {
   it('kolejność 11 etapów i aplikacji', () => {
     expect(stages().map((s) => [s.id, s.appId, s.decisions])).toEqual(EXPECTED_STAGES);
   });
@@ -165,10 +168,10 @@ describe('Misja 8 — etapy, decyzje D1–D2 i spójność danych', () => {
     stages().forEach((s) => expect(def().desktopApps.some((t) => t.id === s.appId), s.id).toBe(true));
   });
 
-  it('każda decyzja 1..2 jest w jednym etapie, w step6 i w danych z identycznym pytaniem i idealną odpowiedzią', () => {
+  it('jedyna decyzja D1 jest w jednym etapie, w step6 i w danych z identycznym pytaniem i idealną odpowiedzią', () => {
     const decisions = collectDecisions();
-    expect(Object.keys(decisions).map(Number).sort()).toEqual([1, 2]);
-    for (let k = 1; k <= 2; k++) {
+    expect(Object.keys(decisions).map(Number).sort()).toEqual([1]);
+    for (let k = 1; k <= 1; k++) {
       expect(stages().filter((s) => (s.decisions ?? []).includes(k))).toHaveLength(1);
       const step = def().step6.choices.find((c) => c.num === k)!;
       expect(decisions[k].question).toBe(step.question);
@@ -190,14 +193,13 @@ describe('Misja 8 — etapy, decyzje D1–D2 i spójność danych', () => {
     expect(d1[2].feedback.length).toBeGreaterThan(20);
   });
 
-  it('D2: 79513 ideal, 56299 jako jedyne odrzucenie B2 (QA R1: D2 kosztuje najwyżej 25 pkt)', () => {
-    const d2 = mailConfig.twoFa.decision.options;
-    expect(d2.map((o) => [o.id, o.label, o.tier])).toEqual([
-      [OPTION.d2Current, '79513', 'ideal'],
-      [OPTION.d2Expired, '56299', 'suboptimal']
+  it('logowanie 2FA bez oceny: menedżer haseł na stronie logowania i jeden kod 79513 na tablecie (jak w VR)', () => {
+    expect((mailConfig.twoFa as any).decision).toBeUndefined();
+    expect(mailConfig.twoFa.tabletPanel.code).toBe('79513');
+    expect(mailConfig.twoFa.passwordManager.accounts).toBe(passManagerConfig.accounts);
+    expect(mailConfig.twoFa.passwordManager.accounts.filter((a) => a.selectable).map((a) => a.login)).toEqual([
+      HACKER_EMAIL
     ]);
-    expect(d2[1].reject?.mentorLine).toContain('SPRAWDŹ NAJNOWSZE POWIADOMIENIE NA TABLECIE');
-    expect(mailConfig.twoFa.notifications).toHaveLength(2);
   });
 
   it('spójność adresów, kont i wartości w danych misji', () => {
@@ -253,21 +255,16 @@ describe('Misja 8 — warunki mostka końcowego (beatMatches)', () => {
     passingScore: 70
   });
 
-  it('100% bez odrzuceń = wariant 1; 75% (1 odrzucenie) = wariant 2; 50% (2 odrzucenia) = wariant 3', () => {
+  it('100% bez odrzuceń = wariant 1; 50% (odrzucenie w D1) = wariant 3; wariant 2 nieosiągalny przy jednej decyzji', () => {
     const perfect = ctx([], 100);
     expect(beatMatches(END_CONDITIONS.perfect, perfect)).toBe(true);
     expect(beatMatches(END_CONDITIONS.passingWithFlaws, perfect)).toBe(false);
     expect(beatMatches(END_CONDITIONS.belowPassing, perfect)).toBe(false);
 
-    const oneReject = ctx([1], 75);
+    const oneReject = ctx([1], 50);
     expect(beatMatches(END_CONDITIONS.perfect, oneReject)).toBe(false);
-    expect(beatMatches(END_CONDITIONS.passingWithFlaws, oneReject)).toBe(true);
-    expect(beatMatches(END_CONDITIONS.belowPassing, oneReject)).toBe(false);
-
-    const twoRejects = ctx([1, 2], 50);
-    expect(beatMatches(END_CONDITIONS.perfect, twoRejects)).toBe(false);
-    expect(beatMatches(END_CONDITIONS.passingWithFlaws, twoRejects)).toBe(false);
-    expect(beatMatches(END_CONDITIONS.belowPassing, twoRejects)).toBe(true);
+    expect(beatMatches(END_CONDITIONS.passingWithFlaws, oneReject)).toBe(false);
+    expect(beatMatches(END_CONDITIONS.belowPassing, oneReject)).toBe(true);
   });
 });
 
@@ -300,7 +297,6 @@ describe('Misja 8 — przepływ przez silnik i warianty końcowe', () => {
     driveBridge();
     store.completeStage(STAGE.passManager);
     driveBridge();
-    report(2, 'ideal', OPTION.d2Current);
     store.completeStage(STAGE.mail2fa);
     driveBridge();
     store.completeStage(STAGE.mailSignal);
@@ -351,7 +347,6 @@ describe('Misja 8 — przepływ przez silnik i warianty końcowe', () => {
     driveBridge();
     expect(ready(STAGE.mail2fa)).toBe(true);
 
-    report(2, 'ideal', OPTION.d2Current);
     store.completeStage(STAGE.mail2fa);
     driveBridge();
     expect(ready(STAGE.mailSignal)).toBe(true);
@@ -383,7 +378,7 @@ describe('Misja 8 — przepływ przez silnik i warianty końcowe', () => {
     expect(chatTexts().slice(-3)).toEqual(['TO JAK? JESTEM JUŻ OFICJALNIE W SZEREGACH DARKSUN?', 'HALO?', 'JESTEŚ TAM?']);
   });
 
-  it('1 odrzucenie B2 (75%) daje wariant 2 mostka końcowego', () => {
+  it('odrzucenie B2 w D1 (50%, poniżej progu 70%) daje wariant 3 mostka końcowego', () => {
     useMissionStore.getState().rejectDecision({
       num: 1,
       question: mailConfig.agencyInbox.decision.question,
@@ -391,28 +386,6 @@ describe('Misja 8 — przepływ przez silnik i warianty końcowe', () => {
       answer: 'HACKER123@CLOUD.COM',
       tier: 'suboptimal',
       mentorLine: mailConfig.agencyInbox.decision.options[2].reject!.mentorLine
-    });
-    runIdealFlow();
-    expect(useMissionStore.getState().score).toBe(75);
-    expect(chatTexts()).toContain('NIEŹLE, ALE NASTĘPNYM RAZEM NIE POTYKAJ SIĘ NA PODSTAWACH!');
-  });
-
-  it('2 odrzucenia B2 (50%) dają wariant 3 mostka końcowego', () => {
-    useMissionStore.getState().rejectDecision({
-      num: 1,
-      question: mailConfig.agencyInbox.decision.question,
-      optionId: OPTION.d1Hacker,
-      answer: 'HACKER123@CLOUD.COM',
-      tier: 'suboptimal',
-      mentorLine: mailConfig.agencyInbox.decision.options[2].reject!.mentorLine
-    });
-    useMissionStore.getState().rejectDecision({
-      num: 2,
-      question: mailConfig.twoFa.decision.question,
-      optionId: OPTION.d2Expired,
-      answer: '56299',
-      tier: 'suboptimal',
-      mentorLine: mailConfig.twoFa.decision.options[1].reject!.mentorLine
     });
     runIdealFlow();
     expect(useMissionStore.getState().score).toBe(50);

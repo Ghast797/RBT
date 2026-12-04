@@ -4,7 +4,7 @@
 - nagroda: 2.38 BTC
 - kolor: #00ff66
 - data fabularna: 28.05.2026
-- ocenianych decyzji: 2
+- ocenianych decyzji: 1
 
 Źródło prawdy: `docs/scenariusz-vr.md` (nagranie VR https://youtu.be/mJdhGeq8N2g) oraz decyzje z sesji dopracowania (`docs/status.md`, tabela „Decyzje właściciela”). Teksty z ekranów, których ten plik nie powtarza, idą **1:1 z `docs/scenariusz-vr.md`**, z jedną stałą zamianą: wszędzie, gdzie gracz działa jako konto hakera „Andersona” (menedżer haseł, logowanie, skrzynka hakera, wysyłka faktury), adres to **`T.ANDERSON@VINCI-PR.CLOUD`**. Prawdziwy `T.ANDERSON@VINCIPR.CLOUD` zostaje nadawcą maili w skrzynkach. Wynik zaliczający: 70% (`passingScore`). Podsumowanie: „ZHAKOWANO VINCI PR”, „UKOŃCZONO ZADANIE 8”.
 
@@ -69,20 +69,17 @@ Mostek: 1:1 z VR, z jedną zmianą w pierwszej kwestii gracza: „…MAM STARĄ 
 ## Etap 3: //MENEDŻER HASEŁ + //MAIL (logowanie 2FA i czekanie na sygnał)
 Klocek: NOWA MINIGRA (menedżer haseł) + //MAIL z etapu 2 (logowanie z kodem, skrzynka hakera)
 Cel dydaktyczny: menedżer haseł i drugi składnik na osobnym urządzeniu chronią konto; atakujący z przejętą korespondencją czeka na moment wystawienia faktury.
-Ekrany: 1:1 z VR (menedżer: lista kont `HACKER123@CLOUD.COM`, `T.ANDERSON@VINCI-PR.CLOUD`, `K.A.MOSS@VPR.CLOUD`, `UZUPEŁNIJ` → `MAIL — PANEL LOGOWANIA` → `PODAJ KOD 2FA Z URZĄDZENIA: TABLET HAKERA` (D2) → `BRAK MAILI` → przeskok → `ODEBRANO NOWE MAILE` → mail „FAKTURA ZOSTANIE WYSŁANA W CIĄGU NASTĘPNYCH DWÓCH DNI.”)
-Oceniane: D2
+Ekrany: 1:1 z VR (menedżer: hasło główne, lista kont `HACKER123@CLOUD.COM`, `T.ANDERSON@VINCI-PR.CLOUD`, `K.A.MOSS@VPR.CLOUD` → `MAIL — PANEL LOGOWANIA` z ikoną menedżera haseł → `UZUPEŁNIJ` → kod 2FA z tabletu → `BRAK MAILI` → przeskok → `ODEBRANO NOWE MAILE` → mail „FAKTURA ZOSTANIE WYSŁANA W CIĄGU NASTĘPNYCH DWÓCH DNI.”)
+Oceniane: brak (decyzja właściciela 04.12.2026 po QA: logowanie to aktywność bez oceny)
 
-Mechanika (decyzja właściciela 04.12.2026): na ekranie kodu prawy monitor pokazuje tablet hakera z dwoma powiadomieniami (QA R1, 04.12.2026: usunięty kod `43658` z `PORTFEL BTC`, żeby D2 kosztowała najwyżej jedno odrzucenie): aktualny kod logowania do poczty `79513` (`POCZTA (T.ANDERSON@VINCI-PR.CLOUD)` · teraz: `Twój kod logowania: 79513`) oraz wcześniejszy, wygasły kod do poczty `56299` (`POCZTA (T.ANDERSON@VINCI-PR.CLOUD)` · 18 min temu (wygasł): `Twój kod logowania: 56299`). Gracz klika kartę z kodem. Po błędnym kodzie panel poczty pokazuje nad kartami `NIEPRAWIDŁOWY KOD 2FA — LOGOWANIE ODRZUCONE.` (QA R1), obok odrzucenia mentora.
+Mechanika (decyzja właściciela 04.12.2026 po QA, zastępuje D2): `//MENEDŻER HASEŁ` odblokowuje się hasłem głównym i pokazuje sejf z trzema kontami (`T.ANDERSON@VINCI-PR.CLOUD` wyróżnione jako `KONTO DO LOGOWANIA`), potem DALEJ. Samo użycie menedżera gracz widzi na stronie logowania `//MAIL`: pola `LOGIN:` i `HASŁO:` są puste, w polu `LOGIN:` jest przycisk z kluczem `MENEDŻER HASEŁ`; po kliknięciu wysuwa się lista zapisanych kont (`MENEDŻER HASEŁ — ZAPISANE KONTA`), a przy `T.ANDERSON@VINCI-PR.CLOUD` jest `UZUPEŁNIJ`. Po kliknięciu login i hasło wpisują się same znak po znaku (`MENEDŻER HASEŁ UZUPEŁNIA DANE LOGOWANIA…` → `DANE LOGOWANIA UZUPEŁNIONE Z MENEDŻERA HASEŁ.`). Potem pojawia się pole `KOD 2FA:`; prawy monitor pokazuje tablet hakera z jednym powiadomieniem jak w VR (`POCZTA (T.ANDERSON@VINCI-PR.CLOUD)` · teraz · `TWÓJ KOD LOGOWANIA` `79513`). Gracz przenosi kod w pole (przeciąganie lub klik–klik) i klika `ZALOGUJ Z KODEM`. Bez złych opcji, bez punktów.
 
 ZADANIA:
 - `//MENEDŻER HASEŁ` (hasło główne): `WPROWADŹ HASŁO GŁÓWNE I OTWÓRZ MENEDŻER HASEŁ.`
-- `//MENEDŻER HASEŁ` (lista kont): `WYBIERZ KONTO T.ANDERSON@VINCI-PR.CLOUD I UZUPEŁNIJ DANE LOGOWANIA.`
-- `//MAIL` ekran 2FA (D2): `SPRAWDŹ POWIADOMIENIA NA TABLECIE I WYBIERZ AKTUALNY KOD LOGOWANIA DO POCZTY.`
+- `//MENEDŻER HASEŁ` (sejf odblokowany): `SEJF ODBLOKOWANY. KLIKNIJ DALEJ I OTWÓRZ //MAIL — TAM MENEDŻER UZUPEŁNI DANE LOGOWANIA.`
+- `//MAIL` logowanie (przed uzupełnieniem): `KLIKNIJ IKONĘ MENEDŻERA HASEŁ W POLU LOGIN I UZUPEŁNIJ DANE KONTA T.ANDERSON@VINCI-PR.CLOUD.`
+- `//MAIL` logowanie (kod): `PRZENIEŚ KOD 2FA Z TABLETU NA PRAWYM MONITORZE DO POLA KOD 2FA I ZALOGUJ SIĘ.`
 - `//MAIL` skrzynka po przeskoku: `OTWÓRZ NAJNOWSZĄ WIADOMOŚĆ OD TOMASZA ANDERSONA Z SYGNAŁEM O WYSYŁCE FAKTURY.`
-
-Decyzja D2: "PODAJ KOD 2FA Z URZĄDZENIA: TABLET HAKERA" (w raporcie: „CZY WYBRANO ODPOWIEDNI KOD SMS DO ZALOGOWANIA SIĘ?”)
-- `79513` | ideal | —
-- `56299` | suboptimal, odrzucany przez mentora (B2): "TEN KOD JUŻ WYGASŁ — SPRAWDŹ NAJNOWSZE POWIADOMIENIE NA TABLECIE. WYBIERZ INACZEJ." | feedback: `Wpisałeś wygasły kod z wcześniejszego logowania zamiast najnowszego powiadomienia do poczty.`
 
 Pełne treści maili widocznych w VR tylko w podglądzie (skrzynka `T.ANDERSON@VINCI-PR.CLOUD`, `28.05`, poza otwartym mailem „FAKTURA ZOSTANIE WYSŁANA…” i dwoma z `27.05` powyżej):
 - `T.ANDERSON@VINCIPR.CLOUD` (`28.05`, `FAKTURA FV/23/05/26/02412`): „CIESZĘ SIĘ, ŻE WSZYSTKO SIĘ ZGADZA, KAMPANIA PRZEBIEGŁA ZGODNIE Z PLANEM. ZARAZ DOŚLĘ JESZCZE OSTATNI PLIK DO PODGLĄDU.” / „TOMASZ ANDERSON, MARKETING”
@@ -141,7 +138,7 @@ Mostek końcowy: kwestie gracza 1:1 z VR („UDAŁO NAM SIĘ…”, „TO JAK? J
 - BM, wariant 3 (wynik < 70%): „PRZELEW POSZEDŁ, ALE ZROBIŁEŚ ZA DUŻO BŁĘDÓW PO DRODZE. PRZEJRZYJ RAPORT”
 - odblokuj: //RAPORT POOPERACYJNY
 
-Uwaga do wariantów: obie decyzje mają tylko odrzucenia (B2) i jeden `critical`, więc gracz zawsze kończy na ścieżce idealnej i dalsze teksty nie potrzebują wariantów. Wynik (każde odrzucenie −25 pkt): bez odrzuceń 100%, jedno odrzucenie (D1 albo D2) 75%, dwa odrzucenia (po jednym w D1 i D2) 50% — wszystkie trzy warianty BM są osiągalne. Każda decyzja ma jedną opcję B2, więc żadna sama nie przesądza o niezaliczeniu (QA R1, 04.12.2026).
+Uwaga do wariantów: jedyna oceniana decyzja D1 ma tylko odrzucenie (B2) i jeden `critical`, więc gracz zawsze kończy na ścieżce idealnej i dalsze teksty nie potrzebują wariantów. Wynik (odrzucenie −50 pkt, jedna decyzja = 100 pkt): bez odrzucenia 100% (wariant 1), odrzucenie `HACKER123@CLOUD.COM` 50% (wariant 3, poniżej progu 70% — misja niezaliczona, powtórka). Wariant 2 jest nieosiągalny; zostaje w danych bez zmian. Decyzja właściciela 04.12.2026 po QA: kod 2FA bez oceny, a próg 70% bez zmian, więc odrzucenie w D1 oznacza powtórkę.
 
 ---
 
@@ -149,13 +146,9 @@ Uwaga do wariantów: obie decyzje mają tylko odrzucenia (B2) i jeden `critical`
 
 Lekcje przy decyzjach (format: `mission-standard.md`, „Raport końcowy”; wzorzec M5 D1–D3). Tematy z kart VR: „SIŁA HASEŁ”, „NAJLEPSZE ZABEZPIECZENIA”, „FILTRY NA POCZCIE”.
 
-D1 — PRZEKIEROWANIE I SOBOWTÓR:
-- Atak: Ustawiasz w skrzynce ukryty filtr, który kopiuje pocztę na adres różniący się od firmowego jednym myślnikiem (VINCI-PR zamiast VINCIPR).
-- Obrona: Każdą zmianę numeru konta na fakturze potwierdź telefonicznie pod numerem, który już znasz, nie z maila. Regularnie przeglądaj filtry i przekierowania w poczcie i usuwaj obce.
-
-D2 — DRUGI SKŁADNIK LOGOWANIA:
-- Atak: Skrzynka agencji miała proste hasło VINCIPR123 i nie miała drugiego składnika, więc złamałeś ją w kilka sekund.
-- Obrona: Włącz na poczcie firmowej weryfikację dwuskładnikową (aplikacja lub klucz sprzętowy). Hasło ustaw długie i unikalne, bez nazwy firmy i roku — najlepiej w menedżerze haseł.
+D1 — PRZEKIEROWANIE I SOBOWTÓR (jedyna lekcja raportu; po usunięciu oceny kodu 2FA zawiera też lekcję o haśle i 2FA — decyzja właściciela 04.12.2026):
+- Atak: Złamałeś proste hasło VINCIPR123 do skrzynki agencji bez drugiego składnika i ustawiłeś w niej ukryty filtr, który kopiuje pocztę na adres różniący się od firmowego jednym myślnikiem (VINCI-PR zamiast VINCIPR).
+- Obrona: Włącz na poczcie firmowej weryfikację dwuskładnikową, a hasło ustaw długie i unikalne, bez nazwy firmy i roku — najlepiej w menedżerze haseł. Każdą zmianę numeru konta na fakturze potwierdź telefonicznie pod numerem, który już znasz, nie z maila. Regularnie przeglądaj filtry i przekierowania w poczcie i usuwaj obce.
 
 Lekcje VR („CO POWINIENEŚ ZAPAMIĘTAĆ?”, „PODSUMOWUJĄC — NA CO NALEŻY UWAŻAĆ”) trafiają do książki Moodle w kroku 5. Tam też (decyzja QA R1, 04.12.2026): zmiana hasła nie usuwa obcych filtrów, reakcja na alert o zmianie hasła, po wpłacie na złe konto natychmiast telefon do banku i IT.
 
@@ -165,7 +158,8 @@ Lekcje VR („CO POWINIENEŚ ZAPAMIĘTAĆ?”, „PODSUMOWUJĄC — NA CO NALEŻ
 - `[ZMIANA WZGLĘDEM VR]` **D1, ideal**: sobowtór `T.ANDERSON@VINCI-PR.CLOUD` (konto hakera) zamiast `T.ANDERSON@VINCIPR.CLOUD`; zmiana obejmuje menedżer haseł, logowanie, skrzynkę hakera i wysyłkę faktury. Prawdziwy adres zostaje u nadawców maili.
 - `[ZMIANA WZGLĘDEM VR]` **D1, `K.A.MOSS@VPR.CLOUD`**: `critical` od razu przy wyborze, bez dalszej gry i maila `CEO@VINCIPR.CLOUD` „ATAK NA VINCIPR”.
 - `[ZMIANA WZGLĘDEM VR]` **D1, `HACKER123@CLOUD.COM`**: odrzucenie przez mentora (B2) — w VR bez skutku.
-- `[ZMIANA WZGLĘDEM VR]` **D2**: tablet z dwoma powiadomieniami (aktualny, wygasły); wygasły kod odrzuca mentor (B2), a poczta pokazuje `NIEPRAWIDŁOWY KOD 2FA — LOGOWANIE ODRZUCONE.`
+- `[ZMIANA WZGLĘDEM VR]` **Kod 2FA bez oceny** (decyzja właściciela 04.12.2026 po QA): w VR to decyzja D2; tu gracz przenosi jedyny kod `79513` z tabletu w pole `KOD 2FA:`. Raport ma jedną decyzję (D1).
+- `[ZMIANA WZGLĘDEM VR]` **Menedżer haseł na stronie logowania**: `UZUPEŁNIJ` jest w podpowiedzi menedżera w polu `LOGIN:` `//MAIL` (login i hasło wpisują się na oczach gracza), a `//MENEDŻER HASEŁ` tylko odblokowuje sejf.
 - `[ZMIANA WZGLĘDEM VR]` **Mail Vinci „OSTATNIE OSTRZEŻENIE”**: „NIE OTRZYMALIŚMY JESZCZE PŁATNOŚCI…” zamiast „MINĄŁ TERMIN ZAPŁACENIA…” (wszystkie maile mają datę 28.05).
 - `[ZMIANA WZGLĘDEM VR]` **Dane z czatu**: adres i numer konta jako karta na prawym monitorze (przeciąganie lub klik–klik) zamiast rzutu kostką.
 - `[ZMIANA WZGLĘDEM VR]` **Tablet**: na prawym monitorze ekranu kodu zamiast rozejrzenia się po pokoju.

@@ -2,7 +2,6 @@ import type { ChoiceOption } from '../../../engine/types/mission';
 
 /** Nazwy kluczy `customState` używanych przez minigry Misji 8. */
 export const M8_CRACKED_KEY = 'm8_cracked_password';
-export const M8_AUTOFILLED_KEY = 'm8_autofilled_account';
 
 export interface EmailMessage {
   id: string;
@@ -17,14 +16,6 @@ export interface EmailMessage {
   };
   /** Znacznik wiadomości wymaganej do przejścia dalej (np. faktura z 25.04, sygnał lub spór/bank). */
   role?: 'old_invoice' | 'signal' | 'bank_transfer' | 'greeder_dispute' | 'vinci_dispute';
-}
-
-export interface TabletNotification {
-  id: string;
-  appName: string;
-  timeLabel: string;
-  message: string;
-  expired?: boolean;
 }
 
 export interface PasswordCrackerConfig {
@@ -61,6 +52,7 @@ export interface PasswordManagerAccount {
   service: string;
   login: string;
   maskedPassword?: string;
+  /** Konto, którym gracz loguje się w //MAIL (wyróżnione; w podpowiedzi na stronie logowania ma przycisk UZUPEŁNIJ). */
   selectable: boolean;
 }
 
@@ -68,7 +60,6 @@ export interface PasswordManagerConfig {
   title: string;
   subtitle: string;
   stageId: string;
-  autofillStateKey: string;
   masterPrompt: string;
   masterPasswordLabel: string;
   masterPasswordPlaceholder: string;
@@ -78,15 +69,14 @@ export interface PasswordManagerConfig {
   accountsHeading: string;
   loginPrefix: string;
   passwordPrefix: string;
-  fillButtonLabel: string;
-  filledBadgeLabel: string;
-  filledNotice: string;
+  /** Znacznik przy koncie, którym gracz zaloguje się w //MAIL. */
+  targetBadgeLabel: string;
+  unlockedNotice: string;
   nextLabel: string;
   accounts: PasswordManagerAccount[];
   tasks: {
     master: string;
-    accounts: string;
-    done: string;
+    unlocked: string;
   };
 }
 
@@ -152,7 +142,6 @@ export interface MailConfig {
     dispute: string;
   };
   crackedStateKey: string;
-  autofillStateKey: string;
   agencyEmail: string;
   hackerEmail: string;
   greederEmail: string;
@@ -209,28 +198,38 @@ export interface MailConfig {
   twoFa: {
     heading: string;
     loginLabel: string;
+    loginPlaceholder: string;
     passwordLabel: string;
+    passwordPlaceholder: string;
     maskedPassword: string;
+    /** Podpowiedź menedżera haseł na stronie logowania (ikona klucza w polu LOGIN → lista kont → UZUPEŁNIJ). */
+    passwordManager: {
+      buttonLabel: string;
+      heading: string;
+      fillLabel: string;
+      fillingLabel: string;
+      filledLabel: string;
+      accounts: PasswordManagerAccount[];
+    };
+    codeLabel: string;
+    codePlaceholder: string;
+    /** Tablet hakera na prawym monitorze: jedno powiadomienie z kodem do przeniesienia w pole kodu. */
     tabletPanel: {
       heading: string;
       sub: string;
+      appName: string;
+      timeLabel: string;
+      codeLabel: string;
+      code: string;
     };
-    notifications: TabletNotification[];
     confirmLabel: string;
-    /** Komunikat systemu poczty po błędnym kodzie (obok odrzucenia mentora). */
-    invalidCodeLabel: string;
     emptyInboxTitle: string;
     emptyInboxSubtitle: string;
     waitingTitle: string;
     tasks: {
+      autofill: string;
       enterCode: string;
       emptyInbox: string;
-    };
-    decision: {
-      decisionNum: number;
-      question: string;
-      choiceLabel: string;
-      options: ChoiceOption[];
     };
   };
   signalInbox: {

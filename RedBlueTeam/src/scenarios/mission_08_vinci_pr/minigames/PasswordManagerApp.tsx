@@ -1,10 +1,10 @@
 // Etap 3a — //MENEDŻER HASEŁ (Misja 8, bez oceny):
 //   Ekran 1: WPROWADŹ HASŁO, ABY OTRZYMAĆ DOSTĘP DO MENEDŻERA HASEŁ (klik w pole → wpisuje ***************) → ZALOGUJ → ModuleLoader
-//   Ekran 2: lista 3 kont (HACKER123@CLOUD.COM, T.ANDERSON@VINCI-PR.CLOUD z przyciskiem UZUPEŁNIJ, K.A.MOSS@VPR.CLOUD)
-//   → UZUPEŁNIJ (zapisuje customState) → DALEJ → onComplete()
+//   Ekran 2: odblokowany sejf — lista 3 kont (HACKER123@CLOUD.COM, T.ANDERSON@VINCI-PR.CLOUD wyróżnione, K.A.MOSS@VPR.CLOUD)
+//   → DALEJ → onComplete(). Samo uzupełnienie danych gracz robi na stronie logowania //MAIL (ikona klucza, decyzja właściciela 04.12.2026).
 
 import React, { useEffect, useState } from 'react';
-import { Check, KeyRound, Lock, Mail } from 'lucide-react';
+import { KeyRound, Lock, Mail, Unlock } from 'lucide-react';
 import { AppHeader } from '../../../engine/components/AppHeader';
 import { ConfirmButton } from '../../../engine/components/ConfirmButton';
 import { LOADER_MS, ModuleLoader } from '../../../engine/components/ModuleLoader';
@@ -21,15 +21,11 @@ export const PasswordManagerApp: React.FC<BlockProps<PasswordManagerConfig>> = (
   stage
 }) => {
   const accent = useMissionStore((s) => s.activeMission.mission?.accentColor) || '#f59e0b';
-  const setCustomState = useMissionStore((s) => s.setCustomState);
   const alreadyDone = !!stage?.completed;
 
   const [screen, setScreen] = useState<Screen>(alreadyDone ? 'accounts' : 'master');
   const [typedLen, setTypedLen] = useState(alreadyDone ? cfg.masterMaskedValue.length : 0);
   const [typingMaster, setTypingMaster] = useState(false);
-  const [filledAccount, setFilledAccount] = useState<string | null>(
-    alreadyDone ? (cfg.accounts.find((a) => a.selectable)?.login ?? null) : null
-  );
 
   const masterTyped = typedLen >= cfg.masterMaskedValue.length;
 
@@ -58,24 +54,12 @@ export const PasswordManagerApp: React.FC<BlockProps<PasswordManagerConfig>> = (
     setScreen('loading');
   };
 
-  const handleAutofill = (login: string) => {
-    if (filledAccount) return;
-    sounds.playSuccess();
-    setFilledAccount(login);
-    setCustomState(cfg.autofillStateKey, login);
-  };
-
   const handleNext = () => {
     sounds.playClick();
     onComplete();
   };
 
-  const task =
-    screen === 'master'
-      ? cfg.tasks.master
-      : filledAccount
-        ? cfg.tasks.done
-        : cfg.tasks.accounts;
+  const task = screen === 'master' ? cfg.tasks.master : cfg.tasks.unlocked;
 
   if (screen === 'loading') {
     return (
@@ -147,14 +131,13 @@ export const PasswordManagerApp: React.FC<BlockProps<PasswordManagerConfig>> = (
 
           <div className="flex flex-col gap-3">
             {cfg.accounts.map((acc) => {
-              const isFilled = filledAccount === acc.login;
               return (
                 <div
                   key={acc.id}
                   data-testid={`passmgr-account-${acc.id}`}
                   className="rounded-xl border-2 px-4 py-3.5 bg-[#08101a] flex flex-wrap items-center justify-between gap-3 transition-all"
                   style={{
-                    borderColor: isFilled ? '#00ff66' : acc.selectable ? `${accent}88` : '#1f2937',
+                    borderColor: acc.selectable ? accent : '#1f2937',
                     opacity: acc.selectable ? 1 : 0.72
                   }}
                 >
@@ -187,38 +170,32 @@ export const PasswordManagerApp: React.FC<BlockProps<PasswordManagerConfig>> = (
                   </div>
 
                   {acc.selectable && (
-                    <button
-                      type="button"
-                      data-testid={`passmgr-fill-${acc.id}`}
-                      disabled={!!filledAccount}
-                      onClick={() => handleAutofill(acc.login)}
-                      className="px-4 py-2 rounded-lg font-black text-xs tracking-widest text-[#05090f] flex items-center gap-2 cursor-pointer disabled:cursor-default transition-all"
-                      style={{
-                        backgroundColor: isFilled ? '#00ff66' : accent,
-                        opacity: filledAccount && !isFilled ? 0.5 : 1
-                      }}
+                    <span
+                      data-testid={`passmgr-target-${acc.id}`}
+                      className="px-3 py-1.5 rounded-lg font-black text-xs tracking-widest text-[#05090f] flex items-center gap-1.5"
+                      style={{ backgroundColor: accent }}
                     >
-                      {isFilled && <Check size={14} />}
-                      <span>{isFilled ? cfg.filledBadgeLabel : cfg.fillButtonLabel}</span>
-                    </button>
+                      <KeyRound size={13} />
+                      <span>{cfg.targetBadgeLabel}</span>
+                    </span>
                   )}
                 </div>
               );
             })}
           </div>
 
-          {filledAccount && (
-            <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-              <div
-                data-testid="passmgr-filled-notice"
-                className="flex items-center gap-2 text-xs sm:text-sm font-bold text-emerald-300"
-              >
-                <Check size={16} />
-                <span>{cfg.filledNotice}</span>
-              </div>
-              <ConfirmButton accent={accent} label={cfg.nextLabel} onClick={handleNext} className="w-auto px-8" />
+          <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+            <div
+              data-testid="passmgr-unlocked-notice"
+              className="flex items-center gap-2 text-xs sm:text-sm font-bold text-emerald-300"
+            >
+              <Unlock size={16} />
+              <span>{cfg.unlockedNotice}</span>
             </div>
-          )}
+            {!alreadyDone && (
+              <ConfirmButton accent={accent} label={cfg.nextLabel} onClick={handleNext} className="w-auto px-8" />
+            )}
+          </div>
         </div>
       )}
     </div>

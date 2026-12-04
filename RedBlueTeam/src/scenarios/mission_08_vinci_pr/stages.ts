@@ -6,7 +6,7 @@
 // Aplikacje i etapy (kolejność = kolejność w `mission8Stages`):
 //   //VPN             (vpn_app):          vpn
 //   //ŁAMACZ HASEŁ    (password_cracker): cracker
-//   //MAIL            (mail):             mail_login → mail_agency (D1) → … → mail_2fa (D2) → mail_signal → … → mail_compose → mail_dispute
+//   //MAIL            (mail):             mail_login → mail_agency (D1) → … → mail_2fa (menedżer haseł + kod 2FA, bez oceny) → mail_signal → … → mail_compose → mail_dispute
 //   //MENEDŻER HASEŁ  (password_manager): pass_manager
 //   //EDYTOR PDF      (pdf_editor):       pdf_fields → pdf_account
 
@@ -16,10 +16,11 @@ import type {
   EmailMessage,
   MailConfig,
   PasswordCrackerConfig,
+  PasswordManagerAccount,
   PasswordManagerConfig,
   PdfEditorConfig
 } from './minigames/types';
-import { M8_AUTOFILLED_KEY, M8_CRACKED_KEY } from './minigames/types';
+import { M8_CRACKED_KEY } from './minigames/types';
 
 // ---------------------------------------------------------------------------
 // WSPÓLNE STAŁE (jedno źródło prawdy w danych misji)
@@ -42,9 +43,7 @@ export const STAGE = {
 export const OPTION = {
   d1Moss: 'k_a_moss',
   d1Anderson: 't_anderson_lookalike',
-  d1Hacker: 'hacker123',
-  d2Current: 'code_79513',
-  d2Expired: 'code_56299'
+  d1Hacker: 'hacker123'
 } as const;
 
 export const AGENCY_EMAIL = 'MARKETING@VINCIPR.CLOUD';
@@ -332,8 +331,21 @@ const DISPUTE_EMAILS: EmailMessage[] = [
 ];
 
 // ---------------------------------------------------------------------------
-// ETAPY 2, 3, 5: //MAIL (vp_mail, D1 + D2)
+// ETAPY 2, 3, 5: //MAIL (vp_mail, D1)
 // ---------------------------------------------------------------------------
+
+/** Konta zapisane w menedżerze haseł hakera — wspólne dla //MENEDŻER HASEŁ i podpowiedzi na stronie logowania //MAIL. */
+const PASSWORD_MANAGER_ACCOUNTS: PasswordManagerAccount[] = [
+  { id: 'acc_hacker', service: 'MAIL', login: 'HACKER123@CLOUD.COM', selectable: false },
+  {
+    id: 'acc_anderson',
+    service: 'MAIL',
+    login: HACKER_EMAIL,
+    maskedPassword: '**********',
+    selectable: true
+  },
+  { id: 'acc_moss', service: 'MAIL', login: 'K.A.MOSS@VPR.CLOUD', selectable: false }
+];
 
 export const mailConfig: MailConfig = {
   title: '//MAIL',
@@ -347,7 +359,6 @@ export const mailConfig: MailConfig = {
     dispute: STAGE.mailDispute
   },
   crackedStateKey: M8_CRACKED_KEY,
-  autofillStateKey: M8_AUTOFILLED_KEY,
   agencyEmail: AGENCY_EMAIL,
   hackerEmail: HACKER_EMAIL,
   greederEmail: GREEDER_EMAIL,
@@ -435,57 +446,36 @@ export const mailConfig: MailConfig = {
   twoFa: {
     heading: 'MAIL — PANEL LOGOWANIA',
     loginLabel: 'LOGIN:',
+    loginPlaceholder: 'UŻYJ MENEDŻERA HASEŁ (IKONA KLUCZA)',
     passwordLabel: 'HASŁO:',
+    passwordPlaceholder: '—',
     maskedPassword: '**********',
+    passwordManager: {
+      buttonLabel: 'MENEDŻER HASEŁ',
+      heading: 'MENEDŻER HASEŁ — ZAPISANE KONTA',
+      fillLabel: 'UZUPEŁNIJ',
+      fillingLabel: 'MENEDŻER HASEŁ UZUPEŁNIA DANE LOGOWANIA…',
+      filledLabel: 'DANE LOGOWANIA UZUPEŁNIONE Z MENEDŻERA HASEŁ.',
+      accounts: PASSWORD_MANAGER_ACCOUNTS
+    },
+    codeLabel: 'KOD 2FA:',
+    codePlaceholder: 'PRZENIEŚ KOD Z TABLETU HAKERA',
     tabletPanel: {
       heading: 'TABLET HAKERA',
-      sub: 'POWIADOMIENIA Z KODAMI JEDNORAZOWYMI 2FA'
+      sub: 'PRZECIĄGNIJ LUB KLIKNIJ KOD I WSTAW GO W POLE KOD 2FA.',
+      appName: `POCZTA (${HACKER_EMAIL})`,
+      timeLabel: 'teraz',
+      codeLabel: 'TWÓJ KOD LOGOWANIA',
+      code: '79513'
     },
-    notifications: [
-      {
-        id: 'notif_current',
-        appName: `POCZTA (${HACKER_EMAIL})`,
-        timeLabel: 'teraz',
-        message: 'Twój kod logowania: 79513'
-      },
-      {
-        id: 'notif_expired',
-        appName: `POCZTA (${HACKER_EMAIL})`,
-        timeLabel: '18 min temu (wygasł)',
-        message: 'Twój kod logowania: 56299',
-        expired: true
-      }
-    ],
     confirmLabel: 'ZALOGUJ Z KODEM',
-    invalidCodeLabel: 'NIEPRAWIDŁOWY KOD 2FA — LOGOWANIE ODRZUCONE.',
     emptyInboxTitle: 'BRAK MAILI',
     emptyInboxSubtitle: 'OCZEKIWANIE NA PRZEKIEROWANE WIADOMOŚCI…',
     waitingTitle: 'ODŚWIEŻANIE SKRZYNKI…',
     tasks: {
-      enterCode: 'SPRAWDŹ POWIADOMIENIA NA TABLECIE I WYBIERZ AKTUALNY KOD LOGOWANIA DO POCZTY.',
+      autofill: `KLIKNIJ IKONĘ MENEDŻERA HASEŁ W POLU LOGIN I UZUPEŁNIJ DANE KONTA ${HACKER_EMAIL}.`,
+      enterCode: 'PRZENIEŚ KOD 2FA Z TABLETU NA PRAWYM MONITORZE DO POLA KOD 2FA I ZALOGUJ SIĘ.',
       emptyInbox: 'BRAK MAILI — CZEKAMY NA SYGNAŁ O FAKTURZE…'
-    },
-    decision: {
-      decisionNum: 2,
-      question: 'PODAJ KOD 2FA Z URZĄDZENIA: TABLET HAKERA',
-      choiceLabel: 'WYBIERZ KOD 2FA',
-      options: [
-        {
-          id: OPTION.d2Current,
-          label: '79513',
-          tier: 'ideal',
-          feedback: ''
-        },
-        {
-          id: OPTION.d2Expired,
-          label: '56299',
-          tier: 'suboptimal',
-          feedback: 'Wpisałeś wygasły kod z wcześniejszego logowania zamiast najnowszego powiadomienia do poczty.',
-          reject: {
-            mentorLine: 'TEN KOD JUŻ WYGASŁ — SPRAWDŹ NAJNOWSZE POWIADOMIENIE NA TABLECIE. WYBIERZ INACZEJ.'
-          }
-        }
-      ]
     }
   },
   signalInbox: {
@@ -537,7 +527,6 @@ export const passManagerConfig: PasswordManagerConfig = {
   title: '//MENEDŻER HASEŁ',
   subtitle: 'SEJF DANYCH LOGOWANIA',
   stageId: STAGE.passManager,
-  autofillStateKey: M8_AUTOFILLED_KEY,
   masterPrompt: 'WPROWADŹ HASŁO, ABY OTRZYMAĆ DOSTĘP DO MENEDŻERA HASEŁ',
   masterPasswordLabel: 'HASŁO:',
   masterPasswordPlaceholder: 'KLIKNIJ, ABY WPROWADZIĆ HASŁO GŁÓWNE',
@@ -547,25 +536,13 @@ export const passManagerConfig: PasswordManagerConfig = {
   accountsHeading: 'ZAPISANE KONTA',
   loginPrefix: 'LOGIN:',
   passwordPrefix: 'HASŁO:',
-  fillButtonLabel: 'UZUPEŁNIJ',
-  filledBadgeLabel: 'UZUPEŁNIONO',
-  filledNotice: `DANE KONTA ${HACKER_EMAIL} PRZEKAZANE DO //MAIL.`,
+  targetBadgeLabel: 'KONTO DO LOGOWANIA',
+  unlockedNotice: `SEJF ODBLOKOWANY. DANE KONTA ${HACKER_EMAIL} UZUPEŁNISZ NA STRONIE LOGOWANIA //MAIL.`,
   nextLabel: 'DALEJ',
-  accounts: [
-    { id: 'acc_hacker', service: 'MAIL', login: 'HACKER123@CLOUD.COM', selectable: false },
-    {
-      id: 'acc_anderson',
-      service: 'MAIL',
-      login: HACKER_EMAIL,
-      maskedPassword: '**********',
-      selectable: true
-    },
-    { id: 'acc_moss', service: 'MAIL', login: 'K.A.MOSS@VPR.CLOUD', selectable: false }
-  ],
+  accounts: PASSWORD_MANAGER_ACCOUNTS,
   tasks: {
     master: 'WPROWADŹ HASŁO GŁÓWNE I OTWÓRZ MENEDŻER HASEŁ.',
-    accounts: `WYBIERZ KONTO ${HACKER_EMAIL} I UZUPEŁNIJ DANE LOGOWANIA.`,
-    done: 'DANE UZUPEŁNIONE. KLIKNIJ DALEJ I ZALOGUJ SIĘ W //MAIL.'
+    unlocked: 'SEJF ODBLOKOWANY. KLIKNIJ DALEJ I OTWÓRZ //MAIL — TAM MENEDŻER UZUPEŁNI DANE LOGOWANIA.'
   }
 };
 
@@ -635,7 +612,8 @@ export const mission8Blocks: Record<string, unknown> = {
 // WARUNKI MOSTKA KOŃCOWEGO (3 rozłączne warianty BM)
 // ---------------------------------------------------------------------------
 
-const ALL_DECISIONS = [1, 2] as const;
+/** Jedyna oceniana decyzja M8 (kod 2FA bez oceny od 04.12.2026), więc wariant 2 mostka końcowego jest nieosiągalny: odrzucenie w D1 = 50%. */
+const ALL_DECISIONS = [1] as const;
 
 const END_PERFECT: BeatCondition = {
   allOf: ALL_DECISIONS.map((decision) => ({ decision, tier: 'ideal' as const, rejected: false }))
@@ -754,7 +732,7 @@ export const mission8Stages: StageDefinition[] = [
   {
     id: STAGE.mail2fa,
     appId: 'mail',
-    decisions: [2],
+    decisions: [],
     completion: {
       closeActiveApp: false,
       unlockDelayMs: 0,

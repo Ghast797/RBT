@@ -11,7 +11,7 @@
     "maxScore": 100,
     "hideLiveScore": true,
     "passingScore": 70,
-    "decisionCount": 2,
+    "decisionCount": 1,
     "targetCompany": "Vinci PR",
     "description": "Scenariusz szkoleniowy SCORM symulujący atak Business Email Compromise (BEC): złamanie prostego hasła do skrzynki bez 2FA, ukryty filtr przekierowania na domenę-sobowtóra i podmianę numeru konta na fakturze, w celu podniesienia świadomości zagrożeń i procedur weryfikacji płatności."
   },
@@ -145,7 +145,7 @@
       "subtitle": "UKOŃCZONO ZADANIE 8",
       "company": "Vinci PR",
       "scorePercent": 100,
-      "perfectChoices": 2,
+      "perfectChoices": 1,
       "goodChoices": 0,
       "criticalErrors": 0,
       "btcReward": 2.38
@@ -157,19 +157,9 @@
         "title": "PRZEKIEROWANIE I SOBOWTÓR",
         "answer": "T.ANDERSON@VINCI-PR.CLOUD",
         "correct": true,
-        "details": "Ustawiasz w skrzynce ukryty filtr, który kopiuje pocztę na adres różniący się od firmowego jednym myślnikiem (VINCI-PR zamiast VINCIPR).",
-        "attack": "Ustawiasz w skrzynce ukryty filtr, który kopiuje pocztę na adres różniący się od firmowego jednym myślnikiem (VINCI-PR zamiast VINCIPR).",
-        "defense": "Każdą zmianę numeru konta na fakturze potwierdź telefonicznie pod numerem, który już znasz, nie z maila. Regularnie przeglądaj filtry i przekierowania w poczcie i usuwaj obce."
-      },
-      {
-        "num": 2,
-        "question": "PODAJ KOD 2FA Z URZĄDZENIA: TABLET HAKERA",
-        "title": "DRUGI SKŁADNIK LOGOWANIA",
-        "answer": "79513",
-        "correct": true,
-        "details": "Skrzynka agencji miała proste hasło VINCIPR123 i nie miała drugiego składnika, więc złamałeś ją w kilka sekund.",
-        "attack": "Skrzynka agencji miała proste hasło VINCIPR123 i nie miała drugiego składnika, więc złamałeś ją w kilka sekund.",
-        "defense": "Włącz na poczcie firmowej weryfikację dwuskładnikową (aplikacja lub klucz sprzętowy). Hasło ustaw długie i unikalne, bez nazwy firmy i roku — najlepiej w menedżerze haseł."
+        "details": "Złamałeś proste hasło VINCIPR123 do skrzynki agencji bez drugiego składnika i ustawiłeś w niej ukryty filtr, który kopiuje pocztę na adres różniący się od firmowego jednym myślnikiem (VINCI-PR zamiast VINCIPR).",
+        "attack": "Złamałeś proste hasło VINCIPR123 do skrzynki agencji bez drugiego składnika i ustawiłeś w niej ukryty filtr, który kopiuje pocztę na adres różniący się od firmowego jednym myślnikiem (VINCI-PR zamiast VINCIPR).",
+        "defense": "Włącz na poczcie firmowej weryfikację dwuskładnikową, a hasło ustaw długie i unikalne, bez nazwy firmy i roku — najlepiej w menedżerze haseł. Każdą zmianę numeru konta na fakturze potwierdź telefonicznie pod numerem, który już znasz, nie z maila. Regularnie przeglądaj filtry i przekierowania w poczcie i usuwaj obce."
       }
     ]
   }

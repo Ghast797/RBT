@@ -23,7 +23,7 @@ import {
 import { PasswordManagerApp } from '../src/scenarios/mission_08_vinci_pr/minigames/PasswordManagerApp';
 import { PdfEditorApp } from '../src/scenarios/mission_08_vinci_pr/minigames/PdfEditorApp';
 import { MailApp } from '../src/scenarios/mission_08_vinci_pr/minigames/MailApp';
-import { M8_AUTOFILLED_KEY, M8_CRACKED_KEY } from '../src/scenarios/mission_08_vinci_pr/minigames/types';
+import { M8_CRACKED_KEY } from '../src/scenarios/mission_08_vinci_pr/minigames/types';
 import type { StageStatus } from '../src/engine/types/mission';
 
 describe('M8 minigry — //ŁAMACZ HASEŁ, //MENEDŻER HASEŁ, //EDYTOR PDF, //MAIL', () => {
@@ -77,7 +77,7 @@ describe('M8 minigry — //ŁAMACZ HASEŁ, //MENEDŻER HASEŁ, //EDYTOR PDF, //M
     expect(onComplete).toHaveBeenCalledTimes(1);
   });
 
-  it('//MENEDŻER HASEŁ: hasło główne, lista 3 kont, UZUPEŁNIJ T.ANDERSON@VINCI-PR.CLOUD i onComplete', () => {
+  it('//MENEDŻER HASEŁ: hasło główne, odblokowany sejf z 3 kontami (T.ANDERSON@VINCI-PR.CLOUD wyróżnione), DALEJ → onComplete', () => {
     const onComplete = vi.fn();
     render(
       <PasswordManagerApp
@@ -100,9 +100,10 @@ describe('M8 minigry — //ŁAMACZ HASEŁ, //MENEDŻER HASEŁ, //EDYTOR PDF, //M
     expect(screen.getByTestId('passmgr-account-acc_hacker').textContent).toContain('HACKER123@CLOUD.COM');
     expect(screen.getByTestId('passmgr-account-acc_moss').textContent).toContain('K.A.MOSS@VPR.CLOUD');
 
-    fireEvent.click(screen.getByTestId('passmgr-fill-acc_anderson'));
-    expect(useMissionStore.getState().customState[M8_AUTOFILLED_KEY]).toBe(HACKER_EMAIL);
-    expect(screen.getByTestId('passmgr-filled-notice')).toBeTruthy();
+    expect(screen.getByTestId('passmgr-account-acc_anderson').textContent).toContain(HACKER_EMAIL);
+    expect(screen.getByTestId('passmgr-target-acc_anderson')).toBeTruthy();
+    expect(screen.queryByTestId('passmgr-target-acc_moss')).toBeNull();
+    expect(screen.getByTestId('passmgr-unlocked-notice').textContent).toContain('//MAIL');
 
     fireEvent.click(screen.getByText(passManagerConfig.nextLabel));
     expect(onComplete).toHaveBeenCalledTimes(1);
@@ -235,7 +236,7 @@ describe('M8 minigry — //ŁAMACZ HASEŁ, //MENEDŻER HASEŁ, //EDYTOR PDF, //M
     expect(onComplete).toHaveBeenCalledTimes(2);
   });
 
-  it('//MAIL etapy 3 i 5: tablet 2FA (B2 + ideal), sygnał, NOWY MAIL i spór z bankiem', () => {
+  it('//MAIL etapy 3 i 5: menedżer haseł na stronie logowania, kod 2FA z tabletu (bez oceny), sygnał, NOWY MAIL i spór z bankiem', () => {
     const onDecision = vi.fn();
     const onComplete = vi.fn();
     const { rerender } = render(
@@ -247,24 +248,39 @@ describe('M8 minigry — //ŁAMACZ HASEŁ, //MENEDŻER HASEŁ, //EDYTOR PDF, //M
       />
     );
 
-    expect(screen.getByTestId('mail-tablet-panel')).toBeTruthy();
-    expect(screen.getByTestId('tablet-notif-notif_current').textContent).toContain('79513');
-    expect(screen.getByTestId('tablet-notif-notif_expired').textContent).toContain('56299');
+    // Tablet: jedno powiadomienie z kodem 79513 (jak w VR)
+    expect(screen.getByTestId('tablet-notif').textContent).toContain('79513');
+    // Przed uzupełnieniem danych: puste pola, brak pola kodu
+    expect(screen.getByTestId('mail-2fa-login').textContent).toBe(mailConfig.twoFa.loginPlaceholder);
+    expect(screen.queryByTestId('mail-2fa-code-target')).toBeNull();
 
-    // D2: wygasły kod odrzuca mentor (B2), a poczta pokazuje komunikat o błędnym kodzie
-    expect(screen.queryByTestId('mail-2fa-invalid')).toBeNull();
-    fireEvent.click(screen.getByText('56299'));
-    fireEvent.click(screen.getByText(mailConfig.twoFa.confirmLabel));
-    expect(useMissionStore.getState().rejectedAttempts[2]).toHaveLength(1);
-    expect(screen.getByTestId('mail-2fa-invalid').textContent).toBe(mailConfig.twoFa.invalidCodeLabel);
-    expect(onDecision).not.toHaveBeenCalled();
+    // Ikona menedżera haseł → lista zapisanych kont → UZUPEŁNIJ
+    fireEvent.click(screen.getByTestId('mail-2fa-passmgr'));
+    expect(screen.getByTestId('mail-2fa-passmgr-popup')).toBeTruthy();
+    expect(screen.queryByTestId('mail-2fa-fill-acc_moss')).toBeNull();
+    fireEvent.click(screen.getByTestId('mail-2fa-fill-acc_anderson'));
+    expect(screen.queryByTestId('mail-2fa-passmgr-popup')).toBeNull();
 
-    // Poprawny kod 79513 → BRAK MAILI → onComplete
-    fireEvent.click(screen.getByText('79513'));
-    fireEvent.click(screen.getByText(mailConfig.twoFa.confirmLabel));
-    expect(onDecision).toHaveBeenCalledWith(
-      expect.objectContaining({ num: 2, optionId: OPTION.d2Current, tier: 'ideal' })
+    // Login i hasło wpisują się znak po znaku
+    tick(200);
+    const partial = screen.getByTestId('mail-2fa-login').textContent ?? '';
+    expect(partial.length).toBeGreaterThan(0);
+    expect(partial.length).toBeLessThan(HACKER_EMAIL.length);
+    tick(3000);
+    expect(screen.getByTestId('mail-2fa-login').textContent).toBe(HACKER_EMAIL);
+    expect(screen.getByTestId('mail-2fa-password').textContent).toBe(mailConfig.twoFa.maskedPassword);
+    expect(screen.getByTestId('mail-2fa-autofill-status').textContent).toBe(
+      mailConfig.twoFa.passwordManager.filledLabel
     );
+
+    // Kod 2FA przeniesiony z tabletu (klik–klik) → ZALOGUJ Z KODEM → BRAK MAILI → onComplete
+    const codeBtn = screen.getByText(mailConfig.twoFa.confirmLabel).closest('button') as HTMLButtonElement;
+    expect(codeBtn.disabled).toBe(true);
+    tap('mail-2fa-code-source');
+    fireEvent.click(screen.getByTestId('mail-2fa-code-target'));
+    expect(codeBtn.disabled).toBe(false);
+    fireEvent.click(codeBtn);
+    expect(onDecision).not.toHaveBeenCalled();
     expect(screen.getByTestId('mail-empty-inbox')).toBeTruthy();
     tick(1100);
     expect(onComplete).toHaveBeenCalledTimes(1);
