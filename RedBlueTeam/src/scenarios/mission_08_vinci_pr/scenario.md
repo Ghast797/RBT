@@ -57,9 +57,9 @@ Pełne treści maili widocznych w VR tylko w podglądzie (skrzynka `MARKETING@VI
 - `ADS@WEBSITE.COM` (`19.04`, `ZAREZERWUJ SWOJE WAKACJE!`): „GRECJA? WŁOCHY? A MOŻE FRANCJA? WYBÓR NALEŻY DO CIEBIE — REZERWUJ Z RABATEM FIRST MINUTE!”
 
 Decyzja D1: "POSIADASZ NASTĘPUJĄCE ADRESY. WYBIERZ TEN, Z POMOCĄ KTÓREGO PRZEPROWADZISZ ATAK:" (w raporcie: „JAKI MAIL WYBRANO DO PRZEPROWADZENIA ATAKU?”)
-- `K.A.MOSS@VPR.CLOUD` | critical (od razu przy wyborze, tytuł domyślny „ZOSTAŁEŚ WYKRYTY!”) | feedback: `Wybrałeś adres nieznanej osoby i obcej domeny, co szybko zdradziło próbę przejęcia korespondencji.` · `failText`: `Przekierowanie na obcy adres K.A.MOSS@VPR.CLOUD od razu wzbudziło podejrzenia — w Vinci PR i Greeder nikt nie zna takiej osoby ani domeny, więc próba przejęcia poczty została wykryta.`
+- `K.A.MOSS@VPR.CLOUD` | critical (od razu przy wyborze, tytuł domyślny „ZOSTAŁEŚ WYKRYTY!”) | feedback: `Wybrałeś adres nieznanej osoby i obcej domeny, co szybko zdradziło próbę przejęcia korespondencji.` · `failText`: `Dział IT Vinci PR zauważył regułę przekierowującą firmową pocztę na nieznaną domenę VPR.CLOUD i zablokował skrzynkę — próba przejęcia korespondencji została wykryta.` (QA R1, 04.12.2026: HACKER123 jest tak oczywisty, że mentor zatrzymuje go przed zapisem; K.A.MOSS wygląda niewinnie, przechodzi i wyłapuje go IT)
 - `T.ANDERSON@VINCI-PR.CLOUD` | ideal | — · po wyborze: `PRZEKIEROWYWANIE WIADOMOŚCI NA: T.ANDERSON@VINCI-PR.CLOUD`
-- `HACKER123@CLOUD.COM` | suboptimal, odrzucany przez mentora (B2): "Z TAKIEGO ADRESU NIKT W GREEDER FAKTURY NIE OPŁACI. WYBIERZ INACZEJ." | feedback: `Adres HACKER123@CLOUD.COM od razu wygląda jak oszustwo — nikt nie potraktuje go jak firmowej poczty.`
+- `HACKER123@CLOUD.COM` | suboptimal, odrzucany przez mentora (B2): "Z TAKIEGO ADRESU NIKT W GREEDER FAKTURY NIE OPŁACI. WYBIERZ INACZEJ." | feedback: `Wybrałeś adres HACKER123@CLOUD.COM, który od razu wygląda jak oszustwo — nikt nie potraktuje go jak firmowej poczty.`
 
 Mostek: 1:1 z VR, z jedną zmianą w pierwszej kwestii gracza: „…MAM STARĄ FAKTURĘ, KTÓRĄ WYSYŁALI DO FIRMY OLI…” (zamiast „AGATY”, decyzja właściciela 04.12.2026).
 - odblokuj: //MENEDŻER HASEŁ
@@ -72,7 +72,7 @@ Cel dydaktyczny: menedżer haseł i drugi składnik na osobnym urządzeniu chron
 Ekrany: 1:1 z VR (menedżer: lista kont `HACKER123@CLOUD.COM`, `T.ANDERSON@VINCI-PR.CLOUD`, `K.A.MOSS@VPR.CLOUD`, `UZUPEŁNIJ` → `MAIL — PANEL LOGOWANIA` → `PODAJ KOD 2FA Z URZĄDZENIA: TABLET HAKERA` (D2) → `BRAK MAILI` → przeskok → `ODEBRANO NOWE MAILE` → mail „FAKTURA ZOSTANIE WYSŁANA W CIĄGU NASTĘPNYCH DWÓCH DNI.”)
 Oceniane: D2
 
-Mechanika (decyzja właściciela 04.12.2026): na ekranie kodu prawy monitor pokazuje tablet hakera z trzema powiadomieniami: aktualny kod logowania do poczty `79513` (`POCZTA (T.ANDERSON@VINCI-PR.CLOUD)` · teraz: `Twój kod logowania: 79513`), kod z innej usługi `43658` (`PORTFEL BTC` · 2 min temu: `Kod autoryzacji logowania: 43658`) oraz wcześniejszy, wygasły kod do poczty `56299` (`POCZTA (T.ANDERSON@VINCI-PR.CLOUD)` · 18 min temu (wygasł): `Twój kod logowania: 56299`). Gracz klika kartę z kodem.
+Mechanika (decyzja właściciela 04.12.2026): na ekranie kodu prawy monitor pokazuje tablet hakera z dwoma powiadomieniami (QA R1, 04.12.2026: usunięty kod `43658` z `PORTFEL BTC`, żeby D2 kosztowała najwyżej jedno odrzucenie): aktualny kod logowania do poczty `79513` (`POCZTA (T.ANDERSON@VINCI-PR.CLOUD)` · teraz: `Twój kod logowania: 79513`) oraz wcześniejszy, wygasły kod do poczty `56299` (`POCZTA (T.ANDERSON@VINCI-PR.CLOUD)` · 18 min temu (wygasł): `Twój kod logowania: 56299`). Gracz klika kartę z kodem. Po błędnym kodzie panel poczty pokazuje nad kartami `NIEPRAWIDŁOWY KOD 2FA — LOGOWANIE ODRZUCONE.` (QA R1), obok odrzucenia mentora.
 
 ZADANIA:
 - `//MENEDŻER HASEŁ` (hasło główne): `WPROWADŹ HASŁO GŁÓWNE I OTWÓRZ MENEDŻER HASEŁ.`
@@ -83,7 +83,6 @@ ZADANIA:
 Decyzja D2: "PODAJ KOD 2FA Z URZĄDZENIA: TABLET HAKERA" (w raporcie: „CZY WYBRANO ODPOWIEDNI KOD SMS DO ZALOGOWANIA SIĘ?”)
 - `79513` | ideal | —
 - `56299` | suboptimal, odrzucany przez mentora (B2): "TEN KOD JUŻ WYGASŁ — SPRAWDŹ NAJNOWSZE POWIADOMIENIE NA TABLECIE. WYBIERZ INACZEJ." | feedback: `Wpisałeś wygasły kod z wcześniejszego logowania zamiast najnowszego powiadomienia do poczty.`
-- `43658` | suboptimal, odrzucany przez mentora (B2): "TO KOD Z INNEJ USŁUGI, NIE DO POCZTY. SPRAWDŹ POWIADOMIENIA NA TABLECIE. WYBIERZ INACZEJ." | feedback: `Wpisałeś kod jednorazowy z innej usługi (PORTFEL BTC) zamiast aktualnego kodu do skrzynki pocztowej.`
 
 Pełne treści maili widocznych w VR tylko w podglądzie (skrzynka `T.ANDERSON@VINCI-PR.CLOUD`, `28.05`, poza otwartym mailem „FAKTURA ZOSTANIE WYSŁANA…” i dwoma z `27.05` powyżej):
 - `T.ANDERSON@VINCIPR.CLOUD` (`28.05`, `FAKTURA FV/23/05/26/02412`): „CIESZĘ SIĘ, ŻE WSZYSTKO SIĘ ZGADZA, KAMPANIA PRZEBIEGŁA ZGODNIE Z PLANEM. ZARAZ DOŚLĘ JESZCZE OSTATNI PLIK DO PODGLĄDU.” / „TOMASZ ANDERSON, MARKETING”
@@ -133,7 +132,7 @@ ZADANIA:
 Pełne treści maili widocznych w VR tylko w podglądzie (skrzynka po wysłaniu faktury, `28.05`, poza 3 otwartymi z VR):
 - `POWIADOMIENIA POCZTY` (`28.05`, `HASŁO POMYŚLNIE ZMIENIONE`): „HASŁO DO KONTA MARKETING@VINCIPR.CLOUD ZOSTAŁO POMYŚLNIE ZMIENIONE PRZEZ ADMINISTRATORA. JEŚLI TO NIE TY WYKONAŁEŚ TĘ OPERACJĘ, SKONTAKTUJ SIĘ Z DZIAŁEM IT.”
 - `KSIEGOWOSC@GREEDER.CLOUD` (`28.05`, `ATAK HAKERSKI`): „DZIEŃ DOBRY, PISZĘ W SPRAWIE WŁAMANIA NA PAŃSTWA POCZTĘ I FAŁSZYWEJ FAKTURY. NASZ DZIAŁ PRAWNY ANALIZUJE SYTUACJĘ — DO WYJAŚNIENIA SPRAWY WSTRZYMUJEMY DALSZĄ WSPÓŁPRACĘ.” / „SANDRA JABŁOŃSKA, KSIĘGOWOŚĆ”
-- `T.ANDERSON@VINCIPR.CLOUD` (`28.05`, `OSTATNIE OSTRZEŻENIE`): „DZIEŃ DOBRY, MINĄŁ TERMIN ZAPŁACENIA FAKTURY FV/23/05/26/02412 NA KWOTĘ 400 000 USD. PROSIMY O PILNE UREGULOWANIE NALEŻNOŚCI NA NASZ RACHUNEK BANKOWY.” / „TOMASZ ANDERSON, MARKETING”
+- `T.ANDERSON@VINCIPR.CLOUD` (`28.05`, `OSTATNIE OSTRZEŻENIE`): „DZIEŃ DOBRY, NIE OTRZYMALIŚMY JESZCZE PŁATNOŚCI ZA FAKTURĘ FV/23/05/26/02412 NA KWOTĘ 400 000 USD. PROSIMY O PILNE UREGULOWANIE NALEŻNOŚCI NA NASZ RACHUNEK BANKOWY.” (QA R1: zamiast „MINĄŁ TERMIN ZAPŁACENIA…” z VR — termin nie mógł minąć w dniu wystawienia faktury) / „TOMASZ ANDERSON, MARKETING”
 - `KSIEGOWOSC@GREEDER.CLOUD` (`28.05`, `OSTATNIE OSTRZEŻENIE`): „DZIEŃ DOBRY, FAKTURA ZOSTAŁA ZAPŁACONA NIEZWŁOCZNIE PO JEJ OTRZYMANIU NA NUMER KONTA WSKAZANY W DOKUMENCIE PRZESŁANYM PRZEZ PANA.” / „SANDRA JABŁOŃSKA, KSIĘGOWOŚĆ”
 
 Mostek końcowy: kwestie gracza 1:1 z VR („UDAŁO NAM SIĘ…”, „TO JAK? JESTEM JUŻ OFICJALNIE W SZEREGACH DARKSUN?”, „HALO?”, „JESTEŚ TAM?”; BM rozłącza się bez odpowiedzi — decyzja właściciela 04.12.2026).
@@ -142,7 +141,7 @@ Mostek końcowy: kwestie gracza 1:1 z VR („UDAŁO NAM SIĘ…”, „TO JAK? J
 - BM, wariant 3 (wynik < 70%): „PRZELEW POSZEDŁ, ALE ZROBIŁEŚ ZA DUŻO BŁĘDÓW PO DRODZE. PRZEJRZYJ RAPORT”
 - odblokuj: //RAPORT POOPERACYJNY
 
-Uwaga do wariantów: obie decyzje mają tylko odrzucenia (B2) i jeden `critical`, więc gracz zawsze kończy na ścieżce idealnej i dalsze teksty nie potrzebują wariantów. Wynik (każde odrzucenie −25 pkt, najwyżej −50 na decyzję): bez odrzuceń 100%, jedno odrzucenie 75%, dwa odrzucenia 50%, trzy 25% — wszystkie trzy warianty BM są osiągalne. Dwa odrzucenia mogą paść w samej D2 (oba błędne kody), co daje niezaliczenie (50%).
+Uwaga do wariantów: obie decyzje mają tylko odrzucenia (B2) i jeden `critical`, więc gracz zawsze kończy na ścieżce idealnej i dalsze teksty nie potrzebują wariantów. Wynik (każde odrzucenie −25 pkt): bez odrzuceń 100%, jedno odrzucenie (D1 albo D2) 75%, dwa odrzucenia (po jednym w D1 i D2) 50% — wszystkie trzy warianty BM są osiągalne. Każda decyzja ma jedną opcję B2, więc żadna sama nie przesądza o niezaliczeniu (QA R1, 04.12.2026).
 
 ---
 
@@ -151,14 +150,14 @@ Uwaga do wariantów: obie decyzje mają tylko odrzucenia (B2) i jeden `critical`
 Lekcje przy decyzjach (format: `mission-standard.md`, „Raport końcowy”; wzorzec M5 D1–D3). Tematy z kart VR: „SIŁA HASEŁ”, „NAJLEPSZE ZABEZPIECZENIA”, „FILTRY NA POCZCIE”.
 
 D1 — PRZEKIEROWANIE I SOBOWTÓR:
-- Atak: Przekierowujesz pocztę na adres różniący się myślnikiem, więc w ciszy śledzisz rozmowy i podszywasz się pod pracownika.
-- Obrona: Regularnie sprawdzaj filtry i reguły przekierowania w ustawieniach poczty. Przy fakturach ze zmienionym numerem konta sprawdź dokładnie adres nadawcy znak po znaku i potwierdź zmianę telefonicznie.
+- Atak: Ustawiasz w skrzynce ukryty filtr, który kopiuje pocztę na adres różniący się od firmowego jednym myślnikiem (VINCI-PR zamiast VINCIPR).
+- Obrona: Każdą zmianę numeru konta na fakturze potwierdź telefonicznie pod numerem, który już znasz, nie z maila. Regularnie przeglądaj filtry i przekierowania w poczcie i usuwaj obce.
 
 D2 — DRUGI SKŁADNIK LOGOWANIA:
-- Atak: Na własnym koncie potrzebujesz świeżego kodu z osobnego urządzenia, podczas gdy słabe hasło agencji bez 2FA złamałeś w sekundę.
-- Obrona: Włącz weryfikację dwuskładnikową (aplikacja lub klucz sprzętowy) na poczcie firmowej i ustaw długie, unikalne hasło w menedżerze haseł. Samo hasło, zwłaszcza krótkie, nie chroni skrzynki przed włamaniem.
+- Atak: Skrzynka agencji miała proste hasło VINCIPR123 i nie miała drugiego składnika, więc złamałeś ją w kilka sekund.
+- Obrona: Włącz na poczcie firmowej weryfikację dwuskładnikową (aplikacja lub klucz sprzętowy). Hasło ustaw długie i unikalne, bez nazwy firmy i roku — najlepiej w menedżerze haseł.
 
-Lekcje VR („CO POWINIENEŚ ZAPAMIĘTAĆ?”, „PODSUMOWUJĄC — NA CO NALEŻY UWAŻAĆ”) trafiają do książki Moodle w kroku 5.
+Lekcje VR („CO POWINIENEŚ ZAPAMIĘTAĆ?”, „PODSUMOWUJĄC — NA CO NALEŻY UWAŻAĆ”) trafiają do książki Moodle w kroku 5. Tam też (decyzja QA R1, 04.12.2026): zmiana hasła nie usuwa obcych filtrów, reakcja na alert o zmianie hasła, po wpłacie na złe konto natychmiast telefon do banku i IT.
 
 ---
 
@@ -166,7 +165,8 @@ Lekcje VR („CO POWINIENEŚ ZAPAMIĘTAĆ?”, „PODSUMOWUJĄC — NA CO NALEŻ
 - `[ZMIANA WZGLĘDEM VR]` **D1, ideal**: sobowtór `T.ANDERSON@VINCI-PR.CLOUD` (konto hakera) zamiast `T.ANDERSON@VINCIPR.CLOUD`; zmiana obejmuje menedżer haseł, logowanie, skrzynkę hakera i wysyłkę faktury. Prawdziwy adres zostaje u nadawców maili.
 - `[ZMIANA WZGLĘDEM VR]` **D1, `K.A.MOSS@VPR.CLOUD`**: `critical` od razu przy wyborze, bez dalszej gry i maila `CEO@VINCIPR.CLOUD` „ATAK NA VINCIPR”.
 - `[ZMIANA WZGLĘDEM VR]` **D1, `HACKER123@CLOUD.COM`**: odrzucenie przez mentora (B2) — w VR bez skutku.
-- `[ZMIANA WZGLĘDEM VR]` **D2**: tablet z trzema powiadomieniami (aktualny, wygasły, z innej usługi `PORTFEL BTC`); błędne kody odrzuca mentor (B2).
+- `[ZMIANA WZGLĘDEM VR]` **D2**: tablet z dwoma powiadomieniami (aktualny, wygasły); wygasły kod odrzuca mentor (B2), a poczta pokazuje `NIEPRAWIDŁOWY KOD 2FA — LOGOWANIE ODRZUCONE.`
+- `[ZMIANA WZGLĘDEM VR]` **Mail Vinci „OSTATNIE OSTRZEŻENIE”**: „NIE OTRZYMALIŚMY JESZCZE PŁATNOŚCI…” zamiast „MINĄŁ TERMIN ZAPŁACENIA…” (wszystkie maile mają datę 28.05).
 - `[ZMIANA WZGLĘDEM VR]` **Dane z czatu**: adres i numer konta jako karta na prawym monitorze (przeciąganie lub klik–klik) zamiast rzutu kostką.
 - `[ZMIANA WZGLĘDEM VR]` **Tablet**: na prawym monitorze ekranu kodu zamiast rozejrzenia się po pokoju.
 - `[ZMIANA WZGLĘDEM VR]` **VPN**: klocek `VpnRouter` zamiast obręczy.

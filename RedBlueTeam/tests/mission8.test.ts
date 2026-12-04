@@ -185,21 +185,19 @@ describe('Misja 8 — etapy, decyzje D1–D2 i spójność danych', () => {
       [OPTION.d1Anderson, HACKER_EMAIL, 'ideal'],
       [OPTION.d1Hacker, 'HACKER123@CLOUD.COM', 'suboptimal']
     ]);
-    expect(d1[0].failText).toMatch(/K\.A\.MOSS@VPR\.CLOUD/);
+    expect(d1[0].failText).toMatch(/VPR\.CLOUD/);
     expect(d1[2].reject?.mentorLine).toBe('Z TAKIEGO ADRESU NIKT W GREEDER FAKTURY NIE OPŁACI. WYBIERZ INACZEJ.');
     expect(d1[2].feedback.length).toBeGreaterThan(20);
   });
 
-  it('D2: 79513 ideal, 56299 i 43658 jako odrzucenia B2 z osobnymi kwestiami mentora', () => {
+  it('D2: 79513 ideal, 56299 jako jedyne odrzucenie B2 (QA R1: D2 kosztuje najwyżej 25 pkt)', () => {
     const d2 = mailConfig.twoFa.decision.options;
     expect(d2.map((o) => [o.id, o.label, o.tier])).toEqual([
       [OPTION.d2Current, '79513', 'ideal'],
-      [OPTION.d2Expired, '56299', 'suboptimal'],
-      [OPTION.d2OtherService, '43658', 'suboptimal']
+      [OPTION.d2Expired, '56299', 'suboptimal']
     ]);
     expect(d2[1].reject?.mentorLine).toContain('SPRAWDŹ NAJNOWSZE POWIADOMIENIE NA TABLECIE');
-    expect(d2[2].reject?.mentorLine).toContain('TO KOD Z INNEJ USŁUGI');
-    expect(mailConfig.twoFa.notifications).toHaveLength(3);
+    expect(mailConfig.twoFa.notifications).toHaveLength(2);
   });
 
   it('spójność adresów, kont i wartości w danych misji', () => {

@@ -249,15 +249,14 @@ describe('M8 minigry — //ŁAMACZ HASEŁ, //MENEDŻER HASEŁ, //EDYTOR PDF, //M
 
     expect(screen.getByTestId('mail-tablet-panel')).toBeTruthy();
     expect(screen.getByTestId('tablet-notif-notif_current').textContent).toContain('79513');
-    expect(screen.getByTestId('tablet-notif-notif_btc').textContent).toContain('43658');
     expect(screen.getByTestId('tablet-notif-notif_expired').textContent).toContain('56299');
 
-    // D2: oba błędne kody są odrzucane przez mentora (B2)
+    // D2: wygasły kod odrzuca mentor (B2), a poczta pokazuje komunikat o błędnym kodzie
+    expect(screen.queryByTestId('mail-2fa-invalid')).toBeNull();
     fireEvent.click(screen.getByText('56299'));
     fireEvent.click(screen.getByText(mailConfig.twoFa.confirmLabel));
-    fireEvent.click(screen.getByText('43658'));
-    fireEvent.click(screen.getByText(mailConfig.twoFa.confirmLabel));
-    expect(useMissionStore.getState().rejectedAttempts[2]).toHaveLength(2);
+    expect(useMissionStore.getState().rejectedAttempts[2]).toHaveLength(1);
+    expect(screen.getByTestId('mail-2fa-invalid').textContent).toBe(mailConfig.twoFa.invalidCodeLabel);
     expect(onDecision).not.toHaveBeenCalled();
 
     // Poprawny kod 79513 → BRAK MAILI → onComplete

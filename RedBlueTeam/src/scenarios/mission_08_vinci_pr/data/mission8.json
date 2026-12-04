@@ -157,9 +157,9 @@
         "title": "PRZEKIEROWANIE I SOBOWTÓR",
         "answer": "T.ANDERSON@VINCI-PR.CLOUD",
         "correct": true,
-        "details": "Przekierowujesz pocztę na adres różniący się myślnikiem, więc w ciszy śledzisz rozmowy i podszywasz się pod pracownika.",
-        "attack": "Przekierowujesz pocztę na adres różniący się myślnikiem, więc w ciszy śledzisz rozmowy i podszywasz się pod pracownika.",
-        "defense": "Regularnie sprawdzaj filtry i reguły przekierowania w ustawieniach poczty. Przy fakturach ze zmienionym numerem konta sprawdź dokładnie adres nadawcy znak po znaku i potwierdź zmianę telefonicznie."
+        "details": "Ustawiasz w skrzynce ukryty filtr, który kopiuje pocztę na adres różniący się od firmowego jednym myślnikiem (VINCI-PR zamiast VINCIPR).",
+        "attack": "Ustawiasz w skrzynce ukryty filtr, który kopiuje pocztę na adres różniący się od firmowego jednym myślnikiem (VINCI-PR zamiast VINCIPR).",
+        "defense": "Każdą zmianę numeru konta na fakturze potwierdź telefonicznie pod numerem, który już znasz, nie z maila. Regularnie przeglądaj filtry i przekierowania w poczcie i usuwaj obce."
       },
       {
         "num": 2,
@@ -167,9 +167,9 @@
         "title": "DRUGI SKŁADNIK LOGOWANIA",
         "answer": "79513",
         "correct": true,
-        "details": "Na własnym koncie potrzebujesz świeżego kodu z osobnego urządzenia, podczas gdy słabe hasło agencji bez 2FA złamałeś w sekundę.",
-        "attack": "Na własnym koncie potrzebujesz świeżego kodu z osobnego urządzenia, podczas gdy słabe hasło agencji bez 2FA złamałeś w sekundę.",
-        "defense": "Włącz weryfikację dwuskładnikową (aplikacja lub klucz sprzętowy) na poczcie firmowej i ustaw długie, unikalne hasło w menedżerze haseł. Samo hasło, zwłaszcza krótkie, nie chroni skrzynki przed włamaniem."
+        "details": "Skrzynka agencji miała proste hasło VINCIPR123 i nie miała drugiego składnika, więc złamałeś ją w kilka sekund.",
+        "attack": "Skrzynka agencji miała proste hasło VINCIPR123 i nie miała drugiego składnika, więc złamałeś ją w kilka sekund.",
+        "defense": "Włącz na poczcie firmowej weryfikację dwuskładnikową (aplikacja lub klucz sprzętowy). Hasło ustaw długie i unikalne, bez nazwy firmy i roku — najlepiej w menedżerze haseł."
       }
     ]
   }

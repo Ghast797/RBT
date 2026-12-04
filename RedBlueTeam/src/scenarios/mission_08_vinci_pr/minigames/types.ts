@@ -217,6 +217,8 @@ export interface MailConfig {
     };
     notifications: TabletNotification[];
     confirmLabel: string;
+    /** Komunikat systemu poczty po błędnym kodzie (obok odrzucenia mentora). */
+    invalidCodeLabel: string;
     emptyInboxTitle: string;
     emptyInboxSubtitle: string;
     waitingTitle: string;

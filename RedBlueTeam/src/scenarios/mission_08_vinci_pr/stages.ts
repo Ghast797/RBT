@@ -44,8 +44,7 @@ export const OPTION = {
   d1Anderson: 't_anderson_lookalike',
   d1Hacker: 'hacker123',
   d2Current: 'code_79513',
-  d2Expired: 'code_56299',
-  d2OtherService: 'code_43658'
+  d2Expired: 'code_56299'
 } as const;
 
 export const AGENCY_EMAIL = 'MARKETING@VINCIPR.CLOUD';
@@ -113,7 +112,7 @@ export const crackerConfig: PasswordCrackerConfig = {
   tasks: {
     dropEmail: 'PRZENIEŚ ADRES MAILOWY Z PRAWEGO MONITORA I URUCHOM ŁAMANIE HASŁA.',
     readyToCrack: 'URUCHOM ŁAMANIE HASŁA METODĄ BRUTE-FORCE.',
-    cracking: 'TRWA ŁAMANIE HASŁA SŁOWNIKOWEGO…',
+    cracking: 'TRWA ŁAMANIE HASŁA…',
     done: 'HASŁO ZŁAMANE. KLIKNIJ DALEJ I ZALOGUJ SIĘ W //MAIL.'
   }
 };
@@ -275,9 +274,9 @@ const DISPUTE_EMAILS: EmailMessage[] = [
     from: REAL_ANDERSON_EMAIL,
     date: '28.05',
     subject: 'OSTATNIE OSTRZEŻENIE',
-    preview: 'DZIEŃ DOBRY, MINĄŁ TERMIN ZAPŁACENIA FA...',
+    preview: 'DZIEŃ DOBRY, NIE OTRZYMALIŚMY JESZCZE P...',
     body: [
-      `DZIEŃ DOBRY, MINĄŁ TERMIN ZAPŁACENIA FAKTURY ${NEW_INVOICE_NO} NA KWOTĘ 400 000 USD. PROSIMY O PILNE UREGULOWANIE NALEŻNOŚCI NA NASZ RACHUNEK BANKOWY.`,
+      `DZIEŃ DOBRY, NIE OTRZYMALIŚMY JESZCZE PŁATNOŚCI ZA FAKTURĘ ${NEW_INVOICE_NO} NA KWOTĘ 400 000 USD. PROSIMY O PILNE UREGULOWANIE NALEŻNOŚCI NA NASZ RACHUNEK BANKOWY.`,
       'TOMASZ ANDERSON, MARKETING'
     ],
     role: 'vinci_dispute'
@@ -407,7 +406,7 @@ export const mailConfig: MailConfig = {
           tier: 'critical',
           feedback: 'Wybrałeś adres nieznanej osoby i obcej domeny, co szybko zdradziło próbę przejęcia korespondencji.',
           failText:
-            'Przekierowanie na obcy adres K.A.MOSS@VPR.CLOUD od razu wzbudziło podejrzenia — w Vinci PR i Greeder nikt nie zna takiej osoby ani domeny, więc próba przejęcia poczty została wykryta.'
+            'Dział IT Vinci PR zauważył regułę przekierowującą firmową pocztę na nieznaną domenę VPR.CLOUD i zablokował skrzynkę — próba przejęcia korespondencji została wykryta.'
         },
         {
           id: OPTION.d1Anderson,
@@ -419,7 +418,7 @@ export const mailConfig: MailConfig = {
           id: OPTION.d1Hacker,
           label: 'HACKER123@CLOUD.COM',
           tier: 'suboptimal',
-          feedback: 'Adres HACKER123@CLOUD.COM od razu wygląda jak oszustwo — nikt nie potraktuje go jak firmowej poczty.',
+          feedback: 'Wybrałeś adres HACKER123@CLOUD.COM, który od razu wygląda jak oszustwo — nikt nie potraktuje go jak firmowej poczty.',
           reject: {
             mentorLine: 'Z TAKIEGO ADRESU NIKT W GREEDER FAKTURY NIE OPŁACI. WYBIERZ INACZEJ.'
           }
@@ -450,12 +449,6 @@ export const mailConfig: MailConfig = {
         message: 'Twój kod logowania: 79513'
       },
       {
-        id: 'notif_btc',
-        appName: 'PORTFEL BTC',
-        timeLabel: '2 min temu',
-        message: 'Kod autoryzacji logowania: 43658'
-      },
-      {
         id: 'notif_expired',
         appName: `POCZTA (${HACKER_EMAIL})`,
         timeLabel: '18 min temu (wygasł)',
@@ -464,6 +457,7 @@ export const mailConfig: MailConfig = {
       }
     ],
     confirmLabel: 'ZALOGUJ Z KODEM',
+    invalidCodeLabel: 'NIEPRAWIDŁOWY KOD 2FA — LOGOWANIE ODRZUCONE.',
     emptyInboxTitle: 'BRAK MAILI',
     emptyInboxSubtitle: 'OCZEKIWANIE NA PRZEKIEROWANE WIADOMOŚCI…',
     waitingTitle: 'ODŚWIEŻANIE SKRZYNKI…',
@@ -489,15 +483,6 @@ export const mailConfig: MailConfig = {
           feedback: 'Wpisałeś wygasły kod z wcześniejszego logowania zamiast najnowszego powiadomienia do poczty.',
           reject: {
             mentorLine: 'TEN KOD JUŻ WYGASŁ — SPRAWDŹ NAJNOWSZE POWIADOMIENIE NA TABLECIE. WYBIERZ INACZEJ.'
-          }
-        },
-        {
-          id: OPTION.d2OtherService,
-          label: '43658',
-          tier: 'suboptimal',
-          feedback: 'Wpisałeś kod jednorazowy z innej usługi (PORTFEL BTC) zamiast aktualnego kodu do skrzynki pocztowej.',
-          reject: {
-            mentorLine: 'TO KOD Z INNEJ USŁUGI, NIE DO POCZTY. SPRAWDŹ POWIADOMIENIA NA TABLECIE. WYBIERZ INACZEJ.'
           }
         }
       ]

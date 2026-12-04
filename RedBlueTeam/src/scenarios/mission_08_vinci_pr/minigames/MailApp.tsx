@@ -161,6 +161,7 @@ export const MailApp: React.FC<BlockProps<MailConfig>> = ({
   // --- Etap 3: 2FA (D2) i skrzynka hakera z sygnałem ---
   const [d2SelectedId, setD2SelectedId] = useState<string | null>(null);
   const [twoFaLoggedIn, setTwoFaLoggedIn] = useState(false);
+  const [twoFaCodeRejected, setTwoFaCodeRejected] = useState(false);
   const [selectedSignalId, setSelectedSignalId] = useState<string | null>(null);
   const [readSignalIds, setReadSignalIds] = useState<Set<string>>(() => new Set());
   const d2Options = useShuffled(cfg.twoFa.decision.options);
@@ -273,9 +274,11 @@ export const MailApp: React.FC<BlockProps<MailConfig>> = ({
     sounds.playClick();
     if (submitDecision(cfg.twoFa.decision, opt, { onDecision, rejectDecision }) === 'rejected') {
       setD2SelectedId(null);
+      setTwoFaCodeRejected(true);
       return;
     }
     sounds.playSuccess();
+    setTwoFaCodeRejected(false);
     setTwoFaLoggedIn(true);
   };
 
@@ -665,16 +668,28 @@ export const MailApp: React.FC<BlockProps<MailConfig>> = ({
               {cfg.twoFa.decision.question}
             </div>
 
+            {twoFaCodeRejected && (
+              <div
+                data-testid="mail-2fa-invalid"
+                role="alert"
+                className="rounded-lg border border-red-500/60 bg-red-950/30 px-3 py-2 text-xs sm:text-sm font-black tracking-wider text-red-300 text-center"
+              >
+                {cfg.twoFa.invalidCodeLabel}
+              </div>
+            )}
+
             <ChoiceCardGrid
               accent={accent}
               label={cfg.twoFa.decision.choiceLabel}
               mono
+              columns={d2Options.length === 2 ? 2 : 3}
               options={d2Options}
               decisionNum={cfg.twoFa.decision.decisionNum}
               selectedId={d2SelectedId}
               onSelect={(id) => {
                 sounds.playClick();
                 setD2SelectedId(id);
+                setTwoFaCodeRejected(false);
               }}
             />
 
