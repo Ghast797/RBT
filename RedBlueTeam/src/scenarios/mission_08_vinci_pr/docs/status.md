@@ -6,7 +6,7 @@ Plik stanu procesu (skill `rbt-proces-misji`). Każdy krok aktualizuje go na ko�
 
 - [x] 1. Scenariusz z VR → `docs/scenariusz-vr.md` (źródło: `Assets/8/Vinci_PR.mp4`, https://youtu.be/mJdhGeq8N2g, narzędzie: Gemini; kopia w `Assets/8/`)
 - [x] 2. Dopracowanie → `scenario.md` zatwierdzony przez właściciela (data: 04.12.2026)
-- [ ] 3. Implementacja → kod, testy, paczka SCORM (commit: …)
+- [x] 3. Implementacja → kod, testy, paczka SCORM (commit: `bced840`, poprawka po QA w przeglądarce: `3ab4b29`)
 - [ ] 4. QA → `docs/qa.md` bez otwartych W i S (rund: …)
 - [ ] 5. Książka i quiz → `docs/moodle-ksiazki/misja_08/`, `quizy.gift`
 - [ ] 6. Wdrożenie w Moodle i test w firmie (data: …)
@@ -63,3 +63,9 @@ Plik stanu procesu (skill `rbt-proces-misji`). Każdy krok aktualizuje go na ko�
 04.12.2026 (cd.): właściciel dopisał teksty `TODO_WŁAŚCICIEL`. Kontrola: brak `TODO_WŁAŚCICIEL`, `[DO DECYZJI]`, `[DO ZAPROJEKTOWANIA]`; D1 i D2 mają po jednej `ideal`. Uwagi do kroku 3: przeskok czasu w etapie 3 dzieje się wewnątrz //MAIL (przed mailem z sygnałem), a nie w mostku po kwestii gracza; kwestia BM przy odrzuceniu `56299` („SPRAWDŹ NAJNOWSZE POWIADOMIENIE”) wskazuje miejsce, gdzie leży dobra odpowiedź. Czeka na zatwierdzenie scenariusza.
 
 04.12.2026: właściciel zatwierdził scenariusz — krok 2 zamknięty. Następny krok: `rbt-implementacja-misji` (uwagi do kroku 3 w notatce wyżej: przeskok w etapie 3 wewnątrz //MAIL; nowe minigry //MAIL, //ŁAMACZ HASEŁ, //MENEDŻER HASEŁ, //EDYTOR PDF; karta danych na prawym monitorze przez `TransferField`).
+
+04.12.2026 (krok 3): zaimplementowano Misję 8 (`mission-8-vinci-pr`, commity `bced840`, `3ab4b29`; bez zmian silnika `src/engine/`).
+- Utworzono `data/mission8.json`, `stages.ts` (11 etapów: `vpn`, `cracker`, `mail_login`, `mail_agency`, `pass_manager`, `mail_2fa`, `mail_signal`, `pdf_fields`, `pdf_account`, `mail_compose`, `mail_dispute`), `index.ts`, minigry (`PasswordCrackerApp`, `PasswordManagerApp`, `PdfEditorApp`, `MailApp`, `mailLogic`), testy (`tests/mission8.test.ts`, `tests/m8-minigames.test.tsx`) oraz wpis w `MISSION_CATALOG` (`scripts/package-scorm.js`) i `build:scorm:m8` (`package.json`).
+- Brakujące grafiki: brak (wszystkie ekrany zrealizowane komponentami UI bez zewnętrznych bitmap).
+- Zweryfikowano: `tsc -p tsconfig.app.json --noEmit` (kod 0), pełny zestaw testów Vitest (`tests/mission8.test.ts` 16/16, `tests/m8-minigames.test.tsx` 5/5 + regresja M1–M7), budowanie paczek SCORM (`node scripts/package-scorm.js --all` i `--mission=8`, `dist/scorm-mission-8-vinci-pr.zip` 148,7 KB — potwierdzona izolacja wyłącznie z `mission-8-vinci-pr`).
+- Przeglądarka (`?mission=8&dev=1` w 1366×768 i 1920×1080): sprawdzono pełną ścieżkę idealną (100%, `+2.38 ₿`, `DOBRA ROBOTA!` + 3 kwestie końcowe bez odpowiedzi BM), wariant 75% (1 odrzucenie `HACKER123@CLOUD.COM` w D1, `+1.78 ₿`), wariant 25% (odrzucenia B2 `HACKER123@CLOUD.COM`, `56299`, `43658`, `+0.59 ₿`), błąd krytyczny D1 (`K.A.MOSS@VPR.CLOUD` → `ZOSTAŁEŚ WYKRYTY!` z `failText`), brak pionowego przewijania w głównych oknach aplikacji oraz brak błędów React/JS w konsoli po poprawce `PasswordCrackerApp.tsx`. Następny krok: `rbt-qa-misji`.
