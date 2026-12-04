@@ -85,7 +85,7 @@ Plik stanu procesu (skill `rbt-proces-misji`). Każdy krok aktualizuje go na ko�
 - Regresja: `tsc` 0, 782/782, SCORM M8 148,8 KB.
 - Do kroku 5: w książce i quizie omówić zmianę hasła a filtry, alerty o zmianie hasła, wstrzymanie płatności i reakcję po wpłacie na złe konto.
 
-04.12.2026 (po QA, uwagi właściciela): menedżer haseł na stronie logowania //MAIL z animacją wpisywania, kod 2FA bez oceny (przeniesienie z tabletu), M8 z jedną decyzją i scaloną lekcją D1. Sprawdzone w przeglądarce 1366×768 (lista kont, wpisywanie, przeniesienie kodu, `BRAK MAILI`, sejf w //MENEDŻER HASEŁ). Krok 5: quiz nie może pytać o wybór kodu 2FA jako decyzję z gry.
+04.12.2026 (po QA, uwagi właściciela, `bf38b71`): menedżer haseł na stronie logowania //MAIL z animacją wpisywania, kod 2FA bez oceny (przeniesienie z tabletu), M8 z jedną decyzją i scaloną lekcją D1. Sprawdzone w przeglądarce 1366×768 (lista kont, wpisywanie, przeniesienie kodu, `BRAK MAILI`, sejf w //MENEDŻER HASEŁ). Krok 5: quiz nie może pytać o wybór kodu 2FA jako decyzję z gry.
 
 Następny krok: `rbt-moodle-ksiazka-quiz`.
 
