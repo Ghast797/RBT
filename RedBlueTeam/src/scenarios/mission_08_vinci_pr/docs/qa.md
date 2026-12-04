@@ -102,9 +102,9 @@ Regresja po poprawkach:
 
 | ID | waga | wymiar | gdzie | co widzi gracz (z cytatem) | typ | status | commit | notatka |
 |---|---|---|---|---|---|---|---|---|
-| R2-01 | N | spójność | `kanon-fabuly.md`, odnośniki `M8/stages` do stałych | Odnośniki do linii 50–410 przesunięte o 1 po usunięciu `d2OtherService`. | kod | zrobione | (ten commit) | Poprawione: `50-51`, `53-55`, `56`, `58-63`, `72-73`, `153`, `163`, `322`, `404-410`. |
-| R2-02 | N | spójność | `kanon-fabuly.md` S1, S4 | Odnośnik `M8/docs/status.md:38` wskazuje sąsiedni wiersz. | kod | zrobione | (ten commit) | `:39`. |
-| R2-03 | N | spójność | `status.md`, „Czeka na właściciela” | Wiersz o D2 wymienia `43658` bez informacji, że go usunięto. | kod | zrobione | (ten commit) | Dopisek o QA R1. |
+| R2-01 | N | spójność | `kanon-fabuly.md`, odnośniki `M8/stages` do stałych | Odnośniki do linii 50–410 przesunięte o 1 po usunięciu `d2OtherService`. | kod | zrobione | 0792d7c | Poprawione: `50-51`, `53-55`, `56`, `58-63`, `72-73`, `153`, `163`, `322`, `404-410`. |
+| R2-02 | N | spójność | `kanon-fabuly.md` S1, S4 | Odnośnik `M8/docs/status.md:38` wskazuje sąsiedni wiersz. | kod | zrobione | 0792d7c | `:39`. |
+| R2-03 | N | spójność | `status.md`, „Czeka na właściciela” | Wiersz o D2 wymienia `43658` bez informacji, że go usunięto. | kod | zrobione | 0792d7c | Dopisek o QA R1. |
 | R2-04 | N | standard | //EDYTOR PDF po zaliczeniu, ponowne otwarcie | ZADANIE „FAKTURA ZATWIERDZONA. KLIKNIJ DALEJ I WYŚLIJ JĄ W //MAIL.”, a przycisku DALEJ już nie ma. | kod | odrzucone | | Ten sam wzorzec mają `done` w //ŁAMACZ HASEŁ i //MENEDŻER HASEŁ (zatwierdzone teksty). Gracz wraca tu tylko z ciekawości, a następny krok (//MAIL) jest wskazany. |
 | R2-05 | N | dydaktyka | feedback HACKER123 | 123 znaki (standard: ok. 120). | treść | odrzucone | | Tekst zatwierdzony przez właściciela 04.12.2026, mieści się w „ok.”. |
 

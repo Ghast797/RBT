@@ -7,7 +7,7 @@ Plik stanu procesu (skill `rbt-proces-misji`). Każdy krok aktualizuje go na ko�
 - [x] 1. Scenariusz z VR → `docs/scenariusz-vr.md` (źródło: `Assets/8/Vinci_PR.mp4`, https://youtu.be/mJdhGeq8N2g, narzędzie: Gemini; kopia w `Assets/8/`)
 - [x] 2. Dopracowanie → `scenario.md` zatwierdzony przez właściciela (data: 04.12.2026)
 - [x] 3. Implementacja → kod, testy, paczka SCORM (commit: `bced840`, poprawka po QA w przeglądarce: `3ab4b29`)
-- [x] 4. QA → `docs/qa.md` bez otwartych W i S (rund: 2, zamknięte 04.12.2026, commity `c337ebf`, `3cc49b7` i kolejny)
+- [x] 4. QA → `docs/qa.md` bez otwartych W i S (rund: 2, zamknięte 04.12.2026, commity `c337ebf`, `3cc49b7`, `0792d7c`)
 - [ ] 5. Książka i quiz → `docs/moodle-ksiazki/misja_08/`, `quizy.gift`
 - [ ] 6. Wdrożenie w Moodle i test w firmie (data: …)
 
