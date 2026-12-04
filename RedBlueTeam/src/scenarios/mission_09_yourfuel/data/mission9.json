@@ -1,0 +1,230 @@
+{
+  "mission": {
+    "id": "mission-9-yourfuel",
+    "title": "MISJA 9 – YOURFUEL",
+    "subTitle": "Przejęcie kamer IoT i kopia zapasowa 3-2-1",
+    "systemOs": "//HACKERS.OS",
+    "date": "28.05.2026",
+    "accentColor": "#00ff66",
+    "idleHints": { "t1Ms": 30000, "t2Ms": 90000 },
+    "rewardBtc": 2.38,
+    "maxScore": 100,
+    "hideLiveScore": true,
+    "passingScore": 70,
+    "decisionCount": 5,
+    "targetCompany": "YourFuel",
+    "description": "Scenariusz szkoleniowy SCORM uczący rozpoznawania zagrożeń związanych z domyślnymi hasłami urządzeń IoT (kamer) oraz stosowania zasady skutecznego backupu 3-2-1 z kopią offline."
+  },
+  "intro": {
+    "callerName": "BYTE_MASTER",
+    "callStatus": "POŁĄCZENIE PRZYCHODZĄCE",
+    "dialogue": [
+      {
+        "id": "node_1",
+        "sender": "BYTE_MASTER",
+        "text": "HEJ, PRZEPRASZAM ZA OSTATNIĄ ROZMOWĘ. MAM DUŻE PROBLEMY",
+        "playerResponse": "MYŚLAŁEM, ŻE MNIE WYSTAWIŁEŚ"
+      },
+      {
+        "id": "node_2",
+        "sender": "BYTE_MASTER",
+        "text": "NIE ZOSTAWIŁBYM NA LODZIE TAK DOBREGO HAKERA",
+        "playerResponse": "TO O CO CHODZI?"
+      },
+      {
+        "id": "node_3",
+        "sender": "BYTE_MASTER",
+        "text": "YOURFUEL - KOJARZYSZ? NAJWIĘKSZA SPÓŁKA PALIWOWA NA TEJ CZĘŚCI GLOBU. WYGLĄDA NA TO, ŻE NIE SPODOBAŁY SIĘ IM MOJE PLANY UŻYCIA FREEVOLT. ŚLEDZĄ MNIE I MONITORUJĄ MÓJ KOMPUTER",
+        "playerResponse": "MUSIMY ZABEZPIECZYĆ DANE I OBSERWOWAĆ TWOJĄ OKOLICĘ"
+      },
+      {
+        "id": "node_4",
+        "sender": "BYTE_MASTER",
+        "text": "MAM TU NIEZŁY MONITORING W POBLIŻU",
+        "playerResponse": "ZAŁOŻĘ SIĘ, ŻE KAMERY NIE SĄ DOBRZE ZABEZPIECZONE I MAJĄ USTAWIONE FABRYCZNE HASŁA. WYKUPIĘ LISTĘ KAMER Z TWOJEJ OKOLICY W DARKNECIE"
+      },
+      {
+        "id": "node_5",
+        "sender": "BYTE_MASTER",
+        "text": "DZIĘKI"
+      }
+    ],
+    "biosLines": [
+      "HACKERSBIOS 2.0 RELEASE 6.1",
+      "COPYRIGHT 1985-2022 HACKERS COLLECTIVE TECHNOLOGIES",
+      "ALL RIGHTS RESERVED",
+      "BIOS VERSION 2.0 R 6.1",
+      "GATEWAY RES64",
+      "SYSTEM ID = 08520156",
+      "BUILD TIME: 03/09/2022 10:26:54",
+      "CPU = UNKNOWN",
+      "1061 MB SYSTEM RAM PASSED",
+      "310M EXTENDED RAM PASSED",
+      "512K CACHE SRAM PASSED",
+      "SYSTEM BIOS SHADOWED",
+      "VIDEO BIOS SHADOWED",
+      "SEGMENT ADDRESS: E447",
+      "",
+      "WELCOME... HACKER"
+    ],
+    "firstConversation": [
+      {
+        "from": "player",
+        "id": "m9_start_1",
+        "label": "ŻEBY NAMIERZYĆ KAMERY, POTRZEBUJĘ TWOJEJ LOKALIZACJI"
+      },
+      {
+        "from": "byte_master",
+        "text": "W DARKSUN WSZYSCY JESTEŚMY ANONIMOWI"
+      },
+      {
+        "from": "player",
+        "id": "m9_start_2",
+        "label": "JAK CIĘ ZNAJDĄ TO I TAK CAŁĄ TĘ SWOJĄ ANONIMOWOŚĆ MOŻESZ SOBIE... SAM WIESZ NAJLEPIEJ, CO MOŻESZ SOBIE Z NIĄ ZROBIĆ"
+      },
+      {
+        "from": "byte_master",
+        "text": "DOBRA, PODSYŁAM CI WSPÓŁRZĘDNE. DZIELNICA ŚRÓDMIEŚCIE"
+      },
+      {
+        "from": "player",
+        "id": "m9_start_3",
+        "label": "MAM. POSZUKAM LISTY KAMER Z TWOJEJ OKOLICY"
+      }
+    ],
+    "firstUnlock": {
+      "unlockIcons": ["tor_unlocked"],
+      "badges": { "tor_browser": 1 },
+      "highlightTile": "tor_browser"
+    },
+    "startBadges": { "chat": 1 }
+  },
+  "desktopApps": [
+    {
+      "id": "chat_shortcut",
+      "label": "//CHAT: BYTE_MASTER",
+      "color": "#00ff66",
+      "icon": "MessageSquareCode",
+      "componentId": "chat",
+      "isChatFocus": true
+    },
+    {
+      "id": "tor_browser",
+      "label": "//TOR: PRZEGLĄDARKA",
+      "color": "#3b82f6",
+      "icon": "Search",
+      "componentId": "poodle_browser",
+      "unlockedOnly": true,
+      "requiredUnlockId": "tor_unlocked"
+    },
+    {
+      "id": "maps",
+      "label": "//MAPY",
+      "color": "#10b981",
+      "icon": "Map",
+      "componentId": "yf_maps",
+      "unlockedOnly": true,
+      "requiredUnlockId": "maps_unlocked"
+    },
+    {
+      "id": "virus_database",
+      "label": "//BAZA_WIRUSÓW",
+      "color": "#ec4899",
+      "icon": "Bug",
+      "componentId": "yf_script_builder",
+      "unlockedOnly": true,
+      "requiredUnlockId": "virus_database_unlocked"
+    },
+    {
+      "id": "jammer",
+      "label": "//ZAKŁÓCACZ: SUN-03",
+      "color": "#f59e0b",
+      "icon": "Radio",
+      "componentId": "yf_jammer_code",
+      "unlockedOnly": true,
+      "requiredUnlockId": "jammer_unlocked"
+    },
+    {
+      "id": "drone",
+      "label": "//DRON: CONDOR MIT63",
+      "color": "#22d3ee",
+      "icon": "Crosshair",
+      "componentId": "yf_drone",
+      "unlockedOnly": true,
+      "requiredUnlockId": "drone_unlocked"
+    },
+    {
+      "id": "debrief_app",
+      "label": "//RAPORT POOPERACYJNY",
+      "color": "#facc15",
+      "icon": "Award",
+      "componentId": "debrief_app",
+      "unlockedOnly": true,
+      "requiredUnlockId": "mission_completed"
+    }
+  ],
+  "step6": {
+    "summary": {
+      "title": "DANE ZABEZPIECZONE PRZED YOURFUEL",
+      "subtitle": "UKOŃCZONO ZADANIE 9",
+      "company": "YourFuel",
+      "scorePercent": 100,
+      "perfectChoices": 5,
+      "goodChoices": 0,
+      "criticalErrors": 0,
+      "btcReward": 2.38
+    },
+    "choices": [
+      {
+        "num": 1,
+        "question": "KTÓRA LISTA KAMER ZOSTAŁA ZAKUPIONA?",
+        "title": "FABRYCZNE HASŁA KAMER",
+        "answer": "LISTA KAMER ŚRÓDMIEŚCIE",
+        "correct": true,
+        "details": "Kupujesz listę kamer z okolicy celu, a hasła fabryczne producentów są publiczne, więc większość kamer otwierasz bez łamania haseł.",
+        "attack": "Kupujesz listę kamer z okolicy celu, a hasła fabryczne producentów są publiczne, więc większość kamer otwierasz bez łamania haseł.",
+        "defense": "Zmień domyślne hasło w kamerze, routerze czy drukarce zaraz po podłączeniu. W pracy nie podłączaj takich urządzeń do sieci sam, tylko zgłoś je do IT."
+      },
+      {
+        "num": 2,
+        "question": "WYBIERZ RODZAJ PLIKU DO STWORZENIA:",
+        "title": "SKRYPT BEZ SYGNATURY",
+        "answer": "NIESTANDARDOWY",
+        "correct": true,
+        "details": "Piszesz własny skrypt zamiast brać gotowego wirusa, więc antywirus nie zna jego sygnatury i go nie zatrzyma.",
+        "attack": "Piszesz własny skrypt zamiast brać gotowego wirusa, więc antywirus nie zna jego sygnatury i go nie zatrzyma.",
+        "defense": "Antywirus nie wyłapie wszystkiego. Nie uruchamiaj plików ani skryptów z nieznanego źródła, nawet gdy skaner nic nie znalazł, a dziwne zachowanie komputera zgłoś do IT."
+      },
+      {
+        "num": 3,
+        "question": "CZY WYSŁANO POPRAWNY KOD AUTODESTRUKCJI OBUDOWY DYSKU?",
+        "title": "ZASZYFROWANY NOŚNIK",
+        "answer": "TAK — 473 849",
+        "correct": true,
+        "details": "Dane na dysku zewnętrznym są zaszyfrowane, a obudowa z szyfrem autodestrukcji niszczy dysk, gdy ktoś obcy spróbuje go otworzyć.",
+        "attack": "Dane na dysku zewnętrznym są zaszyfrowane, a obudowa z szyfrem autodestrukcji niszczy dysk, gdy ktoś obcy spróbuje go otworzyć.",
+        "defense": "Kopię firmowych danych trzymaj tylko na zaszyfrowanym dysku lub pendrivie od IT. Zgubienie albo kradzież nośnika zgłoś od razu."
+      },
+      {
+        "num": 4,
+        "question": "WSKAŻ DRONOWI UMÓWIONE MIEJSCE:",
+        "title": "KOPIA W INNYM MIEJSCU",
+        "answer": "PARK POŁUDNIOWY",
+        "correct": true,
+        "details": "Wysyłasz kopię w umówione miejsce poza domem, więc pożar, kradzież czy włamanie w jednym miejscu nie zabiorą wszystkich kopii.",
+        "attack": "Wysyłasz kopię w umówione miejsce poza domem, więc pożar, kradzież czy włamanie w jednym miejscu nie zabiorą wszystkich kopii.",
+        "defense": "Zasada 3-2-1: trzy kopie danych, na dwóch różnych nośnikach, jedna poza biurem. Ważne pliki trzymaj na dyskach sieciowych objętych kopią, nie tylko na swoim komputerze."
+      },
+      {
+        "num": 5,
+        "question": "ZOSTAW OBUDOWĘ DYSKU NA CZERWONEJ ŁAWCE W PARKU",
+        "title": "NOŚNIK W PEWNE RĘCE",
+        "answer": "CZERWONA ŁAWKA - UMÓWIONE MIEJSCE",
+        "correct": true,
+        "details": "Zostawiasz obudowę dokładnie w umówionym miejscu, więc odbiera ją kurier, a nie przypadkowy przechodzień.",
+        "attack": "Zostawiasz obudowę dokładnie w umówionym miejscu, więc odbiera ją kurier, a nie przypadkowy przechodzień.",
+        "defense": "Nośnika z danymi nie zostawiaj bez opieki. Przekazuj go tylko umówionej osobie. Jedna kopia ma być offline, odłączona od sieci, żeby ransomware nie mógł jej zaszyfrować."
+      }
+    ]
+  }
+}

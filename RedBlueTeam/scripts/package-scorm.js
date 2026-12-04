@@ -57,6 +57,12 @@ const MISSION_CATALOG = [
     id: 'mission-8-vinci-pr',
     title: 'MISJA 8 – VINCI PR',
     dataFile: path.resolve(rootDir, 'src', 'scenarios', 'mission_08_vinci_pr', 'data', 'mission8.json')
+  },
+  {
+    num: '9',
+    id: 'mission-9-yourfuel',
+    title: 'MISJA 9 – YOURFUEL',
+    dataFile: path.resolve(rootDir, 'src', 'scenarios', 'mission_09_yourfuel', 'data', 'mission9.json')
   }
 ];
 
