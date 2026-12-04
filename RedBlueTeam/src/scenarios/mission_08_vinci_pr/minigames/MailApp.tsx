@@ -70,22 +70,23 @@ const EmailPane: React.FC<{
               type="button"
               data-testid={`mail-row-${email.id}`}
               onClick={() => onSelect(email)}
-              className={`w-full text-left px-3.5 py-2.5 transition-colors cursor-pointer flex flex-col gap-0.5 ${
+              className={`w-full text-left px-3 py-2 transition-colors cursor-pointer flex items-center gap-2.5 text-xs ${
                 isSelected ? 'bg-white/10' : 'hover:bg-white/5'
               }`}
               style={isSelected ? { borderLeft: `3px solid ${accent}` } : undefined}
             >
-              <div className="flex items-center justify-between gap-2 text-xs">
-                <span className={`font-black truncate ${isRead ? 'text-gray-300' : 'text-white'}`}>
-                  {email.from}
+              {/* Jeden wiersz na mail (jak w kliencie poczty): nadawca | temat + podgląd | data — lista mieści się bez przewijania przy 1366×768. */}
+              <span className={`w-[42%] shrink-0 font-black truncate ${isRead ? 'text-gray-300' : 'text-white'}`}>
+                {email.from}
+              </span>
+              <span className="flex-1 min-w-0 flex items-center gap-1.5">
+                <span className="shrink-0 max-w-full truncate font-bold" style={{ color: accent }}>
+                  {email.subject}
                 </span>
-                <span className="text-gray-400 shrink-0 font-bold">{email.date}</span>
-              </div>
-              <div className="flex items-center gap-1.5 text-xs font-bold" style={{ color: accent }}>
-                <span className="truncate">{email.subject}</span>
-                {email.attachment && <Paperclip size={12} className="shrink-0" />}
-              </div>
-              <div className="text-xs text-gray-400 truncate font-sans">{email.preview}</div>
+                {email.attachment && <Paperclip size={12} className="shrink-0" style={{ color: accent }} />}
+                <span className="min-w-0 truncate text-gray-400 font-sans">{email.preview}</span>
+              </span>
+              <span className="text-gray-400 shrink-0 font-bold">{email.date}</span>
             </button>
           );
         })}
@@ -535,7 +536,9 @@ export const MailApp: React.FC<BlockProps<MailConfig>> = ({
           <div className="rounded-xl border-2 border-emerald-500/60 bg-emerald-950/20 p-6 space-y-4 w-full text-center">
             <Check size={32} className="text-emerald-400 mx-auto" />
             <div data-testid="mail-filter-saved" className="text-sm sm:text-base font-black tracking-wider text-emerald-300">
-              {cfg.agencyInbox.filterSavedPrefix} {filterSavedAddress}
+              {cfg.agencyInbox.filterSavedPrefix}{' '}
+              {/* Adres w całości w jednej linii — myślnik w VINCI-PR nie może trafić na granicę łamania. */}
+              <span className="inline-block whitespace-nowrap">{filterSavedAddress}</span>
             </div>
             <ConfirmButton
               accent={accent}
@@ -700,9 +703,9 @@ export const MailApp: React.FC<BlockProps<MailConfig>> = ({
                     className="rounded-lg border border-gray-700 bg-[#0b1724] p-3 space-y-1"
                   >
                     <div className="flex items-center justify-between gap-2 text-[0.6875rem]">
-                      <span className="font-black text-gray-200 flex items-center gap-1.5 truncate">
+                      <span className="font-black text-gray-200 flex items-center gap-1.5 min-w-0">
                         <Bell size={12} style={{ color: accent }} className="shrink-0" />
-                        <span className="truncate">{notif.appName}</span>
+                        <span className="break-all">{notif.appName}</span>
                       </span>
                       <span className="text-gray-400 shrink-0">{notif.timeLabel}</span>
                     </div>

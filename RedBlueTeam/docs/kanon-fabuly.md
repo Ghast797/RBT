@@ -16,7 +16,7 @@ Skróty ścieżek (wszystko w `RedBlueTeam/src/scenarios/`):
 
 | Fakt | Wartość | Źródło |
 |---|---|---|
-| System operacyjny | `//HACKERS.OS` (pole `systemOs` we wszystkich 5 misjach); ekran wyboru misji i nagłówek pulpitu pokazują to samo | `M1/json:6`, `M2/json:6`, `M3/json:6`, `M4/json:6`, `M5/json:6`; `engine/components/Desktop.tsx:155` |
+| System operacyjny | `//HACKERS.OS` (pole `systemOs` we wszystkich 8 misjach); ekran wyboru misji i nagłówek pulpitu pokazują to samo | `M1/json:6`, `M2/json:6`, `M3/json:6`, `M4/json:6`, `M5/json:6`; `engine/components/Desktop.tsx:155` |
 | BIOS | „HACKERSBIOS 2.0 RELEASE 6.1”, „COPYRIGHT 1985-2022 HACKERS COLLECTIVE TECHNOLOGIES”, „WELCOME... HACKER” | `M1/json:80-95` (to samo M2/json:71-86, M3/json:60-77, M4/json:54-69, M5/json:64-81) |
 | Grupa hakerska | `DARKSUN` (pisownia wielkimi literami, jedno słowo). „HACKERS COLLECTIVE” występuje tylko w tekście BIOS jako nazwa producenta, nie jako nazwa grupy | `M1/json:29` („DARKSUN TO NIE ZABAWA”) |
 | Cel grupy (legenda) | Wykradanie informacji „najlepiej strzeżonych firm”, walka z „wielkimi koncernami energetycznymi”, które przejęły dokumentację Freevolt (w M5: uderzenie w paliwowych magnatów finansujących rafinerię) | `M1/json:29,35,47`; `M5/json:31,37` |
@@ -58,7 +58,7 @@ Uwagi:
 - M5: bez przeskoku zegara; mostek końcowy ma 3 rozłączne warianty (100% bez odrzuceń / `>= 70%` z usterkami / `< 70%`, `M5/stages:581-601,673-711`).
 - M6: przeskok `20:00 -> 22:36` (20:00 = start zbiórki, dopisane; 22:36 z VR). Liczniki panelu sieci po przeskoku zależą od D1 i D3 (ideał 191 -> 209 gości, $ 191 200 -> $ 194 100; tabela w `M6/scenario.md`, etap 8; dane `NETWORK_COUNTERS` w `M6/stages`). Mostek końcowy w 3 wariantach jak M5.
 - M7: bez zegara (VR go nie pokazuje); przeskok po wysyłce SMS to sama wirująca tarcza. Wszystkie kwoty w zł (decyzja właściciela 03.12.2026, odchylenie od `$` w VR). Mostek końcowy: 2 warianty kwestii gracza (wg D3) i 3 warianty BM jak M5/M6.
-- M8: data `28.05.2026` (pierwsza po `19.05.2026`), bez zegara godzinowego — dwa przeskoki bez godzin (sama tarcza) w `//MAIL` (`mail_2fa` i `mail_compose`). Mostek końcowy w 3 wariantach BM jak M5–M7 (100% / 75% / 50%), po czym gracz wysyła 3 kwestie, a BM rozłącza się bez odpowiedzi.
+- M8: data `28.05.2026` (pierwsza po `19.05.2026`), bez zegara godzinowego — dwa przeskoki bez godzin (sama tarcza) w `//MAIL` (`mail_2fa` i `mail_compose`). Mostek końcowy w 3 wariantach BM jak M5–M7 (100% / ≥ 70% z odrzuceniem / < 70%; jedno odrzucenie = 75%, dwa = 50%, trzy = 25%), po czym gracz wysyła 3 kwestie, a BM rozłącza się bez odpowiedzi.
 - Liczba kafelków/etapów: M8 ma 5 aplikacji i 11 etapów (`vpn`, `cracker`, `mail_login`, `mail_agency`, `pass_manager`, `mail_2fa`, `mail_signal`, `pdf_fields`, `pdf_account`, `mail_compose`, `mail_dispute`; `//MAIL` ma 6 etapów, `//EDYTOR PDF` 2).
 - Liczba kafelków/etapów: M7 ma 5 aplikacji i 6 etapów (`tor_search`, `web_project`, `ai_sms`, `sms_paste`, `sms_queue`, `scam`; //SMS ma 2 etapy).
 - Liczba kafelków/etapów: M6 ma 3 aplikacje i 8 etapów (kilka etapów w jednej aplikacji: zakłócacz 4, edytor 2, dron 2).
@@ -83,8 +83,8 @@ Uwagi:
 | M6 koniec | „BITCOINY SĄ JUŻ NA TWOIM KONCIE. TYM RAZEM MIAŁEŚ SPORO SZCZĘŚCIA” (wariant idealny); gracz pyta wcześniej w intro „KIEDY OFICJALNIE DO WAS DOŁĄCZĘ?”, mentor: „JESTEŚ JUŻ PRAWIE U CELU” | `M6/stages` (`drone_escape`), `M6/json` (node_2, node_3) |
 | M6 -> M7 | Brak nazwisk z M6. BM: „FIRMY TRACĄ ZAUFANIE KONTRAHENTÓW I PIENIĄDZE, ALE FREEVOLT WCIĄŻ POZOSTAJE TAJEMNICĄ”, „MUSIMY ZADZIAŁAĆ AGRESYWNIEJ”; pierwszy masowy atak na prywatne pieniądze pracowników — wcześniej ludzie byli tylko drogą do firmy (M2–M4) albo gośćmi oszukanej zbiórki (M6) („NIE BIERZEMY JEŃCÓW”) | `M7/json` (intro) |
 | M7 status gracza | „TO TWOJE PRZEDOSTATNIE ZADANIE” (1:1 z VR mimo planowanych misji 8–10, decyzja właściciela 03.12.2026); koniec: gracz „MAM NADZIEJĘ, ŻE TO KONIEC MOJEJ ROZMOWY KWALIFIKACYJNEJ”, BM „BĄDŹ DOBREJ MYŚLI” (wariant idealny) | `M7/json` (intro), `M7/stages` (`scam`) |
-| M6 -> M8 | Nawiązanie wprost do Aleksandry Walewskiej i Greeder („AGENCJA WYSTAWI OLI GRUBĄ FAKTURĘ”, „DO FIRMY OLI”); po M7 BM wspomina „OSTATNIĄ AKCJĘ” z wyciekiem i kradzieżą danych, a celem jest skłócenie Vinci PR z Greeder (nie kradzież Freevolt) | `M8/json:22-45`, `M8/stages:657` |
-| M8 status gracza | BM w intro: „TO JUŻ CHYBA BĘDZIE OSTATNI TEST” (1:1 z VR mimo M7 „PRZEDOSTATNIE”); koniec: gracz „JESTEM JUŻ OFICJALNIE W SZEREGACH DARKSUN?”, „HALO?”, „JESTEŚ TAM?” — BM rozłącza się bez odpowiedzi (zawieszenie przed M9) | `M8/json:25`, `M8/stages:771-795` |
+| M6 -> M8 | Nawiązanie wprost do Aleksandry Walewskiej i Greeder („AGENCJA WYSTAWI OLI GRUBĄ FAKTURĘ”, „DO FIRMY OLI”); po M7 BM wspomina „OSTATNIĄ AKCJĘ” z wyciekiem i kradzieżą danych, a celem jest skłócenie Vinci PR z Greeder (nie kradzież Freevolt) | `M8/json:22-45`, `M8/stages:739` |
+| M8 status gracza | BM w intro: „TO JUŻ CHYBA BĘDZIE OSTATNI TEST” (1:1 z VR mimo M7 „PRZEDOSTATNIE”); koniec: gracz „JESTEM JUŻ OFICJALNIE W SZEREGACH DARKSUN?”, „HALO?”, „JESTEŚ TAM?” — BM rozłącza się bez odpowiedzi (zawieszenie przed M9) | `M8/json:25`, `M8/stages:859-880` |
 | Plotka w świecie | „W SIECI KRĄŻĄ PLOTKI, ŻE KTOŚ WYKRADŁ PLIKI TECHNOLOGII FREEVOLT” (M4 używa tego jako przykrywki; M1-M3 grupa sama kradnie dokumentację) | `M4/json:37` |
 
 ---
@@ -219,9 +219,9 @@ Adresy e-mail pracowników M3: brak w kodzie. Kontakt firmy: `sales@olcompany.cl
 | Postać | Stanowisko / rola | Login / adres | Rola w misji | Źródło |
 |---|---|---|---|---|
 | Tomasz Anderson | Marketing (Vinci PR) | prawdziwy `T.ANDERSON@VINCIPR.CLOUD`; konto-sobowtór hakera `T.ANDERSON@VINCI-PR.CLOUD` (ideał D1) | Nadawca faktur Vinci PR; wariant z myślnikiem przejmuje przekierowaną korespondencję i wysyła podrobioną fakturę | `M8/stages:54-56` (`HACKER_EMAIL`, `REAL_ANDERSON_EMAIL`) |
-| Sandra Jabłońska | Księgowość (Greeder) | `KSIEGOWOSC@GREEDER.CLOUD` | Księgowa Greeder, odbiera i opłaca podrobioną fakturę, potem zgłasza sprawę na policję | `M8/stages:57,140,261` |
-| Aleksandra Walewska („Ola”) | Właścicielka Greeder (z M6) | brak | Wzmiankowana w intro i mostku etapu 2 („WYSTAWI OLI GRUBĄ FAKTURĘ”, „DO FIRMY OLI”) | `M8/json:44`, `M8/stages:657` |
-| K.A. Moss (postać spoza firm) | Nieznana osoba z obcej domeny | `K.A.MOSS@VPR.CLOUD` | Pułapka D1 (`critical`: natychmiastowe wykrycie próby przejęcia poczty) | `M8/stages:344-349` |
+| Sandra Jabłońska | Księgowość (Greeder) | `KSIEGOWOSC@GREEDER.CLOUD` | Księgowa Greeder, odbiera i opłaca podrobioną fakturę, potem zgłasza sprawę na policję | `M8/stages:57` (`GREEDER_EMAIL`), maile w `THREAD_27_05`, `SIGNAL_EMAILS`, `DISPUTE_EMAILS` |
+| Aleksandra Walewska („Ola”) | Właścicielka Greeder (z M6) | brak | Wzmiankowana w intro i mostku etapu 2 („WYSTAWI OLI GRUBĄ FAKTURĘ”, „DO FIRMY OLI”) | `M8/json:43`, `M8/stages:739` |
+| K.A. Moss (postać spoza firm) | Nieznana osoba z obcej domeny | `K.A.MOSS@VPR.CLOUD` | Pułapka D1 (`critical`: natychmiastowe wykrycie próby przejęcia poczty) | `M8/stages:405-411` |
 
 ---
 
@@ -308,13 +308,13 @@ Adresy e-mail pracowników M3: brak w kodzie. Kontakt firmy: `sales@olcompany.cl
 
 | Kto | Wartość | Źródło |
 |---|---|---|
-| Skrzynka agencji Vinci PR | `MARKETING@VINCIPR.CLOUD`, hasło złamane brute-force `VINCIPR123`, adres ogólny `GENERAL@VINCIPR.CLOUD` | `M8/stages:51-52,155` |
+| Skrzynka agencji Vinci PR | `MARKETING@VINCIPR.CLOUD`, hasło złamane brute-force `VINCIPR123`, adres ogólny `GENERAL@VINCIPR.CLOUD` | `M8/stages:51-52,154` |
 | Konto-sobowtór (ideał D1) | `T.ANDERSON@VINCI-PR.CLOUD` (dopisany myślnik względem `T.ANDERSON@VINCIPR.CLOUD`) | `M8/stages:54-56` |
-| Pułapki D1 | `K.A.MOSS@VPR.CLOUD` (`critical`), `HACKER123@CLOUD.COM` (odrzucony B2) | `M8/stages:344-365` |
-| Klient Greeder i bank | `KSIEGOWOSC@GREEDER.CLOUD`, powiadomienia bankowe `POWIADOMIENIA@BANK.COM`, reklamy `ADS@WEBSITE.COM` | `M8/stages:57,165,274` |
-| Kody 2FA na tablecie (D2) | `79513` (aktualny, poczta, ideał), `56299` (wygasły 18 min temu, B2), `43658` (`PORTFEL BTC`, B2) | `M8/stages:386-434` |
-| VPN i host łamacza | VPN: `76.129.191.130` -> `77.141.195.139`; target w logach `//ŁAMACZ HASEŁ`: `193.17.41.255` | `M8/stages:73-74,97-100` |
-| Faktury i rachunki bankowe | Stara: `FV/24/04/26/02412` (`25.04.2026`, konto `60 9231 3214 0000 1211 9214`), nowa: `FV/23/05/26/02412` (`28.05.2026`, `$ 400 000`, konto hakera `24 2954 2133 3323 0000 1234`) | `M8/stages:59-64,536` |
+| Pułapki D1 | `K.A.MOSS@VPR.CLOUD` (`critical`), `HACKER123@CLOUD.COM` (odrzucony B2) | `M8/stages:404-426` |
+| Klient Greeder i bank | `KSIEGOWOSC@GREEDER.CLOUD`, powiadomienia bankowe `POWIADOMIENIA@BANK.COM`, reklamy `ADS@WEBSITE.COM` | `M8/stages:57,164,323` |
+| Kody 2FA na tablecie (D2) | `79513` (aktualny, poczta, ideał), `56299` (wygasły 18 min temu, B2), `43658` (`PORTFEL BTC`, B2) | `M8/stages:445-503` |
+| VPN i host łamacza | VPN: `76.129.191.130` -> `77.141.195.139`; target w logach `//ŁAMACZ HASEŁ`: `193.17.41.255` | `M8/stages:73-74,104-109` |
+| Faktury i rachunki bankowe | Stara: `FV/24/04/26/02412` (`25.04.2026`, konto `60 9231 3214 0000 1211 9214`), nowa: `FV/23/05/26/02412` (`28.05.2026`, `$ 400 000`, konto hakera `24 2954 2133 3323 0000 1234`) | `M8/stages:59-64,616` |
 
 Wzorzec sobowtórów: M1 zamiana litery „o” na zero (`petr0log.com`), M2 zamiana „b” na „d” (`cardonflow.com`), M3 błędna nazwa „B&O”, M4 domena nie jest sobowtórem (`priv.com` to darmowa domena kandydata), M5 combosquatting (`archiwumbcorp.biz` — dopisane słowo „archiwum” z zachowaniem `.biz`), M8 dopisany myślnik w domenie (`T.ANDERSON@VINCI-PR.CLOUD` zamiast `VINCIPR.CLOUD`).
 
@@ -326,21 +326,21 @@ Wzorzec sobowtórów: M1 zamiana litery „o” na zero (`petr0log.com`), M2 zam
 
 | Etykieta na pulpicie | `id` / `componentId` | Występuje | Źródło |
 |---|---|---|---|
-| `//CHAT: BYTE_MASTER` | `chat_shortcut` / `chat`, zawsze pierwszy kafelek, `#00ff66`, ikona MessageSquareCode | M1-M6 | `M1/json:117-124`, `M2/json:108-115`, `M3/json:81-88`, `M4/json:85-92`, `M5/json:97-103` |
-| `//RAPORT POOPERACYJNY` | `debrief_app`, odblokowany przez `mission_completed` | M1-M6 | `M1/json:179-187`, `M2/json:161-169`, `M3/json:134-142`, `M4/json:147-155`, `M5/json:159-166` |
-| Nagłówek raportu | „{firma} // RAPORT KOŃCOWY”, „ZHAKOWANO {FIRMA} – UKOŃCZONO ZADANIE {n}” | M1-M6 | `engine/apps/DebriefApp.tsx:404-407`; `M1/json:191-192`, `M5/json:170-171` itd. |
+| `//CHAT: BYTE_MASTER` | `chat_shortcut` / `chat`, zawsze pierwszy kafelek, `#00ff66`, ikona MessageSquareCode | M1-M8 | `M1/json:117-124`, `M2/json:108-115`, `M3/json:81-88`, `M4/json:85-92`, `M5/json:97-103` |
+| `//RAPORT POOPERACYJNY` | `debrief_app`, odblokowany przez `mission_completed` | M1-M8 | `M1/json:179-187`, `M2/json:161-169`, `M3/json:134-142`, `M4/json:147-155`, `M5/json:159-166` |
+| Nagłówek raportu | „{firma} // RAPORT KOŃCOWY”, „ZHAKOWANO {FIRMA} – UKOŃCZONO ZADANIE {n}” | M1-M8 | `engine/apps/DebriefApp.tsx:404-407`; `M1/json:191-192`, `M5/json:170-171` itd. |
 
 ### Aplikacje powtarzające się w kilku misjach (nazwy i różnice)
 
 | Etykieta | Misje | Uwagi | Źródło |
 |---|---|---|---|
 | `//BAZA_WIRUSÓW` | M2, M3, M4 | `id: virus_database`; M2 buduje ROBAKA (ikona ShieldAlert, `componentId` `worm_builder`), M3 i M4 wybór wirusa + zdrapka (ikona Bug, `ol_virus_lab` / `er_virus_lab`) | `M2/json:134-142`, `M3/json:89-97`, `M4/json:93-101` |
-| VPN | M2 `//TUNEL_VPN`, M4, M5 i M8 `//VPN` | Różne etykiety dla tego samego narzędzia; `id` `vpn_app` w każdej. M4, M5 i M8 używają klocka `VpnRouter` (`vpn_router`); w klocku jest „ASYSTENT AI” | `M2/json:125-133`, `M4/json:120-128`, `M5/json:114-121`, `M8/json:76-83`, `engine/blocks/VpnRouter.tsx:400` |
-| Phishing / poczta | M2 `//PHISHING` i `//PHISHING (WYSYŁKA)`, M4 i M8 `//MAIL`, M1 `//KREATOR_STRONY` + `//WYSYŁANIE_MAILA` | Różne nazwy i zakresy (M4 kreator phishingu, M8 pełny klient poczty z logowaniem, skrzynką, filtrami, 2FA i wysyłką) | `M2/json:116-151`, `M4/json:111-119`, `M8/json:84-91`, `M1/json:152-169` |
+| VPN | M2 `//TUNEL_VPN`, M4, M5 i M8 `//VPN` | Różne etykiety dla tego samego narzędzia; `id` `vpn_app` w każdej. M4, M5 i M8 używają klocka `VpnRouter` (`vpn_router`); w klocku jest „ASYSTENT AI” | `M2/json:125-133`, `M4/json:120-128`, `M5/json:114-121`, `M8/json:87-95`, `engine/blocks/VpnRouter.tsx:400` |
+| Phishing / poczta | M2 `//PHISHING` i `//PHISHING (WYSYŁKA)`, M4 i M8 `//MAIL`, M1 `//KREATOR_STRONY` + `//WYSYŁANIE_MAILA` | Różne nazwy i zakresy (M4 kreator phishingu, M8 pełny klient poczty z logowaniem, skrzynką, filtrami, 2FA i wysyłką) | `M2/json:116-151`, `M4/json:111-119`, `M8/json:96-104`, `M1/json:152-169` |
 | Monitor ofiary / botnetu | M1 `//MONITOR_OFIARY`, M2 `//MONITOR_BOTNETU` | | `M1/json:170-178`, `M2/json:152-160` |
 | Sesja z ofiarą | M3 `//WIRUS: RAT (C2)`, M4 `//MODUŁ_RANSOMWARE`, `//CZAT_Z_OFIARĄ` | | `M3/json:125-133`, `M4/json:129-146` |
 | `//DRON: CONDOR MIT63` | M3, M6 | Klocek silnika `DroneFlight` (`engine/blocks/drone/`): aktywacja, ładunek, plan miasta z decyzją, lot. M3: koperta z pendrive'em, parking (D5, D6); M6: zakłócacz SUN-03, 4 hotele (D4), wentylacja i labirynt. Parametr łącza: M3 „POŁĄCZENIE Z ODBIORNIKIEM HAKERA”, M6 „POŁĄCZONY Z ODBIORNIKIEM HAKERA” (z VR) | `M3/stages` (`droneConfig`), `M6/stages` (`droneConfig`) |
-| Aplikacje tylko jednej misji | M1: `//BAZA_CELU: PETROLOG`, `//WYSZUKIWARKA: OSINT`, `//SOCIAL_MEDIA`; M3: `//TOR: PRZEGLĄDARKA`, `//DYSK E: PENDRIVE`, `//DRON: CONDOR MIT63`; M4: `//KREATOR: RANSOMWARE`; M5: `//FILIP_WOJCIK_BIALY_WYWIAD.PDF`, `//PRZYGOTOWANIE_DOMENY`, `//PRZYGOTOWANIE_STRONY`, `//PRZYGOTOWANIE_NUMERU`, `//ROZMOWA`; M6: `//ZAKŁÓCACZ: SUN-03`; M7: `//CHAT AI HAKERA`, `//SMS`, `//SCAM`; M8: `//ŁAMACZ HASEŁ`, `//MENEDŻER HASEŁ`, `//EDYTOR PDF` | | `M1/json:126-151`, `M3/json:98-124`, `M4/json:102-110`, `M5/json:105-112,123-157`, `M8/json:92-115` |
+| Aplikacje tylko jednej misji | M1: `//BAZA_CELU: PETROLOG`, `//WYSZUKIWARKA: OSINT`, `//SOCIAL_MEDIA`; M3: `//TOR: PRZEGLĄDARKA`, `//DYSK E: PENDRIVE`, `//DRON: CONDOR MIT63`; M4: `//KREATOR: RANSOMWARE`; M5: `//FILIP_WOJCIK_BIALY_WYWIAD.PDF`, `//PRZYGOTOWANIE_DOMENY`, `//PRZYGOTOWANIE_STRONY`, `//PRZYGOTOWANIE_NUMERU`, `//ROZMOWA`; M6: `//ZAKŁÓCACZ: SUN-03`; M7: `//CHAT AI HAKERA`, `//SMS`, `//SCAM`; M8: `//ŁAMACZ HASEŁ`, `//MENEDŻER HASEŁ`, `//EDYTOR PDF` | | `M1/json:126-151`, `M3/json:98-124`, `M4/json:102-110`, `M5/json:105-112,123-157`, `M8/json:105-131` |
 | `//EDYTOR STRON WWW` | M6, M7 | M6: regulamin Wi-Fi i strona zbiórki; M7: szablon „SYSTEM MULTIPŁATNICZY” z 6 polami `BANK`. Pola przez silnik (`useSlotBoard`) | `M6/stages` (`webEditorConfig`), `M7/stages` (`webEditorConfig`) |
 | `//TOR: PRZEGLĄDARKA` | M3, M7 | M3: OSINT (`OsintBrowserApp`); M7: lekka minigra z wyszukiwarką POODLE.COM (decyzja właściciela 03.12.2026) | `M3/json`, `M7/stages` (`torBrowserConfig`) |
 | Kolor kafelka raportu | M1 i M2 `#10b981`, M3, M4 i M5 `#facc15` | Zob. S9 | `M1/json:182`, `M3/json:137`, `M4/json:150`, `M5/json:161` |
@@ -429,6 +429,10 @@ Poniżej tylko to, gdzie dwa miejsca w kodzie lub kod i dokument podają różne
 
 ### S13. M4 nie ma `scenario.md`
 - Katalog `mission_04_energy_rock/` zawiera `assets`, `data`, `docs`, `minigames`, `index.ts`, `stages.ts`, bez `scenario.md`. Źródło fabuły M4 to `data/mission4.json`, `stages.ts` i `docs/rebuild-plan.md`. Do M1-M3 oraz M5 `scenario.md` są, ale M1 i M2 bywają nieaktualne.
+
+### S14. „Ostatni test” w M8 a kolejne misje
+- M8 intro: BM „TO JUŻ CHYBA BĘDZIE OSTATNI TEST” (`M8/json:25`), a gracz na końcu pyta „JESTEM JUŻ OFICJALNIE W SZEREGACH DARKSUN?” bez odpowiedzi BM. W kolejce są jeszcze M9 (YourFuel) i M10.
+- Decyzja właściciela 04.12.2026 (`M8/docs/status.md`): kwestia 1:1 z VR, milczenie BM to zawieszenie przed M9 („CHYBA”). M9 powinna to podjąć (np. BM wraca po przerwie, gracz wciąż „na próbie”).
 
 ---
 

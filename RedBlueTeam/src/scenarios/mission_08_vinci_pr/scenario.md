@@ -142,7 +142,7 @@ Mostek końcowy: kwestie gracza 1:1 z VR („UDAŁO NAM SIĘ…”, „TO JAK? J
 - BM, wariant 3 (wynik < 70%): „PRZELEW POSZEDŁ, ALE ZROBIŁEŚ ZA DUŻO BŁĘDÓW PO DRODZE. PRZEJRZYJ RAPORT”
 - odblokuj: //RAPORT POOPERACYJNY
 
-Uwaga do wariantów: obie decyzje mają tylko odrzucenia (B2) i jeden `critical`, więc gracz zawsze kończy na ścieżce idealnej i dalsze teksty nie potrzebują wariantów. Wynik: bez odrzuceń 100%, jedno odrzucenie 75%, dwa odrzucenia 50% — wszystkie trzy warianty BM są osiągalne.
+Uwaga do wariantów: obie decyzje mają tylko odrzucenia (B2) i jeden `critical`, więc gracz zawsze kończy na ścieżce idealnej i dalsze teksty nie potrzebują wariantów. Wynik (każde odrzucenie −25 pkt, najwyżej −50 na decyzję): bez odrzuceń 100%, jedno odrzucenie 75%, dwa odrzucenia 50%, trzy 25% — wszystkie trzy warianty BM są osiągalne. Dwa odrzucenia mogą paść w samej D2 (oba błędne kody), co daje niezaliczenie (50%).
 
 ---
 

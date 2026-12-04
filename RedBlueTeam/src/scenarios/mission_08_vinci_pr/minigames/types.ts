@@ -129,6 +129,9 @@ export interface PdfEditorConfig {
   signatureLeft: string;
   signatureRightPlaceholder: string;
   confirmLabel: string;
+  /** Komunikat wyniku po zatwierdzeniu (czeka na DALEJ). */
+  confirmedLabel: string;
+  nextLabel: string;
   tasks: {
     updateFields: string;
     waitingForChat: string;

@@ -2,7 +2,8 @@
 //   1. Gracz klika dwa przyciski ZAKTUALIZUJ (data 25.04.2026 → 28.05.2026, numer FV/24/04/26/02412 → FV/23/05/26/02412)
 //   2. Gdy oba zaktualizowane, etap `pdf_fields` kończy się (`closeActiveApp: false`) i gra rozmowa z BYTE_MASTEREM o numer konta
 //   3. Po odblokowaniu `pdf_account` (i zakończeniu mostka) na prawym monitorze pojawia się numer konta od BM
-//   4. Gracz przenosi numer konta w pole NUMER KONTA i klika ZATWIERDŹ DOKUMENT → onComplete()
+//   4. Gracz przenosi numer konta w pole NUMER KONTA i klika ZATWIERDŹ DOKUMENT → wynik „FAKTURA ZATWIERDZONA”
+//   5. DALEJ → onComplete() (wynik czeka na gracza, bez automatycznego zamknięcia)
 
 import React, { useEffect, useRef, useState } from 'react';
 import { Check, FileText, RefreshCw } from 'lucide-react';
@@ -50,6 +51,7 @@ export const PdfEditorApp: React.FC<BlockProps<PdfEditorConfig>> = ({
   });
 
   const accountPlaced = accountDone || transfer.isFilled(IBAN_FIELD_ID);
+  const [confirmed, setConfirmed] = useState(accountDone);
 
   useEffect(() => {
     if (dateUpdated && invoiceUpdated && !fieldsCompletedRef.current) {
@@ -71,12 +73,18 @@ export const PdfEditorApp: React.FC<BlockProps<PdfEditorConfig>> = ({
   };
 
   const handleConfirm = () => {
-    if (!dateUpdated || !invoiceUpdated || !accountPlaced) return;
+    if (!dateUpdated || !invoiceUpdated || !accountPlaced || confirmed) return;
     sounds.playSuccess();
+    setConfirmed(true);
+  };
+
+  const handleNext = () => {
+    if (accountDone) return;
+    sounds.playClick();
     onComplete();
   };
 
-  const task = accountDone
+  const task = accountDone || confirmed
     ? cfg.tasks.done
     : accountReady || accountPlaced
       ? cfg.tasks.dropAccount
@@ -236,15 +244,30 @@ export const PdfEditorApp: React.FC<BlockProps<PdfEditorConfig>> = ({
           </div>
         </div>
 
-        <div className="flex justify-end shrink-0">
-          <ConfirmButton
-            accent={accent}
-            label={cfg.confirmLabel}
-            enabled={dateUpdated && invoiceUpdated && accountPlaced}
-            onClick={handleConfirm}
-            className="w-auto px-8"
-          />
-        </div>
+        {confirmed ? (
+          <div
+            data-testid="pdf-confirmed"
+            className="shrink-0 flex flex-wrap items-center justify-between gap-3 rounded-xl border-2 border-emerald-500/60 bg-emerald-950/20 px-4 py-2.5"
+          >
+            <div className="flex items-center gap-2 text-sm sm:text-base font-black tracking-wider text-emerald-300">
+              <Check size={20} className="text-emerald-400 shrink-0" />
+              <span>{cfg.confirmedLabel}</span>
+            </div>
+            {!accountDone && (
+              <ConfirmButton accent={accent} label={cfg.nextLabel} onClick={handleNext} className="w-auto px-8" />
+            )}
+          </div>
+        ) : (
+          <div className="flex justify-end shrink-0">
+            <ConfirmButton
+              accent={accent}
+              label={cfg.confirmLabel}
+              enabled={dateUpdated && invoiceUpdated && accountPlaced}
+              onClick={handleConfirm}
+              className="w-auto px-8"
+            />
+          </div>
+        )}
       </div>
 
       {showSideSource && (

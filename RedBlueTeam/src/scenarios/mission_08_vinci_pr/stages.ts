@@ -253,7 +253,7 @@ const DISPUTE_EMAILS: EmailMessage[] = [
     from: 'POWIADOMIENIA POCZTY',
     date: '28.05',
     subject: 'HASŁO POMYŚLNIE ZMIENIONE',
-    preview: `HASŁO DO KONTA ${AGENCY_EMAIL.slice(0, 21)}...`,
+    preview: `HASŁO DO KONTA ${AGENCY_EMAIL.slice(0, 22)}...`,
     body: [
       `HASŁO DO KONTA ${AGENCY_EMAIL} ZOSTAŁO POMYŚLNIE ZMIENIONE PRZEZ ADMINISTRATORA. JEŚLI TO NIE TY WYKONAŁEŚ TĘ OPERACJĘ, SKONTAKTUJ SIĘ Z DZIAŁEM IT.`
     ]
@@ -627,6 +627,8 @@ export const pdfEditorConfig: PdfEditorConfig = {
   signatureLeft: 'Anderson',
   signatureRightPlaceholder: 'PODPIS',
   confirmLabel: 'ZATWIERDŹ DOKUMENT',
+  confirmedLabel: 'FAKTURA ZATWIERDZONA',
+  nextLabel: 'DALEJ',
   tasks: {
     updateFields: 'ZAKTUALIZUJ DATĘ ORAZ NUMER FAKTURY I POPROŚ BYTE_MASTERA O NUMER KONTA.',
     waitingForChat: 'ODPOWIEDZ BYTE_MASTEROWI NA CZACIE, ABY OTRZYMAĆ NUMER KONTA.',

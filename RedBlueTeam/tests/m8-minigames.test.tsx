@@ -158,6 +158,10 @@ describe('M8 minigry — //ŁAMACZ HASEŁ, //MENEDŻER HASEŁ, //EDYTOR PDF, //M
     expect(confirmBtn.disabled).toBe(false);
 
     fireEvent.click(confirmBtn);
+    // Wynik czeka na DALEJ — zatwierdzenie nie zamyka aplikacji samo.
+    expect(onComplete).toHaveBeenCalledTimes(1);
+    expect(screen.getByTestId('pdf-confirmed').textContent).toContain(pdfEditorConfig.confirmedLabel);
+    fireEvent.click(screen.getByText(pdfEditorConfig.nextLabel).closest('button') as HTMLButtonElement);
     expect(onComplete).toHaveBeenCalledTimes(2);
   });
 
