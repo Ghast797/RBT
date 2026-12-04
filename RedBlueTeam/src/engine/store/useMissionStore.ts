@@ -3,6 +3,8 @@ import type { MissionDefinition, PlayerChoiceRecord, DecisionReport, DecisionRej
 import { scoreFromDecisions, countedTier, btcForScore, resolveDecisionCount, DEFAULT_PASSING_SCORE, roundScore } from '../core/scoring';
 import { beatMatches, beatContextFrom } from '../core/beatCondition';
 import { currentAppStage, isStageReady } from '../core/appStage';
+import { shuffled } from '../core/shuffle';
+import { submitDecision } from '../core/report';
 import { resolveInitialMission, getMission } from '../registry/missionRegistry';
 import { sounds } from '../audio/soundEffects';
 import { createMissionCompletionStatement, MockLRS } from '../scorm/xapi';
@@ -98,6 +100,8 @@ export interface MissionState {
     timeJumpEndedAt?: number;
     /** To `openingConversation` etapu (rozmowa przy otwarciu aplikacji), nie mostek po ukończeniu etapu: bez odblokowań i dźwięku. */
     opening?: boolean;
+    /** Id aplikacji do zamknięcia dopiero po końcu mostka (`closeActiveApp: 'after_bridge'`). */
+    closeAppOnFinish?: string;
   } | null;
   /** Trwający przeskok czasu (nakładka na pulpicie); `null`, gdy nic nie trwa. */
   timeJump: { label?: string; sublabel?: string; durationMs?: number; clockFrom?: string; clock?: string } | null;
@@ -229,6 +233,22 @@ function resolveOpeningChat(mission: MissionDefinition, introReplies: Record<str
     const reaction = (d.playerOptions || []).find((o: any) => o.label === introReplies[d.id])?.mentorReaction;
     if (reaction) history.push({ id: `intro_mr_${i}`, sender: 'BYTE_MASTER', text: reaction });
   });
+
+  // Wzorzec B: wielobeatowa rozmowa startowa po BIOS (zanim gracz otworzy pierwszą aplikację).
+  if (Array.isArray(intro.firstConversation) && intro.firstConversation.length > 0) {
+    const bridge: MissionState['pendingBridge'] = {
+      beats: intro.firstConversation,
+      index: 0,
+      unlock: intro.firstUnlock || {},
+      sound: 'notification'
+    };
+    return {
+      messages: history,
+      startBadges: intro.startBadges || { chat: 1 },
+      bridge,
+      choices: []
+    };
+  }
 
   // Wzorzec B: intro kończy się kwestią gracza (firstChoice), która odblokowuje pierwszą aplikację.
   if (intro.firstChoice) {
@@ -657,10 +677,11 @@ export const useMissionStore = create<MissionState>((set, get) => ({
     const carriedBeats = running?.opening ? running.beats.slice(running.index) : [];
 
     // Powrót na pulpit; start rozmowy mostkującej (odblokowania DOPIERO po jej zakończeniu).
+    const closeNow = completion.closeActiveApp !== false && completion.closeActiveApp !== 'after_bridge';
     set((s) => ({
       // Zamykamy tylko aplikację tego etapu: minigra kończy się sama po komunikacie sukcesu,
       // więc gracz mógł już wyjść na pulpit i otworzyć inną aplikację.
-      activeApp: completion.closeActiveApp === false || s.activeApp !== stage.appId ? s.activeApp : null,
+      activeApp: !closeNow || s.activeApp !== stage.appId ? s.activeApp : null,
       completedStages: [...s.completedStages, stageId],
       // Zaliczony etap aplikacji, do której prowadził baner połączenia, gasi baner.
       incomingCall: s.incomingCall && s.incomingCall.appId === stage.appId ? null : s.incomingCall,
@@ -677,7 +698,8 @@ export const useMissionStore = create<MissionState>((set, get) => ({
         },
         sound: completion.sound,
         unlockDelayMs: completion.unlockDelayMs,
-        hadTimeJump: false
+        hadTimeJump: false,
+        closeAppOnFinish: completion.closeActiveApp === 'after_bridge' ? stage.appId : undefined
       }
     }));
     get().advanceBridge();
@@ -710,6 +732,7 @@ export const useMissionStore = create<MissionState>((set, get) => ({
             if (!unlocked.includes(ic)) unlocked.push(ic);
           });
           return {
+            activeApp: pb.closeAppOnFinish && s.activeApp === pb.closeAppOnFinish ? null : s.activeApp,
             unlockedIcons: unlocked,
             notificationBadges: { ...s.notificationBadges, ...(pb.unlock.badges || {}) },
             highlightedTileId: pb.unlock.highlightTile ?? s.highlightedTileId,
@@ -770,6 +793,17 @@ export const useMissionStore = create<MissionState>((set, get) => ({
     // Kwestia gracza → przycisk w czacie (klik przesunie rozmowę).
     if (beat.from === 'player') {
       set({ isByteMasterTyping: false, chatAvailableChoices: [{ id: beat.id, label: beat.label, bridgeBeat: true }] });
+      return;
+    }
+
+    // Oceniana decyzja gracza w czacie → tasowane opcje (bez już odrzuconych przez B2).
+    if (beat.from === 'player_choice') {
+      const rejectedIds = new Set((get().rejectedAttempts[beat.decisionNum] || []).map((r) => r.optionId));
+      const available = shuffled(beat.options.filter((o) => !rejectedIds.has(o.id)));
+      set({
+        isByteMasterTyping: false,
+        chatAvailableChoices: available.map((o) => ({ id: o.id, label: o.label, bridgeBeat: true }))
+      });
       return;
     }
 
@@ -893,6 +927,35 @@ export const useMissionStore = create<MissionState>((set, get) => ({
 
     // Kwestia gracza w rozmowie mostkującej (wzorzec B): echo + przesunięcie rozmowy; nic nie otwiera.
     if (choice?.bridgeBeat) {
+      const pb = get().pendingBridge;
+      const beat = pb?.beats[pb.index];
+      if (beat?.from === 'player_choice') {
+        const option = beat.options.find((o) => o.id === optionId);
+        if (!option) return;
+        const remainingChoices = get().chatAvailableChoices.filter((c) => c.id !== optionId);
+        set((s) => ({
+          chatMessages: [
+            ...s.chatMessages,
+            { id: nextMessageId('msg'), sender: 'PLAYER', text: choice.label }
+          ],
+          chatAvailableChoices: []
+        }));
+        const outcome = submitDecision(beat, option, {
+          onDecision: get().reportDecision,
+          rejectDecision: get().rejectDecision
+        });
+        if (outcome === 'rejected') {
+          set({ chatAvailableChoices: remainingChoices });
+          return;
+        }
+        if (option.tier === 'critical') return;
+        set((s) => ({
+          pendingBridge: s.pendingBridge ? { ...s.pendingBridge, index: s.pendingBridge.index + 1 } : null
+        }));
+        get().advanceBridge();
+        return;
+      }
+
       set((s) => ({
         chatMessages: [
           ...s.chatMessages,

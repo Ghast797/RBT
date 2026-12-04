@@ -16,19 +16,21 @@ export type SlotPlaceResult<S extends string = string> =
 /**
  * Wstawia element w pole. Element, który nie pasuje (`fits` → false), daje `{ ok: false }`
  * (odbicie, ułożenie bez zmian). Zajęte pole: poprzedni element wraca do puli (`displaced`).
- * Element stojący w innym polu jest z niego zdejmowany (przeniesienie między polami).
+ * Gdy `reusable` jest `false` (domyślnie), element stojący w innym polu jest z niego zdejmowany;
+ * przy `reusable: true` ten sam element z puli może stać w wielu polach naraz.
  */
 export function placeInSlot<S extends string>(
   placement: SlotPlacement<S>,
   itemId: string,
   slotId: S,
-  fits?: SlotFits<S>
+  fits?: SlotFits<S>,
+  reusable = false
 ): SlotPlaceResult<S> {
   if (fits && !fits(itemId, slotId)) return { ok: false };
   const next: SlotPlacement<S> = {};
   (Object.keys(placement) as S[]).forEach((slot) => {
     const id = placement[slot];
-    if (id && id !== itemId) next[slot] = id;
+    if (id && (reusable || id !== itemId)) next[slot] = id;
   });
   const previous = placement[slotId];
   next[slotId] = itemId;

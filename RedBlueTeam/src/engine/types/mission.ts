@@ -45,6 +45,8 @@ export interface MissionIntro {
   playerOpening?: string;
   dialogue: IntroDialogueItem[];
   biosLines: string[];
+  /** Wielobeatowa rozmowa startowa na czacie po BIOS (zamiast pojedynczego `firstChoice`). */
+  firstConversation?: ConversationBeat[];
 }
 
 export type LucideIconName = 
@@ -70,7 +72,8 @@ export type LucideIconName =
   | 'FolderOpen'
   | 'Search'
   | 'Users'
-  | 'Monitor';
+  | 'Monitor'
+  | 'Map';
 
 export interface DesktopAppConfig {
   id: string; // Window ID, e.g. "virus_database", "pendrive_app"
@@ -429,6 +432,16 @@ export type ConversationBeat = (
   | { from: 'byte_master'; text: string }
   | { from: 'player'; id: string; label: string }
   /**
+   * Oceniana decyzja gracza w czacie (wybór wiadomości dla BYTE_MASTERA):
+   * opcje są tasowane, a opcja z `reject` odpala standardowe B2 w czacie i zostawia gracza na wyborze.
+   */
+  | {
+      from: 'player_choice';
+      decisionNum: number;
+      question: string;
+      options: Array<ChoiceOption & { reportAnswer?: string }>;
+    }
+  /**
    * Przeskok czasu (pełnoekranowy `TimeJump`) — pokazuje „czekanie” z VR, np. aż ofiary
    * otworzą maila. Mostek czeka na koniec animacji, potem gra dalej.
    * Z `clock` (godzina docelowa, np. `'06:02'`) nakładka pokazuje lecący zegar, który
@@ -478,8 +491,8 @@ export interface StageCompletion {
    * że „coś się wydarzyło”), inaczej 0.
    */
   unlockDelayMs?: number;
-  /** Czy zamknąć otwarte okno i wrócić na pulpit (domyślnie tak). */
-  closeActiveApp?: boolean;
+  /** Czy zamknąć otwarte okno i wrócić na pulpit (domyślnie tak; `'after_bridge'` zamyka dopiero po końcu mostka). */
+  closeActiveApp?: boolean | 'after_bridge';
   /** Dźwięk na koniec mostka. */
   sound?: 'notification' | 'alarm' | 'success';
 }

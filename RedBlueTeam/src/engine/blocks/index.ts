@@ -4,3 +4,5 @@
 export { ChoiceCards } from './ChoiceCards';
 export { DialogueTree } from './DialogueTree';
 export { VpnRouter } from './VpnRouter';
+export { PoodleBrowser } from './PoodleBrowser';
+export { CodeAssembler } from './CodeAssembler';

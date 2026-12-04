@@ -23,7 +23,8 @@ import {
   Search,
   Users,
   Monitor,
-  HelpCircle
+  HelpCircle,
+  Map as MapIcon
 } from 'lucide-react';
 import { useMissionStore } from '../store/useMissionStore';
 import { guardByRun } from '../core/runGuard';
@@ -33,7 +34,7 @@ import type { StageStatus } from '../types/mission';
 import { ActiveAppProvider } from '../components/SideMonitor';
 import { ChatApp } from '../apps/ChatApp';
 import { DebriefApp } from '../apps/DebriefApp';
-import { ChoiceCards, DialogueTree, VpnRouter } from '../blocks';
+import { ChoiceCards, DialogueTree, PoodleBrowser, VpnRouter } from '../blocks';
 
 // Minigry misji rejestrują się same (registerScenarioApps / registerApp) przy
 // załadowaniu swojego modułu scenariusza — nie importujemy ich tutaj, żeby paczka
@@ -49,6 +50,7 @@ export const appComponentRegistry: Record<string, React.ComponentType<any>> = {
   dialogue_tree: DialogueTree,
   vpn_router: VpnRouter,
   vpn_app: VpnRouter,
+  poodle_browser: PoodleBrowser
 };
 
 /**
@@ -237,6 +239,8 @@ export function renderAppIcon(iconName: string, size = 26): React.ReactNode {
       return <Users size={size} />;
     case 'Monitor':
       return <Monitor size={size} />;
+    case 'Map':
+      return <MapIcon size={size} />;
     default:
       return <Terminal size={size} />;
   }

@@ -28,6 +28,8 @@ export interface UseSlotBoardOptions<S extends string = string> {
   locked?: boolean;
   /** Czas odbicia w ms (domyślnie `SLOT_BOUNCE_MS`). */
   bounceMs?: number;
+  /** Ten sam element z puli może być użyty w wielu polach naraz; zajęte pola nie zdejmują się klikiem. */
+  reusable?: boolean;
 }
 
 export interface SlotBoardApi<S extends string = string> {
@@ -67,7 +69,7 @@ export interface SlotBoardApi<S extends string = string> {
  * ```
  */
 export function useSlotBoard<S extends string = string>(options: UseSlotBoardOptions<S>): SlotBoardApi<S> {
-  const { slotIds, fits, locked = false, bounceMs = SLOT_BOUNCE_MS } = options;
+  const { slotIds, fits, locked = false, bounceMs = SLOT_BOUNCE_MS, reusable = false } = options;
   const [placement, setPlacement] = useState<SlotPlacement<S>>({});
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [bounceSlot, setBounceSlot] = useState<S | null>(null);
@@ -98,7 +100,8 @@ export function useSlotBoard<S extends string = string>(options: UseSlotBoardOpt
 
   const tryPlace = (itemId: string, slotId: S): boolean => {
     if (locked) return false;
-    const result = placeInSlot(placement, itemId, slotId, fits);
+    if (reusable && placement[slotId]) return false;
+    const result = placeInSlot(placement, itemId, slotId, fits, reusable);
     if (!result.ok) {
       bounce(slotId);
       return false;
@@ -113,7 +116,7 @@ export function useSlotBoard<S extends string = string>(options: UseSlotBoardOpt
   };
 
   const toggleSelect = (itemId: string) => {
-    if (locked || isOnBoard(itemId)) return;
+    if (locked || (!reusable && isOnBoard(itemId))) return;
     sounds.playClick();
     setWarning(false);
     setSelectedId((prev) => (prev === itemId ? null : itemId));
@@ -124,7 +127,7 @@ export function useSlotBoard<S extends string = string>(options: UseSlotBoardOpt
       tryPlace(itemId, zoneId as S);
     },
     onTap: toggleSelect,
-    canDrag: (itemId) => !locked && !isOnBoard(itemId)
+    canDrag: (itemId) => !locked && (reusable || !isOnBoard(itemId))
   });
 
   const handleSlotClick = (slotId: S) => {
@@ -133,8 +136,8 @@ export function useSlotBoard<S extends string = string>(options: UseSlotBoardOpt
       tryPlace(selectedId, slotId);
       return;
     }
-    // Klik w zajęte pole bez zaznaczenia: element wraca do puli.
-    if (placement[slotId]) {
+    // Klik w zajęte pole bez zaznaczenia: element wraca do puli (gdy nie jest `reusable`).
+    if (!reusable && placement[slotId]) {
       sounds.playClick();
       setPlacement((prev) => clearSlot(prev, slotId));
     }

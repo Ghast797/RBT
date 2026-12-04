@@ -38,6 +38,13 @@ describe('core/slotPlacement', () => {
     expect(placeInSlot<Bank>({ b1: 'A' }, 'A', 'b1')).toEqual({ ok: true, placement: { b1: 'A' } });
   });
 
+  it('`reusable: true` pozwala wstawić ten sam element do wielu pól bez zdejmowania go z innych', () => {
+    const r1 = placeInSlot<Bank>({ b1: 'DARAGSON' }, 'DARAGSON', 'b2', undefined, true);
+    expect(r1).toEqual({ ok: true, placement: { b1: 'DARAGSON', b2: 'DARAGSON' } });
+    const r2 = placeInSlot<Bank>({ b1: 'DARAGSON', b2: 'HOVIS' }, 'DARAGSON', 'b3', undefined, true);
+    expect(r2).toEqual({ ok: true, placement: { b1: 'DARAGSON', b2: 'HOVIS', b3: 'DARAGSON' } });
+  });
+
   it('clearSlot, placedIds, slotOfItem, isPlacementComplete', () => {
     const p: SlotPlacement<Bank> = { b1: 'A', b3: 'C' };
     expect(clearSlot(p, 'b1')).toEqual({ b3: 'C' });
@@ -131,5 +138,27 @@ describe('hooks/useSlotBoard', () => {
     rerender({ locked: false });
     act(() => result.current.reset());
     expect(result.current.placement).toEqual({});
+  });
+
+  it('`reusable: true` w useSlotBoard pozwala użyć elementu wielokrotnie i nie zdejmuje zajętego pola klikiem', () => {
+    vi.spyOn(sounds, 'playClick').mockImplementation(() => {});
+    vi.spyOn(sounds, 'playSuccess').mockImplementation(() => {});
+    const { result } = renderHook(() => useSlotBoard<Bank>({ slotIds, reusable: true }));
+
+    act(() => result.current.toggleSelect('DARAGSON'));
+    expect(result.current.selectedId).toBe('DARAGSON');
+    act(() => result.current.handleSlotClick('b1'));
+    expect(result.current.placement).toEqual({ b1: 'DARAGSON' });
+
+    // Nadal można zaznaczyć i wstawić do b2
+    act(() => result.current.toggleSelect('DARAGSON'));
+    expect(result.current.selectedId).toBe('DARAGSON');
+    act(() => result.current.handleSlotClick('b2'));
+    expect(result.current.placement).toEqual({ b1: 'DARAGSON', b2: 'DARAGSON' });
+    expect(result.current.complete).toBe(true);
+
+    // Klik w zajęte pole bez zaznaczenia nie zdejmuje przy reusable: true
+    act(() => result.current.handleSlotClick('b1'));
+    expect(result.current.placement).toEqual({ b1: 'DARAGSON', b2: 'DARAGSON' });
   });
 });
