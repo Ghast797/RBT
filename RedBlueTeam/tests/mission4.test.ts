@@ -201,13 +201,13 @@ describe('Misja 4 — struktura etapów', () => {
     expect(c2Config.encrypt.nodes.filter((n) => n.kind === 'database').length).toBe(4);
     expect(c2Config.encrypt.nodes.filter((n) => n.kind === 'workstation').length).toBe(2);
     expect(c2Config.start.host).toBe('ENERGY_ROCK_01_PC');
-    expect(c2Config.start.ip).toBe('151.89.159.52');
+    expect(c2Config.start.ip).toBe('198.19.89.52');
   });
 
   it('D7: IP jest bramką bez decisionNum, nadawca niesie decyzję 7 z IP w odpowiedzi, brak timeJump w klocku', () => {
     expect(vpnConfig.vpn!.decisionNum).toBeUndefined();
-    expect(vpnConfig.vpn!.targetIp).toBe('109.43.200.124');
-    expect(vpnConfig.vpn!.initialIp).toBe('106.55.202.120');
+    expect(vpnConfig.vpn!.targetIp).toBe('198.51.100.214');
+    expect(vpnConfig.vpn!.initialIp).toBe('203.0.113.62');
     expect(vpnConfig.sender!.decisionNum).toBe(7);
     expect(vpnConfig.sender!.includeIpInAnswer).toBe(true);
     expect(vpnConfig.sender!.confirmLabel).toBe('WYŚLIJ MAILA');

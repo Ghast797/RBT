@@ -190,9 +190,9 @@ export const aiHackerConfig: AiHackerConfig = {
   vpn: {
     title: 'VPN — DOPASUJ SWOJE IP, ABY UNIKNĄĆ WYKRYCIA',
     task: 'DOPASUJ SWÓJ ADRES IP DO POŻĄDANEGO, ABY UNIKNĄĆ WYKRYCIA.',
-    initialIp: '90.55.202.120',
-    targetIp: '83.44.194.126',
-    allowedIps: ['83.44.194.126'],
+    initialIp: '198.18.44.90',
+    targetIp: '203.0.113.194',
+    allowedIps: ['203.0.113.194'],
     allowAiSync: true,
     feedback: {
       ideal: 'POMYŚLNIE DOPASOWANO IP',

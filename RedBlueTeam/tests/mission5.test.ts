@@ -257,8 +257,8 @@ describe('Misja 5 — struktura etapów, decyzje D1–D10 i mostki', () => {
   it('etap 1 (PDF), etap 2 (VPN bramka bez decisionNum), etap 4 (kloner) i etap 6 (vishing 2 fazy) zgodne ze scenario.md', () => {
     expect(intelPdfConfig.points).toHaveLength(4);
     expect(vpnConfig.decisionNum).toBeUndefined();
-    expect(vpnConfig.initialIp).toBe('90.55.202.120');
-    expect(vpnConfig.targetIp).toBe('82.45.195.130');
+    expect(vpnConfig.initialIp).toBe('192.0.2.120');
+    expect(vpnConfig.targetIp).toBe('198.19.45.130');
     expect(vpnConfig.allowAiSync).toBe(true);
     expect(pageClonerConfig.elements.map((e) => e.id)).toEqual(['logo', 'login', 'password', 'submit']);
     expect(pageClonerConfig.footerText).toBe('BCORP BANK © 2024');

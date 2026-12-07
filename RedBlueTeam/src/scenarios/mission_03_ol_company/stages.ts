@@ -639,7 +639,7 @@ export const droneConfig: DroneConfig = {
 
 export const ratSessionConfig: RatSessionConfig = {
   subtitle: 'SESJA ZDALNA NA KOMPUTERZE OFIARY',
-  host: { name: 'MATEUSZ_BIURO_O&L', ip: '161.185.160.93' },
+  host: { name: 'MATEUSZ_BIURO_O&L', ip: '198.18.160.93' },
   usbFallback: USB_FALLBACK,
   alert: {
     label: '//MALWARE TYPU RAT: REMOTE ACCESS TROJAN',

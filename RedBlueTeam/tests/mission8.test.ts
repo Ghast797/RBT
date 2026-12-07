@@ -203,7 +203,7 @@ describe('Misja 8 — etapy, decyzja D1 i spójność danych', () => {
   });
 
   it('spójność adresów, kont i wartości w danych misji', () => {
-    expect(vpnConfig).toMatchObject({ initialIp: '76.129.191.130', targetIp: '77.141.195.139' });
+    expect(vpnConfig).toMatchObject({ initialIp: '198.51.100.76', targetIp: '198.18.141.39' });
     expect(vpnConfig.decisionNum).toBeUndefined();
     expect(crackerConfig.targetEmail).toBe(AGENCY_EMAIL);
     expect(crackerConfig.crackedPassword).toBe(CRACKED_PASSWORD);

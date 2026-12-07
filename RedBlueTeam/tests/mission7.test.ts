@@ -305,7 +305,7 @@ describe('Misja 7 — etapy, decyzje D1–D3 i dane minigier', () => {
     expect(smsConfig.queue.batches.map((b) => b.size)).toEqual([200, 200, 156]);
     expect(smsConfig.queue.batches.reduce((s, b) => s + b.size, 0)).toBe(smsConfig.recipients.count);
     expect(smsConfig.stageIds).toEqual({ paste: STAGE.smsPaste, queue: STAGE.smsQueue });
-    expect(aiHackerConfig.vpn).toMatchObject({ targetIp: '83.44.194.126', initialIp: '90.55.202.120' });
+    expect(aiHackerConfig.vpn).toMatchObject({ targetIp: '203.0.113.194', initialIp: '198.18.44.90' });
     expect(aiHackerConfig.vpn.decisionNum).toBeUndefined();
   });
 

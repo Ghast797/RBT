@@ -52,7 +52,7 @@ function emailLocal(fullName: string): string {
 }
 
 /** Adresy IP z białej listy nadawców CarbonFlow (lista w //PHISHING, cel w //TUNEL_VPN). */
-const ALLOWED_SENDER_IPS = ['82.123.192.116', '77.141.195.139'];
+const ALLOWED_SENDER_IPS = ['198.51.100.116', '203.0.113.139'];
 
 // ---------------------------------------------------------------------------
 // DANE KLOCKÓW / MINIGIER
@@ -102,11 +102,11 @@ export const wormBuilderConfig: WormBuilderConfig = {
 
 /** S03: Konfiguracja VPN (dopasowanie IP do allowlisty antyspamowej CarbonFlow - Flavor). */
 export const vpnConfig: VpnConfig = {
-  initialIp: '192.168.1.45',
+  initialIp: '192.0.2.45',
   targetIp: ALLOWED_SENDER_IPS[0],
   allowedIps: ALLOWED_SENDER_IPS,
   feedback: {
-    ideal: 'Pomyślnie dopasowano adres IP! Ruch zamaskowany i dopuszczony przez filtry CarbonFlow.',
+    ideal: 'Tunel do przejętego serwera dostawcy zestawiony! Ruch dopuszczony przez filtry CarbonFlow.',
     critical: 'Błąd: Adres IP nie znajduje się na białej liście CarbonFlow. Wiadomość zostanie odrzucona przez filtry antyspamowe!'
   }
 };
@@ -296,12 +296,12 @@ export const mission2Stages: StageDefinition[] = [
       conversation: [
         {
           from: 'byte_master',
-          text: 'NIE ZAPOMNIJ, ŻE MAJĄ BIAŁĄ LISTĘ NADAWCÓW. MUSISZ WYBRAĆ JEDEN Z TYCH ADRESÓW IP, ABY W OGÓLE ZOBACZYLI MAILA OD CIEBIE'
+          text: 'NIE ZAPOMNIJ, ŻE MAJĄ BIAŁĄ LISTĘ NADAWCÓW. JEDEN Z TYCH ADRESÓW TO SERWER ICH DOSTAWCY, KTÓRY PRZEJĘLIŚMY. WYŚLIJ MAILE PRZEZ NIEGO, INACZEJ NIKT ICH NIE ZOBACZY'
         },
         {
           from: 'player',
           id: 'm2_reply_phishing',
-          label: 'WIEM, SKORZYSTAM Z VPN, ABY OMINĄĆ ICH SYSTEMY ANTYSPAMOWE'
+          label: 'WIEM, ZESTAWIĘ TUNEL VPN DO TEGO SERWERA'
         }
       ],
       unlockIcons: ['vpn_unlocked', 'vpn_app'],

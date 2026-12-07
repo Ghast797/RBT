@@ -47,9 +47,9 @@ export const intelPdfConfig: IntelPdfConfig = {
 export const vpnConfig: VpnRouterConfig = {
   title: '//VPN',
   task: 'DOPASUJ SWOJE IP, ABY UNIKNĄĆ WYKRYCIA.',
-  initialIp: '90.55.202.120',
-  targetIp: '82.45.195.130',
-  allowedIps: ['82.45.195.130'],
+  initialIp: '192.0.2.120',
+  targetIp: '198.19.45.130',
+  allowedIps: ['198.19.45.130'],
   allowAiSync: true,
   feedback: {
     ideal: 'POMYŚLNIE DOPASOWANO IP',

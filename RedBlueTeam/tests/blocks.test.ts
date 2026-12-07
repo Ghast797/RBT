@@ -125,7 +125,7 @@ describe('Mission 4: nowy model (etapy + klocki)', () => {
 
 describe('VpnRouter: bramka IP + jedna decyzja nadawcy (kontrakt 10.1 pkt 5)', () => {
   const config: VpnRouterConfig = {
-    vpn: { initialIp: '106.55.202.120', targetIp: '109.43.200.124' },
+    vpn: { initialIp: '203.0.113.62', targetIp: '198.51.100.214' },
     sender: {
       decisionNum: 7,
       question: 'WYBIERZ ADRES, Z KTÓREGO WYŚLESZ MAILA:',
@@ -141,29 +141,29 @@ describe('VpnRouter: bramka IP + jedna decyzja nadawcy (kontrakt 10.1 pkt 5)', (
 
   it('krok IP bez decisionNum: zły adres blokuje bez raportu (bez kary), dobry przepuszcza bez oceny', () => {
     expect(resolveVpnStep(config).decisionNum).toBeUndefined();
-    expect(vpnConnectResult(config, '106.55.202.120')).toEqual({ ok: false, report: null });
-    expect(vpnConnectResult(config, '109.43.200.124')).toEqual({ ok: true, report: null });
+    expect(vpnConnectResult(config, '203.0.113.62')).toEqual({ ok: false, report: null });
+    expect(vpnConnectResult(config, '198.51.100.214')).toEqual({ ok: true, report: null });
   });
 
   it('nadawca to jedyna decyzja; odpowiedź = IP + nadawca, poziom i feedback z opcji', () => {
-    const reports = [vpnConnectResult(config, '1.2.3.4').report, vpnConnectResult(config, '109.43.200.124').report]
+    const reports = [vpnConnectResult(config, '1.2.3.4').report, vpnConnectResult(config, '198.51.100.214').report]
       .filter(Boolean);
     expect(reports).toHaveLength(0);
-    const r = vpnSenderReport(config.sender!, config.sender!.options[0], '109.43.200.124');
+    const r = vpnSenderReport(config.sender!, config.sender!.options[0], '198.51.100.214');
     expect(r).toEqual({
       num: 7,
       question: 'WYBIERZ ADRES, Z KTÓREGO WYŚLESZ MAILA:',
       optionId: config.sender!.options[0].id,
-      answer: '109.43.200.124 + M.WILK@PRIV.COM',
+      answer: '198.51.100.214 + M.WILK@PRIV.COM',
       tier: 'ideal',
       feedback: 'ok'
     });
-    expect(vpnSenderReport(config.sender!, config.sender!.options[1], '109.43.200.124').tier).toBe('suboptimal');
+    expect(vpnSenderReport(config.sender!, config.sender!.options[1], '198.51.100.214').tier).toBe('suboptimal');
   });
 
   it('bez includeIpInAnswer odpowiedź to sam nadawca (reportAnswer ?? label)', () => {
     const sender = { ...config.sender!, includeIpInAnswer: undefined };
-    expect(vpnSenderReport(sender, sender.options[1], '109.43.200.124').answer).toBe('ALEX@PRIV.COM');
+    expect(vpnSenderReport(sender, sender.options[1], '198.51.100.214').answer).toBe('ALEX@PRIV.COM');
     expect(vpnSenderReport(sender, { ...sender.options[1], reportAnswer: 'ALEX' }, 'x').answer).toBe('ALEX');
   });
 
@@ -174,7 +174,7 @@ describe('VpnRouter: bramka IP + jedna decyzja nadawcy (kontrakt 10.1 pkt 5)', (
 
   it('krok IP z decisionNum nadal ocenia adres (zgodność wsteczna)', () => {
     const graded: VpnRouterConfig = { ...config, vpn: { ...config.vpn!, decisionNum: 6, question: 'IP:' } };
-    expect(vpnConnectResult(graded, '109.43.200.124').report?.tier).toBe('ideal');
+    expect(vpnConnectResult(graded, '198.51.100.214').report?.tier).toBe('ideal');
     expect(vpnConnectResult(graded, '1.2.3.4')).toMatchObject({ ok: false, report: { num: 6, tier: 'critical' } });
   });
 

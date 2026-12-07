@@ -50,7 +50,7 @@ Mostek (rozmowa do kolejnego etapu):
 ## Etap 2: //VPN
 Klocek: VpnRouter
 Cel dydaktyczny: maskowanie adresu IP atakującego przed przygotowaniem infrastruktury i wykonaniem ataku.
-Ekrany: konfiguracja adresu IP (`DOPASUJ SWOJE IP, ABY UNIKNĄĆ WYKRYCIA`, pożądane `82.45.195.130`, początkowe `90.55.202.120`) → animacja dopasowania (`DOPASUJ W AI`) → `POMYŚLNIE DOPASOWANO IP`
+Ekrany: konfiguracja adresu IP (`DOPASUJ SWOJE IP, ABY UNIKNĄĆ WYKRYCIA`, pożądane `198.19.45.130`, początkowe `192.0.2.120`) → animacja dopasowania (`DOPASUJ W AI`) → `POMYŚLNIE DOPASOWANO IP`
 Oceniane: brak | Flavor (nieoceniane): dopasowanie 4 oktetów IP
 
 Mostek (rozmowa do kolejnego etapu):

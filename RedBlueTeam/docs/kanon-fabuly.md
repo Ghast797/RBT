@@ -259,7 +259,7 @@ Adresy e-mail pracowników M3: brak w kodzie. Kontakt firmy: `sales@olcompany.cl
 | Domena firmy-celu | `carbonflow.com` | `M2/stages:19` |
 | Domena-sobowtór (b -> d) | `cardonflow.com`, nadawca `KADRY@CARDONFLOW.COM` (ideał D4) | `M2/stages:194`; `M2/json:213-215` |
 | Nadawcy suboptymalne | `MARKETING@CARBON.COM`, `KATERING@OILFLOW.COM` | `M2/stages:200,206` |
-| Biała lista IP nadawców | `82.123.192.116`, `77.141.195.139` (cel VPN: pierwszy); IP początkowe gracza `192.168.1.45` | `M2/stages:55,105-106` |
+| Biała lista IP nadawców | `198.51.100.116`, `203.0.113.139` (cel VPN: pierwszy); IP początkowe gracza `192.0.2.45` | `M2/stages:55,105-106` |
 | Hosty szablonów formularza | `poodleforms.net`, `quickgram.social`, `kneenook.forum` | `M2/stages:238-240` |
 | Slug ankiety | `carbonflow-integracja-2026` (także `-cwiczenia-pozarnicze-2026`, `-owocowy-czwartek-2026`) | `M2/stages:223,229,234` |
 
@@ -268,7 +268,7 @@ Adresy e-mail pracowników M3: brak w kodzie. Kontakt firmy: `sales@olcompany.cl
 | Kto | Wartość | Źródło |
 |---|---|---|
 | Strona firmy-celu | `https://olcompany.cloud`; `sales@olcompany.cloud` | `M3/stages:116-121,737` |
-| Komputer ofiary | `MATEUSZ_BIURO_O&L`, IP `161.185.160.93` | `M3/stages:642` |
+| Komputer ofiary | `MATEUSZ_BIURO_O&L`, IP `198.18.160.93` | `M3/stages:642` |
 | Adres ofiary | Ołtaszyńska 92C/6, 53-034 Wrocław (dzielnica Partynice); fałszywe lokalizacje: Oławska 51B, Drzymały 38D, Wystawowa 23A | `M3/stages:500-503,795` |
 | Sobowtór nazwy (nie domena) | „B&O Company” zamiast „O&L Company” (błąd w podpisie/nazwie dysku, suboptymalny) | `M3/stages:378,447` (opcje `vol_bo`, `env_bo`) |
 | Pliki Freevolt na stacji | `FREEVOLT_OPIS_INFRASTRUKTURY.PDF`, `FREEVOLT_DOKUMENTACJA_CZ2.PDF`, `FREEVOLT_SCHEMAT_SIECI.PDF`, `FREEVOLT_UMOWY_DOSTAWCOW.XLSX` | `M3/stages:667-670` |
@@ -279,8 +279,8 @@ Adresy e-mail pracowników M3: brak w kodzie. Kontakt firmy: `sales@olcompany.cl
 |---|---|---|
 | Domena firmy-celu | `energyrock.com` (`rekrutacja@energyrock.com`) | `M4/stages:285` |
 | Nadawca (ideał D7) | `M.WILK@PRIV.COM`; złe: `ALEX@PRIV.COM`, `NEWRAWGOODS@COMMERCIAL.BIZ` | `M4/stages:382-394` |
-| VPN | cel `109.43.200.124`, początkowe `106.55.202.120` | `M4/stages:367-368` |
-| Komputer ofiary | `ENERGY_ROCK_01_PC`, IP `151.89.159.52` | `M4/stages:459-461` |
+| VPN | cel `198.51.100.214`, początkowe `203.0.113.62` | `M4/stages:367-368` |
+| Komputer ofiary | `ENERGY_ROCK_01_PC`, IP `198.19.89.52` | `M4/stages:459-461` |
 | Pliki Freevolt (cele eksfiltracji) | `FVOLT_TECH.DOCX`, `FREEVOLT_SCHEMAT.PDF`, `ENERGIA_FVOLT.XCF` | `M4/stages:411,414,420` |
 | Żądanie okupu | „KWOTA: $ 200 000”, adres „XKAJ1023KJDf93”, limit 30 godzin; negocjacje: ultimatum „MACIE 3 H” | `M4/stages:134-135`; `M4/json:~292` (tura 3) |
 
@@ -295,7 +295,7 @@ Adresy e-mail pracowników M3: brak w kodzie. Kontakt firmy: `sales@olcompany.cl
 | Stopka i marka panelu logowania | `BCORP BANK © 2024`, nagłówek `BCORP SYSTEM POCZTY` (spójnie na oryginale i fałszywej stronie) | `M5/stages:23-24` |
 | Szablon numeracji wewnętrznej (D2) | `891 [NR DZIAŁU] [NR PRACOWNIKA]`, kody działów: `001` (SPRZEDAŻ), `002` (DZIAŁ IT), `003` (LOGISTYKA), `004` (SUPPORT) | `M5/stages:140-146` |
 | Numery telefonów (D2) | `891 002 162` (ideał, IT), `891 003 427` (odrzucony B2, logistyka), `867 452 026` (critical, spoza puli) | `M5/stages:151,159,170` |
-| VPN | początkowe `90.55.202.120` -> cel `82.45.195.130` | `M5/stages:50-52` |
+| VPN | początkowe `192.0.2.120` -> cel `198.19.45.130` | `M5/stages:50-52` |
 | Przechwycone dane logowania i 2FA | login `FWOJCIK67`, hasło maskowane `••••••••••••••`, kod SMS 2FA `48212` | `M5/stages:526-528` |
 | Pliki wykradzione ze skrzynki | `RAPORT FINANSOWY 2024`, `RAPORT FINANSOWY 2025` | `M5/stages:555-556` |
 
@@ -326,7 +326,7 @@ Adresy e-mail pracowników M3: brak w kodzie. Kontakt firmy: `sales@olcompany.cl
 | Pułapki D1 | `K.A.MOSS@VPR.CLOUD` (`critical`), `HACKER123@CLOUD.COM` (odrzucony B2) | `M8/stages:414-436` |
 | Klient Greeder i bank | `KSIEGOWOSC@GREEDER.CLOUD`, powiadomienia bankowe `POWIADOMIENIA@BANK.COM`, reklamy `ADS@WEBSITE.COM` | `M8/stages:55,162,321` |
 | Kod 2FA na tablecie (bez oceny) | `79513` (jedyny, jak w VR; przenoszony w pole `KOD 2FA:`). Do 04.12.2026 była to decyzja D2 z kodami `56299` i `43658` | `M8/stages:446-480` |
-| VPN i host łamacza | VPN: `76.129.191.130` -> `77.141.195.139`; target w logach `//ŁAMACZ HASEŁ`: `193.17.41.255` | `M8/stages:71-72,103-106` |
+| VPN i host łamacza | VPN: `198.51.100.76` -> `198.18.141.39`; target w logach `//ŁAMACZ HASEŁ`: `192.0.2.193` | `M8/stages:71-72,103-106` |
 | Faktury i rachunki bankowe | Stara: `FV/24/04/26/02412` (`25.04.2026`, konto `60 9231 3214 0000 1211 9214`), nowa: `FV/23/05/26/02412` (`28.05.2026`, `$ 400 000`, konto hakera `24 2954 2133 3323 0000 1234`) | `M8/stages:57-62,581-582` |
 
 ### M9

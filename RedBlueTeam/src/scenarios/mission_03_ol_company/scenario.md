@@ -131,7 +131,7 @@ Mostek (rozmowa do kolejnego etapu):
 ## Etap 5: //WIRUS: RAT (C2)
 Klocek: NOWA MINIGRA (`RatSessionApp`, componentId `ol_rat_session`, finał wizualny)
 Cel dydaktyczny: zobaczenie skutku udanego ataku: pełna kontrola nad pulpitem pracownika i dostęp do sieci firmy.
-Ekrany: alert aktywacji („PENDRIVE ZOSTAŁ PODŁĄCZONY. MALWARE ZOSTAŁ AKTYWOWANY”; MATEUSZ_BIURO_O&L, 161.185.160.93, archiwum i nazwa dysku wybrane przez gracza) z przyciskiem „PRZEJMIJ PULPIT OFIARY” → pulpit ofiary (KOSZ, TEN KOMPUTER, FREEVOLT z pomarańczowym trójkątem ostrzegawczym) → folder FREEVOLT z czterema plikami do przeciągnięcia na „PULPIT HAKERA” → schemat sieci (haker, węzeł pośredni, trzy zainfekowane stacje) „UZYSKAŁEŚ ZDALNY DOSTĘP DO SIECI O&L COMPANY” z przyciskiem „PODSUMOWANIE ZADANIA”
+Ekrany: alert aktywacji („PENDRIVE ZOSTAŁ PODŁĄCZONY. MALWARE ZOSTAŁ AKTYWOWANY”; MATEUSZ_BIURO_O&L, 198.18.160.93, archiwum i nazwa dysku wybrane przez gracza) z przyciskiem „PRZEJMIJ PULPIT OFIARY” → pulpit ofiary (KOSZ, TEN KOMPUTER, FREEVOLT z pomarańczowym trójkątem ostrzegawczym) → folder FREEVOLT z czterema plikami do przeciągnięcia na „PULPIT HAKERA” → schemat sieci (haker, węzeł pośredni, trzy zainfekowane stacje) „UZYSKAŁEŚ ZDALNY DOSTĘP DO SIECI O&L COMPANY” z przyciskiem „PODSUMOWANIE ZADANIA”
 Oceniane: Flavor (bez oceny; brak decyzji)
 
 Mostek (rozmowa końcowa):

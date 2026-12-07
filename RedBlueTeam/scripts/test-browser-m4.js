@@ -338,8 +338,8 @@ async function runBrowserTest() {
     const isVpnOpen = await cdp.eval("document.body.innerText.includes('//VPN_ROUTING')");
     console.log('    Aplikacja VPN otwarta:', isVpnOpen ? 'OK' : 'FAIL');
 
-    // Adjust octets to 109.43.200.124
-    console.log('    Korygowanie oktetów IP przyciskami +/- do docelowego 109.43.200.124...');
+    // Adjust octets to 198.51.100.214
+    console.log('    Korygowanie oktetów IP przyciskami +/- do docelowego 198.51.100.214...');
     await cdp.eval(`
       (() => {
         const containers = Array.from(document.querySelectorAll('.border-gray-800'));

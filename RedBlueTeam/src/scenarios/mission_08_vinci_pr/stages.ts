@@ -68,9 +68,9 @@ export const HACKER_IBAN = '24 2954 2133 3323 0000 1234';
 export const vpnConfig: VpnRouterConfig = {
   title: '//VPN',
   task: 'DOPASUJ SWÓJ ADRES IP DO POŻĄDANEGO, ABY UNIKNĄĆ WYKRYCIA.',
-  initialIp: '76.129.191.130',
-  targetIp: '77.141.195.139',
-  allowedIps: ['77.141.195.139'],
+  initialIp: '198.51.100.76',
+  targetIp: '198.18.141.39',
+  allowedIps: ['198.18.141.39'],
   allowAiSync: true,
   feedback: {
     ideal: 'POMYŚLNIE DOPASOWANO IP',
@@ -100,10 +100,10 @@ export const crackerConfig: PasswordCrackerConfig = {
   },
   startLabel: 'URUCHOM ŁAMANIE HASŁA',
   logs: [
-    '[BRUTE-FORCE] TARGET 193.17.41.255 LOGIN "KSIEGOWOSC" PASS "ADMIN123"',
-    '[BRUTE-FORCE] TARGET 193.17.41.255 LOGIN "BIURO" PASS "VINCI2026"',
-    '[BRUTE-FORCE] TARGET 193.17.41.255 LOGIN "MARKETING" PASS "QWERTY"',
-    `[BRUTE-FORCE] TARGET 193.17.41.255 LOGIN "MARKETING" PASS "${CRACKED_PASSWORD}"`
+    '[BRUTE-FORCE] TARGET 192.0.2.193 LOGIN "KSIEGOWOSC" PASS "ADMIN123"',
+    '[BRUTE-FORCE] TARGET 192.0.2.193 LOGIN "BIURO" PASS "VINCI2026"',
+    '[BRUTE-FORCE] TARGET 192.0.2.193 LOGIN "MARKETING" PASS "QWERTY"',
+    `[BRUTE-FORCE] TARGET 192.0.2.193 LOGIN "MARKETING" PASS "${CRACKED_PASSWORD}"`
   ],
   successHeading: 'SUKCES!',
   passwordLabel: 'ZŁAMANE HASŁO:',

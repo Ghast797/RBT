@@ -416,7 +416,7 @@ describe('Misja 3 — struktura etapów (wzorzec B)', () => {
     expect(kinds.filter((k) => k === 'hacker')).toHaveLength(1);
     expect(kinds.filter((k) => k === 'relay')).toHaveLength(1);
     expect(kinds.filter((k) => k === 'infected')).toHaveLength(3);
-    expect(ratSessionConfig.host).toEqual({ name: 'MATEUSZ_BIURO_O&L', ip: '161.185.160.93' });
+    expect(ratSessionConfig.host).toEqual({ name: 'MATEUSZ_BIURO_O&L', ip: '198.18.160.93' });
     expect(ratSessionConfig.desktop.icons.map((i) => i.label)).toEqual(['KOSZ', 'TEN KOMPUTER', 'FREEVOLT']);
     expect(ratSessionConfig.desktop.icons.find((i) => i.label === 'FREEVOLT')!.warning).toBe(true);
     expect(ratSessionConfig.network.headline).toBe('UZYSKAŁEŚ ZDALNY DOSTĘP DO SIECI O&L COMPANY');

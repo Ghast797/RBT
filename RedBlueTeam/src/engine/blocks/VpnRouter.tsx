@@ -56,7 +56,7 @@ export interface VpnRouterConfig {
     options: VpnSenderOption[];
     /** Etykieta przycisku wysyłki (domyślnie „WYŚLIJ SPEAR-PHISHING”). */
     confirmLabel?: string;
-    /** Odpowiedź w raporcie = `IP + nadawca` (np. `109.43.200.124 + M.WILK@PRIV.COM`), gdy IP nie jest osobną decyzją. */
+    /** Odpowiedź w raporcie = `IP + nadawca` (np. `198.51.100.214 + M.WILK@PRIV.COM`), gdy IP nie jest osobną decyzją. */
     includeIpInAnswer?: boolean;
   };
 

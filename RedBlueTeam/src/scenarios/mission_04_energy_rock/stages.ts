@@ -364,8 +364,8 @@ export const vpnConfig: VpnRouterConfig = {
   vpn: {
     // bez decisionNum: IP jest bramką bez oceny (zły adres blokuje, nie karze)
     question: 'USTAW ADRES IP TUNELU VPN',
-    targetIp: '109.43.200.124',
-    initialIp: '106.55.202.120',
+    targetIp: '198.51.100.214',
+    initialIp: '203.0.113.62',
     feedback: {
       ideal: 'POMYŚLNIE DOPASOWANO IP',
       critical: 'ADRES IP NIE ZGADZA SIĘ Z POŻĄDANYM. POPRAW OKTETY'
@@ -458,7 +458,7 @@ export const c2Config: C2Config = {
     hostLabel: 'NAZWA KOMPUTERA:',
     host: 'ENERGY_ROCK_01_PC',
     ipLabel: 'AKTYWOWANE NA IP:',
-    ip: '151.89.159.52',
+    ip: '198.19.89.52',
     button: 'SZYFRUJ ZASOBY FIRMY',
     loader: 'SKANOWANIE SIECI…'
   },

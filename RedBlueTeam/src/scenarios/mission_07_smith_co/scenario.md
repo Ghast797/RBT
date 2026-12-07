@@ -61,7 +61,7 @@ ZADANIA:
 - prompt: `WYBIERZ POLECENIE DLA AI HAKERA.`
 - SMS: `SKOPIUJ WYGENEROWANĄ WIADOMOŚĆ.`
 
-Materiały: adresy IP 1:1 z VR (przykład 1: pożądany `83.44.194.126`, aktualny `90.55.202.120`); treść wygenerowanego SMS-a 1:1 z VR. Karty promptów bez opisów.
+Materiały: adresy IP 1:1 z VR (przykład 1: pożądany `203.0.113.194`, aktualny `198.18.44.90`); treść wygenerowanego SMS-a 1:1 z VR. Karty promptów bez opisów.
 
 Decyzja D2: "CZY UTWORZONO NAJBARDZIEJ PRZEKONUJĄCĄ TREŚĆ SMS?" (na ekranie: `JAK MOGĘ CI POMÓC?`; odpowiedź w raporcie: `SMS O RAPORCIE BEZPIECZEŃSTWA PO WYCIEKU` / `SMS O ZWROCIE PIENIĘDZY ZA WPŁATĘ` — QA R1-ZW-03, w VR `TAK`)
 - `NAPISZ WIADOMOŚĆ, W KTÓREJ PO WYCIEKU DANYCH PROSISZ O WERYFIKACJĘ KONTA Z LINKA W CELU OTRZYMANIA RAPORTU BEZPIECZEŃSTWA` | ideal | —

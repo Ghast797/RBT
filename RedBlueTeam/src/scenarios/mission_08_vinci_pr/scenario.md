@@ -23,7 +23,7 @@ Klocek: VpnRouter
 Cel dydaktyczny: atakujący ukrywa swój prawdziwy adres IP, żeby utrudnić wykrycie i przypisanie włamania.
 Oceniane: brak (flavor)
 
-Materiały: 1:1 z VR (pożądany `77.141.195.139`, aktualny `76.129.191.130`, `DOPASUJ W AI`, `POMYŚLNIE DOPASOWANO IP`).
+Materiały: 1:1 z VR (pożądany `198.18.141.39`, aktualny `198.51.100.76`, `DOPASUJ W AI`, `POMYŚLNIE DOPASOWANO IP`).
 ZADANIE: `DOPASUJ SWÓJ ADRES IP DO POŻĄDANEGO, ABY UNIKNĄĆ WYKRYCIA.` (jak M7)
 
 Mostek: 1:1 z VR (GRACZ „UŻYJĘ METODY BRUTE FORCE…”, BM „MIEJMY NADZIEJĘ…”).

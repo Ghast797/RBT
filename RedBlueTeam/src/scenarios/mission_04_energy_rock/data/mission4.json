@@ -233,7 +233,7 @@
         "num": 7,
         "question": "ZABEZPIECZENIE TOŻSAMOŚCI (VPN / NADAWCA)",
         "title": "ADRES NADAWCY",
-        "answer": "109.43.200.124 + M.WILK@PRIV.COM",
+        "answer": "198.51.100.214 + M.WILK@PRIV.COM",
         "correct": true,
         "details": "Spójny adres nadawcy M.WILK@PRIV.COM idealnie pasuje do podpisu kandydata Michała Wilka i nie budzi podejrzeń rekrutera.",
         "attack": "Adres M.WILK@PRIV.COM pasuje do podpisu kandydata, więc rekruter nie ma powodu podejrzewać oszustwa.",
