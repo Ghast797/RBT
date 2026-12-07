@@ -89,3 +89,4 @@ Plik stanu procesu (skill `rbt-proces-misji`). Każdy krok aktualizuje go na ko�
 
 Następny krok: `rbt-moodle-ksiazka-quiz`.
 
+07.12.2026 (audyt merytoryczny, `docs/audyt-merytoryczny-m8-m9.md`): obrona D1 poprawiona (M8-Ś1–Ś3). Do książki Moodle (krok 5): biała lista podatników VAT przed opłaceniem faktury (M8-S1); po przelewie na złe konto od razu telefon do banku z prośbą o wstrzymanie, potem policja i CERT Polska (M8-S2).

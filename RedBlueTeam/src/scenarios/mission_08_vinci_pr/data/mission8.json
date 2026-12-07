@@ -159,7 +159,7 @@
         "correct": true,
         "details": "Złamałeś proste hasło VINCIPR123 do skrzynki agencji bez drugiego składnika i ustawiłeś w niej ukryty filtr, który kopiuje pocztę na adres różniący się od firmowego jednym myślnikiem (VINCI-PR zamiast VINCIPR).",
         "attack": "Złamałeś proste hasło VINCIPR123 do skrzynki agencji bez drugiego składnika i ustawiłeś w niej ukryty filtr, który kopiuje pocztę na adres różniący się od firmowego jednym myślnikiem (VINCI-PR zamiast VINCIPR).",
-        "defense": "Włącz na poczcie firmowej weryfikację dwuskładnikową, a hasło ustaw długie i unikalne, bez nazwy firmy i roku — najlepiej w menedżerze haseł. Każdą zmianę numeru konta na fakturze potwierdź telefonicznie pod numerem, który już znasz, nie z maila. Regularnie przeglądaj filtry i przekierowania w poczcie i usuwaj obce."
+        "defense": "Włącz na poczcie 2FA i ustaw długie, unikalne hasło. Każde przekierowanie poczty poza firmę jest podejrzane, także na adres łudząco podobny do firmowego — po włamaniu sama zmiana hasła go nie usunie, więc usuń je i ostrzeż kontrahentów. Faktura od stałego dostawcy z innej domeny albo z innym kontem niż poprzednio? Przed przelewem zadzwoń pod numer z umowy."
       }
     ]
   }

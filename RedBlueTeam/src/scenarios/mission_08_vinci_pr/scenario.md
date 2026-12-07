@@ -148,7 +148,7 @@ Lekcje przy decyzjach (format: `mission-standard.md`, „Raport końcowy”; wzo
 
 D1 — PRZEKIEROWANIE I SOBOWTÓR (jedyna lekcja raportu; po usunięciu oceny kodu 2FA zawiera też lekcję o haśle i 2FA — decyzja właściciela 04.12.2026):
 - Atak: Złamałeś proste hasło VINCIPR123 do skrzynki agencji bez drugiego składnika i ustawiłeś w niej ukryty filtr, który kopiuje pocztę na adres różniący się od firmowego jednym myślnikiem (VINCI-PR zamiast VINCIPR).
-- Obrona: Włącz na poczcie firmowej weryfikację dwuskładnikową, a hasło ustaw długie i unikalne, bez nazwy firmy i roku — najlepiej w menedżerze haseł. Każdą zmianę numeru konta na fakturze potwierdź telefonicznie pod numerem, który już znasz, nie z maila. Regularnie przeglądaj filtry i przekierowania w poczcie i usuwaj obce.
+- Obrona: Włącz na poczcie 2FA i ustaw długie, unikalne hasło. Każde przekierowanie poczty poza firmę jest podejrzane, także na adres łudząco podobny do firmowego — po włamaniu sama zmiana hasła go nie usunie, więc usuń je i ostrzeż kontrahentów. Faktura od stałego dostawcy z innej domeny albo z innym kontem niż poprzednio? Przed przelewem zadzwoń pod numer z umowy.
 
 Lekcje VR („CO POWINIENEŚ ZAPAMIĘTAĆ?”, „PODSUMOWUJĄC — NA CO NALEŻY UWAŻAĆ”) trafiają do książki Moodle w kroku 5. Tam też (decyzja QA R1, 04.12.2026): zmiana hasła nie usuwa obcych filtrów, reakcja na alert o zmianie hasła, po wpłacie na złe konto natychmiast telefon do banku i IT.
 
@@ -173,4 +173,5 @@ Lekcje VR („CO POWINIENEŚ ZAPAMIĘTAĆ?”, „PODSUMOWUJĄC — NA CO NALEŻ
 - `[ZMIANA WZGLĘDEM VR]` **Mostek końcowy**: BM w 3 wariantach (100% / ≥ 70% / < 70%).
 - `[ZMIANA WZGLĘDEM VR]` **Zakończenie**: ekrany VR „TWOJE WYBORY” i „CO POWINIENEŚ ZAPAMIĘTAĆ?” zastępuje raport pooperacyjny silnika; zachęta do „PANELU BAZA WIEDZY W DARKNECIE” pominięta.
 - `[ZMIANA WZGLĘDEM VR]` **Kolejność opcji**: w grze karty tasowane.
+- [ZMIANA PO AUDYCIE MERYTORYCZNYM, 07.12.2026] Obrona D1 (M8-Ś1–Ś3, `docs/audyt-merytoryczny-m8-m9.md`): każde przekierowanie poza firmę jest podejrzane, także na sobowtóra domeny; sama zmiana hasła go nie usuwa; faktura z innej domeny lub z innym kontem → telefon pod numer z umowy. Zatwierdzone przez właściciela.
 - `[NIEPEWNE]` Plik z Gemini nie był sprawdzony z nagraniem (jak M6, M7).

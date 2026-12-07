@@ -204,7 +204,7 @@
         "details": "Kto znajdzie albo ukradnie niezaszyfrowany dysk, odczyta z niego wszystkie firmowe dane.",
         "attackLabel": "Zagrożenie — przed czym chronisz dane:",
         "attack": "Kto znajdzie albo ukradnie niezaszyfrowany dysk, odczyta z niego wszystkie firmowe dane.",
-        "defense": "Kopię firmowych danych trzymaj tylko na zaszyfrowanym dysku lub pendrivie od IT. Zgubienie albo kradzież nośnika zgłoś od razu."
+        "defense": "Kopię firmowych danych trzymaj tylko na zaszyfrowanym dysku lub pendrivie od IT. Hasła do niego nie wysyłaj razem z nim ani czatem, który ktoś może podglądać — podaj je osobno, np. telefonicznie. Zgubienie nośnika zgłoś od razu."
       },
       {
         "num": 4,

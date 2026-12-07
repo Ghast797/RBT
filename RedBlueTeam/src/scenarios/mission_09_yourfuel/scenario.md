@@ -201,7 +201,7 @@ D2 — SKRYPT BEZ SYGNATURY:
 
 D3 — ZASZYFROWANY NOŚNIK:
 - Zagrożenie (nagłówek „Zagrożenie — przed czym chronisz dane:”): Kto znajdzie albo ukradnie niezaszyfrowany dysk, odczyta z niego wszystkie firmowe dane.
-- Obrona: Kopię firmowych danych trzymaj tylko na zaszyfrowanym dysku lub pendrivie od IT. Zgubienie albo kradzież nośnika zgłoś od razu.
+- Obrona: Kopię firmowych danych trzymaj tylko na zaszyfrowanym dysku lub pendrivie od IT. Hasła do niego nie wysyłaj razem z nim ani czatem, który ktoś może podglądać — podaj je osobno, np. telefonicznie. Zgubienie nośnika zgłoś od razu.
 
 D4 — KOPIA W INNYM MIEJSCU:
 - Zagrożenie (nagłówek „Zagrożenie — przed czym chronisz dane:”): Ransomware albo skrypt z dostępem do sieci kasuje każdą kopię, do której sięga — tak jak Twój skrypt w chmurze.
@@ -230,3 +230,4 @@ D5 — NOŚNIK W PEWNE RĘCE:
 - `[ZMIANA WZGLĘDEM VR]` **Nagłówek raportu**: „DANE ZABEZPIECZONE PRZED YOURFUEL” zamiast „ZHAKOWANO YOURFUEL” — gracz nie atakuje YourFuel, tylko chroni przed nimi dane BM (decyzja właściciela 04.12.2026).
 - `[ZMIANA WZGLĘDEM VR]` **Hasło skryptu**: gracz nie podaje hasła `HJ3105081#@!*S` na czacie („…PODAM CI JE INNĄ DROGĄ, NIE PRZEZ CZAT”), bo wysyłanie hasła komunikatorem to zły wzorzec w kursie (decyzja właściciela 04.12.2026).
 - `[ZMIANA WZGLĘDEM VR]` **Lekcje D3–D5 (QA, decyzja właściciela 07.12.2026)**: D3–D5 to kroki ochrony danych, więc pole ataku opisuje zagrożenie pod nagłówkiem „Zagrożenie — przed czym chronisz dane:” (`attackLabel` w raporcie silnika). ZADANIE przy locie drona złagodzone do „ZRZUĆ OBUDOWĘ DYSKU W UMÓWIONYM MIEJSCU.”
+- [ZMIANA PO AUDYCIE MERYTORYCZNYM, 07.12.2026] Obrona D3 (M9-Ś2, `docs/audyt-merytoryczny-m8-m9.md`): hasła do zaszyfrowanego nośnika nie wysyła się razem z nim ani podglądanym czatem — gra nagradza kod autodestrukcji wysłany czatem, raport to prostuje. Zatwierdzone przez właściciela.

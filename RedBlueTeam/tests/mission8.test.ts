@@ -136,9 +136,11 @@ describe('Misja 8 — metadane, intro i raport (scenario.md)', () => {
     // Lekcja o 2FA i haśle wcielona do D1 po usunięciu oceny kodu 2FA (decyzja właściciela 04.12.2026)
     const d1 = def().step6.choices[0];
     expect(d1.attack).toContain('VINCIPR123');
-    expect(d1.defense).toContain('dwuskładnikową');
-    expect(d1.defense).toContain('telefonicznie');
-    expect(d1.defense).toContain('filtry');
+    expect(d1.defense).toContain('2FA');
+    // Audyt merytoryczny 07.12.2026 (M8-Ś1–Ś3): przekierowanie na sobowtóra, zmiana hasła nie wystarcza, faktura → telefon
+    expect(d1.defense).toContain('przekierowanie poczty poza firmę');
+    expect(d1.defense).toContain('sama zmiana hasła');
+    expect(d1.defense).toContain('numer z umowy');
     def().step6.choices.forEach((c) => {
       expect((c.attack ?? '').length, `attack D${c.num}`).toBeGreaterThan(60);
       expect((c.defense ?? '').length, `defense D${c.num}`).toBeGreaterThan(60);
