@@ -151,7 +151,7 @@ D1:
 D2:
 - Tytuł: NAJSŁABSZE OGNIWO
 - Atak: Wybierasz Mateusza, który pracuje w firmie od dwóch tygodni. Ze strony firmy wiesz, że jeszcze nie zna procedur i chce zrobić dobre wrażenie.
-- Obrona: Nowy pracownik to cel numer jeden. Przeszkol go z cyberbezpieczeństwa pierwszego dnia, przed dostępem do systemów, i pokaż, komu zgłaszać dziwne rzeczy. Nie wystawiaj na stronie firmy stażu i obowiązków ludzi.
+- Obrona: Atakujący wybiera najłatwiejszą osobę w danym ataku, ale ofiarą może być każdy, również kierownik i prezes. Nowego pracownika przeszkol z cyberbezpieczeństwa pierwszego dnia, przed dostępem do systemów, i pokaż, komu zgłaszać dziwne rzeczy. Nie wystawiaj na stronie firmy stażu i obowiązków ludzi.
 
 D3:
 - Tytuł: PRZYNĘTA NA PENDRIVE
@@ -176,6 +176,7 @@ D6:
 ## Odchylenia od VR / do decyzji
 Zbiorcza lista odstępstw od dokumentu scenariusza (O1–O15 i rozstrzygnięcia właściciela P1–P10 z `docs/rebuild-plan.md`, sekcja 8) oraz zmian z implementacji.
 - [ZMIANA PO AUDYCIE MERYTORYCZNYM, 07.12.2026] Usunięta teza „dzięki archiwum ZIP antywirus nie znajdzie zagrożenia” (antywirusy skanują zwykłe archiwa): BM, feedback D3 i lekcja D3 mówią, że wirus udaje zdjęcie, a obrona uczy rozpoznawać rozszerzenia .exe/.lnk/.scr. Alert w //RAT: „MATEUSZ OTWORZYŁ PLIK Z PENDRIVE'A…” zamiast „PENDRIVE ZOSTAŁ PODŁĄCZONY…”, bo wirus aktywuje się po otwarciu pliku, nie po podłączeniu (neutralne „PLIK”, bo przy planie z dokumentami HR to nie zdjęcie). Decyzja właściciela 07.12.2026.
+- [ZMIANA PO AUDYCIE MERYTORYCZNYM, 07.12.2026] Obrona D2: pierwsze zdanie „Nowy pracownik to cel numer jeden” zastąpione „Atakujący wybiera najłatwiejszą osobę w danym ataku, ale ofiarą może być każdy, również kierownik i prezes” (Ś5); kwestie mentora bez zmian. Decyzja właściciela 07.12.2026.
 - [DO DECYZJI] Hiperłącze `https://olcompany.cloud` w czacie nie otwiera przeglądarki; kafelek //TOR odblokowuje się po kwestii gracza i świeci. Drugiego przycisku „PRZEJDŹ DO HAKOWANIA” z mostka nie ma (konwencja silnika: czat to rozmowa, nie launcher).
 - [DO DECYZJI] Zakładka WYDARZENIA jest czytana przed D2 (VR: po D2). Gracz przewija obie zakładki, potem odpowiada na D2 i D3 jedno po drugim; z wyboru celu nie ma powrotu do strony (uwaga właściciela „najpierw rozpoznanie, potem tylko odpowiedź”, P3). Strona przewija się pionowo (świadomy wyjątek od „bez przewijania”: przewija się tylko wnętrze okna).
 - [DO DECYZJI] Kwestie „w minigrze” po D2 (GRACZ „WIDZĘ, ŻE MAJĄ NOWEGO JUNIORA…”, BM „DOBRY WYBÓR…”) pominięte, bo zależą od wyboru i zdradzałyby ocenę; pytanie mentora zastępuje etykieta strefy D3 „JAK GO OSZUKASZ?”.

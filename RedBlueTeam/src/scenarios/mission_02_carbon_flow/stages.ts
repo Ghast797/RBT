@@ -199,7 +199,7 @@ export const phishingDispatchConfig: PhishingDispatchConfig = {
         id: 'marketing_carbon',
         label: 'MARKETING@CARBON.COM',
         tier: 'suboptimal',
-        feedback: 'Marketing rzadko pisze w sprawach kadrowych, więc wiadomość wzbudzi więcej podejrzeń niż od kadr.'
+        feedback: 'Domena carbon.com to nie CarbonFlow, a marketing rzadko pisze w sprawach kadrowych. Dwa sygnały naraz.'
       },
       {
         id: 'catering_oilflow',

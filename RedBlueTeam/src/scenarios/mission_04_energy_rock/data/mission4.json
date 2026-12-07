@@ -217,7 +217,7 @@
         "correct": true,
         "details": "Temat precyzyjnie wpisuje się w wymagania działu HR i nie budzi podejrzeń filtrów rekrutacyjnych.",
         "attack": "Temat „CV” z imieniem i nazwiskiem wygląda jak zwykła aplikacja i przechodzi przez filtry rekrutacyjne.",
-        "defense": "Maile z CV od nieznanych osób traktuj ostrożnie: sprawdź kandydata w serwisie zawodowym. W razie wątpliwości zapytaj IT przed otwarciem załącznika."
+        "defense": "Przyjmuj CV przez formularz rekrutacyjny, nie mailem. Załącznik od nieznanej osoby otwieraj dopiero po sprawdzeniu przez IT."
       },
       {
         "num": 6,
@@ -237,7 +237,7 @@
         "correct": true,
         "details": "Spójny adres nadawcy M.WILK@PRIV.COM idealnie pasuje do podpisu kandydata Michała Wilka i nie budzi podejrzeń rekrutera.",
         "attack": "Adres M.WILK@PRIV.COM pasuje do podpisu kandydata, więc rekruter nie ma powodu podejrzewać oszustwa.",
-        "defense": "Sprawdzaj pełny adres nadawcy, nie tylko wyświetlaną nazwę. Zwróć uwagę, gdy firmowa korespondencja przychodzi z darmowej domeny."
+        "defense": "Adres kandydata niczego nie dowodzi. Ryzyko jest w załączniku: CV w archiwum z hasłem, plik .exe albo dokument proszący o „włączenie edycji/makr” to sygnał ataku. Otwieraj CV w systemie rekrutacyjnym albo zgłoś do IT."
       },
       {
         "num": 8,

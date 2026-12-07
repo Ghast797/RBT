@@ -90,7 +90,7 @@ Oceniane: D4 | Flavor (nieoceniane): podgląd i wysyłka
 
 Decyzja D4: "WYBIERZ ADRES, Z KTÓREGO WYŚLESZ MAILA:"
 - KADRY@CARDONFLOW.COM | ideal | Typosquatting (podmiana 'b' na 'd' w nazwie domeny) połączony z wiarygodnym działem kadr.
-- MARKETING@CARBON.COM | suboptimal | Marketing rzadko pisze w sprawach kadrowych, więc wiadomość wzbudzi więcej podejrzeń niż od kadr.
+- MARKETING@CARBON.COM | suboptimal | Domena carbon.com to nie CarbonFlow, a marketing rzadko pisze w sprawach kadrowych. Dwa sygnały naraz.
 - KATERING@OILFLOW.COM | suboptimal, odrzucany przez mentora (B2) | Obca domena firmy kateringowej zostanie zablokowana albo zignorowana.
   - mentor: OBCA FIRMA KATERINGOWA W POLU NADAWCY? FILTR TO ZABLOKUJE ALBO PRACOWNICY ZIGNORUJĄ. WYBIERZ INACZEJ.
 
@@ -161,5 +161,6 @@ D4:
 - [DO DECYZJI] S04, D3 (wybór wirusa, nie D4): VR podaje opcje jako „NAZWA – opis”. W webie to karty w siatce: duża nazwa na środku i neutralna definicja pod spodem (pole `desc`: robak – samoreplikujący się program rozprzestrzeniający się po sieci; keylogger – program rejestrujący naciśnięcia klawiszy; ransomware – program szyfrujący dane w celu okupu). Opisy z VR („tworzy komputery zombie”, „pokaże wszystko…”) zastąpiono neutralnymi, bo wskazywały odpowiedź; etykieta w raporcie to sama nazwa typu.
 - [ZMIANA WZGLĘDEM VR] Mentor mówi „BIAŁA LISTA NADAWCÓW” (nie „CZARNA LISTA ANTYSPAMOWA” jak w nagraniu VR, mostek po //PHISHING). Filtr w //TUNEL_VPN działa na białej liście adresów, więc gracz wybiera adres z tej listy; zapis VR byłby sprzeczny z zadaniem. Decyzja właściciela M2-11.
 - [ZMIANA PO AUDYCIE MERYTORYCZNYM, 07.12.2026] Mostek po //PHISHING: VPN nie pozwala wybrać dowolnego adresu IP, więc BM mówi, że jeden z adresów z białej listy to przejęty serwer dostawcy CarbonFlow, a gracz zestawia do niego tunel. Mechanika //TUNEL_VPN bez zmian. Adresy IP w M2–M8 zamienione na fikcyjne z zakresów dokumentacyjnych (RFC 5737, RFC 2544), żeby nie wskazywały prawdziwych firm i instytucji.
+- [ZMIANA PO AUDYCIE MERYTORYCZNYM, 07.12.2026] Feedback MARKETING@CARBON.COM (D4) wskazuje też obcą domenę carbon.com (Ś3). Decyzja właściciela 07.12.2026.
 - [ZMIANA PO AUDYCIE MERYTORYCZNYM, 07.12.2026] Robak bez „0-DAY”: 0-day to luka bez łatki, a fabuła mówi o nieaktualizowanym serwerze, czyli o lukach znanych. Intro, mostek przed //BAZA_WIRUSÓW, lekcja D3 i napisy kreatora/monitora mówią o niezałatanych lukach; usunięty mit „niewykrywalnego” wirusa. Lekcja D3 uczy szybkiego instalowania aktualizacji. Decyzja właściciela 07.12.2026.
 - [ZMIANA WZGLĘDEM VR] Intro: w ostatniej kwestii BM dopisano podpowiedź „W FIRMOWEJ SKRZYNCE NAJLEPIEJ SPRAWDZI SIĘ COŚ, CO WYGLĄDA NA SŁUŻBOWE”, żeby gracz miał powód wybrać ankietę zamiast Quickgrama w D1 (decyzja właściciela M2-09). Dopisana do tej samej kwestii, bo BootSequence wymaga odpowiedzi gracza po każdej kwestii poza ostatnią, więc osobna kwestia BM przed „DO ROBOTY” wymagałaby sztucznej odpowiedzi.

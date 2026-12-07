@@ -171,7 +171,7 @@
         "correct": true,
         "details": "Nowo zatrudniony pracownik na juniorskim stanowisku charakteryzuje się najmniejszym doświadczeniem, brakiem obycia z procedurami bezpieczeństwa i najwyższą podatnością na socjotechnikę.",
         "attack": "Wybierasz Mateusza, który pracuje w firmie od dwóch tygodni. Ze strony firmy wiesz, że jeszcze nie zna procedur i chce zrobić dobre wrażenie.",
-        "defense": "Nowy pracownik to cel numer jeden. Przeszkol go z cyberbezpieczeństwa pierwszego dnia, przed dostępem do systemów, i pokaż, komu zgłaszać dziwne rzeczy. Nie wystawiaj na stronie firmy stażu i obowiązków ludzi."
+        "defense": "Atakujący wybiera najłatwiejszą osobę w danym ataku, ale ofiarą może być każdy, również kierownik i prezes. Nowego pracownika przeszkol z cyberbezpieczeństwa pierwszego dnia, przed dostępem do systemów, i pokaż, komu zgłaszać dziwne rzeczy. Nie wystawiaj na stronie firmy stażu i obowiązków ludzi."
       },
       {
         "num": 3,

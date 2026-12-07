@@ -159,7 +159,7 @@
         "correct": true,
         "details": "Nazywasz swoją sieć tak jak hotel (GRAND_HOTEL_WIFI), więc goście łączą się z nią bez wahania.",
         "attack": "Nazywasz swoją sieć tak jak hotel (GRAND_HOTEL_WIFI), więc goście łączą się z nią bez wahania.",
-        "defense": "Nazwa sieci niczego nie dowodzi, bo każdy może nadać taką samą. Zapytaj obsługę o prawdziwą sieć, a do ważnych kont loguj się przez internet z telefonu."
+        "defense": "Nazwa sieci niczego nie dowodzi, bo każdy może nadać taką samą. Zapytaj obsługę o prawdziwą sieć. W obcej sieci Wi-Fi nie loguj się do poczty firmowej ani banku, a jeśli musisz, użyj firmowego VPN."
       },
       {
         "num": 2,
