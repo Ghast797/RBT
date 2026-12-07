@@ -40,7 +40,7 @@ Skróty ścieżek (wszystko w `RedBlueTeam/src/scenarios/`):
 | Nr | id | Firma-cel | Branża / rola | Data fabularna | Zegar (przeskoki) | Nagroda BTC (max) | Kolor akcentu | Decyzji ocenianych | Technika ataku |
 |---|---|---|---|---|---|---|---|---|---|
 | 1 | `mission-1-petrolog` | PetroLog (150 osób) | Logistyka; ma łańcuch dostaw i dokumentację Freevolt | 14.01.2025 | brak przeskoku, zegar pusty | 2,52 | `#00ff66` | 4 | OSINT, profilowanie, spear-phishing: strona dalekbieg.info + zawirusowany PDF + mail z domeny-sobowtóra petr0log.com |
-| 2 | `mission-2-carbonflow` | CarbonFlow Inc. (12 adresatów na liście) | Operator systemu przesyłowego paliw, szef Robert Moris | 19.05.2026 | 09:40 -> 14:25 | 2,96 | `#00ff66` | 4 | Fałszywa ankieta (Poodle Forms), VPN pod białą listę IP, robak 0-day, botnet; nadawca z cardonflow.com |
+| 2 | `mission-2-carbonflow` | CarbonFlow Inc. (12 adresatów na liście) | Operator systemu przesyłowego paliw, szef Robert Moris | 19.05.2026 | 09:40 -> 14:25 | 2,96 | `#00ff66` | 4 | Fałszywa ankieta (Poodle Forms), VPN pod białą listę IP, robak przez niezałatane luki, botnet; nadawca z cardonflow.com |
 | 3 | `mission-3-ol-company` | O&L Company | Spółka paliwowa, dystrybutor paliw | 19.05.2026 | 22:15 -> 06:02 -> 08:12 (lub 11:40) | 4,02 | `#00ff66` | 6 | Socjotechnika + trojan RAT; baiting: pendrive w kopercie zrzucony dronem pod samochód ofiary |
 | 4 | `mission-4-energy-rock` | Energy Rock | Magazynowanie i zarządzanie zapasami paliw | 19.05.2026 | 16:40 -> 09:10 -> 11:35 (lub 16:40 -> 12:25 -> 14:50) | 3,79 | `#FF0033` | 10 | Ransomware w CV (spear-phishing rekrutacyjny), szyfrowanie sieci + eksfiltracja 3 plików Freevolt, szantaż jako przykrywka |
 | 5 | `mission-5-bank-bcorp` | Bank Bcorp | Bankowość / cel: raporty finansowe dot. inwestycji rafinerii w pobliżu Doliny Baryczy | 19.05.2026 | brak przeskoku, zegar pusty | 3,14 | `#00ff66` | 10 | OSINT, VPN, combosquatting `archiwumbcorp.biz`, klonowanie logowania, Caller ID spoofing, vishing + AiTM z 2FA |
@@ -376,7 +376,7 @@ Wzorzec sobowtórów: M1 zamiana litery „o” na zero (`petr0log.com`), M2 zam
 | Ransomware | M2 D3: critical (alarmuje admina); M3 D1: critical; M4 D1: ideal (przykrywka szantażu) | `M2/stages:86-91`; `M3/stages:50-60`; `M4/stages:56-62` |
 | RAT (Remote Access Trojan) | M3 D1: ideal; M4 D1: suboptimal (odrzucony: „NIE DA NAM SZANTAŻU”) | `M3/stages:42-48`; `M4/stages:64-73` |
 | Keylogger | M2, M3, M4 zawsze suboptimal z odrzuceniem; w M3 także podpis „KEYLOGGER” na pendrive = critical | `M2/stages:74-84`; `M3/stages:62-71`; `M4/stages:75-85` |
-| Robak 0-day | tylko M2, ideał D3 | `M2/stages:67-73` |
+| Robak (niezałatane luki) | tylko M2, ideał D3 | `M2/stages:67-73` |
 | Typosquatting / combosquatting jako wektor wiarygodności | M1 D4 (`petr0log.com`), M2 D4 (`cardonflow.com`), M5 D1 (`archiwumbcorp.biz`) | `M1/stages:598`; `M2/stages:194`; `M5/stages:77` |
 | Przeskok czasu z zegarem (TimeJump) | M2, M3, M4, M6 (M1 i M5 brak) | `M2/stages:370`; `M3/stages:802`; `M4/stages:711`; `M6/stages` (`jammer_freq`) |
 | Nośniki-przynęty | M1: plik PDF na stronie; M3: pendrive w kopercie (ZIP); M4: załącznik CV chroniony hasłem | `M1/stages:~640-665`; `M3/stages:340-342`; `M4/stages:287-290` |

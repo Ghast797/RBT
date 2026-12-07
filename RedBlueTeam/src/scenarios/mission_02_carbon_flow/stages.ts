@@ -58,7 +58,7 @@ const ALLOWED_SENDER_IPS = ['198.51.100.116', '203.0.113.139'];
 // DANE KLOCKÓW / MINIGIER
 // ---------------------------------------------------------------------------
 
-/** D3: Konstrukcja i modyfikacja robaka 0-day (Etap 4 - Uzbrojenie). */
+/** D3: Konstrukcja i modyfikacja robaka (Etap 4 - Uzbrojenie). */
 export const wormBuilderConfig: WormBuilderConfig = {
   virus: {
     decisionNum: 3,
@@ -318,7 +318,7 @@ export const mission2Stages: StageDefinition[] = [
       conversation: [
         {
           from: 'byte_master',
-          text: 'STWÓRZ WIRUSA 0-DAY. BĘDZIEMY MIELI PEWNOŚĆ, ŻE WIRUS JEST NIEWYKRYWALNY'
+          text: 'STWÓRZ ROBAKA. MA WYKORZYSTAĆ ICH NIEZAŁATANE LUKI I SAM ROZEJŚĆ SIĘ PO SIECI'
         },
         {
           from: 'player',

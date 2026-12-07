@@ -2,7 +2,7 @@
   "mission": {
     "id": "mission-2-carbonflow",
     "title": "MISJA 2 – CARBONFLOW",
-    "subTitle": "Kampania phishingowa, infekcja robakiem 0-day i formowanie botnetu",
+    "subTitle": "Kampania phishingowa, infekcja robakiem przez niezałatane luki i formowanie botnetu",
     "systemOs": "//HACKERS.OS",
     "date": "19.05.2026",
     "accentColor": "#00ff66",
@@ -16,7 +16,7 @@
     "passingScore": 70,
     "decisionCount": 4,
     "targetCompany": "CarbonFlow Inc.",
-    "description": "Scenariusz szkoleniowy SCORM symulujący dobór robaka 0-day, tunelowanie VPN, kampanię phishingową i utworzenie sieci zombie (botnet) na serwerach CarbonFlow Inc."
+    "description": "Scenariusz szkoleniowy SCORM symulujący dobór robaka wykorzystującego niezałatane luki, tunelowanie VPN, kampanię phishingową i utworzenie sieci zombie (botnet) na serwerach CarbonFlow Inc."
   },
   "intro": {
     "callerName": "BYTE_MASTER",
@@ -44,7 +44,7 @@
         "id": "node_4",
         "sender": "BYTE_MASTER",
         "text": "DOŚĆ SŁABE. W MAILACH OD NICH ZAUWAŻYŁEM SYGNATURĘ BEZPŁATNEGO ANTYWIRUSA. OPRÓCZ TEGO, ICH SERWER POCZTOWY DAWNO NIE BYŁ AKTUALIZOWANY, WIĘC NA PEWNO MAJĄ LUKI BEZPIECZEŃSTWA",
-        "playerResponse": "CO POWIESZ NA FAŁSZYWĄ ANKIETĘ ZAINFEKOWANĄ WIRUSEM 0-DAY, KTÓRY WYKRYJE DLA NAS TE LUKI? ROBAKI 0-DAY SĄ PRAKTYCZNIE NIEWYKRYWALNE PRZEZ ANTYWIRUSY, A CO DOPIERO W PRZYPADKU GDY ICH OPROGRAMOWANIE JEST NIEAKTUALNE"
+        "playerResponse": "CO POWIESZ NA FAŁSZYWĄ ANKIETĘ Z ROBAKIEM, KTÓRY WYKORZYSTA TE LUKI? SKORO NIE INSTALUJĄ ŁATEK, ROBAK SAM ROZEJDZIE SIĘ PO ICH SIECI"
       },
       {
         "id": "node_5",
@@ -206,12 +206,12 @@
       {
         "num": 3,
         "question": "WYBIERZ ODPOWIEDNIEGO WIRUSA:",
-        "title": "ROBAK 0-DAY",
+        "title": "ROBAK W NIEZAŁATANEJ SIECI",
         "answer": "ROBAK",
         "correct": true,
         "details": "Robak samodzielnie powiela się w sieci i formuje botnet.",
-        "attack": "Wypuszczasz robaka, który sam przechodzi z komputera na komputer. Wykorzystuje nieznaną lukę, więc antywirus go nie rozpozna.",
-        "defense": "Gdy stacja nagle zwalnia albo alarmy pojawiają się na kilku komputerach, odłącz ją od sieci i zgłoś incydent. Aktualizuj systemy i serwer pocztowy."
+        "attack": "Robak wykorzystuje luki w nieaktualizowanym serwerze i sam przechodzi z komputera na komputer.",
+        "defense": "Instaluj aktualizacje od razu: większość ataków używa luk, na które łatka już istnieje. Gdy kilka stacji naraz zwalnia albo zgłasza alarm, odłącz komputer od sieci i zgłoś incydent."
       },
       {
         "num": 4,

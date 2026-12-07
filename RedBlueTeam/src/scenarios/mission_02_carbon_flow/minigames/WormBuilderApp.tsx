@@ -105,7 +105,7 @@ export const WormBuilderApp: React.FC<BlockProps<WormBuilderConfig>> = ({
       {screen === 'code_edit' && (
         <div className="flex flex-col h-full space-y-4 animate-in fade-in duration-200">
           {header(
-            'MODYFIKACJA KODU ROBAKA 0-DAY',
+            'MODYFIKACJA KODU ROBAKA',
             'Przeciągnij z prawego monitora wszystkie segmenty kodu na ekran z podglądem kodu, a potem skompiluj ładunek.',
             'KROK 2/2'
           )}
@@ -115,7 +115,7 @@ export const WormBuilderApp: React.FC<BlockProps<WormBuilderConfig>> = ({
             panelHeading="//BAZA_WIRUSÓW: SEGMENTY KODU"
             panelSub="Przeciągnij segmenty na ekran z podglądem kodu po lewej."
             zoneLabel="PRZECIĄGNIJ SEGMENTY"
-            actionLabel="KOMPILUJ ŁADUNEK 0-DAY"
+            actionLabel="KOMPILUJ ŁADUNEK"
             actionIcon={<Cpu size={15} />}
             editorHeading="Podgląd assemblera / payload.asm"
             counterLabel="Dodane procedury:"
@@ -125,7 +125,7 @@ export const WormBuilderApp: React.FC<BlockProps<WormBuilderConfig>> = ({
             onAction={handleCompile}
             renderCode={(ids, isDragging) => (
               <div className="space-y-1">
-                <div className="text-gray-400">; --- WORM 0-DAY PAYLOAD ENTRYPOINT ---</div>
+                <div className="text-gray-400">; --- WORM PAYLOAD ENTRYPOINT ---</div>
                 <div>BITS 64</div>
                 <div>SECTION .text</div>
                 <div>global _start</div>

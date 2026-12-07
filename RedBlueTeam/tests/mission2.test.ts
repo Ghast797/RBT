@@ -364,7 +364,7 @@ describe('Mission 2: CarbonFlow Scenario & SCORM Engine', () => {
       // ETAP 2: VPN (Flavor / techniczne)
       store.completeStage('vpn_app');
 
-      // Mostek: „stwórz wirusa 0-day” -> odblokowanie Bazy Wirusów
+      // Mostek: „stwórz robaka” -> odblokowanie Bazy Wirusów
       driveBridge();
       expect(useMissionStore.getState().unlockedIcons).toContain('virus_database_unlocked');
       expect(useMissionStore.getState().highlightedTileId).toBe('virus_database');

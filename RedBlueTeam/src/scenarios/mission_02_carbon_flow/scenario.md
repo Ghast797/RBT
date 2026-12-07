@@ -17,7 +17,7 @@
 - BM: CHCEMY NAPSUĆ IM TROCHĘ KRWI I SPRAWIĆ, ŻE ICH KLIENCI STRACĄ DO NICH ZAUFANIE. POTRZEBUJEMY TEŻ ZASŁONY DYMNEJ, ŻEBY NA SPOKOJNIE ROZEJRZEĆ SIĘ PO ICH SERWERACH. JAKIEŚ POMYSŁY, SHERLOCKU?
 - GRACZ: JAKIE MAJĄ ZABEZPIECZENIA?
 - BM: DOŚĆ SŁABE. W MAILACH OD NICH ZAUWAŻYŁEM SYGNATURĘ BEZPŁATNEGO ANTYWIRUSA. OPRÓCZ TEGO, ICH SERWER POCZTOWY DAWNO NIE BYŁ AKTUALIZOWANY, WIĘC NA PEWNO MAJĄ LUKI BEZPIECZEŃSTWA
-- GRACZ: CO POWIESZ NA FAŁSZYWĄ ANKIETĘ ZAINFEKOWANĄ WIRUSEM 0-DAY, KTÓRY WYKRYJE DLA NAS TE LUKI? ROBAKI 0-DAY SĄ PRAKTYCZNIE NIEWYKRYWALNE PRZEZ ANTYWIRUSY, A CO DOPIERO W PRZYPADKU GDY ICH OPROGRAMOWANIE JEST NIEAKTUALNE
+- GRACZ: CO POWIESZ NA FAŁSZYWĄ ANKIETĘ Z ROBAKIEM, KTÓRY WYKORZYSTA TE LUKI? SKORO NIE INSTALUJĄ ŁATEK, ROBAK SAM ROZEJDZIE SIĘ PO ICH SIECI
 - BM: A CO Z TĄ ANKIETĄ?
 - GRACZ: ZAREJESTRUJĘ FAŁSZYWĄ DOMENĘ I STWORZĘ ANKIETĘ, KTÓRĄ WYŚLĘ WSZYSTKIM PRACOWNIKOM W FIRMIE. KIEDY TYLKO KLIKNĄ W LINK, ROBAK ZAINFEKUJE ICH KOMPUTERY I ROZEŚLE ZAINFEKOWANE WIADOMOŚCI DO KLIENTÓW Z FIRMOWEJ BAZY KONTAKTÓW
 - GRACZ: TO NA 100% PODKOPIE WIARYGODNOŚĆ CARBONFLOW, A NAM DA MOŻLIWOŚĆ ROZEJRZENIA SIĘ PO SERWERACH I ZDOBYCIE DANYCH NA TEMAT FREEVOLT
@@ -61,14 +61,14 @@ Ekrany: dopasowanie oktetów IP (ręcznie lub „DOPASUJ W AI”) → potwierdze
 Oceniane: Flavor (zadanie techniczne, bez oceny; błędny adres tylko blokuje przejście dalej)
 
 Mostek (rozmowa do kolejnego etapu):
-- BM: "STWÓRZ WIRUSA 0-DAY. BĘDZIEMY MIELI PEWNOŚĆ, ŻE WIRUS JEST NIEWYKRYWALNY"
+- BM: "STWÓRZ ROBAKA. MA WYKORZYSTAĆ ICH NIEZAŁATANE LUKI I SAM ROZEJŚĆ SIĘ PO SIECI"
 - GRACZ: "ROBI SIĘ"
 - odblokuj: //BAZA_WIRUSÓW
 
 ## Etap 3: //BAZA_WIRUSÓW
 Klocek: NOWA MINIGRA (`WormBuilderApp`: wybór wirusa → modyfikacja kodu → kompilacja)
 Cel dydaktyczny: rozróżnienie typów malware i dobór tego, który tworzy sieć zainfekowanych komputerów (botnet).
-Ekrany: wybór wirusa → modyfikacja kodu (5 instrukcji przeciąganych na ekran kodu; przycisk „KOMPILUJ ŁADUNEK 0-DAY”) → kompilacja → „WIRUS GOTOWY!” z tekstem „AKTYWUJE SIĘ, GDY OFIARA GO OTWORZY” (VR S04)
+Ekrany: wybór wirusa → modyfikacja kodu (5 instrukcji przeciąganych na ekran kodu; przycisk „KOMPILUJ ŁADUNEK”) → kompilacja → „WIRUS GOTOWY!” z tekstem „AKTYWUJE SIĘ, GDY OFIARA GO OTWORZY” (VR S04)
 Oceniane: D3 | Flavor (nieoceniane): modyfikacja kodu i kompilacja
 
 Decyzja D3: "WYBIERZ ODPOWIEDNIEGO WIRUSA:"
@@ -128,9 +128,9 @@ D2:
 - Obrona: Gdy wiadomość ponagla albo zmusza do natychmiastowego działania, zatrzymaj się. Sprawdź ją innym kanałem i zgłoś, zanim klikniesz.
 
 D3:
-- Tytuł: ROBAK 0-DAY
-- Atak: Wypuszczasz robaka, który sam przechodzi z komputera na komputer. Wykorzystuje nieznaną lukę, więc antywirus go nie rozpozna.
-- Obrona: Gdy stacja nagle zwalnia albo alarmy pojawiają się na kilku komputerach, odłącz ją od sieci i zgłoś incydent. Aktualizuj systemy i serwer pocztowy.
+- Tytuł: ROBAK W NIEZAŁATANEJ SIECI
+- Atak: Robak wykorzystuje luki w nieaktualizowanym serwerze i sam przechodzi z komputera na komputer.
+- Obrona: Instaluj aktualizacje od razu: większość ataków używa luk, na które łatka już istnieje. Gdy kilka stacji naraz zwalnia albo zgłasza alarm, odłącz komputer od sieci i zgłoś incydent.
 
 D4:
 - Tytuł: ADRES PODOBNY DO FIRMOWEGO
@@ -144,14 +144,14 @@ D4:
 - [DO DECYZJI] Etap 1 w VR to dwa osobne ekrany (S01 ChoiceCards, S02 PoolSelect z przeciąganiem tematu). W webie wszystkie trzy wybory to karty (klik) w jednej aplikacji //PHISHING; przeciąganie tematu na formularz nie zostało zaimplementowane.
 - [DO DECYZJI] Etap 1 zawiera krok „import listy adresatów” (z kodu, nie z VR), bo pokazuje białą listę IP potrzebną w //TUNEL_VPN. W VR lista pada tylko w dialogu intro.
 - [DO DECYZJI] Etykiety kafelków: VR podaje „//PHISHING” i „//PHISHING (Wysyłka)”; „//TUNEL_VPN” (VR: „//VPN”) i „//MONITOR_BOTNETU” zostawiono z kodu.
-- [ZMIANA WZGLĘDEM VR] Usunięta decyzja VR D1 („WYBIERZ RODZAJ AKCJI”: WIRUS 0-DAY / SZKOLENIE Z BEZPIECZEŃSTWA IT / ZBIERANIE WRAŻLIWYCH DANYCH), bo dublowała wybór wirusa (ROBAK). Decyzja właściciela D-03. Kreator zaczyna od szablonu; pomysł ankiety z wirusem 0-day gracz podaje w intro. Pozostałe decyzje przenumerowane: VR D2–D5 = D1–D4.
+- [ZMIANA WZGLĘDEM VR] Usunięta decyzja VR D1 („WYBIERZ RODZAJ AKCJI”: WIRUS 0-DAY / SZKOLENIE Z BEZPIECZEŃSTWA IT / ZBIERANIE WRAŻLIWYCH DANYCH), bo dublowała wybór wirusa (ROBAK). Decyzja właściciela D-03. Kreator zaczyna od szablonu; pomysł ankiety z robakiem gracz podaje w intro. Pozostałe decyzje przenumerowane: VR D2–D5 = D1–D4.
 - [ZMIANA WZGLĘDEM VR] Zły wybór bez wykrycia (szablon Kneenook, temat owocowy, KEYLOGGER, nadawca KATERING@OILFLOW.COM) nie kończy misji: mentor odrzuca go (B2, `reject.mentorLine`), kara to pół udziału decyzji, gracz wybiera ponownie. Krytyczny (wykrycie) zostaje RANSOMWARE.
 - [NIEPEWNE] Pytania w VR-owej tabeli debriefu różnią się od ekranowych (np. „WYBIERZ SZABLON MAILA” vs „WYBIERZ SZABLON FORMULARZA:”). W grze raport używa pytań z ekranu.
 - Raport (uwaga właściciela 30.11.2026): lekcje w nowym, krótkim formacie — tytuł decyzji, atak w 1 zdaniu, obrona w 1–3 zdaniach, „co było źle” przy słabszych odpowiedziach.
 - Raport (uwaga właściciela 30.11.2026): lekcje w nowym, krótkim formacie — tytuł decyzji, atak w 1 zdaniu, obrona w 1–3 zdaniach, „co było źle” przy słabszych odpowiedziach.
 - [DO ZAPROJEKTOWANIA] Lekcje atak/obrona w debriefie (D1–D4) nie istnieją w VR; propozycja do recenzji właściciela.
 - Opisy i tagi opcji spoza VR usunięto (oceniały opcje); zostawiono podtytuły szablonów z VR.
-- [DO DECYZJI] S04, krok 2: przycisk „KOMPILUJ ŁADUNEK 0-DAY” (aktywny po przeciągnięciu wszystkich 5 segmentów) to dodatek kodu (nieoceniany). Segmenty są na prawym monitorze, a strefą upuszczania jest podgląd assemblera na lewym ekranie (VR: „na grafikę robaka”).
+- [DO DECYZJI] S04, krok 2: przycisk „KOMPILUJ ŁADUNEK” (aktywny po przeciągnięciu wszystkich 5 segmentów) to dodatek kodu (nieoceniany). Segmenty są na prawym monitorze, a strefą upuszczania jest podgląd assemblera na lewym ekranie (VR: „na grafikę robaka”).
 - [DO DECYZJI] S01, ekran startowy: VR podaje tytuł „NOWA KAMPANIA PHISHINGOWA” i przycisk „KONTYNUUJ”. W webie tytuł jest samym dużym przyciskiem startu (bez osobnego „KONTYNUUJ”, na prośbę właściciela); reszta ekranu (nagłówek aplikacji, ikona) to standard aplikacji z M1.
 - [DO DECYZJI] S06: VR opisuje alert „MALWARE ZOSTAŁ AKTYWOWANY” i monitor z komunikatem „ROBAK – …” jako osobne ekrany; w webie to jeden ekran (tytuł = alert, treść = komunikat monitora, przycisk „PODGLĄD”).
 - [DO DECYZJI] S06: topologia sieci (nazwy stacji CF-*, role, podział 10 zainfekowanych / 2 zabezpieczone) nie pochodzi z VR; VR podaje tylko „schemat sieci zakażonej w firmie CarbonFlow”.
@@ -161,4 +161,5 @@ D4:
 - [DO DECYZJI] S04, D3 (wybór wirusa, nie D4): VR podaje opcje jako „NAZWA – opis”. W webie to karty w siatce: duża nazwa na środku i neutralna definicja pod spodem (pole `desc`: robak – samoreplikujący się program rozprzestrzeniający się po sieci; keylogger – program rejestrujący naciśnięcia klawiszy; ransomware – program szyfrujący dane w celu okupu). Opisy z VR („tworzy komputery zombie”, „pokaże wszystko…”) zastąpiono neutralnymi, bo wskazywały odpowiedź; etykieta w raporcie to sama nazwa typu.
 - [ZMIANA WZGLĘDEM VR] Mentor mówi „BIAŁA LISTA NADAWCÓW” (nie „CZARNA LISTA ANTYSPAMOWA” jak w nagraniu VR, mostek po //PHISHING). Filtr w //TUNEL_VPN działa na białej liście adresów, więc gracz wybiera adres z tej listy; zapis VR byłby sprzeczny z zadaniem. Decyzja właściciela M2-11.
 - [ZMIANA PO AUDYCIE MERYTORYCZNYM, 07.12.2026] Mostek po //PHISHING: VPN nie pozwala wybrać dowolnego adresu IP, więc BM mówi, że jeden z adresów z białej listy to przejęty serwer dostawcy CarbonFlow, a gracz zestawia do niego tunel. Mechanika //TUNEL_VPN bez zmian. Adresy IP w M2–M8 zamienione na fikcyjne z zakresów dokumentacyjnych (RFC 5737, RFC 2544), żeby nie wskazywały prawdziwych firm i instytucji.
+- [ZMIANA PO AUDYCIE MERYTORYCZNYM, 07.12.2026] Robak bez „0-DAY”: 0-day to luka bez łatki, a fabuła mówi o nieaktualizowanym serwerze, czyli o lukach znanych. Intro, mostek przed //BAZA_WIRUSÓW, lekcja D3 i napisy kreatora/monitora mówią o niezałatanych lukach; usunięty mit „niewykrywalnego” wirusa. Lekcja D3 uczy szybkiego instalowania aktualizacji. Decyzja właściciela 07.12.2026.
 - [ZMIANA WZGLĘDEM VR] Intro: w ostatniej kwestii BM dopisano podpowiedź „W FIRMOWEJ SKRZYNCE NAJLEPIEJ SPRAWDZI SIĘ COŚ, CO WYGLĄDA NA SŁUŻBOWE”, żeby gracz miał powód wybrać ankietę zamiast Quickgrama w D1 (decyzja właściciela M2-09). Dopisana do tej samej kwestii, bo BootSequence wymaga odpowiedzi gracza po każdej kwestii poza ostatnią, więc osobna kwestia BM przed „DO ROBOTY” wymagałaby sztucznej odpowiedzi.

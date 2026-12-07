@@ -254,7 +254,7 @@ describe('M2 monitor botnetu: wyświetlanie', () => {
       expect(screen.getByText(`${s.percent}%`)).toBeTruthy();
       expect(screen.getByText(s.alarms === 0 ? '0 ALARMÓW' : '1 ALARM')).toBeTruthy();
       for (const t of s.alarmTexts) expect(screen.getByText(t)).toBeTruthy();
-      expect(screen.getByText('ŁADUNEK 0-DAY NIEWYKRYTY')).toBeTruthy();
+      expect(screen.getByText('ŁADUNEK NIEWYKRYTY')).toBeTruthy();
     });
   }
 

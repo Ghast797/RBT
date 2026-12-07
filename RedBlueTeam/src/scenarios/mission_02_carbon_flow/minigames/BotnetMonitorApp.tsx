@@ -136,7 +136,7 @@ export const BotnetMonitorApp: React.FC<BlockProps<BotnetMonitorConfig>> = ({
               {outcome.alarmTexts.map((text) => (
                 <span key={text} className="block text-xs text-red-300">{text}</span>
               ))}
-              <span className="block text-xs text-white">ŁADUNEK 0-DAY NIEWYKRYTY</span>
+              <span className="block text-xs text-white">ŁADUNEK NIEWYKRYTY</span>
             </div>
           </div>
 

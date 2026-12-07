@@ -206,7 +206,7 @@ export const PhishingDispatchApp: React.FC<BlockProps<PhishingDispatchConfig>> =
         >
           <div className="flex items-center space-x-2 font-mono text-xs min-w-0" style={{ color: accent }}>
             <ExternalLink size={14} className="shrink-0" />
-            <span className="truncate">{`https://${template.domainHost}/surveys/${topic.slug}?token=0day_worm`}</span>
+            <span className="truncate">{`https://${template.domainHost}/surveys/${topic.slug}?token=a7f3k9`}</span>
           </div>
           <span
             className="text-[0.6875rem] px-2 py-0.5 rounded border font-mono shrink-0"
