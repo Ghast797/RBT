@@ -17,6 +17,7 @@ import {
   Eye,
   Landmark,
   Lock,
+  MessageSquare,
   Radio,
   ShieldAlert,
   XCircle
@@ -40,7 +41,7 @@ import type { BlockProps } from '../../../engine/types/mission';
 import { BANK_LOGOS } from '../stages';
 import { bankLogoIcons } from './bankLogo';
 import { BankLoginPage } from './BankLoginPage';
-import { formatScamAmount, isBankOnFakeSite, resolveScamResult, scamReach } from './scamLogic';
+import { formatScamAmount, formatSmsAmount, isBankOnFakeSite, resolveScamResult, scamReach } from './scamLogic';
 import type { ScamAmount, ScamBankPage, ScamConfig, ScamVictim } from './types';
 
 /** Ładowanie logowania na stronie banku (ms). */
@@ -97,6 +98,8 @@ export const ScamApp: React.FC<BlockProps<ScamConfig>> = ({ config: cfg, onDecis
   const [selectedBankId, setSelectedBankId] = useState<string>(() => cfg.banks[0]?.bankId ?? '');
   const [wrongBankError, setWrongBankError] = useState(false);
   const [selectedAmount, setSelectedAmount] = useState<ScamAmount | null>(null);
+  // Ś9: kwota zaznaczona (podgląd SMS-a), zatwierdzana dopiero przyciskiem „WYŚLIJ ZLECENIE”.
+  const [pendingAmount, setPendingAmount] = useState<ScamAmount | null>(null);
   const [records, setRecords] = useState<Record<string, VictimRecord>>(() =>
     Object.fromEntries(cfg.victims.map((v) => [v.id, { status: 'pending' as VictimOutcome }]))
   );
@@ -287,6 +290,7 @@ export const ScamApp: React.FC<BlockProps<ScamConfig>> = ({ config: cfg, onDecis
 
   const handleLoginLoaded = useCallback(() => {
     sounds.playSuccess();
+    setPendingAmount(null);
     setVictimStep('amount');
   }, []);
 
@@ -631,6 +635,36 @@ export const ScamApp: React.FC<BlockProps<ScamConfig>> = ({ config: cfg, onDecis
                             {cfg.labels.waitingForCode}
                           </div>
                         )}
+                        {victimStep === 'amount' && (
+                          <div data-testid="scam-sms-preview" className="rounded-lg border border-amber-400/40 bg-[#060c14] px-2.5 py-2 space-y-1.5">
+                            <div className="flex items-center gap-1.5 text-xs font-black tracking-wider text-amber-300">
+                              <MessageSquare size={13} className="shrink-0" />
+                              <span>{cfg.smsPreview.heading}</span>
+                            </div>
+                            <div className="text-xs font-bold text-gray-300">{cfg.smsPreview.expected}</div>
+                            <div
+                              data-testid="scam-sms-preview-text"
+                              className="rounded-2xl rounded-tl-sm bg-[#1f2937] border border-gray-600 px-3 py-1.5 text-xs font-bold text-white leading-snug"
+                            >
+                              {pendingAmount ? (
+                                (() => {
+                                  const [before, after] = cfg.smsPreview.template
+                                    .replace('{bank}', victimBankVisual.name.toUpperCase())
+                                    .split('{amount}');
+                                  return (
+                                    <>
+                                      {before}
+                                      <span className="text-amber-300 font-black">{formatSmsAmount(pendingAmount.value, cfg.currency)}</span>
+                                      {after}
+                                    </>
+                                  );
+                                })()
+                              ) : (
+                                <span className="text-gray-400">{cfg.smsPreview.placeholder}</span>
+                              )}
+                            </div>
+                          </div>
+                        )}
                       </div>
                     )}
 
@@ -789,20 +823,37 @@ export const ScamApp: React.FC<BlockProps<ScamConfig>> = ({ config: cfg, onDecis
                     </div>
                     <div className="space-y-2">
                       <div className="text-xs font-black tracking-wider text-gray-300">{cfg.labels.amountHeading}</div>
-                      <div className="grid grid-cols-1 gap-2">
+                      {/* Ś9: kwoty w jednym rzędzie, żeby podgląd SMS-a i WYŚLIJ ZLECENIE mieściły się na 1366×768 */}
+                      <div className="grid grid-cols-3 gap-2">
                         {victim.amounts.map((amt, i) => (
                           <button
                             key={amt.value}
                             type="button"
                             data-testid={`amount-btn-${i}`}
-                            onClick={() => handleChooseAmount(amt)}
-                            className="w-full py-2.5 px-4 rounded-lg border-2 border-sky-500/50 bg-[#0b1726] hover:border-[#00ff66] hover:bg-[#0e2234] text-sm sm:text-base font-black text-white tracking-wider flex items-center justify-between cursor-pointer transition-all active:scale-[0.99]"
+                            aria-pressed={pendingAmount?.value === amt.value}
+                            onClick={() => {
+                              sounds.playClick();
+                              setPendingAmount(amt);
+                            }}
+                            className={`w-full py-2.5 px-2 rounded-lg border-2 text-sm sm:text-base font-black text-white tracking-wider flex items-center justify-center gap-1.5 cursor-pointer transition-all active:scale-[0.99] ${
+                              pendingAmount?.value === amt.value
+                                ? 'border-[#00ff66] bg-[#0e2234]'
+                                : 'border-sky-500/50 bg-[#0b1726] hover:border-[#00ff66] hover:bg-[#0e2234]'
+                            }`}
                           >
-                            <span>{formatScamAmount(amt.value, cfg.currency)}</span>
-                            <span className="text-xs font-bold text-sky-300">{cfg.labels.pickAmount}</span>
+                            {pendingAmount?.value === amt.value && <Check size={14} className="text-[#00ff66] shrink-0" />}
+                            <span className="whitespace-nowrap">{formatScamAmount(amt.value, cfg.currency)}</span>
                           </button>
                         ))}
                       </div>
+                    </div>
+                    <div data-testid="scam-send-order">
+                      <ConfirmButton
+                        accent={accent}
+                        label={cfg.labels.sendOrder}
+                        enabled={!!pendingAmount}
+                        onClick={() => pendingAmount && handleChooseAmount(pendingAmount)}
+                      />
                     </div>
                   </div>
                 )}

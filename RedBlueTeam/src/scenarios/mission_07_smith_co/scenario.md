@@ -114,7 +114,7 @@ Decyzja D3: "ILE PRZELEWÓW UDAŁO SIĘ PRZECHWYCIĆ?" — liczone z ofiar, któ
 ZADANIA:
 - ekran startowy / powiadomienie: `WYŚWIETL PRZEJĘTE DANE LOGOWANIA.`
 - logowanie ofiary: `WYBIERZ BANK OFIARY, PRZENIEŚ LOGIN I HASŁO, A NASTĘPNIE KLIKNIJ ZALOGUJ.`
-- wybór kwoty: `WYBIERZ KWOTĘ PRZELEWU, KTÓRA NIE WZBUDZI PODEJRZEŃ OFIARY.`
+- wybór kwoty: `OFIARA SPODZIEWA SIĘ KODU DO WPŁATY 1,00 ZŁ. WYBIERZ KWOTĘ, KTÓRA W SMS-IE NAJŁATWIEJ UMKNIE JEJ UWADZE.` (zaznaczenie kwoty pokazuje podgląd SMS-a ofiary, zatwierdzenie przyciskiem `WYŚLIJ ZLECENIE`)
 - kod SMS: `PRZENIEŚ PRZECHWYCONY KOD SMS I ZATWIERDŹ PRZELEW.`
 - po zakończeniu serii: `OBSŁUŻONO WSZYSTKIE LOGOWANIA. WRÓĆ DO ROZMOWY Z BYTE_MASTEREM.`
 
@@ -150,6 +150,7 @@ Lekcje VR („CO POWINIENEŚ ZAPAMIĘTAĆ?”, „PODSUMOWUJĄC — NA CO NALEŻ
 
 ## Odchylenia od VR
 - `[ZMIANA PO AUDYCIE MERYTORYCZNYM, 07.12.2026]` D2: odrzucenie mentora i feedback opcji „zwrot pieniędzy” uzasadnione tym, że zwrot nie pasuje do historii o wycieku (wcześniej „znany schemat, ludzie go rozpoznają”, sprzeczne ze wzorcowym SMS-em o wpłacie 1 zł). Obrona D2 nazywa schemat „weryfikacja wpłatą 1 zł” i dodaje zgłoszenie SMS-a na 8080 (CERT Polska). Decyzja właściciela 07.12.2026.
+- `[ZMIANA PO AUDYCIE MERYTORYCZNYM, 07.12.2026]` //SCAM, wybór kwoty (Ś9): kliknięcie kwoty ją zaznacza i pokazuje podgląd SMS-a, który dostanie ofiara: `OFIARA SPODZIEWA SIĘ: WPŁATA 1,00 ZŁ` i dymek `{BANK}: KOD ••• ••• DO PRZELEWU {KWOTA} NA RACHUNEK …0371. NIE PODAWAJ KODU NIKOMU.` z kwotą bez spacji tysięcy (`10000,00 ZŁ`), żeby było widać „przesunięty przecinek”. Przelew rusza po `WYŚLIJ ZLECENIE`. Kwoty akceptowane przez ofiary i punktacja D3 bez zmian. Teksty do akceptacji właściciela.
 - `[ZMIANA WZGLĘDEM VR]` **Etap 1**: logotypy przeciągane myszą albo klik–klik; lista z POODLE.COM nie jest pokazywana obok szablonu.
 - `[ZMIANA WZGLĘDEM VR]` **D1**: w VR tylko ścieżka idealna; słabszy wybór = suboptimal ze skutkiem odroczonym w etapie 4.
 - `[ZMIANA WZGLĘDEM VR]` **D2**: prompt o „zwrocie pieniędzy” odrzuca mentor (B2).

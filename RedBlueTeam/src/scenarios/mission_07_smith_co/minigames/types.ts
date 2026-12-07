@@ -325,7 +325,8 @@ export interface ScamConfig {
     loginPageLinks: string[];
     /** Przycisk przejścia dalej po wyniku, banerze serii i podsumowaniu. */
     next: string;
-    pickAmount: string;
+    /** Przycisk zatwierdzenia wybranej kwoty (Ś9: wybór kwoty w dwóch krokach). */
+    sendOrder: string;
     queueRefused: string;
     queueBankMissing: string;
     victimPanelAria: string;
@@ -335,6 +336,19 @@ export interface ScamConfig {
       password: string;
       smsCode: string;
     };
+  };
+  /**
+   * Ś9 (audyt merytoryczny): podgląd SMS-a autoryzacyjnego, który dostanie ofiara, przy wyborze kwoty.
+   * Kwota w SMS-ie bez spacji tysięcy (`10000,00 ZŁ`), żeby było widać, czemu w pośpiechu wygląda jak `1,00`.
+   */
+  smsPreview: {
+    heading: string;
+    /** Czego spodziewa się ofiara (treść wysłanego jej wcześniej SMS-a). */
+    expected: string;
+    /** Treść SMS-a banku; `{bank}` i `{amount}` są podstawiane. */
+    template: string;
+    /** Tekst dymka, zanim gracz zaznaczy kwotę. */
+    placeholder: string;
   };
   messages: {
     wrongBank: string;

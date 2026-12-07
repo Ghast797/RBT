@@ -472,7 +472,8 @@ export const scamConfig: ScamConfig = {
     // [NOWY TEKST — do akceptacji właściciela] linki pod formularzem logowania (dekoracja) i przycisk DALEJ
     loginPageLinks: ['NIE PAMIĘTASZ HASŁA?', 'BEZPIECZEŃSTWO'],
     next: 'DALEJ',
-    pickAmount: 'WYBIERZ →',
+    // [NOWY TEKST — do akceptacji właściciela] Ś9: zatwierdzenie zaznaczonej kwoty
+    sendOrder: 'WYŚLIJ ZLECENIE',
     queueRefused: 'ODMOWA',
     queueBankMissing: 'BRAK BANKU',
     victimPanelAria: 'Przechwycone dane ofiary',
@@ -483,6 +484,13 @@ export const scamConfig: ScamConfig = {
       smsCode: 'PRZECIĄGNIJ LUB WSTAW KOD SMS'
     }
   },
+  // [NOWY TEKST — do akceptacji właściciela] Ś9: podgląd SMS-a ofiary przy wyborze kwoty
+  smsPreview: {
+    heading: 'PODGLĄD SMS-A, KTÓRY DOSTANIE OFIARA',
+    expected: 'OFIARA SPODZIEWA SIĘ: WPŁATA 1,00 ZŁ',
+    template: '{bank}: KOD ••• ••• DO PRZELEWU {amount} NA RACHUNEK …0371. NIE PODAWAJ KODU NIKOMU.',
+    placeholder: 'ZAZNACZ KWOTĘ, ŻEBY ZOBACZYĆ SMS.'
+  },
   messages: {
     wrongBank: 'NAZWA UŻYTKOWNIKA NIE WYSTĘPUJE W BAZIE DANYCH BANKU',
     refused: 'OFIARA NIE WYSŁAŁA KODU SMS',
@@ -492,7 +500,8 @@ export const scamConfig: ScamConfig = {
   tasks: {
     start: 'WYŚWIETL PRZEJĘTE DANE LOGOWANIA.',
     login: 'WYBIERZ BANK OFIARY, PRZENIEŚ LOGIN I HASŁO, A NASTĘPNIE KLIKNIJ ZALOGUJ.',
-    amount: 'WYBIERZ KWOTĘ PRZELEWU, KTÓRA NIE WZBUDZI PODEJRZEŃ OFIARY.',
+    // Ś9 (audyt merytoryczny, 07.12.2026) [NOWY TEKST — do akceptacji właściciela]
+    amount: 'OFIARA SPODZIEWA SIĘ KODU DO WPŁATY 1,00 ZŁ. WYBIERZ KWOTĘ, KTÓRA W SMS-IE NAJŁATWIEJ UMKNIE JEJ UWADZE.',
     smsCode: 'PRZENIEŚ PRZECHWYCONY KOD SMS I ZATWIERDŹ PRZELEW.',
     done: 'OBSŁUŻONO WSZYSTKIE LOGOWANIA. KLIKNIJ DALEJ I WRÓĆ DO ROZMOWY Z BYTE_MASTEREM.',
     // [NOWY TEKST — do akceptacji właściciela] wynik ofiary i baner serii czekają na DALEJ (ręczne QA, 03.12.2026)

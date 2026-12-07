@@ -8,7 +8,7 @@ import {
   SCAM_LOGIN_MS,
   SCAM_WAIT_CODE_MS
 } from '../src/scenarios/mission_07_smith_co/minigames/ScamApp';
-import { formatScamAmount, isBankOnFakeSite } from '../src/scenarios/mission_07_smith_co/minigames/scamLogic';
+import { formatScamAmount, formatSmsAmount, isBankOnFakeSite } from '../src/scenarios/mission_07_smith_co/minigames/scamLogic';
 
 describe('M7 //SCAM', () => {
   beforeEach(() => {
@@ -35,6 +35,12 @@ describe('M7 //SCAM', () => {
     const el = screen.getByTestId(testId);
     fireEvent.pointerDown(el, { pointerId: 1, clientX: 10, clientY: 10, button: 0 });
     fireEvent.pointerUp(window, { pointerId: 1, clientX: 10, clientY: 10 });
+  };
+
+  // Ś9: kwota zaznaczona (podgląd SMS-a), potem WYŚLIJ ZLECENIE.
+  const chooseAmount = (testId: string) => {
+    fireEvent.click(screen.getByTestId(testId));
+    fireEvent.click(screen.getByRole('button', { name: cfg.labels.sendOrder }));
   };
 
   const transferField = (field: 'login' | 'password' | 'sms') => {
@@ -70,6 +76,7 @@ describe('M7 //SCAM', () => {
   };
 
   it('pomocnicze funkcje: formatowanie kwot i sprawdzanie banku z D1', () => {
+    expect(formatSmsAmount(10000, 'zł')).toBe('10000,00 ZŁ');
     expect(formatScamAmount(10000, 'zł')).toBe('10 000 zł');
     expect(formatScamAmount(101227, 'zł')).toBe('101 227 zł');
     expect(isBankOnFakeSite(undefined, 'leprechaun')).toBe(true);
@@ -103,7 +110,16 @@ describe('M7 //SCAM', () => {
     fireEvent.click(screen.getByRole('button', { name: new RegExp(`^${cfg.labels.loginButton}$`) }));
     tick(SCAM_LOGIN_MS + 200);
     expect(screen.getByText(cfg.tasks.amount)).toBeTruthy();
+    // Ś9: podgląd SMS-a — przed zaznaczeniem kwoty placeholder i nieaktywne WYŚLIJ ZLECENIE
+    expect(screen.getByTestId('scam-sms-preview-text').textContent).toBe(cfg.smsPreview.placeholder);
+    expect((screen.getByRole('button', { name: cfg.labels.sendOrder }) as HTMLButtonElement).disabled).toBe(true);
+    fireEvent.click(screen.getByTestId('amount-btn-1'));
+    expect(screen.getByTestId('scam-sms-preview-text').textContent).toContain('12300,00 ZŁ');
+    expect(screen.getByTestId('scam-sms-preview-text').textContent).toContain('LEPRECHAUN BANK');
     fireEvent.click(screen.getByTestId('amount-btn-0'));
+    expect(screen.getByTestId('scam-sms-preview-text').textContent).toContain('10000,00 ZŁ');
+    expect(screen.queryByTestId('scam-wait-code-loader')).toBeNull();
+    chooseAmount('amount-btn-0');
     tick(SCAM_WAIT_CODE_MS + 200);
 
     // Kod SMS pisze się znak po znaku, potem przeniesienie i ZATWIERDŹ I WYLOGUJ
@@ -120,7 +136,7 @@ describe('M7 //SCAM', () => {
 
     // Ofiara 2: CHERRY_WOLF16 (Jeffrey Bank) — każda kwota kończy się odmową
     loginVictim('jeffrey');
-    fireEvent.click(screen.getByTestId('amount-btn-2'));
+    chooseAmount('amount-btn-2');
     tick(SCAM_WAIT_CODE_MS + 200);
     expect(screen.getByTestId('scam-refused-banner').textContent).toContain('OFIARA PRZECZYTAŁA KWOTĘ W SMS-IE I NIE PODAŁA KODU');
     next();
@@ -134,7 +150,7 @@ describe('M7 //SCAM', () => {
 
     // Ofiara 3: JAMES86 (GREEN BANK), kwota 100 000 zł (indeks 2, accepted)
     loginVictim('green');
-    fireEvent.click(screen.getByTestId('amount-btn-2'));
+    chooseAmount('amount-btn-2');
     tick(SCAM_WAIT_CODE_MS + 200);
     finishSmsTyping();
     transferField('sms');
@@ -143,7 +159,7 @@ describe('M7 //SCAM', () => {
 
     // Ofiara 4: ALICE_IS_NICE (Leprechaun BANK), kwota 10 000 zł (indeks 0, accepted)
     loginVictim('leprechaun');
-    fireEvent.click(screen.getByTestId('amount-btn-0'));
+    chooseAmount('amount-btn-0');
     tick(SCAM_WAIT_CODE_MS + 200);
     finishSmsTyping();
     transferField('sms');
@@ -156,7 +172,7 @@ describe('M7 //SCAM', () => {
 
     // Ofiara 5: BLUEBERRYKANGAROO (Jeffrey Bank), kwota 10 000 zł (indeks 2, accepted)
     loginVictim('jeffrey');
-    fireEvent.click(screen.getByTestId('amount-btn-2'));
+    chooseAmount('amount-btn-2');
     tick(SCAM_WAIT_CODE_MS + 200);
     finishSmsTyping();
     transferField('sms');
@@ -191,7 +207,7 @@ describe('M7 //SCAM', () => {
 
     // Ofiara 2 (jeffrey, CHERRY_WOLF16) odmawia
     loginVictim('jeffrey');
-    fireEvent.click(screen.getByTestId('amount-btn-0'));
+    chooseAmount('amount-btn-0');
     tick(SCAM_WAIT_CODE_MS + 200);
     next();
 
@@ -200,7 +216,7 @@ describe('M7 //SCAM', () => {
 
     // Ofiara 3 (green) -> sukces
     loginVictim('green');
-    fireEvent.click(screen.getByTestId('amount-btn-2'));
+    chooseAmount('amount-btn-2');
     tick(SCAM_WAIT_CODE_MS + 200);
     finishSmsTyping();
     transferField('sms');
@@ -216,7 +232,7 @@ describe('M7 //SCAM', () => {
 
     // Ofiara 5 (jeffrey) -> sukces
     loginVictim('jeffrey');
-    fireEvent.click(screen.getByTestId('amount-btn-2'));
+    chooseAmount('amount-btn-2');
     tick(SCAM_WAIT_CODE_MS + 200);
     finishSmsTyping();
     transferField('sms');
@@ -250,7 +266,7 @@ describe('M7 //SCAM', () => {
         next();
       }
       loginVictim(v.bankId);
-      fireEvent.click(screen.getByTestId(`amount-btn-${rejectedIdx[idx]}`));
+      chooseAmount(`amount-btn-${rejectedIdx[idx]}`);
       tick(SCAM_WAIT_CODE_MS + 200);
       expect(screen.getByTestId('scam-refused-banner')).toBeTruthy();
       next();

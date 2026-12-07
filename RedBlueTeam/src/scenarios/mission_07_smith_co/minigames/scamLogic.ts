@@ -75,6 +75,11 @@ export function scamBetterAnswerVariants(
 }
 
 /** Formatuje kwotę z odstępami tysięcznymi i walutą, np. `10 000 zł`. */
+/** Kwota w SMS-ie banku: bez spacji tysięcy, z groszami (`10000,00 ZŁ`). */
+export function formatSmsAmount(value: number, currency: string): string {
+  return `${Math.trunc(value)},00 ${currency.toUpperCase()}`;
+}
+
 export function formatScamAmount(value: number, currency: string): string {
   const digits = Math.trunc(value).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
   return `${digits} ${currency}`;
