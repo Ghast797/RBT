@@ -222,7 +222,7 @@
         "correct": true,
         "details": "Precyzyjna odpowiedź na publiczne zapytanie Anity z portalu Joinin.",
         "attack": "Dajesz plik, o który Anita sama prosiła na portalu Joinin. Kto dostaje dokładnie to, czego szukał, rzadko pyta, skąd plik pochodzi.",
-        "defense": "Nie pobieraj plików z nieznanych stron na komputer służbowy. Pamiętaj, że twoje publiczne wpisy czyta też atakujący."
+        "defense": "Nie pobieraj plików z nieznanych stron na komputer służbowy. Włącz pokazywanie rozszerzeń plików: poradnik, który kończy się na .exe, to program, nie dokument. Pamiętaj, że twoje publiczne wpisy czyta też atakujący."
       },
       {
         "num": 3,

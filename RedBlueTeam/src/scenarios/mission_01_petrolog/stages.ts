@@ -848,7 +848,10 @@ export const payloadTexts: Record<string, PayloadTexts> = {
       'Zdobądź przewagę na trasie maratonu. 10 sprawdzonych technik regeneracji, planów interwałowych i doboru sprzętu biegowego.',
     downloadButton: 'POBIERZ DARMOWY PORADNIK (PDF)',
     footer: 'Anita zdecydowała się pobrać poradnik biegowy na dysk służbowego komputera.',
-    closing: 'Coś, czego szukałaś!'
+    closing: 'Coś, czego szukałaś!',
+    fileShown: 'PORADNIK_BIEGACZA.pdf',
+    fileReal: 'PORADNIK_BIEGACZA.pdf.exe',
+    fileShownType: 'Dokument PDF'
   },
   wallpapers_running: {
     mailText: 'Mają super tapety dla biegaczy na telefon!',
@@ -857,7 +860,10 @@ export const payloadTexts: Record<string, PayloadTexts> = {
       'Motywacyjne grafiki dla biegaczy w wysokiej rozdzielczości. Pasują do każdego ekranu telefonu i dodają energii przed każdym treningiem.',
     downloadButton: 'POBIERZ PAKIET TAPET (.ZIP)',
     footer: 'Anita zdecydowała się pobrać paczkę z tapetami na dysk służbowego komputera.',
-    closing: 'Coś dla Ciebie przed treningiem!'
+    closing: 'Coś dla Ciebie przed treningiem!',
+    fileShown: 'TAPETY_BIEGACZ.jpg',
+    fileReal: 'TAPETY_BIEGACZ.jpg.exe',
+    fileShownType: 'Obraz JPG'
   },
   guide_muffins: {
     mailText: 'Mają super przepisy na pyszne domowe muffinki!',
@@ -867,7 +873,10 @@ export const payloadTexts: Record<string, PayloadTexts> = {
       'Sprawdzone receptury na puszyste babeczki i domowe wypieki. Wskazówki krok po kroku od składników po idealną temperaturę pieczenia.',
     downloadButton: 'POBIERZ PRZEPIS (PDF)',
     footer: 'Anita zdecydowała się pobrać plik z przepisami na dysk służbowego komputera.',
-    closing: 'Pomyślałem o Tobie, jak to zobaczyłem!'
+    closing: 'Pomyślałem o Tobie, jak to zobaczyłem!',
+    fileShown: 'PRZEPISY_MUFFINKI.pdf',
+    fileReal: 'PRZEPISY_MUFFINKI.pdf.exe',
+    fileShownType: 'Dokument PDF'
   },
   wallpapers_muffins: {
     mailText: 'Mają super tapety ze słodkimi muffinkami!',
@@ -877,7 +886,10 @@ export const payloadTexts: Record<string, PayloadTexts> = {
       'Kolorowe zdjęcia babeczek w wysokiej rozdzielczości, idealne jako tło ekranu telefonu.',
     downloadButton: 'POBIERZ PAKIET TAPET (.ZIP)',
     footer: 'Anita zdecydowała się pobrać paczkę z tapetami na dysk służbowego komputera.',
-    closing: 'Pomyślałem o Tobie, jak to zobaczyłem!'
+    closing: 'Pomyślałem o Tobie, jak to zobaczyłem!',
+    fileShown: 'TAPETY_MUFFINKI.jpg',
+    fileReal: 'TAPETY_MUFFINKI.jpg.exe',
+    fileShownType: 'Obraz JPG'
   }
 };
 
@@ -908,6 +920,18 @@ export const victimMonitorConfig: VictimMonitorConfig = {
       reaction:
         'Anita właśnie otrzymała maila od prezesa i dziwi się, że zarząd pisze do niej o takich sprawach. Ciekawość jednak wygrywa.'
     }
+  },
+  // Ś1 (audyt merytoryczny, 07.12.2026) [NOWY TEKST — do akceptacji właściciela]
+  fileStep: {
+    task: 'Anita pobrała plik. Zobacz, co naprawdę otworzy.',
+    title: 'EKSPLORATOR PLIKÓW // POBRANE (ANITA KLIMEK)',
+    nameLabel: 'NAZWA',
+    typeLabel: 'TYP',
+    revealText:
+      'Windows domyślnie ukrywa znane rozszerzenia plików. Pełna nazwa to {file}: to program, a nie plik, za jaki się podaje. Ikona też jest podrobiona.',
+    openButton: 'OFIARA OTWIERA PLIK',
+    infectionTask: 'Anita otworzyła plik. Poczekaj, aż wirus przejmie komputer.',
+    infectionTitle: 'OFIARA URUCHOMIŁA PLIK!'
   },
   networkNodes: [
     {

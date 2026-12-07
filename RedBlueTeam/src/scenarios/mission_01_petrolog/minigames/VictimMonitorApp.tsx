@@ -10,6 +10,10 @@ import {
   Activity,
   Cpu,
   Sparkles,
+  FileText,
+  Image as ImageIcon,
+  FolderDown,
+  AlertTriangle,
 } from 'lucide-react';
 import { sounds } from '../../../engine/audio/soundEffects';
 import { useDecisionChoice } from '../../../engine/store/useMissionStore';
@@ -18,7 +22,7 @@ import type { BlockProps } from '../../../engine/types/mission';
 import type { VictimMonitorConfig } from './types';
 import { MailBody } from './MailBody';
 
-type MonitorStep = 'email_inbox' | 'browser_page' | 'infection' | 'network_takeover';
+type MonitorStep = 'email_inbox' | 'browser_page' | 'file_opened' | 'infection' | 'network_takeover';
 
 export const VictimMonitorApp: React.FC<BlockProps<VictimMonitorConfig>> = ({
   config,
@@ -51,7 +55,13 @@ export const VictimMonitorApp: React.FC<BlockProps<VictimMonitorConfig>> = ({
     setStep('browser_page');
   };
 
+  // Ś1 (audyt merytoryczny): pobranie nie zaraża — Anita musi otworzyć plik, który udaje dokument.
   const handleVictimDownload = () => {
+    sounds.playClick();
+    setStep('file_opened');
+  };
+
+  const handleVictimOpenFile = () => {
     sounds.playClick();
     setStep('infection');
 
@@ -88,8 +98,10 @@ export const VictimMonitorApp: React.FC<BlockProps<VictimMonitorConfig>> = ({
             ? 'Anita dostała Twojego maila. Zobacz, czy kliknie w link.'
             : step === 'browser_page'
             ? 'Anita jest na Twojej stronie-pułapce. Zobacz, czy pobierze plik.'
+            : step === 'file_opened'
+            ? config.fileStep.task
             : step === 'infection'
-            ? 'Plik został pobrany. Poczekaj, aż wirus przejmie komputer.'
+            ? config.fileStep.infectionTask
             : 'Masz dostęp do sieci PetroLog. Przejdź do podsumowania zadania.'
         }
         aside={
@@ -224,6 +236,63 @@ export const VictimMonitorApp: React.FC<BlockProps<VictimMonitorConfig>> = ({
         </div>
       )}
 
+      {/* STEP 2b: FOLDER POBRANE — plik udaje dokument, ale ma ukryte rozszerzenie .exe (Ś1) */}
+      {step === 'file_opened' && payloadTexts && (
+        <div data-testid="victim-file-step" className="flex-1 flex flex-col justify-between p-5 rounded-xl border border-gray-800 bg-[#08101a] space-y-4 shadow-xl">
+          <div className="flex items-center space-x-2 border-b border-gray-800 pb-3 text-xs text-sky-400">
+            <FolderDown size={16} />
+            <span className="font-bold tracking-wider font-mono">{config.fileStep.title}</span>
+          </div>
+
+          <div className="rounded-lg bg-black/60 border border-gray-800 font-sans text-sm my-auto">
+            <div className="grid grid-cols-[1fr_auto] gap-4 px-4 py-2 border-b border-gray-800 text-[0.6875rem] font-bold text-gray-400">
+              <span>{config.fileStep.nameLabel}</span>
+              <span>{config.fileStep.typeLabel}</span>
+            </div>
+            <div className="grid grid-cols-[1fr_auto] gap-4 px-4 py-3 items-center bg-sky-950/30">
+              <span className="flex items-center gap-2 text-white font-semibold min-w-0">
+                {payloadTexts.fileShownType.startsWith('Obraz') ? (
+                  <ImageIcon size={18} className="text-sky-300 shrink-0" />
+                ) : (
+                  <FileText size={18} className="text-red-400 shrink-0" />
+                )}
+                <span data-testid="victim-file-shown" className="truncate">{payloadTexts.fileShown}</span>
+              </span>
+              <span className="text-gray-300 text-xs">{payloadTexts.fileShownType}</span>
+            </div>
+          </div>
+
+          <div
+            data-testid="victim-file-reveal"
+            className="flex items-start gap-2.5 rounded-lg border border-amber-400/50 bg-amber-950/25 px-4 py-3 text-xs text-amber-100 leading-relaxed"
+          >
+            <AlertTriangle size={16} className="text-amber-400 shrink-0 mt-0.5" />
+            <span>
+              {(() => {
+                const [before, after] = config.fileStep.revealText.split('{file}');
+                return (
+                  <>
+                    {before}
+                    <strong className="font-mono text-amber-300">{payloadTexts.fileReal}</strong>
+                    {after}
+                  </>
+                );
+              })()}
+            </span>
+          </div>
+
+          <div className="pt-3 border-t border-gray-800 flex justify-end">
+            <button
+              onClick={handleVictimOpenFile}
+              className="px-6 py-2.5 rounded font-black text-xs uppercase tracking-widest bg-[#00ff66] text-[#05090f] transition-all flex items-center space-x-2 cursor-pointer shadow-lg active:scale-95"
+            >
+              <span>{config.fileStep.openButton}</span>
+              <ArrowRight size={15} />
+            </button>
+          </div>
+        </div>
+      )}
+
       {/* STEP 3: INFECTION ANIMATION */}
       {step === 'infection' && (
         <div className="flex-1 flex flex-col justify-center items-center p-8 rounded-xl border border-emerald-500/40 bg-[#08101a] space-y-6 shadow-[0_0_35px_rgba(0,255,102,0.2)]">
@@ -233,7 +302,7 @@ export const VictimMonitorApp: React.FC<BlockProps<VictimMonitorConfig>> = ({
 
           <div className="text-center space-y-2">
             <h3 className="text-sm font-black tracking-widest text-[#00ff66] uppercase">
-              OFIARA POBRAŁA PLIK!
+              {config.fileStep.infectionTitle}
             </h3>
             <p className="text-xs text-gray-300 font-mono">
               WYKONYWANIE KODU EXPLOITU W TLE SYSTEMU OPERACYJNEGO...

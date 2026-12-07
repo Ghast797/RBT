@@ -155,6 +155,27 @@ export interface PayloadTexts {
   footer: string;
   /** Zdanie zamykające maila, zależne od przynęty (np. „Coś, czego szukałaś!”). */
   closing?: string;
+  /** Ś1: nazwa pliku, jaką Anita widzi w folderze Pobrane (Windows ukrywa znane rozszerzenia). */
+  fileShown: string;
+  /** Ś1: pełna nazwa pliku z prawdziwym rozszerzeniem programu. */
+  fileReal: string;
+  /** Ś1: typ, jaki sugerują ikona i widoczna nazwa. */
+  fileShownType: string;
+}
+
+/** Ś1 (audyt merytoryczny): krok „Anita otwiera plik” między stroną a infekcją. */
+export interface FileStepTexts {
+  task: string;
+  title: string;
+  /** Kolumny listy plików. */
+  nameLabel: string;
+  typeLabel: string;
+  /** Wyjaśnienie z pełną nazwą; `{file}` = PayloadTexts.fileReal. */
+  revealText: string;
+  openButton: string;
+  /** Zadanie i nagłówek ekranu infekcji po otwarciu pliku. */
+  infectionTask: string;
+  infectionTitle: string;
 }
 
 export interface EmailSenderConfig {
@@ -182,6 +203,7 @@ export interface VictimMonitorConfig {
   byPayload: Record<string, PayloadTexts>;
   /** Reakcja Anity wg nadawcy z D3 (klucz = id opcji D3). */
   bySender: Record<string, { reaction: string }>;
+  fileStep: FileStepTexts;
   networkNodes: Array<{
     id: string;
     label: string;

@@ -77,8 +77,11 @@ describe('M1: mapa byPayload', () => {
     for (const o of continuing) {
       const t = payloadTexts[o.id];
       expect(t, o.id).toBeDefined();
-      for (const [k, v] of Object.entries(t)) if (k !== 'pageBadgeTone') expect(v.length, `${o.id}.${k}`).toBeGreaterThan(10);
+      for (const [k, v] of Object.entries(t)) if (k !== 'pageBadgeTone' && k !== 'fileShownType') expect(v.length, `${o.id}.${k}`).toBeGreaterThan(10);
       expect(t.pageBadgeTone === 'violet', o.id).toBe(o.id.endsWith('_muffins'));
+      // Ś1: plik udaje dokument/obraz, a naprawdę jest programem
+      expect(t.fileReal, o.id).toBe(`${t.fileShown}.exe`);
+      expect(t.fileShownType.length, o.id).toBeGreaterThan(0);
     }
     expect(victimMonitorConfig.byPayload).toBe(payloadTexts);
     expect(emailSenderConfig.byPayload).toBe(payloadTexts);

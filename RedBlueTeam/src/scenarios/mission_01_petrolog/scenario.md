@@ -148,7 +148,7 @@ D1:
 
 D2:
 - Atak: Dajesz plik, o który Anita sama prosiła na portalu Joinin. Kto dostaje dokładnie to, czego szukał, rzadko pyta, skąd plik pochodzi.
-- Obrona: Nie pobieraj plików z nieznanych stron na komputer służbowy. Pamiętaj, że twoje publiczne wpisy czyta też atakujący.
+- Obrona: Nie pobieraj plików z nieznanych stron na komputer służbowy. Włącz pokazywanie rozszerzeń plików: poradnik, który kończy się na .exe, to program, nie dokument. Pamiętaj, że twoje publiczne wpisy czyta też atakujący.
 
 D3:
 - Atak: Podszywasz się pod Kubę, kolegę z pokoju, z którym Anita biega po pracy. Wiadomości od „swoich” zwykle się nie sprawdza.
@@ -161,5 +161,6 @@ D4:
 Baza wiedzy (kurs Moodle, poza paczką SCORM): `docs/moodle-baza-wiedzy.md`.
 
 ## Odchylenia od VR
+- [ZMIANA PO AUDYCIE MERYTORYCZNYM, 07.12.2026] //MONITOR_OFIARY (Ś1): po „OFIARA KLIKA POBIERZ” nowy krok „EKSPLORATOR PLIKÓW // POBRANE”: plik wygląda jak dokument/obraz (np. `PORADNIK_BIEGACZA.pdf`, ikona PDF), a komunikat ujawnia pełną nazwę `PORADNIK_BIEGACZA.pdf.exe` (Windows ukrywa znane rozszerzenia); infekcja rusza po „OFIARA OTWIERA PLIK”. Pobranie samo nie zaraża. Obrona D2: dopisane zdanie o pokazywaniu rozszerzeń. Teksty do akceptacji właściciela.
 - D3: polecenie przeredagowane (w VR: „WYSŁAĆ MAILA – WYŚLIJ MAILA DO SWOJEJ OFIARY. PODSZYJ SIĘ POD NAJBARDZIEJ WIARYGODNĄ OSOBĘ.”), bo nie mówiło wprost, że gracz wybiera nadawcę wiadomości.
 - Raport (uwaga właściciela 30.11.2026): lekcje w nowym, krótkim formacie — tytuł decyzji, atak w 1 zdaniu, obrona w 1–3 zdaniach, „co było źle” przy słabszych odpowiedziach.
