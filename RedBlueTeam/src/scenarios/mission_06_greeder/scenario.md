@@ -242,7 +242,7 @@ D1 — FAŁSZYWA SIEĆ HOTELU:
 
 D2 — REGULAMIN BEZ CZYTANIA:
 - Atak: Chowasz zgodę na „korzystanie ze wszelkich danych” w zwykłym regulaminie, bo nikt go nie czyta przed kliknięciem ZAAKCEPTUJ.
-- Obrona: Zanim zaakceptujesz, przeczytaj zdania o danych. Zgoda na korzystanie ze „wszelkich danych” w zamian za darmowe Wi-Fi to sygnał, żeby z tej sieci zrezygnować.
+- Obrona: Zanim zaakceptujesz, przeczytaj zdania o danych. Zgoda na korzystanie ze „wszelkich danych” w zamian za darmowe Wi-Fi to sygnał, żeby z tej sieci zrezygnować. Kliknięty regulamin nie czyni kradzieży legalną: jeśli coś cię spotkało, zgłoś to na policję i do banku.
 
 D3 — PRZEKIEROWANIE NA ZBIÓRKĘ:
 - Atak: Po akceptacji regulaminu przeglądarka sama otwiera stronę zbiórki, a goście biorą ją za część wydarzenia.
@@ -257,6 +257,7 @@ Lekcje VR („CO POWINIENEŚ ZAPAMIĘTAĆ?”: regulaminy, publiczne Wi-Fi, prze
 ---
 
 ## Odchylenia od VR
+- `[ZMIANA PO AUDYCIE MERYTORYCZNYM, 07.12.2026]` **Obrona D2**: dopisane zdanie „Kliknięty regulamin nie czyni kradzieży legalną: jeśli coś cię spotkało, zgłoś to na policję i do banku.”, które prostuje kwestię BM z intro („NASZA AKCJA BĘDZIE WIĘC PRAKTYCZNIE LEGALNA”). Kwestia BM bez zmian (kłamstwo przestępcy). Decyzja właściciela 07.12.2026.
 - `[ZMIANA WZGLĘDEM VR]` **4 oceniane decyzje zamiast 5** (decyzja właściciela 30.11.2026): na nagraniu widać 4 wybory; piątego nie przewinięto i go nie odtwarzamy.
 - `[ZMIANA WZGLĘDEM VR]` **Numeracja decyzji** jak na ekranie VR „TWOJE WYBORY”: D1 nazwa sieci, D2 układanka regulaminu, D3 co po akceptacji, D4 cel drona (plik z Gemini numerował D1/D2/D3 bez układanki).
 - `[ZMIANA WZGLĘDEM VR]` **Etap 1**: urządzenie SUN-03 na prawym monitorze zamiast rekwizytu w pokoju; przytrzymanie ekranu myszą (~1 s), przycisk `PARUJ URZĄDZENIE` na urządzeniu, kostka przeciągana albo klik–klik. Tekst `(ROZEJRZYJ SIĘ PO POKOJU)` → `(SPÓJRZ NA PRAWY MONITOR)`.

@@ -169,7 +169,7 @@
         "correct": true,
         "details": "Chowasz zgodę na „korzystanie ze wszelkich danych” w zwykłym regulaminie, bo nikt go nie czyta przed kliknięciem ZAAKCEPTUJ.",
         "attack": "Chowasz zgodę na „korzystanie ze wszelkich danych” w zwykłym regulaminie, bo nikt go nie czyta przed kliknięciem ZAAKCEPTUJ.",
-        "defense": "Zanim zaakceptujesz, przeczytaj zdania o danych. Zgoda na korzystanie ze „wszelkich danych” w zamian za darmowe Wi-Fi to sygnał, żeby z tej sieci zrezygnować."
+        "defense": "Zanim zaakceptujesz, przeczytaj zdania o danych. Zgoda na korzystanie ze „wszelkich danych” w zamian za darmowe Wi-Fi to sygnał, żeby z tej sieci zrezygnować. Kliknięty regulamin nie czyni kradzieży legalną: jeśli coś cię spotkało, zgłoś to na policję i do banku."
       },
       {
         "num": 3,
