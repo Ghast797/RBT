@@ -117,7 +117,7 @@ export interface PasswordConfig {
   idealLength: number;
   idealSets: number;
   tiles: PasswordTile[];
-  /** Komunikat pod wynikiem „SIŁA HASŁA: x/5”, wg siły 1..5. */
+  /** Komunikat pod wynikiem „SIŁA KLUCZA: x/5”, wg siły 1..5. */
   strengthMessages: Record<number, string>;
   /** Odpowiedź w raporcie: ideal oraz szablon dla pozostałych (`{score}`, `{length}`, `{sets}`). */
   answers: { ideal: string; other: string };

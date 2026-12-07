@@ -181,13 +181,13 @@
       },
       {
         "num": 2,
-        "question": "SIŁA WYGENEROWANEGO HASŁA (SKALA DO 5)",
+        "question": "SIŁA WYGENEROWANEGO KLUCZA (SKALA DO 5)",
         "title": "SILNY KLUCZ SZYFRUJĄCY",
         "answer": "5 (DŁUGOŚĆ 24, 4 ZESTAWY ZNAKÓW)",
         "correct": true,
         "details": "Maksymalna długość 24 znaki oraz znaki specjalne uniemożliwiają przełamanie klucza metodami brute-force.",
-        "attack": "Ustawiasz klucz o długości 24 znaków i czterech zestawach znaków, którego ofiara nie złamie ani nie odgadnie.",
-        "defense": "Używaj menedżera haseł, który tworzy unikalne i silne hasła, i włącz wszędzie uwierzytelnianie wieloskładnikowe (MFA)."
+        "attack": "Ransomware szyfruje pliki długim, losowym kluczem. Bez klucza, który ma tylko przestępca, szyfru nie da się złamać.",
+        "defense": "Nie licz na złamanie szyfru. Dane odzyskasz z kopii trzymanej poza siecią albo darmowym deszyfratorem (nomoreransom.org), jeśli istnieje dla tej odmiany. Szuka go IT lub CERT. Nie płać okupu."
       },
       {
         "num": 3,

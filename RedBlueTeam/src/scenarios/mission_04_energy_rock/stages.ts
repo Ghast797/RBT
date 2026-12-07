@@ -117,7 +117,7 @@ export const virusLabConfig: VirusLabConfig = {
 };
 
 // ---------------------------------------------------------------------------
-// ETAP 2: er_ransom_builder — D2 hasło, D3 komunikat, D4 kolor
+// ETAP 2: er_ransom_builder — D2 klucz, D3 komunikat, D4 kolor
 // ---------------------------------------------------------------------------
 
 const passwordTiles: PasswordTile[] = [
@@ -199,14 +199,14 @@ export const builderConfig: BuilderConfig = {
   steps: ['KROK 1/3', 'KROK 2/3', 'KROK 3/3'],
   password: {
     decisionNum: 2,
-    question: 'SIŁA WYGENEROWANEGO HASŁA (SKALA DO 5)',
-    task: 'SKONFIGURUJ GENERATOR HASŁA W MENEDŻERZE HASEŁ.',
-    heading: 'USTAW ZŁOŻONOŚĆ HASŁA:',
-    lengthLabel: 'DŁUGOŚĆ HASŁA',
-    frameLabel: 'CECHY HASŁA:',
-    previewLabel: 'HASŁO:',
+    question: 'SIŁA WYGENEROWANEGO KLUCZA (SKALA DO 5)',
+    task: 'USTAW SIŁĘ KLUCZA SZYFRUJĄCEGO.',
+    heading: 'USTAW ZŁOŻONOŚĆ KLUCZA:',
+    lengthLabel: 'DŁUGOŚĆ KLUCZA',
+    frameLabel: 'CECHY KLUCZA:',
+    previewLabel: 'KLUCZ:',
     confirmLabel: 'ZAPISZ W BAZIE I KONTYNUUJ',
-    resultLabel: 'SIŁA HASŁA:',
+    resultLabel: 'SIŁA KLUCZA:',
     minLength: 8,
     maxLength: 24,
     defaultLength: 8,
@@ -216,11 +216,11 @@ export const builderConfig: BuilderConfig = {
     tiles: passwordTiles,
     strengthMessages: {
       // 1–2 to poziom critical: zamiast wyniku silnik pokazuje ekran wykrycia.
-      1: 'HASŁO ZAWIERA ZNAKI NIEDOZWOLONE W KLUCZACH TECHNICZNYCH',
-      2: 'HASŁO MA MINIMALNĄ DŁUGOŚĆ',
-      3: 'HASŁO ŚREDNIEJ SIŁY',
-      4: 'SILNE HASŁO',
-      5: 'UŻYTO MAKSYMALNEJ LICZBY ZNAKÓW ORAZ ZNAKÓW SPECJALNYCH, JEDNOCZEŚNIE UNIKAJĄC TYCH NIEDOZWOLONYCH. STWORZONO NAPRAWDĘ BARDZO SILNE HASŁO'
+      1: 'KLUCZ ZAWIERA ZNAKI, KTÓRE PSUJĄ SIĘ PRZY KODOWANIU',
+      2: 'KLUCZ MA MINIMALNĄ DŁUGOŚĆ',
+      3: 'KLUCZ ŚREDNIEJ SIŁY',
+      4: 'SILNY KLUCZ',
+      5: 'UŻYTO MAKSYMALNEJ LICZBY ZNAKÓW ORAZ ZNAKÓW SPECJALNYCH, JEDNOCZEŚNIE UNIKAJĄC TYCH NIEDOZWOLONYCH. STWORZONO NAPRAWDĘ BARDZO SILNY KLUCZ'
     },
     answers: {
       ideal: '5 (DŁUGOŚĆ 24, ZESTAWY ZNAKÓW: 4)',
@@ -233,15 +233,15 @@ export const builderConfig: BuilderConfig = {
         'Krótszy klucz lub mniej zestawów znaków łatwiej złamać metodą prób.',
       // Nieużywane w grze: słabe hasło i znaki niedozwolone odrzuca mentor (rejectLine), zanim ransomware powstanie.
       critical:
-        'Zbyt słaby klucz (8 znaków) albo znaki niedozwolone (spacja, znaki narodowe), które powodują błąd parsera i uniemożliwiają odszyfrowanie.'
+        'Zbyt słaby klucz (8 znaków) albo znaki niedozwolone (spacja, znaki narodowe), które psują się przy kodowaniu i uniemożliwiają odszyfrowanie.'
     },
     // B2: mentor wyłapuje te konfiguracje w kreatorze, zanim ransomware zostanie wysłany.
     rejectLine: (ev) => {
       if (ev.hasForbidden) {
-        return 'SPACJE I ZNAKI NARODOWE ZEPSUJĄ PARSER KLUCZA I SAMI NIE ODSZYFRUJEMY PLIKÓW. USTAW HASŁO INACZEJ.';
+        return 'KLUCZ PRZECHODZI PRZEZ NASZE SERWERY I DESZYFRATOR OFIARY. SPACJE I ZNAKI NARODOWE ROZJADĄ SIĘ PRZY KODOWANIU I SAMI NIE ODSZYFRUJEMY PLIKÓW. USTAW KLUCZ INACZEJ.';
       }
       if (ev.score <= 2) {
-        return 'TAKIE HASŁO ICH SPECJALIŚCI ZŁAMIĄ W KILKA CHWIL. USTAW HASŁO INACZEJ.';
+        return 'TAKI KLUCZ ICH SPECJALIŚCI ZŁAMIĄ W KILKA CHWIL. USTAW KLUCZ INACZEJ.';
       }
       return undefined;
     }
@@ -653,7 +653,7 @@ export const mission4Stages: StageDefinition[] = [
         {
           from: 'player',
           id: 'm4_reply_virus',
-          label: 'STWORZĘ TAKIE HASŁO, ŻE NIE MA SZANS, ŻEBY ICH SPECJALIŚCI ZŁAMALI JE PRZEZ NAJBLIŻSZE TYGODNIE. WYKORZYSTAM GENERATOR W MOIM MENEDŻERZE HASEŁ'
+          label: 'STWORZĘ TAKI KLUCZ, ŻE NIE MA SZANS, ŻEBY ICH SPECJALIŚCI ZŁAMALI GO PRZEZ NAJBLIŻSZE TYGODNIE'
         }
       ],
       unlockIcons: ['ransomware_compiled', 'ransomware_builder'],
