@@ -144,7 +144,7 @@ Lekcje przy decyzjach (rozwijane w raporcie pooperacyjnym):
 
 D1:
 - Atak: Zakładasz stronę o bieganiu, bo Anita sama szuka takich porad. Wygląda jak zwykły blog, więc nie budzi podejrzeń.
-- Obrona: Przed kliknięciem najedź kursorem na link i sprawdź adres. Porad szukaj sam w wyszukiwarce lub na znanych serwisach, a nie przez link z maila.
+- Obrona: Przed kliknięciem najedź kursorem na link i sprawdź adres. Porad szukaj sam w wyszukiwarce lub na znanych serwisach, a nie przez link z maila. Kłódka w pasku adresu oznacza tylko szyfrowane połączenie, strony oszustów też ją mają.
 
 D2:
 - Atak: Dajesz plik, o który Anita sama prosiła na portalu Joinin. Kto dostaje dokładnie to, czego szukał, rzadko pyta, skąd plik pochodzi.
@@ -156,11 +156,12 @@ D3:
 
 D4:
 - Atak: Rejestrujesz adres PETR0LOG.COM z zerem zamiast litery „o”. Na pierwszy rzut oka wygląda jak firmowy, więc mail od „kolegi” nie budzi podejrzeń.
-- Obrona: Czytaj adres nadawcy znak po znaku. Jeśli różni się od firmowego choćby jedną literą lub cyfrą, nie klikaj i zgłoś mail do IT.
+- Obrona: Czytaj adres nadawcy znak po znaku. Sygnałem jest domena różna od firmowej choćby jedną literą lub cyfrą, ale też inicjał, który nie pasuje do imienia nadawcy. Wtedy nie klikaj i zgłoś mail do IT.
 
 Baza wiedzy (kurs Moodle, poza paczką SCORM): `docs/moodle-baza-wiedzy.md`.
 
 ## Odchylenia od VR
 - [ZMIANA PO AUDYCIE MERYTORYCZNYM, 07.12.2026] //MONITOR_OFIARY (Ś1): po „OFIARA KLIKA POBIERZ” nowy krok „EKSPLORATOR PLIKÓW // POBRANE”: plik wygląda jak dokument/obraz (np. `PORADNIK_BIEGACZA.pdf`, ikona PDF), a komunikat ujawnia pełną nazwę `PORADNIK_BIEGACZA.pdf.exe` (Windows ukrywa znane rozszerzenia); infekcja rusza po „OFIARA OTWIERA PLIK”. Pobranie samo nie zaraża. Obrona D2: dopisane zdanie o pokazywaniu rozszerzeń. Teksty do akceptacji właściciela.
+- [ZMIANA PO AUDYCIE MERYTORYCZNYM, 07.12.2026] Raport (N1, S1): obrona D4 mówi też o inicjale, który nie pasuje do imienia nadawcy; obrona D1 dopisuje, że kłódka w pasku adresu oznacza tylko szyfrowane połączenie. Teksty zatwierdzone przez właściciela.
 - D3: polecenie przeredagowane (w VR: „WYSŁAĆ MAILA – WYŚLIJ MAILA DO SWOJEJ OFIARY. PODSZYJ SIĘ POD NAJBARDZIEJ WIARYGODNĄ OSOBĘ.”), bo nie mówiło wprost, że gracz wybiera nadawcę wiadomości.
 - Raport (uwaga właściciela 30.11.2026): lekcje w nowym, krótkim formacie — tytuł decyzji, atak w 1 zdaniu, obrona w 1–3 zdaniach, „co było źle” przy słabszych odpowiedziach.

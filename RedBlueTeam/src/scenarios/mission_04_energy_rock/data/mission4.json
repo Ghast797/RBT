@@ -225,8 +225,8 @@
         "title": "ZAŁĄCZNIK Z HASŁEM",
         "answer": "TREŚĆ Z HASŁEM WILK NA STANOWISKO ANALITYKA RYNKÓW ENERGETYCZNYCH",
         "correct": true,
-        "details": "Szyfrowanie załącznika hasłem uniemożliwia bramce pocztowej automatyczne wykrycie ładunku złośliwego.",
-        "attack": "Profesjonalna treść i hasło do pliku w mailu skłaniają rekrutera do otwarcia załącznika, a skanery nie sprawdzą zaszyfrowanego pliku.",
+        "details": "Szyfrowanie załącznika hasłem zwykle uniemożliwia bramce pocztowej automatyczne wykrycie ładunku złośliwego.",
+        "attack": "Profesjonalna treść i hasło do pliku w mailu skłaniają rekrutera do otwarcia załącznika, a skanery zwykle nie sprawdzą zaszyfrowanego pliku.",
         "defense": "Uważaj na załączniki chronione hasłem, które podano w tej samej wiadomości. W razie wątpliwości zgłoś mail przyciskiem „Zgłoś phishing”."
       },
       {
@@ -319,7 +319,7 @@
             "opponentLabel": "SZEF IT",
             "opponent": "Szef IT gra na zwłokę: „POTRZEBUJEMY CZASU NA ICH ZDOBYCIE”",
             "player": "Twardy limit 3h na przelew: „MACIE 3 H. POTEM NIE DOSTANIECIE JUŻ KLUCZA DO ODSZYFROWANIA”",
-            "psychology": "Ekstremalny limit czasowy uniemożliwia ofierze odzyskanie danych z kopii zapasowych lub powiadomienie zespołu reagowania na incydenty (CSIRT/SOC)."
+            "psychology": "Ekstremalny limit czasowy ma skłonić ofiarę do zapłaty, zanim spróbuje odtworzyć dane z kopii zapasowych albo powiadomi zespół reagowania na incydenty (CSIRT/SOC)."
           }
         ]
       }

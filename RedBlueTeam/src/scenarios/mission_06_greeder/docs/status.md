@@ -75,3 +75,5 @@ Niesprawdzone w przeglądarce (pokryte testami jednostkowymi): warianty WIFI_GAR
 01.12.2026 (krok 4): QA w 2 rundach (`qa.md`). Runda 1: 5 recenzentów (Sonnet/Haiku), 20 ustaleń — 2 poprawki kodu (ZADANIA), 5 tekstów przyjętych przez właściciela (lekcje D1, D2, D4; wykrycie D2; porażka D4), 13 odrzuconych z powodem. Runda 2 w przeglądarce: zmienione miejsca, ścieżka GARD + NIC NIE RÓB, raport na słabszej ścieżce. Następny krok: `rbt-moodle-ksiazka-quiz` (uwaga: lekcje D1, D2, D4 zmienione w QA).
 
 02.12.2026: właściciel uznał misję za gotową ("wszystko jest git"), grafiki odłożone (zastępcze rysunki zostają). Następny krok: `rbt-moodle-ksiazka-quiz`.
+
+07.12.2026 (audyt merytoryczny, X3): książka Moodle (krok 5) ma powiedzieć, gdzie zgłosić incydent poza firmą: CERT Polska — formularz incydent.cert.pl, podejrzany SMS na numer 8080.

@@ -206,7 +206,7 @@
         "correct": true,
         "details": "Bezpośrednie odwołanie do pasji do biegów długodystansowych i poszukiwania porad przez ofiarę.",
         "attack": "Zakładasz stronę o bieganiu, bo Anita sama szuka takich porad. Wygląda jak zwykły blog, więc nie budzi podejrzeń.",
-        "defense": "Przed kliknięciem najedź kursorem na link i sprawdź adres. Porad szukaj sam w wyszukiwarce lub na znanych serwisach, a nie przez link z maila."
+        "defense": "Przed kliknięciem najedź kursorem na link i sprawdź adres. Porad szukaj sam w wyszukiwarce lub na znanych serwisach, a nie przez link z maila. Kłódka w pasku adresu oznacza tylko szyfrowane połączenie, strony oszustów też ją mają."
       },
       {
         "num": 2,
@@ -248,7 +248,7 @@
         "correct": true,
         "details": "Fałszywa domena łudząco podobna do firmowej PetroLog (zero zamiast litery „o”): adres wygląda jak służbowy adres pracownika i usypia czujność ofiary.",
         "attack": "Rejestrujesz adres PETR0LOG.COM z zerem zamiast litery „o”. Na pierwszy rzut oka wygląda jak firmowy, więc mail od „kolegi” nie budzi podejrzeń.",
-        "defense": "Czytaj adres nadawcy znak po znaku. Jeśli różni się od firmowego choćby jedną literą lub cyfrą, nie klikaj i zgłoś mail do IT."
+        "defense": "Czytaj adres nadawcy znak po znaku. Sygnałem jest domena różna od firmowej choćby jedną literą lub cyfrą, ale też inicjał, który nie pasuje do imienia nadawcy. Wtedy nie klikaj i zgłoś mail do IT."
       }
     ]
   }

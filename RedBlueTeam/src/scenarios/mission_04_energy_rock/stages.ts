@@ -326,7 +326,7 @@ export const mailConfig: MailConfig = {
           'DZIEŃ DOBRY, PRZESYŁAM CV W ZWIĄZKU Z REKRUTACJĄ NA STANOWISKO ANALITYKA RYNKÓW ENERGETYCZNYCH. HASŁO DO PLIKU: WILK. POZDRAWIAM, MICHAŁ WILK',
         reportAnswer: 'TREŚĆ Z HASŁEM WILK NA STANOWISKO ANALITYKA RYNKÓW ENERGETYCZNYCH',
         tier: 'ideal',
-        feedback: 'Profesjonalny ton, właściwe stanowisko i podane hasło do pliku: zaszyfrowanego załącznika nie sprawdzą piaskownice ani skanery antywirusowe.'
+        feedback: 'Profesjonalny ton, właściwe stanowisko i podane hasło do pliku: zaszyfrowanego załącznika zwykle nie sprawdzą piaskownice ani skanery antywirusowe.'
       },
       {
         id: 'body_casual',
