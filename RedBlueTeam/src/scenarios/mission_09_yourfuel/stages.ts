@@ -433,7 +433,7 @@ export const parkDroneConfig: ParkDroneConfig = {
         feedback: 'Dron poleciał do innego parku niż umówiony, więc kopia offline nie trafiła do kuriera.',
         failTitle: 'OPERACJA NIEUDANA',
         failText:
-          'Dron zostawił obudowę w Parku Północnym, a kurier BYTE_MASTERA czekał w Parku Południowym. Kopia offline trafiła w obce ręce. Miejsce odbioru ustaliłeś z BYTE_MASTEREM na czacie.'
+          'Dron zostawił obudowę w Parku Północnym, a kurier BYTE_MASTERA czekał w Parku Południowym. Kurier jej nie odebrał, więc kopia offline przepadła i z trzech kopii zostały dwie. Miejsce odbioru ustaliłeś z BYTE_MASTEREM na czacie.'
       },
       {
         id: OPTION.parkSzczytnicki,
@@ -443,7 +443,7 @@ export const parkDroneConfig: ParkDroneConfig = {
         feedback: 'Dron poleciał do innego parku niż umówiony, więc kopia offline nie trafiła do kuriera.',
         failTitle: 'OPERACJA NIEUDANA',
         failText:
-          'Dron zostawił obudowę w Parku Szczytnickim, a kurier BYTE_MASTERA czekał w Parku Południowym. Kopia offline trafiła w obce ręce. Miejsce odbioru ustaliłeś z BYTE_MASTEREM na czacie.'
+          'Dron zostawił obudowę w Parku Szczytnickim, a kurier BYTE_MASTERA czekał w Parku Południowym. Kurier jej nie odebrał, więc kopia offline przepadła i z trzech kopii zostały dwie. Miejsce odbioru ustaliłeś z BYTE_MASTEREM na czacie.'
       },
       {
         id: OPTION.parkGrabiszynski,
@@ -453,7 +453,7 @@ export const parkDroneConfig: ParkDroneConfig = {
         feedback: 'Dron poleciał do innego parku niż umówiony, więc kopia offline nie trafiła do kuriera.',
         failTitle: 'OPERACJA NIEUDANA',
         failText:
-          'Dron zostawił obudowę w Parku Grabiszyńskim, a kurier BYTE_MASTERA czekał w Parku Południowym. Kopia offline trafiła w obce ręce. Miejsce odbioru ustaliłeś z BYTE_MASTEREM na czacie.'
+          'Dron zostawił obudowę w Parku Grabiszyńskim, a kurier BYTE_MASTERA czekał w Parku Południowym. Kurier jej nie odebrał, więc kopia offline przepadła i z trzech kopii zostały dwie. Miejsce odbioru ustaliłeś z BYTE_MASTEREM na czacie.'
       },
       {
         id: OPTION.parkPoludniowy,
@@ -526,7 +526,7 @@ export const parkDroneConfig: ParkDroneConfig = {
   },
   parkTasks: {
     cameraOff: 'URUCHOM KAMERĘ DRONA NAD PARKIEM POŁUDNIOWYM.',
-    fly: 'ZOSTAW OBUDOWĘ DYSKU NA CZERWONEJ ŁAWCE W PARKU.',
+    fly: 'ZRZUĆ OBUDOWĘ DYSKU W UMÓWIONYM MIEJSCU.',
     dropped: 'ŁADUNEK ZRZUCONY. WRÓĆ DO ROZMOWY Z BYTE_MASTEREM.'
   }
 };

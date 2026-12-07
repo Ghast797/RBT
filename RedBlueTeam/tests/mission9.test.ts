@@ -94,6 +94,11 @@ describe('Misja 9 (YourFuel) — metadane, spójność danych i kanon', () => {
       expect((c.attack ?? '').length).toBeGreaterThan(40);
       expect((c.defense ?? '').length).toBeGreaterThan(40);
     });
+    // D3–D5 to kroki ochrony: pole ataku opisuje zagrożenie pod własnym nagłówkiem (decyzja po QA 07.12.2026)
+    const labels = Object.fromEntries(m.step6.choices.map((c) => [c.num, c.attackLabel]));
+    expect(labels[1]).toBeUndefined();
+    expect(labels[2]).toBeUndefined();
+    [3, 4, 5].forEach((n) => expect(labels[n]).toBe('Zagrożenie — przed czym chronisz dane:'));
   });
 
   it('kwestie czatu nie zawierają jawnego hasła do skryptu', () => {

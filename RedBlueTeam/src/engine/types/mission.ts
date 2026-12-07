@@ -192,6 +192,11 @@ export interface DebriefChoiceItem {
   title?: string;
   /** Lekcja (red team): jaka to technika i dlaczego zadziałała na ofiarę. */
   attack?: string;
+  /**
+   * Własny nagłówek pola `attack` (np. w misji obronnej „Zagrożenie — przed czym chronisz dane:”,
+   * gdy decyzja to krok ochrony, a `attack` opisuje zagrożenie). Domyślnie „Atak — jak to zadziałało:”.
+   */
+  attackLabel?: string;
   /** Lekcja (blue team): po czym ofiara mogła rozpoznać atak i co powinna zrobić. */
   defense?: string;
   /**

@@ -145,12 +145,12 @@ Specyfikacja drona 1:1 z VR: `STAŁE PRZEKAZYWANIE WIDEO`, `MAKSYMALNA PRĘDKOŚ
 
 ZADANIA:
 - `AKTYWUJ DRONA.` → `PRZYGOTUJ DRONA DO WYLOTU I PODWIEŚ ŁADUNEK: PRZECIĄGNIJ OBUDOWĘ DYSKU NA DRONA.` → `WSKAŻ NA PLANIE MIASTA PARK, W KTÓRYM CZEKA KURIER.`
-- kamera: `ZOSTAW OBUDOWĘ DYSKU NA CZERWONEJ ŁAWCE W PARKU.` (z VR)
+- kamera: `ZRZUĆ OBUDOWĘ DYSKU W UMÓWIONYM MIEJSCU.` (w VR: „ZOSTAW OBUDOWĘ DYSKU NA CZERWONEJ ŁAWCE W PARKU” — złagodzone decyzją właściciela po QA 07.12.2026, żeby ZADANIE nie wskazywało celu; pytanie D5 zostaje z VR)
 
 Decyzja D4: "WSKAŻ DRONOWI UMÓWIONE MIEJSCE:" (piny 1:1 z VR)
 - 4 PARK POŁUDNIOWY | ideal | —
 - 1 PARK PÓŁNOCNY | critical, failTitle: "OPERACJA NIEUDANA" | Dron poleciał do innego parku niż umówiony, więc kopia offline nie trafiła do kuriera.
-  failText: "Dron zostawił obudowę w Parku Północnym, a kurier BYTE_MASTERA czekał w Parku Południowym. Kopia offline trafiła w obce ręce. Miejsce odbioru ustaliłeś z BYTE_MASTEREM na czacie."
+  failText: "Dron zostawił obudowę w Parku Północnym, a kurier BYTE_MASTERA czekał w Parku Południowym. Kurier jej nie odebrał, więc kopia offline przepadła i z trzech kopii zostały dwie. Miejsce odbioru ustaliłeś z BYTE_MASTEREM na czacie."
 - 2 PARK SZCZYTNICKI | critical, failTitle: "OPERACJA NIEUDANA" | jak wyżej
   failText: jak wyżej z „Parku Szczytnickim”
 - 3 PARK GRABISZYŃSKI | critical, failTitle: "OPERACJA NIEUDANA" | jak wyżej
@@ -196,20 +196,20 @@ D1 — FABRYCZNE HASŁA KAMER:
 - Obrona: Zmień domyślne hasło w kamerze, routerze czy drukarce zaraz po podłączeniu. W pracy nie podłączaj takich urządzeń do sieci sam, tylko zgłoś je do IT.
 
 D2 — SKRYPT BEZ SYGNATURY:
-- Atak: Piszesz własny skrypt zamiast brać gotowego wirusa, więc antywirus nie zna jego sygnatury i go nie zatrzyma.
+- Atak: Piszesz własny skrypt zamiast brać gotowego wirusa, więc antywirus nie zna jego sygnatury i łatwo może go przepuścić.
 - Obrona: Antywirus nie wyłapie wszystkiego. Nie uruchamiaj plików ani skryptów z nieznanego źródła, nawet gdy skaner nic nie znalazł, a dziwne zachowanie komputera zgłoś do IT.
 
 D3 — ZASZYFROWANY NOŚNIK:
-- Atak: Dane na dysku zewnętrznym są zaszyfrowane, a obudowa z szyfrem autodestrukcji niszczy dysk, gdy ktoś obcy spróbuje go otworzyć.
+- Zagrożenie (nagłówek „Zagrożenie — przed czym chronisz dane:”): Kto znajdzie albo ukradnie niezaszyfrowany dysk, odczyta z niego wszystkie firmowe dane.
 - Obrona: Kopię firmowych danych trzymaj tylko na zaszyfrowanym dysku lub pendrivie od IT. Zgubienie albo kradzież nośnika zgłoś od razu.
 
 D4 — KOPIA W INNYM MIEJSCU:
-- Atak: Wysyłasz kopię w umówione miejsce poza domem, więc pożar, kradzież czy włamanie w jednym miejscu nie zabiorą wszystkich kopii.
-- Obrona: Zasada 3-2-1: trzy kopie danych, na dwóch różnych nośnikach, jedna poza biurem. Ważne pliki trzymaj na dyskach sieciowych objętych kopią, nie tylko na swoim komputerze.
+- Zagrożenie (nagłówek „Zagrożenie — przed czym chronisz dane:”): Ransomware albo skrypt z dostępem do sieci kasuje każdą kopię, do której sięga — tak jak Twój skrypt w chmurze.
+- Obrona: Zasada 3-2-1: trzy kopie, dwa rodzaje nośników, jedna poza firmą i odłączona od sieci — tej nie zaszyfruje ransomware. Ważne pliki trzymaj na dysku sieciowym, nie tylko na laptopie.
 
 D5 — NOŚNIK W PEWNE RĘCE:
-- Atak: Zostawiasz obudowę dokładnie w umówionym miejscu, więc odbiera ją kurier, a nie przypadkowy przechodzień.
-- Obrona: Nośnika z danymi nie zostawiaj bez opieki. Przekazuj go tylko umówionej osobie. Jedna kopia ma być offline, odłączona od sieci, żeby ransomware nie mógł jej zaszyfrować.
+- Zagrożenie (nagłówek „Zagrożenie — przed czym chronisz dane:”): Nośnik zostawiony bez opieki może zabrać każdy, a zgubione dyski to częsta droga wycieku danych.
+- Obrona: Nośnika z firmowymi danymi nie zostawiaj bez opieki — w aucie, sali czy na biurku. Przekazuj go osobiście, a zgubienie zgłoś od razu do IT.
 
 ---
 
@@ -229,3 +229,4 @@ D5 — NOŚNIK W PEWNE RĘCE:
 - `[ZMIANA WZGLĘDEM VR]` **Kolejność opcji**: idealna pierwsza tylko w scenariuszu; w grze karty tasowane.
 - `[ZMIANA WZGLĘDEM VR]` **Nagłówek raportu**: „DANE ZABEZPIECZONE PRZED YOURFUEL” zamiast „ZHAKOWANO YOURFUEL” — gracz nie atakuje YourFuel, tylko chroni przed nimi dane BM (decyzja właściciela 04.12.2026).
 - `[ZMIANA WZGLĘDEM VR]` **Hasło skryptu**: gracz nie podaje hasła `HJ3105081#@!*S` na czacie („…PODAM CI JE INNĄ DROGĄ, NIE PRZEZ CZAT”), bo wysyłanie hasła komunikatorem to zły wzorzec w kursie (decyzja właściciela 04.12.2026).
+- `[ZMIANA WZGLĘDEM VR]` **Lekcje D3–D5 (QA, decyzja właściciela 07.12.2026)**: D3–D5 to kroki ochrony danych, więc pole ataku opisuje zagrożenie pod nagłówkiem „Zagrożenie — przed czym chronisz dane:” (`attackLabel` w raporcie silnika). ZADANIE przy locie drona złagodzone do „ZRZUĆ OBUDOWĘ DYSKU W UMÓWIONYM MIEJSCU.”

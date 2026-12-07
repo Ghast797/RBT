@@ -340,7 +340,7 @@ export const DebriefApp: React.FC<{ initialView?: DebriefView }> = ({ initialVie
             <Crosshair size={large ? 18 : 14} className="text-[#ff3366] shrink-0 mt-0.5" />
             <div>
               <span className={`mr-1.5 font-black uppercase ${fsLabel} text-[#ff3366] ${large ? 'block mb-1' : ''}`}>
-                {isIdeal ? 'Atak — jak to zadziałało:' : 'Atak — jak działa lepszy wybór:'}
+                {lesson.attackLabel ?? (isIdeal ? 'Atak — jak to zadziałało:' : 'Atak — jak działa lepszy wybór:')}
               </span>
               <span className="font-sans">{lesson.attack}</span>
             </div>

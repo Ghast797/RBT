@@ -17,6 +17,7 @@ Misja jest gotowa do audytu właściciela, gdy **każdy punkt poniżej jest spe�
 - **Raport końcowy: krótko i praktycznie.** Kursant czyta to przy każdej decyzji, więc każdy tekst mówi jedną rzecz. Każda decyzja w `step6.choices` ma pytanie identyczne z ekranem oraz:
   - `title`: 2–4 słowa wielkimi literami, nazwa techniki lub momentu („FAŁSZYWA DOMENA”),
   - `attack`: 1 zdanie, ok. 80–140 znaków, w drugiej osobie: co zrobiłeś i dlaczego to działa na ofiarę, bez żargonu,
+    gdy decyzja jest krokiem ochrony danych, nie atakiem (misja obronna, np. M9 D3–D5): `attack` opisuje zagrożenie, przed którym chroni ten krok, a `attackLabel: "Zagrożenie — przed czym chronisz dane:"` zmienia nagłówek w raporcie,
   - `defense`: 1–3 krótkie zdania, ok. 100–220 znaków: konkretne działanie pracownika (co sprawdzić, co zrobić, komu zgłosić), bez nagłówków „Sygnały/Co zrobić”,
   - `feedback` każdej opcji `suboptimal` i odrzucanej przez mentora to „CO BYŁO ŹLE”: 1 zdanie, do ok. 120 znaków, w drugiej osobie, co zdradziło gracza albo czemu to słabsze.
 

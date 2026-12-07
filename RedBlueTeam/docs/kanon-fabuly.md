@@ -459,6 +459,7 @@ Poniżej tylko to, gdzie dwa miejsca w kodzie lub kod i dokument podają różne
 ### S14. „Ostatni test” w M8 a kolejne misje
 - M8 intro: BM „TO JUŻ CHYBA BĘDZIE OSTATNI TEST” (`M8/json:25`), a gracz na końcu pyta „JESTEM JUŻ OFICJALNIE W SZEREGACH DARKSUN?” bez odpowiedzi BM. W kolejce są jeszcze M9 (YourFuel) i M10.
 - Decyzja właściciela 04.12.2026 (`M8/docs/status.md`): kwestia 1:1 z VR, milczenie BM to zawieszenie przed M9 („CHYBA”). M9 powinna to podjąć (np. BM wraca po przerwie, gracz wciąż „na próbie”).
+- M9 podejmuje wątek częściowo: BM przeprasza za przerwane połączenie (`M9/json:21-38`), członkostwo w DARKSUN nie wraca. Decyzja właściciela 07.12.2026 (QA M9): M9 zostaje 1:1 z VR, członkostwo do rozstrzygnięcia w M10.
 
 ---
 

@@ -191,8 +191,8 @@
         "title": "SKRYPT BEZ SYGNATURY",
         "answer": "NIESTANDARDOWY",
         "correct": true,
-        "details": "Piszesz własny skrypt zamiast brać gotowego wirusa, więc antywirus nie zna jego sygnatury i go nie zatrzyma.",
-        "attack": "Piszesz własny skrypt zamiast brać gotowego wirusa, więc antywirus nie zna jego sygnatury i go nie zatrzyma.",
+        "details": "Piszesz własny skrypt zamiast brać gotowego wirusa, więc antywirus nie zna jego sygnatury i łatwo może go przepuścić.",
+        "attack": "Piszesz własny skrypt zamiast brać gotowego wirusa, więc antywirus nie zna jego sygnatury i łatwo może go przepuścić.",
         "defense": "Antywirus nie wyłapie wszystkiego. Nie uruchamiaj plików ani skryptów z nieznanego źródła, nawet gdy skaner nic nie znalazł, a dziwne zachowanie komputera zgłoś do IT."
       },
       {
@@ -201,8 +201,9 @@
         "title": "ZASZYFROWANY NOŚNIK",
         "answer": "TAK — 473 849",
         "correct": true,
-        "details": "Dane na dysku zewnętrznym są zaszyfrowane, a obudowa z szyfrem autodestrukcji niszczy dysk, gdy ktoś obcy spróbuje go otworzyć.",
-        "attack": "Dane na dysku zewnętrznym są zaszyfrowane, a obudowa z szyfrem autodestrukcji niszczy dysk, gdy ktoś obcy spróbuje go otworzyć.",
+        "details": "Kto znajdzie albo ukradnie niezaszyfrowany dysk, odczyta z niego wszystkie firmowe dane.",
+        "attackLabel": "Zagrożenie — przed czym chronisz dane:",
+        "attack": "Kto znajdzie albo ukradnie niezaszyfrowany dysk, odczyta z niego wszystkie firmowe dane.",
         "defense": "Kopię firmowych danych trzymaj tylko na zaszyfrowanym dysku lub pendrivie od IT. Zgubienie albo kradzież nośnika zgłoś od razu."
       },
       {
@@ -211,9 +212,10 @@
         "title": "KOPIA W INNYM MIEJSCU",
         "answer": "PARK POŁUDNIOWY",
         "correct": true,
-        "details": "Wysyłasz kopię w umówione miejsce poza domem, więc pożar, kradzież czy włamanie w jednym miejscu nie zabiorą wszystkich kopii.",
-        "attack": "Wysyłasz kopię w umówione miejsce poza domem, więc pożar, kradzież czy włamanie w jednym miejscu nie zabiorą wszystkich kopii.",
-        "defense": "Zasada 3-2-1: trzy kopie danych, na dwóch różnych nośnikach, jedna poza biurem. Ważne pliki trzymaj na dyskach sieciowych objętych kopią, nie tylko na swoim komputerze."
+        "details": "Ransomware albo skrypt z dostępem do sieci kasuje każdą kopię, do której sięga — tak jak Twój skrypt w chmurze.",
+        "attackLabel": "Zagrożenie — przed czym chronisz dane:",
+        "attack": "Ransomware albo skrypt z dostępem do sieci kasuje każdą kopię, do której sięga — tak jak Twój skrypt w chmurze.",
+        "defense": "Zasada 3-2-1: trzy kopie, dwa rodzaje nośników, jedna poza firmą i odłączona od sieci — tej nie zaszyfruje ransomware. Ważne pliki trzymaj na dysku sieciowym, nie tylko na laptopie."
       },
       {
         "num": 5,
@@ -221,9 +223,10 @@
         "title": "NOŚNIK W PEWNE RĘCE",
         "answer": "CZERWONA ŁAWKA - UMÓWIONE MIEJSCE",
         "correct": true,
-        "details": "Zostawiasz obudowę dokładnie w umówionym miejscu, więc odbiera ją kurier, a nie przypadkowy przechodzień.",
-        "attack": "Zostawiasz obudowę dokładnie w umówionym miejscu, więc odbiera ją kurier, a nie przypadkowy przechodzień.",
-        "defense": "Nośnika z danymi nie zostawiaj bez opieki. Przekazuj go tylko umówionej osobie. Jedna kopia ma być offline, odłączona od sieci, żeby ransomware nie mógł jej zaszyfrować."
+        "details": "Nośnik zostawiony bez opieki może zabrać każdy, a zgubione dyski to częsta droga wycieku danych.",
+        "attackLabel": "Zagrożenie — przed czym chronisz dane:",
+        "attack": "Nośnik zostawiony bez opieki może zabrać każdy, a zgubione dyski to częsta droga wycieku danych.",
+        "defense": "Nośnika z firmowymi danymi nie zostawiaj bez opieki — w aucie, sali czy na biurku. Przekazuj go osobiście, a zgubienie zgłoś od razu do IT."
       }
     ]
   }

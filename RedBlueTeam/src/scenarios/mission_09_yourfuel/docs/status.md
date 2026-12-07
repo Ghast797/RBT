@@ -7,7 +7,7 @@ Plik stanu procesu (skill `rbt-proces-misji`). Każdy krok aktualizuje go na ko�
 - [x] 1. Scenariusz z VR → `docs/scenariusz-vr.md` (źródło: `Assets/9/9.mp4`, https://youtu.be/7rAoNLgWnBI, narzędzie: Gemini; kopia w `Assets/9/`; nagranie: tylko ścieżka idealna). Weryfikacja 04.12.2026: wybory 2–5 z ekranu `TWOJE WYBORY` odczytane z klatek nagrania — D3 = poprawny kod autodestrukcji, D4 = park, D5 = czerwona ławka; `DEZAKTYWUJ`/`PRZYGOTUJ DO WYLOTU` nie jest decyzją oceniana (Gemini podał to błędnie jako D4).
 - [x] 2. Dopracowanie → `scenario.md` zatwierdzony przez właściciela (data: 04.12.2026)
 - [x] 3. Implementacja → kod, testy, paczka SCORM (silnik: `0835363`, M9: `0147d6e`, weryfikacja + kanon w kolejnym commicie)
-- [ ] 4. QA → `docs/qa.md` bez otwartych W i S (rund: …)
+- [x] 4. QA → `docs/qa.md` bez otwartych W i S (rund: 2; zamknięte 07.12.2026; poprawki `4af3d76` i commit treści po decyzjach właściciela)
 - [ ] 5. Książka i quiz → `docs/moodle-ksiazki/misja_09/`, `quizy.gift`
 - [ ] 6. Wdrożenie w Moodle i test w firmie (data: …)
 
@@ -69,3 +69,5 @@ Plik stanu procesu (skill `rbt-proces-misji`). Każdy krok aktualizuje go na ko�
 04.12.2026 (dalej): weryfikacja klatek nagrania — numeracja D3–D5 i mówcy w czacie poprawieni w `scenariusz-vr.md`. Mechaniki, poziomy D1–D5, data, Kevin, nagłówek raportu i kwestia z hasłem rozstrzygnięte. `scenario.md` złożony (test ścieżek, warianty, końcowe kwestie BM, lekcje D1–D5). Czeka na przegląd nowych tekstów i zatwierdzenie.
 
 04.12.2026: właściciel zatwierdził `scenario.md`. Krok 2 zamknięty. Do kroku 3: przenieść do silnika przeglądarkę POODLE.COM (M7) i składanie skryptu (M2) — reguła dwóch; po implementacji wpis do `kanon-fabuly.md` (Kevin, M9 w tabelach); data M9 = `28.05.2026` (jak M8).
+
+07.12.2026: krok 4 (QA) zamknięty po 2 rundach (`docs/qa.md`). Właściciel rozstrzygnął: lekcje D3–D5 dostały nagłówek „Zagrożenie — przed czym chronisz dane:” (`attackLabel` w silniku) i nowe teksty, obrony D4/D5 przetasowane (kopia offline w D4), łagodniejsze ZADANIE przy locie drona. Członkostwo w DARKSUN przechodzi do M10. Następny krok: `rbt-moodle-ksiazka-quiz`. Książka może rozwinąć temat ransomware kasującego kopie (zagrożenie D4).
