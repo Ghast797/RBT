@@ -7,7 +7,7 @@ Plik stanu procesu (skill `rbt-proces-misji`). Każdy krok aktualizuje go na ko�
 - [x] 1. Scenariusz z VR → `docs/scenariusz-vr.md` (źródło: `Assets/9/9.mp4`, https://youtu.be/7rAoNLgWnBI, narzędzie: Gemini; kopia w `Assets/9/`; nagranie: tylko ścieżka idealna). Weryfikacja 04.12.2026: wybory 2–5 z ekranu `TWOJE WYBORY` odczytane z klatek nagrania — D3 = poprawny kod autodestrukcji, D4 = park, D5 = czerwona ławka; `DEZAKTYWUJ`/`PRZYGOTUJ DO WYLOTU` nie jest decyzją oceniana (Gemini podał to błędnie jako D4).
 - [x] 2. Dopracowanie → `scenario.md` zatwierdzony przez właściciela (data: 04.12.2026)
 - [x] 3. Implementacja → kod, testy, paczka SCORM (silnik: `0835363`, M9: `0147d6e`, weryfikacja + kanon w kolejnym commicie)
-- [x] 4. QA → `docs/qa.md` bez otwartych W i S (rund: 2; zamknięte 07.12.2026; poprawki `4af3d76` i commit treści po decyzjach właściciela)
+- [x] 4. QA → `docs/qa.md` bez otwartych W i S (rund: 2; zamknięte 07.12.2026; poprawki `4af3d76` i `988f46c`)
 - [ ] 5. Książka i quiz → `docs/moodle-ksiazki/misja_09/`, `quizy.gift`
 - [ ] 6. Wdrożenie w Moodle i test w firmie (data: …)
 
