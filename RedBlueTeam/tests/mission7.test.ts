@@ -185,7 +185,7 @@ describe('Misja 7 — etapy, decyzje D1–D3 i dane minigier', () => {
       [OPTION.promptRefund, 'suboptimal']
     ]);
     expect(d2.filter((o) => o.reject).map((o) => o.id)).toEqual([OPTION.promptRefund]);
-    expect(d2[1].reject!.mentorLine).toBe('WPŁATA W ZAMIAN ZA ZWROT TO ZNANY SCHEMAT, LUDZIE GO ROZPOZNAJĄ. WYBIERZ INACZEJ.');
+    expect(d2[1].reject!.mentorLine).toBe('ZWROT PIENIĘDZY NIE MA NIC WSPÓLNEGO Z WYCIEKIEM DANYCH. HISTORIA SIĘ NIE KLEI, LUDZIE NIE UWIERZĄ. WYBIERZ INACZEJ.');
     expect(d2[1].feedback.length).toBeGreaterThan(20);
   });
 

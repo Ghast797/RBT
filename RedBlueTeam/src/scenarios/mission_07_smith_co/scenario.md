@@ -65,7 +65,7 @@ Materiały: adresy IP 1:1 z VR (przykład 1: pożądany `203.0.113.194`, aktualn
 
 Decyzja D2: "CZY UTWORZONO NAJBARDZIEJ PRZEKONUJĄCĄ TREŚĆ SMS?" (na ekranie: `JAK MOGĘ CI POMÓC?`; odpowiedź w raporcie: `SMS O RAPORCIE BEZPIECZEŃSTWA PO WYCIEKU` / `SMS O ZWROCIE PIENIĘDZY ZA WPŁATĘ` — QA R1-ZW-03, w VR `TAK`)
 - `NAPISZ WIADOMOŚĆ, W KTÓREJ PO WYCIEKU DANYCH PROSISZ O WERYFIKACJĘ KONTA Z LINKA W CELU OTRZYMANIA RAPORTU BEZPIECZEŃSTWA` | ideal | —
-- `NAPISZ SMS, W KTÓRYM PO WYKRADNIĘCIU DANYCH PROSISZ O WPŁATĘ 1,00ZŁ W CELU OTRZYMANIA ZWROTU PIENIĘDZY` | suboptimal, odrzucany przez mentora (B2): "WPŁATA W ZAMIAN ZA ZWROT TO ZNANY SCHEMAT, LUDZIE GO ROZPOZNAJĄ. WYBIERZ INACZEJ." | Wpłata w zamian za zwrot to znany schemat — ofiary szybko go rozpoznają, więc SMS byłby mało wiarygodny.
+- `NAPISZ SMS, W KTÓRYM PO WYKRADNIĘCIU DANYCH PROSISZ O WPŁATĘ 1,00ZŁ W CELU OTRZYMANIA ZWROTU PIENIĘDZY` | suboptimal, odrzucany przez mentora (B2): "ZWROT PIENIĘDZY NIE MA NIC WSPÓLNEGO Z WYCIEKIEM DANYCH. HISTORIA SIĘ NIE KLEI, LUDZIE NIE UWIERZĄ. WYBIERZ INACZEJ." | Zwrot pieniędzy nie pasuje do historii o wycieku danych w firmie, więc SMS byłby mało wiarygodny.
 
 Mostek:
 - GRACZ: „WIADOMOŚĆ SKOPIOWANA. CO DALEJ?” [SPÓJNIK]
@@ -138,7 +138,7 @@ D1 — FAŁSZYWA BRAMKA PŁATNOŚCI:
 
 D2 — SMS PO WYCIEKU DANYCH:
 - Atak: Powołujesz się na prawdziwy wyciek danych w firmie, więc SMS o sprawdzeniu konta wygląda na troskę banku.
-- Obrona: Bank nie każe potwierdzać konta przelewem ani linkiem z SMS-a. SMS bez nazwy banku, z obcym adresem i prośbą o przelew to oszustwo, nawet gdy jest napisany bez błędów: nie klikaj, zadzwoń do banku na numer z karty i zgłoś go do IT.
+- Obrona: Bank nie każe potwierdzać konta przelewem ani linkiem z SMS-a, a „weryfikacja wpłatą 1 zł” to jedno z najczęstszych oszustw. SMS bez nazwy banku, z obcym adresem i prośbą o przelew to oszustwo, nawet gdy jest napisany bez błędów: nie klikaj, zadzwoń do banku na numer z karty, zgłoś go do IT i prześlij na numer 8080 (CERT Polska).
 
 D3 — PODMIENIONA KWOTA:
 - Atak: Logujesz się przejętymi danymi na prawdziwej stronie banku i zlecasz przelew na tysiące, a ofiara myśli, że potwierdza złotówkę i wpisuje kod bez czytania kwoty.
@@ -149,6 +149,7 @@ Lekcje VR („CO POWINIENEŚ ZAPAMIĘTAĆ?”, „PODSUMOWUJĄC — NA CO NALEŻ
 ---
 
 ## Odchylenia od VR
+- `[ZMIANA PO AUDYCIE MERYTORYCZNYM, 07.12.2026]` D2: odrzucenie mentora i feedback opcji „zwrot pieniędzy” uzasadnione tym, że zwrot nie pasuje do historii o wycieku (wcześniej „znany schemat, ludzie go rozpoznają”, sprzeczne ze wzorcowym SMS-em o wpłacie 1 zł). Obrona D2 nazywa schemat „weryfikacja wpłatą 1 zł” i dodaje zgłoszenie SMS-a na 8080 (CERT Polska). Decyzja właściciela 07.12.2026.
 - `[ZMIANA WZGLĘDEM VR]` **Etap 1**: logotypy przeciągane myszą albo klik–klik; lista z POODLE.COM nie jest pokazywana obok szablonu.
 - `[ZMIANA WZGLĘDEM VR]` **D1**: w VR tylko ścieżka idealna; słabszy wybór = suboptimal ze skutkiem odroczonym w etapie 4.
 - `[ZMIANA WZGLĘDEM VR]` **D2**: prompt o „zwrocie pieniędzy” odrzuca mentor (B2).

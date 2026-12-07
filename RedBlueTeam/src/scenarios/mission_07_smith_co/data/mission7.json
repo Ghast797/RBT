@@ -187,7 +187,7 @@
         "correct": true,
         "details": "Powołujesz się na prawdziwy wyciek danych w firmie, więc SMS o sprawdzeniu konta wygląda na troskę banku.",
         "attack": "Powołujesz się na prawdziwy wyciek danych w firmie, więc SMS o sprawdzeniu konta wygląda na troskę banku.",
-        "defense": "Bank nie każe potwierdzać konta przelewem ani linkiem z SMS-a. SMS bez nazwy banku, z obcym adresem i prośbą o przelew to oszustwo, nawet gdy jest napisany bez błędów: nie klikaj, zadzwoń do banku na numer z karty i zgłoś go do IT."
+        "defense": "Bank nie każe potwierdzać konta przelewem ani linkiem z SMS-a, a „weryfikacja wpłatą 1 zł” to jedno z najczęstszych oszustw. SMS bez nazwy banku, z obcym adresem i prośbą o przelew to oszustwo, nawet gdy jest napisany bez błędów: nie klikaj, zadzwoń do banku na numer z karty, zgłoś go do IT i prześlij na numer 8080 (CERT Polska)."
       },
       {
         "num": 3,

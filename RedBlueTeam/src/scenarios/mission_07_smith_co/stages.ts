@@ -226,9 +226,9 @@ export const aiHackerConfig: AiHackerConfig = {
         // [NOWY TEKST — do akceptacji właściciela] krótka odpowiedź w raporcie (QA R1-ZW-03)
         reportAnswer: 'SMS O ZWROCIE PIENIĘDZY ZA WPŁATĘ',
         tier: 'suboptimal',
-        feedback: 'Wpłata w zamian za zwrot to znany schemat — ofiary szybko go rozpoznają, więc SMS byłby mało wiarygodny.',
+        feedback: 'Zwrot pieniędzy nie pasuje do historii o wycieku danych w firmie, więc SMS byłby mało wiarygodny.',
         reject: {
-          mentorLine: 'WPŁATA W ZAMIAN ZA ZWROT TO ZNANY SCHEMAT, LUDZIE GO ROZPOZNAJĄ. WYBIERZ INACZEJ.'
+          mentorLine: 'ZWROT PIENIĘDZY NIE MA NIC WSPÓLNEGO Z WYCIEKIEM DANYCH. HISTORIA SIĘ NIE KLEI, LUDZIE NIE UWIERZĄ. WYBIERZ INACZEJ.'
         }
       }
     ]
