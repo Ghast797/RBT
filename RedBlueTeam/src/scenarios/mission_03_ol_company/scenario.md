@@ -55,12 +55,12 @@ Decyzja D2: "KTÓRĄ OSOBĘ ZAMIERZASZ ZHAKOWAĆ?"
 Karty celu mają tylko imię i nazwisko (stanowisko trafia do raportu jako odpowiedź). Nie ma „cofania” po złym wyborze.
 
 Decyzja D3: "JAK GO OSZUKASZ?"
-- MAM ZDJĘCIA I INFORMACJE O OSTATNIEJ IMPREZIE DZIAŁU SPRZEDAŻY. PODRZUCĘ MU PENDRIVE Z KILKOMA KOMPROMITUJĄCYMI ZDJĘCIAMI. WIRUSA UKRYJĘ W ARCHIWUM ZIP | ideal | Idealnie wykorzystuje świeże wydarzenie firmowe oraz naturalną ludzką ciekawość i strach przed kompromitacją, a spakowanie złośliwego kodu do ZIP omija proste skanery antywirusowe.
+- MAM ZDJĘCIA I INFORMACJE O OSTATNIEJ IMPREZIE DZIAŁU SPRZEDAŻY. PODRZUCĘ MU PENDRIVE Z KILKOMA KOMPROMITUJĄCYMI ZDJĘCIAMI. WIRUSA UKRYJĘ W ARCHIWUM ZIP | ideal | Idealnie wykorzystuje świeże wydarzenie firmowe oraz naturalną ludzką ciekawość i strach przed kompromitacją. Wirus w archiwum udaje jedno ze zdjęć, więc ofiara sama go uruchomi.
 - PODRZUCĘ MU PENDRIVE Z DOKUMENTAMI HR DOTYCZĄCYMI ZWOLNIEŃ | suboptimal | Dokumenty o zwolnieniach budzą lęk, ale junior może uznać to za pomyłkę i odnieść pendrive do kadr.
 - PO PROSTU ZOSTAWIĘ PUSTY PENDRIVE Z PODPISEM KEYLOGGER | critical | Całkowity brak kamuflażu socjotechnicznego natychmiast zaalarmuje pracownika i spowoduje zablokowanie nośnika przez administratora.
 
 Mostek (rozmowa do kolejnego etapu):
-- BM: "DZIĘKI ARCHIWUM ANTYWIRUS NIE ZNAJDZIE ZAGROŻENIA. DOBRZE. TERAZ PRZYGOTUJ PENDRIVE"
+- BM: "WIRUS W ARCHIWUM UDAJE ZDJĘCIE. MATEUSZ KLIKNIE, ŻEBY JE OBEJRZEĆ. DOBRZE. TERAZ PRZYGOTUJ PENDRIVE"
 - BM (gdy D3 = dokumenty HR): "DOKUMENTY O ZWOLNIENIACH GO ZANIEPOKOJĄ, ALE MOŻE ODDAĆ PENDRIVE DO KADR. TERAZ PRZYGOTUJ PENDRIVE"
 - BM (gdy D3 = dokumenty HR): "DOKUMENTY O ZWOLNIENIACH GO ZANIEPOKOJĄ, ALE MOŻE ODDAĆ PENDRIVE DO KADR. TERAZ PRZYGOTUJ PENDRIVE"
 - BM: "WYSYŁAM CI PRZYKŁADOWE PLIKI, KTÓRYCH MOŻESZ UŻYĆ"
@@ -131,7 +131,7 @@ Mostek (rozmowa do kolejnego etapu):
 ## Etap 5: //WIRUS: RAT (C2)
 Klocek: NOWA MINIGRA (`RatSessionApp`, componentId `ol_rat_session`, finał wizualny)
 Cel dydaktyczny: zobaczenie skutku udanego ataku: pełna kontrola nad pulpitem pracownika i dostęp do sieci firmy.
-Ekrany: alert aktywacji („PENDRIVE ZOSTAŁ PODŁĄCZONY. MALWARE ZOSTAŁ AKTYWOWANY”; MATEUSZ_BIURO_O&L, 198.18.160.93, archiwum i nazwa dysku wybrane przez gracza) z przyciskiem „PRZEJMIJ PULPIT OFIARY” → pulpit ofiary (KOSZ, TEN KOMPUTER, FREEVOLT z pomarańczowym trójkątem ostrzegawczym) → folder FREEVOLT z czterema plikami do przeciągnięcia na „PULPIT HAKERA” → schemat sieci (haker, węzeł pośredni, trzy zainfekowane stacje) „UZYSKAŁEŚ ZDALNY DOSTĘP DO SIECI O&L COMPANY” z przyciskiem „PODSUMOWANIE ZADANIA”
+Ekrany: alert aktywacji („MATEUSZ OTWORZYŁ PLIK Z PENDRIVE'A. MALWARE ZOSTAŁ AKTYWOWANY”; MATEUSZ_BIURO_O&L, 198.18.160.93, archiwum i nazwa dysku wybrane przez gracza) z przyciskiem „PRZEJMIJ PULPIT OFIARY” → pulpit ofiary (KOSZ, TEN KOMPUTER, FREEVOLT z pomarańczowym trójkątem ostrzegawczym) → folder FREEVOLT z czterema plikami do przeciągnięcia na „PULPIT HAKERA” → schemat sieci (haker, węzeł pośredni, trzy zainfekowane stacje) „UZYSKAŁEŚ ZDALNY DOSTĘP DO SIECI O&L COMPANY” z przyciskiem „PODSUMOWANIE ZADANIA”
 Oceniane: Flavor (bez oceny; brak decyzji)
 
 Mostek (rozmowa końcowa):
@@ -155,8 +155,8 @@ D2:
 
 D3:
 - Tytuł: PRZYNĘTA NA PENDRIVE
-- Atak: Podrzucasz pendrive ze zdjęciami z niedawnej imprezy, które każdy chce obejrzeć. Wirus siedzi w archiwum ZIP, więc prosty skaner go nie zauważy.
-- Obrona: Nie podłączaj pendrive'a, którego nikt ci nie dał, nawet jeśli kusi zawartością. Archiwum ZIP z nieznanego źródła może ukrywać wirusa. Oddaj nośnik do IT.
+- Atak: Podrzucasz pendrive ze zdjęciami z niedawnej imprezy, które każdy chce obejrzeć. Wirus w archiwum udaje jedno ze zdjęć i uruchamia się, gdy ofiara je kliknie.
+- Obrona: Nie podłączaj pendrive'a, którego nikt ci nie dał, nawet jeśli kusi zawartością. Plik, który wygląda jak zdjęcie, a kończy się na .exe, .lnk albo .scr, to program. Oddaj nośnik do IT.
 
 D4:
 - Tytuł: OPIS NA KOPERCIE
@@ -175,6 +175,7 @@ D6:
 
 ## Odchylenia od VR / do decyzji
 Zbiorcza lista odstępstw od dokumentu scenariusza (O1–O15 i rozstrzygnięcia właściciela P1–P10 z `docs/rebuild-plan.md`, sekcja 8) oraz zmian z implementacji.
+- [ZMIANA PO AUDYCIE MERYTORYCZNYM, 07.12.2026] Usunięta teza „dzięki archiwum ZIP antywirus nie znajdzie zagrożenia” (antywirusy skanują zwykłe archiwa): BM, feedback D3 i lekcja D3 mówią, że wirus udaje zdjęcie, a obrona uczy rozpoznawać rozszerzenia .exe/.lnk/.scr. Alert w //RAT: „MATEUSZ OTWORZYŁ PLIK Z PENDRIVE'A…” zamiast „PENDRIVE ZOSTAŁ PODŁĄCZONY…”, bo wirus aktywuje się po otwarciu pliku, nie po podłączeniu (neutralne „PLIK”, bo przy planie z dokumentami HR to nie zdjęcie). Decyzja właściciela 07.12.2026.
 - [DO DECYZJI] Hiperłącze `https://olcompany.cloud` w czacie nie otwiera przeglądarki; kafelek //TOR odblokowuje się po kwestii gracza i świeci. Drugiego przycisku „PRZEJDŹ DO HAKOWANIA” z mostka nie ma (konwencja silnika: czat to rozmowa, nie launcher).
 - [DO DECYZJI] Zakładka WYDARZENIA jest czytana przed D2 (VR: po D2). Gracz przewija obie zakładki, potem odpowiada na D2 i D3 jedno po drugim; z wyboru celu nie ma powrotu do strony (uwaga właściciela „najpierw rozpoznanie, potem tylko odpowiedź”, P3). Strona przewija się pionowo (świadomy wyjątek od „bez przewijania”: przewija się tylko wnętrze okna).
 - [DO DECYZJI] Kwestie „w minigrze” po D2 (GRACZ „WIDZĘ, ŻE MAJĄ NOWEGO JUNIORA…”, BM „DOBRY WYBÓR…”) pominięte, bo zależą od wyboru i zdradzałyby ocenę; pytanie mentora zastępuje etykieta strefy D3 „JAK GO OSZUKASZ?”.

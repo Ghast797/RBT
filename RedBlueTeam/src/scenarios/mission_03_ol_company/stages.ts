@@ -275,7 +275,7 @@ export const osintBrowserConfig: OsintBrowserConfig = {
         reportAnswer: 'NAWIĄŻĘ DO IMPREZY DZIAŁU SPRZEDAŻY',
         tier: 'ideal',
         feedback:
-          'Idealnie wykorzystuje świeże wydarzenie firmowe oraz naturalną ludzką ciekawość i strach przed kompromitacją, a spakowanie złośliwego kodu do ZIP omija proste skanery antywirusowe.'
+          'Idealnie wykorzystuje świeże wydarzenie firmowe oraz naturalną ludzką ciekawość i strach przed kompromitacją. Wirus w archiwum udaje jedno ze zdjęć, więc ofiara sama go uruchomi.'
       },
       {
         id: 'vector_hr_docs',
@@ -643,7 +643,7 @@ export const ratSessionConfig: RatSessionConfig = {
   usbFallback: USB_FALLBACK,
   alert: {
     label: '//MALWARE TYPU RAT: REMOTE ACCESS TROJAN',
-    status: 'PENDRIVE ZOSTAŁ PODŁĄCZONY. MALWARE ZOSTAŁ AKTYWOWANY',
+    status: "MATEUSZ OTWORZYŁ PLIK Z PENDRIVE'A. MALWARE ZOSTAŁ AKTYWOWANY",
     hostLabel: 'NAZWA KOMPUTERA:',
     ipLabel: 'AKTYWOWANE NA IP:',
     archiveLabel: 'ARCHIWUM NA PENDRIVIE:',
@@ -750,7 +750,7 @@ export const mission3Stages: StageDefinition[] = [
       conversation: [
         {
           from: 'byte_master',
-          text: 'DZIĘKI ARCHIWUM ANTYWIRUS NIE ZNAJDZIE ZAGROŻENIA. DOBRZE. TERAZ PRZYGOTUJ PENDRIVE',
+          text: 'WIRUS W ARCHIWUM UDAJE ZDJĘCIE. MATEUSZ KLIKNIE, ŻEBY JE OBEJRZEĆ. DOBRZE. TERAZ PRZYGOTUJ PENDRIVE',
           when: { decision: 3, optionId: 'vector_party_zip' }
         },
         {

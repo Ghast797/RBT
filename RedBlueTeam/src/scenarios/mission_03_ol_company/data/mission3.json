@@ -179,9 +179,9 @@
         "title": "PRZYNĘTA NA PENDRIVE",
         "answer": "NAWIĄŻĘ DO IMPREZY DZIAŁU SPRZEDAŻY",
         "correct": true,
-        "details": "Idealnie wykorzystuje świeże wydarzenie firmowe oraz naturalną ludzką ciekawość i strach przed kompromitacją, a spakowanie złośliwego kodu do ZIP omija proste skanery antywirusowe.",
-        "attack": "Podrzucasz pendrive ze zdjęciami z niedawnej imprezy, które każdy chce obejrzeć. Wirus siedzi w archiwum ZIP, więc prosty skaner go nie zauważy.",
-        "defense": "Nie podłączaj pendrive'a, którego nikt ci nie dał, nawet jeśli kusi zawartością. Archiwum ZIP z nieznanego źródła może ukrywać wirusa. Oddaj nośnik do IT."
+        "details": "Idealnie wykorzystuje świeże wydarzenie firmowe oraz naturalną ludzką ciekawość i strach przed kompromitacją. Wirus w archiwum udaje jedno ze zdjęć, więc ofiara sama go uruchomi.",
+        "attack": "Podrzucasz pendrive ze zdjęciami z niedawnej imprezy, które każdy chce obejrzeć. Wirus w archiwum udaje jedno ze zdjęć i uruchamia się, gdy ofiara je kliknie.",
+        "defense": "Nie podłączaj pendrive'a, którego nikt ci nie dał, nawet jeśli kusi zawartością. Plik, który wygląda jak zdjęcie, a kończy się na .exe, .lnk albo .scr, to program. Oddaj nośnik do IT."
       },
       {
         "num": 4,
