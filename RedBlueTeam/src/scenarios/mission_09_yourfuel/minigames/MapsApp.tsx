@@ -28,7 +28,6 @@ type MapPhase = 'map_idle' | 'loading_map' | 'tarnogaj_empty' | 'map_select' | '
 
 const LOADER_MAP_MS = 1000;
 const LOADER_GRID_MS = 1100;
-const SEND_DONE_DELAY_MS = 1200;
 
 /** Zastępcza scenka SVG podglądu z przejętej kamery (gdy brak zdjęcia w assets/cameras/). */
 const CameraSceneFallback: React.FC<{ scene: CameraUnit['scene'] }> = ({ scene }) => {
@@ -167,13 +166,14 @@ export const MapsApp: React.FC<BlockProps<MapsConfig>> = ({ config: cfg, onCompl
   const requestedCount = useMemo(() => cfg.cameras.filter((c) => c.requestedByMentor).length, [cfg.cameras]);
   const allRequestedSent = sentIds.length >= requestedCount;
 
-  // Po wysłaniu 3 wymaganych podglądów: krótka pauza i zaliczenie `maps_send`.
-  useEffect(() => {
-    if (!sendStage.ready || !allRequestedSent || sendDoneRef.current) return;
+  // Po wysłaniu 3 wymaganych podglądów: komunikat z DALEJ; dopiero DALEJ zalicza `maps_send` (wyniki czekają na DALEJ).
+  const showSendDone = sendStage.ready && allRequestedSent && !sendStage.completed;
+  const confirmSendDone = () => {
+    if (sendDoneRef.current) return;
     sendDoneRef.current = true;
-    const t = setTimeout(() => onCompleteRef.current(), SEND_DONE_DELAY_MS);
-    return () => clearTimeout(t);
-  }, [sendStage.ready, allRequestedSent]);
+    sounds.playClick();
+    onCompleteRef.current();
+  };
 
   const toMapPercent = (e: React.PointerEvent<SVGSVGElement>): { x: number; y: number } | null => {
     const box = svgRef.current?.getBoundingClientRect();
@@ -459,11 +459,11 @@ export const MapsApp: React.FC<BlockProps<MapsConfig>> = ({ config: cfg, onCompl
       )}
 
       {phase === 'grid' && (
-        <div className="flex-1 min-h-0 flex flex-col gap-2">
+        <div className="relative flex-1 min-h-0 flex flex-col gap-2">
           {board.warning && (
             <div
               data-testid="maps-password-warning"
-              className="shrink-0 px-3 py-1.5 rounded-lg bg-red-950/80 border border-red-500 text-xs font-black text-red-200 flex items-center gap-2"
+              className="absolute top-2 left-1/2 -translate-x-1/2 z-20 shadow-lg px-3 py-1.5 rounded-lg bg-red-950/80 border border-red-500 text-xs font-black text-red-200 flex items-center gap-2"
             >
               <AlertTriangle size={14} />
               <span>{cfg.texts.wrongPassword}</span>
@@ -473,7 +473,7 @@ export const MapsApp: React.FC<BlockProps<MapsConfig>> = ({ config: cfg, onCompl
           {wrongSendCamId && (
             <div
               data-testid="maps-wrong-camera"
-              className="shrink-0 px-3 py-1.5 rounded-lg bg-amber-950/80 border border-amber-400 text-xs font-black text-amber-200 flex items-center gap-2"
+              className="absolute top-2 left-1/2 -translate-x-1/2 z-20 shadow-lg px-3 py-1.5 rounded-lg bg-amber-950/80 border border-amber-400 text-xs font-black text-amber-200 flex items-center gap-2"
             >
               <AlertTriangle size={14} />
               <span>{cfg.texts.wrongCamera}</span>
@@ -574,6 +574,24 @@ export const MapsApp: React.FC<BlockProps<MapsConfig>> = ({ config: cfg, onCompl
               );
             })}
           </div>
+
+          {showSendDone && (
+            <div
+              data-testid="maps-send-done"
+              className="absolute inset-0 z-30 flex items-center justify-center bg-black/70 backdrop-blur-[1px] animate-in fade-in duration-200"
+            >
+              <div
+                className="w-full max-w-xl rounded-xl border-2 bg-[#08101a] p-6 flex flex-col items-center gap-4 text-center"
+                style={{ borderColor: accent, boxShadow: `0 0 24px ${accent}33` }}
+              >
+                <div className="w-14 h-14 rounded-full flex items-center justify-center" style={{ backgroundColor: `${accent}24`, color: accent }}>
+                  <CheckCircle2 size={32} />
+                </div>
+                <p className="text-base sm:text-lg font-black tracking-wider text-white leading-snug">{cfg.texts.completedTitle}</p>
+                <ConfirmButton accent={accent} label={cfg.texts.nextLabel} onClick={confirmSendDone} className="w-auto px-10" />
+              </div>
+            </div>
+          )}
         </div>
       )}
 

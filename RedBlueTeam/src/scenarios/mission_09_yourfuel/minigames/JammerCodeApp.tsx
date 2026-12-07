@@ -8,7 +8,7 @@ import { CheckCircle2, Radio } from 'lucide-react';
 import { AppHeader } from '../../../engine/components/AppHeader';
 import { DragGhost, usePointerDrag } from '../../../engine/components/usePointerDrag';
 import { sounds } from '../../../engine/audio/soundEffects';
-import { useMissionStore } from '../../../engine/store/useMissionStore';
+import { useDecisionChoice, useMissionStore } from '../../../engine/store/useMissionStore';
 import type { BlockProps } from '../../../engine/types/mission';
 import { resolveAsset } from './siteAssets';
 import { DiskEnclosureArt } from './ui';
@@ -22,6 +22,7 @@ export const JammerCodeApp: React.FC<BlockProps<JammerCodeConfig>> = ({ config: 
   const accent = useMissionStore((s) => s.activeMission.mission?.accentColor) || '#f59e0b';
   const appAccent = '#f59e0b';
   const wasCompleted = !!stage?.completed;
+  const codeDecision = useDecisionChoice(cfg.decisionNum);
 
   const [phase, setPhase] = useState<Phase>(wasCompleted ? 'shown' : 'ready');
   const completedRef = useRef(wasCompleted);
@@ -58,7 +59,7 @@ export const JammerCodeApp: React.FC<BlockProps<JammerCodeConfig>> = ({ config: 
   const deviceImgUrl = resolveAsset(cfg.deviceImage.group, cfg.deviceImage.name);
   const isOver = drag.isOver('sun03');
   const isTarget = drag.isDropTarget('sun03');
-  const task = phase === 'shown' ? cfg.tasks.sendCode : cfg.tasks.place;
+  const task = phase !== 'shown' ? cfg.tasks.place : codeDecision ? cfg.tasks.codeSent : cfg.tasks.sendCode;
 
   return (
     <div className="flex flex-col h-full min-h-0 overflow-hidden bg-[#05090f] text-gray-200 font-mono select-none p-4 gap-3">

@@ -105,13 +105,14 @@ export const torBrowserConfig: PoodleBrowserConfig = {
   },
   purchased: {
     title: 'ZAKUPIONO LISTĘ KAMER',
-    task: 'LISTA KUPIONA. WRÓĆ DO ROZMOWY Z BYTE_MASTEREM.',
+    task: 'LISTA KUPIONA. KLIKNIJ DALEJ I WRÓĆ DO ROZMOWY Z BYTE_MASTEREM.',
     nextLabel: 'DALEJ'
   },
   rebuy: {
     stageId: STAGE.torRebuy,
     task: 'KUP LISTĘ KAMER Z OKOLICY BYTE_MASTERA.',
-    boughtLabel: 'KUPIONO'
+    boughtLabel: 'KUPIONO',
+    purchasedTask: 'LISTA KUPIONA. KLIKNIJ DALEJ I WRÓĆ DO //MAPY.'
   }
 };
 
@@ -184,7 +185,7 @@ export const mapsConfig: MapsConfig = {
       vendor: 'BESTVISION',
       defaultPasswordActive: false,
       requestedByMentor: false,
-      previewLabel: 'Kamera z zmienionym hasłem',
+      previewLabel: 'Kamera ze zmienionym hasłem',
       scene: 'street_buildings',
       image: { group: 'cameras', name: 'cam_3_bestvision' }
     },
@@ -264,7 +265,7 @@ export const mapsConfig: MapsConfig = {
     selectArea: 'ZAZNACZ NA MAPIE OBSZAR Z KAMERAMI NAJBLIŻEJ ZNACZNIKA.',
     passwords: 'PRZECIĄGNIJ NA KAŻDĄ KAMERĘ DOMYŚLNE HASŁO JEJ PRODUCENTA.',
     send: 'WYŚLIJ BYTE_MASTEROWI PODGLĄD KAMER, O KTÓRE PROSI.',
-    sent: 'PODGLĄDY WYSŁANE. WRÓĆ DO ROZMOWY Z BYTE_MASTEREM.',
+    sent: 'PODGLĄDY WYSŁANE. KLIKNIJ DALEJ I WRÓĆ DO ROZMOWY Z BYTE_MASTEREM.',
     tarnogaj: 'KUP WŁAŚCIWĄ LISTĘ KAMER W //TOR: PRZEGLĄDARKA.'
   },
   texts: {
@@ -283,7 +284,8 @@ export const mapsConfig: MapsConfig = {
     sendButton: 'WYŚLIJ NA CZAT',
     sentBadge: 'WYSŁANO',
     wrongCamera: 'BYTE_MASTER PROSIŁ O INNE KAMERY',
-    completedTitle: 'PODGLĄDY PRZECHWYCONE'
+    completedTitle: 'PODGLĄDY PRZECHWYCONE',
+    nextLabel: 'DALEJ'
   }
 };
 
@@ -357,7 +359,7 @@ export const scriptBuilderConfig: ScriptBuilderConfig = {
     chooseType: 'WYBIERZ RODZAJ PLIKU, KTÓRY ZNISZCZY KOPIE ZAPASOWE.',
     assemble: 'PRZECIĄGNIJ WSZYSTKIE CZĘŚCI SKRYPTU NA EKRAN.',
     protect: 'ZAPISZ SKRYPT I ZABEZPIECZ GO HASŁEM.',
-    done: 'SKRYPT GOTOWY. WRÓĆ DO ROZMOWY Z BYTE_MASTEREM.'
+    done: 'SKRYPT GOTOWY. KLIKNIJ DALEJ I WRÓĆ DO ROZMOWY Z BYTE_MASTEREM.'
   }
 };
 
@@ -378,9 +380,11 @@ export const jammerCodeConfig: JammerCodeConfig = {
   codeCaption: 'KOD AUTODESTRUKCJI OBUDOWY:',
   deviceImage: { group: 'device', name: 'sun03' },
   diskImage: { group: 'device', name: 'disk_enclosure' },
+  decisionNum: 3,
   tasks: {
     place: 'POŁÓŻ OBUDOWĘ DYSKU NA ZAKŁÓCACZU SUN-03.',
-    sendCode: 'WYŚLIJ BYTE_MASTEROWI KOD AUTODESTRUKCJI Z WYŚWIETLACZA.'
+    sendCode: 'WYŚLIJ BYTE_MASTEROWI KOD AUTODESTRUKCJI Z WYŚWIETLACZA.',
+    codeSent: 'SZYFR USTAWIONY. WRÓĆ DO ROZMOWY Z BYTE_MASTEREM.'
   }
 };
 

@@ -91,6 +91,8 @@ export interface MapsConfig {
     sentBadge: string;
     wrongCamera: string;
     completedTitle: string;
+    /** Przycisk pod komunikatem po wysłaniu podglądów (zalicza `maps_send`). */
+    nextLabel: string;
   };
 }
 
@@ -157,9 +159,12 @@ export interface JammerCodeConfig {
   codeCaption: string;
   deviceImage: AssetRef;
   diskImage: AssetRef;
+  /** Numer decyzji z kodem (D3): po jej rozstrzygnięciu ZADANIE zmienia się na `tasks.codeSent`. */
+  decisionNum: number;
   tasks: {
     place: string;
     sendCode: string;
+    codeSent: string;
   };
 }
 

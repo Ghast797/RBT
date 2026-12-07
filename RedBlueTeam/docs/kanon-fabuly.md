@@ -16,7 +16,7 @@ Skróty ścieżek (wszystko w `RedBlueTeam/src/scenarios/`):
 
 | Fakt | Wartość | Źródło |
 |---|---|---|
-| System operacyjny | `//HACKERS.OS` (pole `systemOs` we wszystkich 8 misjach); ekran wyboru misji i nagłówek pulpitu pokazują to samo | `M1/json:6`, `M2/json:6`, `M3/json:6`, `M4/json:6`, `M5/json:6`; `engine/components/Desktop.tsx:155` |
+| System operacyjny | `//HACKERS.OS` (pole `systemOs` we wszystkich 9 misjach); ekran wyboru misji i nagłówek pulpitu pokazują to samo | `M1/json:6`, `M2/json:6`, `M3/json:6`, `M4/json:6`, `M5/json:6`; `engine/components/Desktop.tsx:155` |
 | BIOS | „HACKERSBIOS 2.0 RELEASE 6.1”, „COPYRIGHT 1985-2022 HACKERS COLLECTIVE TECHNOLOGIES”, „WELCOME... HACKER” | `M1/json:80-95` (to samo M2/json:71-86, M3/json:60-77, M4/json:54-69, M5/json:64-81) |
 | Grupa hakerska | `DARKSUN` (pisownia wielkimi literami, jedno słowo). „HACKERS COLLECTIVE” występuje tylko w tekście BIOS jako nazwa producenta, nie jako nazwa grupy | `M1/json:29` („DARKSUN TO NIE ZABAWA”) |
 | Cel grupy (legenda) | Wykradanie informacji „najlepiej strzeżonych firm”, walka z „wielkimi koncernami energetycznymi”, które przejęły dokumentację Freevolt (w M5: uderzenie w paliwowych magnatów finansujących rafinerię) | `M1/json:29,35,47`; `M5/json:31,37` |
@@ -232,9 +232,9 @@ Adresy e-mail pracowników M3: brak w kodzie. Kontakt firmy: `sales@olcompany.cl
 
 | Postać | Stanowisko / rola | Login / adres | Rola w misji | Źródło |
 |---|---|---|---|---|
-| Kevin | Znajomy gracza, zajmuje się kopiami zapasowymi w chmurze | brak w kodzie | To on skontaktował gracza z `BYTE_MASTEREM`; utrzymuje kopię zapasową w chmurze w planie 3-2-1 | `M9/stages:510-519` |
-| Kurier BYTE_MASTERA | Odbiorca przesyłki z dyskiem zewnętrznym w Parku Południowym | brak w kodzie | Czeka na zaszyfrowaną obudowę dysku na czerwonej ławce w Parku Południowym | `M9/stages:545,568,582` |
-| YourFuel (ludzie YourFuel) | Największa spółka paliwowa w regionie | brak w kodzie | Śledzą `BYTE_MASTERA` i monitorują jego komputer za plany użycia Freevolt | `M9/json:36`, `M9/stages:276` |
+| Kevin | Znajomy gracza, zajmuje się kopiami zapasowymi w chmurze | brak w kodzie | To on skontaktował gracza z `BYTE_MASTEREM`; utrzymuje kopię zapasową w chmurze w planie 3-2-1 | `M9/stages:580-591` |
+| Kurier BYTE_MASTERA | Odbiorca przesyłki z dyskiem zewnętrznym w Parku Południowym | brak w kodzie | Czeka na zaszyfrowaną obudowę dysku na czerwonej ławce w Parku Południowym | `M9/stages:649,690` |
+| YourFuel (ludzie YourFuel) | Największa spółka paliwowa w regionie | brak w kodzie | Śledzą `BYTE_MASTERA` i monitorują jego komputer za plany użycia Freevolt | `M9/json:37` |
 
 ---
 
@@ -333,11 +333,11 @@ Adresy e-mail pracowników M3: brak w kodzie. Kontakt firmy: `sales@olcompany.cl
 
 | Kto | Wartość | Źródło |
 |---|---|---|
-| Dzielnica BYTE_MASTERA i listy kamer | Cel: `Śródmieście` (`LISTA KAMER ŚRÓDMIEŚCIE`, ideał D1); błędna lista: `Tarnogaj` (`LISTA KAMER TARNOGAJ`, suboptimal ze skutkiem w `//MAPY` i dokupieniem) | `M9/json:63`, `M9/stages:79-91` |
-| Producenci kamer i hasła domyślne | `OPTIMAX` (`SYSTEM`), `NOVA` (`SECURITY`), `DARAGSON` (`PASSWORD`), `HOVIS` (`ADMIN`), `EYEONE` (`CLIENT`), `DAHIL` (`MANAGER`), `BESTVISION` (`CAMERA`), `BIRD` (`BIRD`) | `M9/stages:221-228` |
-| Przejęte i wskazane kamery | 9 kamer w siatce; BM prosi o: `DAHIL DH-P 500`, `NOVA GO B-8070`, `HOVIS 1.2`; 3 ze zmienionym hasłem: `BESTVISION DS-CD1020`, `DARAGSON V-720`, `DARAGSON PRO V-800 HD` | `M9/stages:139-219` |
-| Skrypt i tablet SUN-03 | Klasa `DESTROYER` (`//BAZA_WIRUSÓW`, 5 bloków); hasło zamaskowane (niepodawane na czacie); kod autodestrukcji obudowy na `SUN-03`: `473 849` (ideal D3) vs `418 350` (odrzucony B2) | `M9/stages:290-303,332,542-562` |
-| Parki na planie drona (D4) i cel (D5) | `1 PARK PÓŁNOCNY`, `2 PARK SZCZYTNICKI`, `3 PARK GRABISZYŃSKI` (`critical`, `OPERACJA NIEUDANA`), `4 PARK POŁUDNIOWY` (ideał D4); cel zrzutu D5: `CZERWONA ŁAWKA - UMÓWIONE MIEJSCE` | `M9/stages:379-456` |
+| Dzielnica BYTE_MASTERA i listy kamer | Cel: `Śródmieście` (`LISTA KAMER ŚRÓDMIEŚCIE`, ideał D1); błędna lista: `Tarnogaj` (`LISTA KAMER TARNOGAJ`, suboptimal ze skutkiem w `//MAPY` i dokupieniem) | `M9/json:87`, `M9/stages:84-101` |
+| Producenci kamer i hasła domyślne | `OPTIMAX` (`SYSTEM`), `NOVA` (`SECURITY`), `DARAGSON` (`PASSWORD`), `HOVIS` (`ADMIN`), `EYEONE` (`CLIENT`), `DAHIL` (`MANAGER`), `BESTVISION` (`CAMERA`), `BIRD` (`BIRD`) | `M9/stages:253-262` |
+| Przejęte i wskazane kamery | 9 kamer w siatce; BM prosi o: `DAHIL DH-P 500`, `NOVA GO B-8070`, `HOVIS 1.2`; 3 ze zmienionym hasłem: `BESTVISION DS-CD1020`, `DARAGSON V-720`, `DARAGSON PRO V-800 HD` | `M9/stages:161-250` |
+| Skrypt i tablet SUN-03 | Klasa `DESTROYER` (`//BAZA_WIRUSÓW`, 5 bloków); hasło zamaskowane (niepodawane na czacie); kod autodestrukcji obudowy na `SUN-03`: `473 849` (ideal D3) vs `418 350` (odrzucony B2) | `M9/stages:300-365,349,379,668-688` |
+| Parki na planie drona (D4) i cel (D5) | `1 PARK PÓŁNOCNY`, `2 PARK SZCZYTNICKI`, `3 PARK GRABISZYŃSKI` (`critical`, `OPERACJA NIEUDANA`), `4 PARK POŁUDNIOWY` (ideał D4); cel zrzutu D5: `CZERWONA ŁAWKA - UMÓWIONE MIEJSCE` | `M9/stages:425-501` |
 
 Wzorzec sobowtórów: M1 zamiana litery „o” na zero (`petr0log.com`), M2 zamiana „b” na „d” (`cardonflow.com`), M3 błędna nazwa „B&O”, M4 domena nie jest sobowtórem (`priv.com` to darmowa domena kandydata), M5 combosquatting (`archiwumbcorp.biz` — dopisane słowo „archiwum” z zachowaniem `.biz`), M8 dopisany myślnik w domenie (`T.ANDERSON@VINCI-PR.CLOUD` zamiast `VINCIPR.CLOUD`).
 
@@ -349,9 +349,9 @@ Wzorzec sobowtórów: M1 zamiana litery „o” na zero (`petr0log.com`), M2 zam
 
 | Etykieta na pulpicie | `id` / `componentId` | Występuje | Źródło |
 |---|---|---|---|
-| `//CHAT: BYTE_MASTER` | `chat_shortcut` / `chat`, zawsze pierwszy kafelek, `#00ff66`, ikona MessageSquareCode | M1-M8 | `M1/json:117-124`, `M2/json:108-115`, `M3/json:81-88`, `M4/json:85-92`, `M5/json:97-103` |
-| `//RAPORT POOPERACYJNY` | `debrief_app`, odblokowany przez `mission_completed` | M1-M8 | `M1/json:179-187`, `M2/json:161-169`, `M3/json:134-142`, `M4/json:147-155`, `M5/json:159-166` |
-| Nagłówek raportu | M1–M8: „{firma} // RAPORT KOŃCOWY”, „ZHAKOWANO {FIRMA} – UKOŃCZONO ZADANIE {n}”; M9 (misja obronna): „DANE ZABEZPIECZONE PRZED YOURFUEL – UKOŃCZONO ZADANIE 9” | M1–M9 | `engine/apps/DebriefApp.tsx:514-518`; `M9/json:144-145` |
+| `//CHAT: BYTE_MASTER` | `chat_shortcut` / `chat`, zawsze pierwszy kafelek, `#00ff66`, ikona MessageSquareCode | M1-M9 | `M1/json:117-124`, `M2/json:108-115`, `M3/json:81-88`, `M4/json:85-92`, `M5/json:97-103` |
+| `//RAPORT POOPERACYJNY` | `debrief_app`, odblokowany przez `mission_completed` | M1-M9 | `M1/json:179-187`, `M2/json:161-169`, `M3/json:134-142`, `M4/json:147-155`, `M5/json:159-166` |
+| Nagłówek raportu | M1–M8: „{firma} // RAPORT KOŃCOWY”, „ZHAKOWANO {FIRMA} – UKOŃCZONO ZADANIE {n}”; M9 (misja obronna): „DANE ZABEZPIECZONE PRZED YOURFUEL – UKOŃCZONO ZADANIE 9” | M1–M9 | `engine/apps/DebriefApp.tsx:514-518`; `M9/json:168` |
 
 ### Aplikacje powtarzające się w kilku misjach (nazwy i różnice)
 
@@ -418,6 +418,7 @@ Poniżej tylko to, gdzie dwa miejsca w kodzie lub kod i dokument podają różne
 - M6: „6/10” (ten sam co M5 w VR) — pominięty decyzją właściciela 30.11.2026.
 - M7: „7/10” — pominięty decyzją właściciela 03.12.2026.
 - M8: „7/10” — pominięty decyzją właściciela 04.12.2026 (`M8/docs/status.md:39`), podobnie jak kwestia „TO JUŻ CHYBA BĘDZIE OSTATNI TEST” zostawiona 1:1 z VR mimo „PRZEDOSTATNIE ZADANIE” w M7 (`M8/docs/status.md:40`).
+- M9: „8/10 → 9/10” w VR — pominięty decyzją właściciela 04.12.2026 (`M9/docs/status.md`).
 - M1: brak licznika. Niespójne zarówno mianowniki (9 vs 10), jak i licznik (M2 4, M3 4, M4 5: M2 i M3 mają ten sam).
 - W kodzie: brak. Doc M4 mówi też o „9 kafelkach bazowych” (`M4/docs/...:329`).
 
@@ -436,6 +437,7 @@ Poniżej tylko to, gdzie dwa miejsca w kodzie lub kod i dokument podają różne
 
 ### S8. BIOS M3 różni się od M1, M2, M4, M5
 - M3: „BUILD TIME: 03/09/2022 10:26:54”, „510M EXTENDED RAM”, „CPU : UNKNOWN”, puste linie (`M3/json:68-70`). Pozostałe (M1, M2, M4, M5): „19:26:54”, „512M”, „CPU - UNKNOWN” (`M1/json:86-89`, `M5/json:71-74`).
+- M9: BIOS przepisany z nagrania VR M9 — „GATEWAY RES64”, „SYSTEM ID = 08520156”, „BUILD TIME: 03/09/2022 10:26:54”, „CPU = UNKNOWN”, „1061 MB”, „310M EXTENDED RAM” (`M9/json:52-69`, `M9/docs/scenariusz-vr.md:30`). Trzeci wariant obok M3 i M1/M2/M4–M8; zostawiony jak w VR (QA M9, 04.12.2026).
 
 ### S9. Kolor kafelka raportu pooperacyjnego
 - M1, M2: `#10b981`; M3, M4, M5: `#facc15` (`M1/json:182`, `M2/json:164`, `M3/json:137`, `M4/json:150`, `M5/json:161`).

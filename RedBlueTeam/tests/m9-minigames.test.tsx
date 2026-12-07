@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import React from 'react';
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
-import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { ActiveAppProvider, SideMonitorProvider, SideMonitorSlot } from '../src/engine/components/SideMonitor';
 import { useMissionStore, __setBridgeDelayForTests } from '../src/engine/store/useMissionStore';
 import { FLIGHT_MS } from '../src/engine/blocks/drone';
@@ -154,7 +154,11 @@ describe('M9 minigry (UI i kontrakt)', () => {
     fireEvent.click(screen.getByTestId('send-cam-cam_1'));
     fireEvent.click(screen.getByTestId('send-cam-cam_5'));
     fireEvent.click(screen.getByTestId('send-cam-cam_8'));
-    tick(1500);
+    // Wynik czeka na DALEJ — bez automatycznego zamknięcia
+    tick(3000);
+    expect(onComplete).toHaveBeenCalledTimes(1);
+    expect(screen.getByText(mapsConfig.texts.completedTitle)).toBeTruthy();
+    fireEvent.click(within(screen.getByTestId('maps-send-done')).getByText(mapsConfig.texts.nextLabel));
     expect(onComplete).toHaveBeenCalledTimes(2);
   });
 
@@ -266,6 +270,13 @@ describe('M9 minigry (UI i kontrakt)', () => {
     tick(1000);
     expect(screen.getByTestId('sun03-display').textContent).toContain('473 849');
     expect(onComplete).toHaveBeenCalledTimes(1);
+    expect(screen.getByText(jammerCodeConfig.tasks.sendCode)).toBeTruthy();
+
+    // Po rozstrzygnięciu D3 na czacie ZADANIE nie każe już wysyłać kodu
+    act(() => {
+      st().reportDecision({ num: 3, question: 'Q3', answer: 'TAK — 473 849', optionId: 'code_473849', tier: 'ideal', feedback: '' });
+    });
+    expect(screen.getByText(jammerCodeConfig.tasks.codeSent)).toBeTruthy();
   });
 
   it('//DRON: CONDOR MIT63: brak DEZAKTYWUJ, Park Południowy -> sterowanie (tylko przy aktywnym oknie) -> zrzut D5 -> onComplete', () => {

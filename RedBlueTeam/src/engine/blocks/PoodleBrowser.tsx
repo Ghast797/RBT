@@ -60,6 +60,8 @@ export interface PoodleBrowserConfig {
     stageId: string;
     task: string;
     boughtLabel: string;
+    /** ZADANIE na ekranie po dokupieniu (np. powrót do innej aplikacji niż czat). Domyślnie `purchased.task`. */
+    purchasedTask?: string;
   };
 }
 
@@ -158,7 +160,7 @@ export const PoodleBrowser: React.FC<BlockProps<PoodleBrowserConfig>> = ({ confi
 
   const task =
     screen === 'purchased'
-      ? cfg.purchased?.task || cfg.results.task
+      ? (isRebuyStage && cfg.rebuy?.purchasedTask) || cfg.purchased?.task || cfg.results.task
       : screen === 'results'
       ? isRebuyReady && cfg.rebuy
         ? cfg.rebuy.task

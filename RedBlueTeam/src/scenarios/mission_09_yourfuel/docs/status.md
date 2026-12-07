@@ -60,7 +60,7 @@ Plik stanu procesu (skill `rbt-proces-misji`). Każdy krok aktualizuje go na ko�
 - **TypeScript i Vitest:** `tsc -p tsconfig.app.json --noEmit` (kod 0), pełny zestaw 69 plików / 806 testów (w tym regresja M1–M8 i testy M9 `mission9.test.ts` + `m9-minigames.test.tsx`) zielony z `--maxWorkers=2`.
 - **SCORM 2004:** `node scripts/package-scorm.js --all` zbudował wszystkie 9 paczek; paczka `dist/scorm-mission-9-yourfuel.zip` zawiera wyłącznie `mission-9-yourfuel` (bez kodu M1–M8).
 - **Przeglądarka (`?mission=9` i `?mission=9&dev=1`):** sprawdzono w świeżej karcie przy **1366×768** i **1920×1080** — 0 błędów konsoli, brak zbędnego przewijania na wszystkich ekranach; przetestowano całą ścieżkę idealną do raportu (`DANE ZABEZPIECZONE PRZED YOURFUEL – UKOŃCZONO ZADANIE 9`, 100%, +2.38 ₿) oraz wszystkie złe ścieżki (D1 Tarnogaj + powrót do `//TOR`, D2 `MALWARE`, D3 `418 350` B2 w czacie, D4 `1 PARK PÓŁNOCNY` z `OPERACJA NIEUDANA`, D5 zrzut poza czerwoną ławką).
-- **Nie sprawdzone w przeglądarce:** wariant 3 mostka końcowego (`score < 70%`) oraz wariantowe odpowiedzi po kilku błędach naraz sprawdzono wyłącznie testami jednostkowymi (przy pojedynczym D1/D3/D5 wynik wynosi ≥ 80%).
+- **Nie sprawdzone w przeglądarce:** wariantowe odpowiedzi po kilku błędach naraz. Wariant 3 mostka końcowego (`score < 70%`) jest nieosiągalny: najgorszy ukończony przebieg (D1 + D3 + D5) daje 70% (korekta po QA, `docs/qa.md` R1-ZW-03).
 
 ## Notatki z sesji
 
