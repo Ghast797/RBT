@@ -19,17 +19,12 @@ describe('M7 //TOR: PRZEGLĄDARKA', () => {
       vi.advanceTimersByTime(ms);
     });
 
-  it('start -> pisanie zapytania -> ładowanie -> 6 banków -> onComplete raz', () => {
+  it('fraza w polu od startu -> SZUKAJ -> ładowanie -> 6 banków -> onComplete raz', () => {
     const onComplete = vi.fn();
     render(<TorBrowserApp config={cfg} onDecision={vi.fn()} onComplete={onComplete} stage={{ id: STAGE.torSearch, ready: true, completed: false }} />);
     expect(screen.getByText(cfg.home.task)).toBeTruthy();
-    expect(screen.getByText(cfg.home.prompt)).toBeTruthy();
+    expect(screen.getByTestId('tor-query').textContent).toBe(cfg.query);
     fireEvent.click(screen.getByText(cfg.home.searchLabel));
-    tick(70);
-    expect(screen.getByTestId('tor-query').textContent!.length).toBeGreaterThan(0);
-    expect(screen.getByTestId('tor-query').textContent).not.toBe(cfg.query);
-    // Znak po znaku: efekt ustawia kolejny timer dopiero po renderze, więc krokami.
-    for (let i = 0; i < cfg.query.length + 6; i++) tick(70);
     expect(screen.getByTestId('tor-query').textContent).toBe(cfg.query);
     expect(screen.queryByText(cfg.results.heading)).toBeNull();
     expect(onComplete).not.toHaveBeenCalled();

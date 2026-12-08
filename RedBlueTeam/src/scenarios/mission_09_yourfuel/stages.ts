@@ -72,7 +72,6 @@ export const torBrowserConfig: PoodleBrowserConfig = {
   stageId: STAGE.torBuy,
   home: {
     brand: 'POODLE.COM',
-    prompt: 'POSZUKAM LIST DOSTĘPNYCH KAMER IOT W WYSZUKIWARCE',
     searchLabel: 'SZUKAJ',
     task: 'ZNAJDŹ W POODLE.COM LISTĘ KAMER Z OKOLICY BYTE_MASTERA I KUP JĄ.'
   },
@@ -133,30 +132,45 @@ export const mapsConfig: MapsConfig = {
   tarnogajOptionId: OPTION.tarnogaj,
   mapImage: { group: 'maps', name: 'srodmiescie' },
   tarnogajImage: { group: 'maps', name: 'tarnogaj' },
-  markerLabel: 'BYTE_MASTER',
+  markerLabel: 'UL. ZEGARMISTRZÓW 14',
+  marker: { x: 73, y: 48.8 },
+  // Plan miasta w układzie 160 x 100. Wokół adresu BM 9 kamer rozrzuconych nieregularnie
+  // (to 9 najbliższych adresu); pozostałe kamery z listy rozsiane po mieście, co najmniej 6 jednostek
+  // poza prostokątem obejmującym klaster, żeby dało się go obrysować.
   srodmiesciePoints: [
-    // 9 kamer w klastrze wokół znacznika BM (50, 50)
-    { id: 'p1', x: 40, y: 40, inCluster: true },
-    { id: 'p2', x: 50, y: 38, inCluster: true },
-    { id: 'p3', x: 60, y: 41, inCluster: true },
-    { id: 'p4', x: 38, y: 51, inCluster: true },
-    { id: 'p5', x: 52, y: 53, inCluster: true },
-    { id: 'p6', x: 62, y: 50, inCluster: true },
-    { id: 'p7', x: 41, y: 61, inCluster: true },
-    { id: 'p8', x: 51, y: 62, inCluster: true },
-    { id: 'p9', x: 61, y: 60, inCluster: true },
-    // 3 kamery na obrzeżach poza klastrem
-    { id: 'p10', x: 14, y: 18, inCluster: false },
-    { id: 'p11', x: 86, y: 20, inCluster: false },
-    { id: 'p12', x: 85, y: 84, inCluster: false }
+    { id: 'p1', x: 62, y: 36, inCluster: true },
+    { id: 'p2', x: 68, y: 43.5, inCluster: true },
+    { id: 'p3', x: 79, y: 34, inCluster: true },
+    { id: 'p4', x: 85, y: 43, inCluster: true },
+    { id: 'p5', x: 65, y: 49, inCluster: true },
+    { id: 'p6', x: 79, y: 52, inCluster: true },
+    { id: 'p7', x: 61, y: 57, inCluster: true },
+    { id: 'p8', x: 71, y: 58, inCluster: true },
+    { id: 'p9', x: 84, y: 56, inCluster: true },
+    { id: 'p10', x: 12, y: 15, inCluster: false },
+    { id: 'p11', x: 31, y: 22, inCluster: false },
+    { id: 'p12', x: 45, y: 31, inCluster: false },
+    { id: 'p13', x: 23, y: 57, inCluster: false },
+    { id: 'p14', x: 52, y: 63, inCluster: false },
+    { id: 'p15', x: 39, y: 86, inCluster: false },
+    { id: 'p16', x: 58, y: 79, inCluster: false },
+    { id: 'p17', x: 72, y: 68, inCluster: false },
+    { id: 'p18', x: 93, y: 29, inCluster: false },
+    { id: 'p19', x: 96, y: 62, inCluster: false },
+    { id: 'p20', x: 109, y: 21, inCluster: false },
+    { id: 'p21', x: 119, y: 47, inCluster: false },
+    { id: 'p22', x: 104, y: 74, inCluster: false },
+    { id: 'p23', x: 137, y: 29, inCluster: false }
   ],
+  // Lista z Tarnogaju: wszystkie kamery w tej dzielnicy, daleko od adresu BM.
   tarnogajPoints: [
-    { id: 't1', x: 82, y: 78, inCluster: false },
-    { id: 't2', x: 88, y: 82, inCluster: false },
-    { id: 't3', x: 78, y: 86, inCluster: false },
-    { id: 't4', x: 91, y: 75, inCluster: false },
-    { id: 't5', x: 85, y: 89, inCluster: false },
-    { id: 't6', x: 93, y: 85, inCluster: false }
+    { id: 't1', x: 127, y: 77, inCluster: false },
+    { id: 't2', x: 136, y: 84, inCluster: false },
+    { id: 't3', x: 123, y: 89, inCluster: false },
+    { id: 't4', x: 146, y: 75, inCluster: false },
+    { id: 't5', x: 141, y: 91, inCluster: false },
+    { id: 't6', x: 151, y: 85, inCluster: false },
+    { id: 't7', x: 132, y: 70, inCluster: false }
   ],
   cameras: [
     {
@@ -262,7 +276,7 @@ export const mapsConfig: MapsConfig = {
   ],
   tasks: {
     load: 'WCZYTAJ LOKALIZACJE KAMER Z ZAKUPIONEJ LISTY.',
-    selectArea: 'ZAZNACZ NA MAPIE OBSZAR Z KAMERAMI NAJBLIŻEJ ZNACZNIKA.',
+    selectArea: 'ZAZNACZ NA MAPIE OBSZAR Z 9 KAMERAMI NAJBLIŻEJ ADRESU BYTE_MASTERA.',
     passwords: 'PRZECIĄGNIJ NA KAŻDĄ KAMERĘ DOMYŚLNE HASŁO JEJ PRODUCENTA.',
     send: 'WYŚLIJ BYTE_MASTEROWI PODGLĄD KAMER, O KTÓRE PROSI.',
     sent: 'PODGLĄDY WYSŁANE. KLIKNIJ DALEJ I WRÓĆ DO ROZMOWY Z BYTE_MASTEREM.',
@@ -272,8 +286,8 @@ export const mapsConfig: MapsConfig = {
     loadButton: 'WCZYTAJ LOKALIZACJE KAMER',
     loadingCameras: 'Wczytywanie lokalizacji kamer z listy…',
     loadingGrid: 'Łączenie z wybranymi kamerami…',
-    areaError: 'OBRYSUJ PROSTOKĄTEM 9 KAMER NAJBLIŻEJ ZNACZNIKA.',
-    areaPrompt: 'Zaznacz prostokątem 9 kamer najbliżej znacznika BYTE_MASTER.',
+    areaError: 'OBRYSUJ PROSTOKĄTEM 9 KAMER NAJBLIŻEJ ADRESU BYTE_MASTERA.',
+    areaPrompt: 'Zaznacz prostokątem 9 kamer najbliżej adresu BYTE_MASTERA (UL. ZEGARMISTRZÓW 14).',
     tarnogajNoCameras: 'BRAK KAMER Z LISTY W POBLIŻU',
     tarnogajGoTorHint: 'Sprawdź czat po prawej i dokup listę ze Śródmieścia w //TOR.',
     panelHeading: 'DOMYŚLNE HASŁA PRODUCENTÓW KAMER',
@@ -346,7 +360,7 @@ export const scriptBuilderConfig: ScriptBuilderConfig = {
     heading: 'ZABEZPIECZ SKRYPT HASŁEM',
     label: 'HASŁO DOSTĘPU DO SKRYPTU:',
     placeholder: 'Wpisz hasło zabezpieczające…',
-    maskedValue: 'HJ3105081#@!*S',
+    value: 'HJ3105081#@!*S',
     confirmLabel: 'ZABEZPIECZ HASŁEM',
     loadingSave: 'Zapisywanie skryptu…',
     loadingProtect: 'Szyfrowanie skryptu hasłem…'

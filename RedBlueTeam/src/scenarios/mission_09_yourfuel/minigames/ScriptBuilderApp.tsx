@@ -34,7 +34,7 @@ export const ScriptBuilderApp: React.FC<BlockProps<ScriptBuilderConfig>> = ({
   const [screen, setScreen] = useState<Screen>(wasCompleted ? 'done' : 'choose_type');
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [enabledIds, setEnabledIds] = useState<string[]>([]);
-  const [passwordValue, setPasswordValue] = useState<string>(cfg.passwordStep.maskedValue);
+  const [passwordValue, setPasswordValue] = useState<string>(cfg.passwordStep.value);
   const [locked, setLocked] = useState(false);
 
   const options = useShuffled(cfg.fileChoice.options);
@@ -191,7 +191,8 @@ export const ScriptBuilderApp: React.FC<BlockProps<ScriptBuilderConfig>> = ({
               </label>
               <input
                 id="m9-script-pass"
-                type="password"
+                type="text"
+                spellCheck={false}
                 autoComplete="off"
                 value={passwordValue}
                 onChange={(e) => setPasswordValue(e.target.value)}

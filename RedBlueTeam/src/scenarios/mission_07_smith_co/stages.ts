@@ -94,7 +94,6 @@ export const torBrowserConfig: TorBrowserConfig = {
   stageId: STAGE.torSearch,
   home: {
     brand: 'POODLE.COM',
-    prompt: 'POSZUKAM NAJPOPULARNIEJSZYCH BANKÓW W WYSZUKIWARCE',
     searchLabel: 'SZUKAJ BANKÓW',
     task: 'ZNAJDŹ W POODLE.COM LISTĘ NAJPOPULARNIEJSZYCH BANKÓW.'
   },

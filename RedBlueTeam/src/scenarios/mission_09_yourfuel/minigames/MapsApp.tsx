@@ -22,6 +22,7 @@ import type { BlockProps } from '../../../engine/types/mission';
 import { evaluateCameraSelection, normalizeRect, type SelectionRect } from './mapsLogic';
 import { resolveAsset } from './siteAssets';
 import { ImageSlot } from './ui';
+import { CityMapSvg, MAP_H, MAP_W } from './CityMapSvg';
 import type { CameraUnit, MapsConfig } from './types';
 
 type MapPhase = 'map_idle' | 'loading_map' | 'tarnogaj_empty' | 'map_select' | 'loading_grid' | 'grid';
@@ -175,12 +176,15 @@ export const MapsApp: React.FC<BlockProps<MapsConfig>> = ({ config: cfg, onCompl
     onCompleteRef.current();
   };
 
+  // Współrzędne wskaźnika w układzie mapy (viewBox 0..MAP_W x 0..MAP_H), z uwzględnieniem marginesów `meet`.
   const toMapPercent = (e: React.PointerEvent<SVGSVGElement>): { x: number; y: number } | null => {
-    const box = svgRef.current?.getBoundingClientRect();
-    if (!box || box.width === 0 || box.height === 0) return null;
-    const x = Math.max(0, Math.min(100, ((e.clientX - box.left) / box.width) * 100));
-    const y = Math.max(0, Math.min(100, ((e.clientY - box.top) / box.height) * 100));
-    return { x, y };
+    const svg = svgRef.current;
+    const ctm = svg?.getScreenCTM();
+    if (!svg || !ctm) return null;
+    const m = ctm.inverse();
+    const x = m.a * e.clientX + m.c * e.clientY + m.e;
+    const y = m.b * e.clientX + m.d * e.clientY + m.f;
+    return { x: Math.max(0, Math.min(MAP_W, x)), y: Math.max(0, Math.min(MAP_H, y)) };
   };
 
   const handleLoadLocations = () => {
@@ -339,11 +343,11 @@ export const MapsApp: React.FC<BlockProps<MapsConfig>> = ({ config: cfg, onCompl
             className="relative flex-1 min-h-0 rounded-xl border-2 overflow-hidden bg-[#08131d]"
             style={{ borderColor: `${accent}55` }}
           >
-            {/* Wektorowa mapa dzielnicy (albo grafika z assets/maps/ gdy dostarczona) */}
+            {/* Oddalony plan miasta (albo grafika z assets/maps/ gdy dostarczona) */}
             <svg
               ref={svgRef}
-              viewBox="0 0 100 100"
-              preserveAspectRatio="none"
+              viewBox={`0 0 ${MAP_W} ${MAP_H}`}
+              preserveAspectRatio="xMidYMid meet"
               data-testid="maps-canvas"
               onPointerDown={handlePointerDown}
               onPointerMove={handlePointerMove}
@@ -352,27 +356,23 @@ export const MapsApp: React.FC<BlockProps<MapsConfig>> = ({ config: cfg, onCompl
               className={`w-full h-full block ${phase === 'map_select' ? 'cursor-crosshair' : ''}`}
               style={{ touchAction: 'none' }}
             >
-              <rect width="100" height="100" fill="#091521" />
-              {mapUrl && <image href={mapUrl} width="100" height="100" preserveAspectRatio="xMidYMid slice" />}
-              {!mapUrl && (
-                <g stroke="#16324a" strokeWidth="0.45">
-                  {[12, 25, 38, 50, 62, 75, 88].map((v) => (
-                    <React.Fragment key={v}>
-                      <line x1={v} y1={0} x2={v} y2={100} />
-                      <line x1={0} y1={v} x2={100} y2={v} />
-                    </React.Fragment>
-                  ))}
-                  <path d="M 8 20 L 92 20 L 92 82 L 15 82 Z" fill="none" stroke="#1e4b6e" strokeWidth="0.8" />
-                  <path d="M 22 0 L 44 100" fill="none" stroke="#1e4b6e" strokeWidth="0.8" />
-                  <path d="M 0 65 L 100 42" fill="none" stroke="#1e4b6e" strokeWidth="0.8" />
-                </g>
+              {mapUrl ? (
+                <image href={mapUrl} width={MAP_W} height={MAP_H} preserveAspectRatio="xMidYMid slice" />
+              ) : (
+                <CityMapSvg />
               )}
 
-              {/* Znacznik BYTE_MASTERA (Śródmieście) */}
-              <g transform="translate(50 50)">
-                <circle r="16" fill="none" stroke="#00f0ff" strokeOpacity="0.25" strokeWidth="0.6" strokeDasharray="2 2" />
-                <circle r="3.2" fill="#00f0ff" stroke="#05090f" strokeWidth="0.8" />
-                <text y="6.8" textAnchor="middle" fill="#00f0ff" fontSize="3.2" fontWeight="bold">
+              {/* Pinezka pod adresem podanym przez BYTE_MASTERA */}
+              <g transform={`translate(${cfg.marker.x} ${cfg.marker.y})`} data-testid="maps-marker">
+                <path
+                  d="M 0 0 C -0.6 -1.6, -2.2 -2.4, -2.2 -4 A 2.2 2.2 0 1 1 2.2 -4 C 2.2 -2.4, 0.6 -1.6, 0 0 Z"
+                  fill="#00f0ff"
+                  stroke="#05090f"
+                  strokeWidth="0.4"
+                />
+                <circle cy="-4" r="0.8" fill="#05090f" />
+                <rect x="-11" y="-10.6" width="22" height="3.6" rx="0.8" fill="#05090f" fillOpacity="0.85" stroke="#00f0ff" strokeWidth="0.25" />
+                <text y="-8.05" textAnchor="middle" fill="#00f0ff" fontSize="1.9" fontWeight="bold">
                   {cfg.markerLabel}
                 </text>
               </g>
@@ -381,8 +381,8 @@ export const MapsApp: React.FC<BlockProps<MapsConfig>> = ({ config: cfg, onCompl
               {phase === 'map_select' &&
                 cfg.srodmiesciePoints.map((pt) => (
                   <g key={pt.id} transform={`translate(${pt.x} ${pt.y})`} data-testid={`map-pt-${pt.id}`}>
-                    <circle r="2.2" fill={accent} fillOpacity="0.3" />
-                    <circle r="1.2" fill={accent} stroke="#05090f" strokeWidth="0.35" />
+                    <circle r="1.7" fill={accent} fillOpacity="0.28" />
+                    <circle r="0.9" fill={accent} stroke="#05090f" strokeWidth="0.3" />
                   </g>
                 ))}
 
@@ -390,8 +390,8 @@ export const MapsApp: React.FC<BlockProps<MapsConfig>> = ({ config: cfg, onCompl
               {phase === 'tarnogaj_empty' &&
                 cfg.tarnogajPoints.map((pt) => (
                   <g key={pt.id} transform={`translate(${pt.x} ${pt.y})`} data-testid={`tarnogaj-pt-${pt.id}`}>
-                    <circle r="1.8" fill="#f59e0b" fillOpacity="0.35" />
-                    <circle r="1" fill="#f59e0b" />
+                    <circle r="1.7" fill="#f59e0b" fillOpacity="0.35" />
+                    <circle r="0.9" fill="#f59e0b" />
                   </g>
                 ))}
 
@@ -405,8 +405,8 @@ export const MapsApp: React.FC<BlockProps<MapsConfig>> = ({ config: cfg, onCompl
                   fill={accent}
                   fillOpacity="0.18"
                   stroke={accent}
-                  strokeWidth="0.6"
-                  strokeDasharray="1.8 1.2"
+                  strokeWidth="0.4"
+                  strokeDasharray="1.4 1"
                 />
               )}
             </svg>

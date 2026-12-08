@@ -1,6 +1,7 @@
 // Klocek „POODLE.COM” (M7 //TOR: PRZEGLĄDARKA, M9 //TOR: PRZEGLĄDARKA):
-// Tryb listy (M7): start -> pisanie zapytania -> ładowanie -> lista banków (auto onComplete).
-// Tryb zakupu (M9): start -> pisanie zapytania -> ładowanie -> karty z „KUP ZA ₿” (D1) -> potwierdzenie -> DALEJ.
+// Strona startowa ma frazę już wpisaną w pole wyszukiwania; gracz klika SZUKAJ.
+// Tryb listy (M7): start -> ładowanie -> lista banków (auto onComplete).
+// Tryb zakupu (M9): start -> ładowanie -> karty z „KUP ZA ₿” (D1) -> potwierdzenie -> DALEJ.
 // Obsługuje też powrót po błędnym zakupie (`rebuy`): pokazuje wyniki od razu z „KUPIONO” przy pierwszej karcie i bez ponownej oceny.
 
 import React, { useEffect, useRef, useState } from 'react';
@@ -14,8 +15,6 @@ import { submitDecision, type ReportableDecision, type ReportableOption } from '
 import { useDecisionChoice, useMissionStore } from '../store/useMissionStore';
 import type { BlockProps } from '../types/mission';
 
-/** Czas pisania jednego znaku zapytania (ms). */
-export const TYPE_MS = 70;
 /** Czas ładowania wyników (ms). */
 export const SEARCH_LOAD_MS = 1500;
 
@@ -34,10 +33,10 @@ export interface PoodleBrowserConfig {
   stageId: string;
   home: {
     brand: string;
-    prompt: string;
     searchLabel: string;
     task: string;
   };
+  /** Fraza wpisana w pole wyszukiwania od wejścia na stronę. */
   query: string;
   results: {
     task: string;
@@ -65,7 +64,7 @@ export interface PoodleBrowserConfig {
   };
 }
 
-type Screen = 'home' | 'typing' | 'loading' | 'results' | 'purchased';
+type Screen = 'home' | 'loading' | 'results' | 'purchased';
 
 export const PoodleBrowser: React.FC<BlockProps<PoodleBrowserConfig>> = ({ config: cfg, onDecision, onComplete, stage }) => {
   const accent = useMissionStore((s) => s.activeMission.mission?.accentColor) || '#00ff66';
@@ -83,7 +82,6 @@ export const PoodleBrowser: React.FC<BlockProps<PoodleBrowserConfig>> = ({ confi
     if (isRebuyReady) return 'results';
     return 'home';
   });
-  const [typed, setTyped] = useState(0);
 
   const shuffledOptions = useShuffled(cfg.results.decision?.options ?? []);
 
@@ -101,17 +99,6 @@ export const PoodleBrowser: React.FC<BlockProps<PoodleBrowserConfig>> = ({ confi
       rebuyEnteredRef.current = false;
     }
   }, [isRebuyReady]);
-
-  // Pisanie zapytania znak po znaku.
-  useEffect(() => {
-    if (screen !== 'typing') return;
-    if (typed >= cfg.query.length) {
-      const t = setTimeout(() => setScreen('loading'), 300);
-      return () => clearTimeout(t);
-    }
-    const t = setTimeout(() => setTyped((n) => n + 1), TYPE_MS);
-    return () => clearTimeout(t);
-  }, [screen, typed, cfg.query.length]);
 
   // Ładowanie wyników.
   useEffect(() => {
@@ -131,8 +118,7 @@ export const PoodleBrowser: React.FC<BlockProps<PoodleBrowserConfig>> = ({ confi
   const startSearch = () => {
     if (screen !== 'home') return;
     sounds.playClick();
-    setTyped(0);
-    setScreen('typing');
+    setScreen('loading');
   };
 
   const handleBuy = (option: PoodlePurchaseOption) => {
@@ -155,8 +141,6 @@ export const PoodleBrowser: React.FC<BlockProps<PoodleBrowserConfig>> = ({ confi
     sounds.playClick();
     onCompleteRef.current();
   };
-
-  const query = screen === 'home' ? '' : screen === 'typing' ? cfg.query.slice(0, typed) : cfg.query;
 
   const task =
     screen === 'purchased'
@@ -199,20 +183,16 @@ export const PoodleBrowser: React.FC<BlockProps<PoodleBrowserConfig>> = ({ confi
                 className="w-full flex items-center gap-2 px-4 py-2.5 rounded-full bg-white border-2 border-slate-300 shadow-sm text-sm sm:text-base font-bold min-h-[2.75rem]"
               >
                 <Search size={18} className="shrink-0 text-slate-400" />
-                <span className="truncate">{query}</span>
-                {screen === 'typing' && <span className="w-0.5 h-5 bg-slate-700 animate-pulse" aria-hidden="true" />}
+                <span className="truncate">{cfg.query}</span>
               </div>
               {screen === 'home' && (
-                <>
-                  <p className="text-sm sm:text-base font-bold text-slate-700 text-center leading-snug">{cfg.home.prompt}</p>
-                  <ConfirmButton
-                    accent={accent}
-                    label={cfg.home.searchLabel}
-                    onClick={startSearch}
-                    icon={<Search size={20} />}
-                    className="w-auto px-12 py-4 text-base sm:text-lg"
-                  />
-                </>
+                <ConfirmButton
+                  accent={accent}
+                  label={cfg.home.searchLabel}
+                  onClick={startSearch}
+                  icon={<Search size={20} />}
+                  className="w-auto px-12 py-4 text-base sm:text-lg"
+                />
               )}
               {screen === 'loading' && (
                 <div

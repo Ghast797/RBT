@@ -21,7 +21,7 @@ Rozmowa po starcie systemu (czat, przed etapem 1; mówcy wg klatek nagrania):
 - GRACZ: „ŻEBY NAMIERZYĆ KAMERY, POTRZEBUJĘ TWOJEJ LOKALIZACJI”
 - BM: „W DARKSUN WSZYSCY JESTEŚMY ANONIMOWI”
 - GRACZ: „JAK CIĘ ZNAJDĄ TO I TAK CAŁĄ TĘ SWOJĄ ANONIMOWOŚĆ MOŻESZ SOBIE... SAM WIESZ NAJLEPIEJ, CO MOŻESZ SOBIE Z NIĄ ZROBIĆ”
-- BM: „DOBRA, PODSYŁAM CI WSPÓŁRZĘDNE. DZIELNICA ŚRÓDMIEŚCIE”
+- BM: „DOBRA. MIESZKAM NA ULICY ZEGARMISTRZÓW 14, DZIELNICA ŚRÓDMIEŚCIE” [ZMIANA WZGLĘDEM VR 07.12.2026: adres zamiast współrzędnych, żeby gracz wiedział, gdzie szukać na mapie]
 - GRACZ: „MAM. POSZUKAM LISTY KAMER Z TWOJEJ OKOLICY” [SPÓJNIK]
 - odblokuj: //TOR: PRZEGLĄDARKA
 
@@ -30,7 +30,7 @@ Rozmowa po starcie systemu (czat, przed etapem 1; mówcy wg klatek nagrania):
 ## Etap 1: //TOR: PRZEGLĄDARKA
 Klocek: przeglądarka POODLE.COM z M7 (`TorBrowserApp`) — druga misja z tą minigrą → przeniesienie do silnika (reguła dwóch, krok 3)
 Cel dydaktyczny: listy podatnych urządzeń IoT krążą w sieci; atakujący dobiera je do lokalizacji celu.
-Ekrany: POODLE.COM (`POSZUKAM LIST DOSTĘPNYCH KAMER IOT W WYSZUKIWARCE`, fraza `LISTY KAMER`) → 2 wyniki z `KUP ZA ₿` → `ZAKUPIONO LISTĘ KAMER` (przycisk DALEJ)
+Ekrany: POODLE.COM (fraza `LISTY KAMER` wpisana w pole wyszukiwania, przycisk SZUKAJ) → 2 wyniki z `KUP ZA ₿` → `ZAKUPIONO LISTĘ KAMER` (przycisk DALEJ)
 Oceniane: D1
 
 ZADANIA:
@@ -53,7 +53,7 @@ Mostek:
 ## Etap 2: //MAPY
 Klocek: NOWA MINIGRA (mapa + siatka kamer; hasła przeciągane mechanizmem pól z silnika `useSlotBoard`)
 Cel dydaktyczny: kamery i inne urządzenia IoT z fabrycznym hasłem otwiera każdy, kto zna instrukcję producenta.
-Ekrany: mapa Śródmieścia ze znacznikiem BM (`WCZYTAJ LOKALIZACJE KAMER` → 12 punktów wokół znacznika) → zaznaczenie obszaru prostokątem (obszar musi objąć 9 kamer najbliżej znacznika; inaczej krótki komunikat i ponowne zaznaczenie) → siatka 9 zablokowanych kamer + panel `DOMYŚLNE HASŁA PRODUCENTÓW KAMER` (8 producentów 1:1 z VR) → podglądy → wysyłka 3 podglądów na czat
+Ekrany: oddalony plan miasta (kilka dzielnic, rzeka, parki, podpisy ulic) z pinezką pod adresem BM `UL. ZEGARMISTRZÓW 14` (`WCZYTAJ LOKALIZACJE KAMER` → 23 kamery z listy: 9 nieregularnie wokół adresu, reszta rozrzucona po mieście; zmiana 07.12.2026) → zaznaczenie obszaru prostokątem (obszar musi objąć 9 kamer najbliżej adresu; inaczej krótki komunikat i ponowne zaznaczenie) → siatka 9 zablokowanych kamer + panel `DOMYŚLNE HASŁA PRODUCENTÓW KAMER` (8 producentów 1:1 z VR) → podglądy → wysyłka 3 podglądów na czat
 Oceniane: brak (jak w VR)
 
 Mechanika (decyzja właściciela 04.12.2026): kafelek hasła przeciągany na kamerę albo klik–klik. Hasło właściwego producenta: 6 kamer pokazuje podgląd na żywo, 3 (`BESTVISION DS-CD1020`, `DARAGSON V-720`, `DARAGSON PRO V-800 HD`) komunikat `UŻYTKOWNIK ZMIENIŁ DOMYŚLNE HASŁO`. Hasło innego producenta: `NIEPRAWIDŁOWE HASŁO`, kafelek wraca do panelu (bez oceny). Na każdym przejętym podglądzie przycisk `WYŚLIJ NA CZAT`; podgląd spoza prośby BM: krótki komunikat `BYTE_MASTER PROSIŁ O INNE KAMERY` (bez oceny). Lista kamer i stany 1:1 z VR.
@@ -65,7 +65,7 @@ Gracz wraca do //TOR, karta Tarnogaju ma napis `KUPIONO`, kupuje listę Śródmi
 
 ZADANIA:
 - `WCZYTAJ LOKALIZACJE KAMER Z ZAKUPIONEJ LISTY.`
-- `ZAZNACZ NA MAPIE OBSZAR Z KAMERAMI NAJBLIŻEJ ZNACZNIKA.`
+- `ZAZNACZ NA MAPIE OBSZAR Z 9 KAMERAMI NAJBLIŻEJ ADRESU BYTE_MASTERA.`
 - `PRZECIĄGNIJ NA KAŻDĄ KAMERĘ DOMYŚLNE HASŁO JEJ PRODUCENTA.`
 - po rozmowie: `WYŚLIJ BYTE_MASTEROWI PODGLĄD KAMER, O KTÓRE PROSI.`
 - po wysyłce (komunikat `PODGLĄDY PRZECHWYCONE` z DALEJ; dopiero DALEJ zamyka etap): `PODGLĄDY WYSŁANE. KLIKNIJ DALEJ I WRÓĆ DO ROZMOWY Z BYTE_MASTEREM.`
@@ -89,7 +89,7 @@ Mostek (1:1 z VR + odpowiedź mentora):
 ## Etap 3: //BAZA_WIRUSÓW
 Klocek: ChoiceCards (D2) + składanie skryptu z M2 (`WormBuilderApp`, krok modyfikacji kodu) — druga misja z tą mechaniką → przeniesienie do silnika (reguła dwóch, krok 3)
 Cel dydaktyczny: własny skrypt nie ma sygnatury, więc antywirus go nie rozpozna; gotowy wirus z bazy — rozpozna.
-Ekrany: `BAZA WIRUSÓW — WYBIERZ RODZAJ PLIKU DO STWORZENIA:` (D2) → `PRZECIĄGNIJ CZĘŚCI SKRYPTU NA EKRAN:` (5 bloków, każdy odsłania kawałek kodu klasy `DESTROYER`; kod 1:1 z VR) → `ZAPISZ SKRYPT` → `ZABEZPIECZ HASŁEM` (pole hasła zamaskowane kropkami) → `POMYŚLNIE UTWORZONO SKRYPT, KTÓRY ZNISZCZY KOPIE ZAPASOWE` (DALEJ)
+Ekrany: `BAZA WIRUSÓW — WYBIERZ RODZAJ PLIKU DO STWORZENIA:` (D2) → `PRZECIĄGNIJ CZĘŚCI SKRYPTU NA EKRAN:` (5 bloków, każdy odsłania kawałek kodu klasy `DESTROYER`; kod 1:1 z VR) → `ZAPISZ SKRYPT` → `ZABEZPIECZ HASŁEM` (hasło `HJ3105081#@!*S` widoczne w polu — gracz je poznaje; zmiana 07.12.2026 na prośbę właściciela) → `POMYŚLNIE UTWORZONO SKRYPT, KTÓRY ZNISZCZY KOPIE ZAPASOWE` (DALEJ)
 Oceniane: D2 | Flavor: składanie skryptu, hasło
 
 ZADANIA:

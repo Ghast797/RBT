@@ -17,7 +17,7 @@ export interface AssetRef {
 
 export interface MapCameraPoint {
   id: string;
-  /** Pozycja w % na mapie Śródmieścia (0..100). */
+  /** Pozycja na planie miasta (układ viewBox 160 x 100). */
   x: number;
   y: number;
   /** Czy kamera należy do 9 najbliższych znacznika BM. */
@@ -57,8 +57,11 @@ export interface MapsConfig {
   tarnogajOptionId: string;
   mapImage: AssetRef;
   tarnogajImage: AssetRef;
+  /** Podpis pinezki: adres, który BYTE_MASTER podał na czacie. */
   markerLabel: string;
-  /** Punkty kamer w Śródmieściu (12 punktów, z czego 9 w klastrze). */
+  /** Położenie pinezki na planie miasta (układ 160 x 100). */
+  marker: { x: number; y: number };
+  /** Punkty kamer z listy Śródmieścia (9 w klastrze wokół adresu BM, reszta rozrzucona po mieście). */
   srodmiesciePoints: MapCameraPoint[];
   /** Punkty na widoku Tarnogaju (daleko od znacznika BM). */
   tarnogajPoints: MapCameraPoint[];
@@ -125,7 +128,8 @@ export interface ScriptBuilderConfig {
     heading: string;
     label: string;
     placeholder: string;
-    maskedValue: string;
+    /** Hasło wpisane w pole (widoczne, żeby gracz je poznał; można je zmienić). */
+    value: string;
     confirmLabel: string;
     loadingSave: string;
     loadingProtect: string;

@@ -48,15 +48,34 @@ function finishLoader(ms = LOADER_MS) {
 
 describe('M9 czysta logika: mapsLogic i parkDroneLogic', () => {
   it('evaluateCameraSelection akceptuje dokładnie 9 kamer z klastra i odrzuca braki/nadmiar', () => {
-    const ok = evaluateCameraSelection(mapsConfig.srodmiesciePoints, { x1: 35, y1: 35, x2: 65, y2: 65 });
+    const ok = evaluateCameraSelection(mapsConfig.srodmiesciePoints, { x1: 58, y1: 31, x2: 88, y2: 61 });
     expect(ok.ok).toBe(true);
     expect(ok.selectedIds).toHaveLength(9);
 
-    const tooSmall = evaluateCameraSelection(mapsConfig.srodmiesciePoints, { x1: 45, y1: 45, x2: 60, y2: 60 });
+    const tooSmall = evaluateCameraSelection(mapsConfig.srodmiesciePoints, { x1: 66, y1: 40, x2: 80, y2: 55 });
     expect(tooSmall.ok).toBe(false);
 
-    const tooLarge = evaluateCameraSelection(mapsConfig.srodmiesciePoints, { x1: 5, y1: 5, x2: 95, y2: 95 });
+    const tooLarge = evaluateCameraSelection(mapsConfig.srodmiesciePoints, { x1: 40, y1: 20, x2: 100, y2: 70 });
     expect(tooLarge.ok).toBe(false);
+  });
+
+  it('klaster to dokładnie 9 kamer najbliżej adresu BM i da się go obrysować z zapasem', () => {
+    const { marker, srodmiesciePoints: pts } = mapsConfig;
+    const dist = (p: { x: number; y: number }) => Math.hypot(p.x - marker.x, p.y - marker.y);
+    const nearest9 = [...pts].sort((a, b) => dist(a) - dist(b)).slice(0, 9).map((p) => p.id).sort();
+    expect(nearest9).toEqual(pts.filter((p) => p.inCluster).map((p) => p.id).sort());
+    const cluster = pts.filter((p) => p.inCluster);
+    const box = {
+      left: Math.min(...cluster.map((p) => p.x)),
+      right: Math.max(...cluster.map((p) => p.x)),
+      top: Math.min(...cluster.map((p) => p.y)),
+      bottom: Math.max(...cluster.map((p) => p.y))
+    };
+    // Kamery spoza klastra co najmniej 6 jednostek od prostokąta klastra (miejsce na niedokładne obrysowanie).
+    for (const p of pts.filter((q) => !q.inCluster)) {
+      const gap = Math.max(box.left - p.x, p.x - box.right, box.top - p.y, p.y - box.bottom);
+      expect(gap, p.id).toBeGreaterThanOrEqual(6);
+    }
   });
 
   it('parkDroneLogic: ruch ogranicza granice sceny, resolveParkDrop rozróżnia czerwoną ławkę, inną ławkę i trawę', () => {
@@ -110,18 +129,21 @@ describe('M9 minigry (UI i kontrakt)', () => {
     tick(1200);
 
     const canvas = screen.getByTestId('maps-canvas') as unknown as SVGSVGElement;
-    canvas.getBoundingClientRect = () => ({ left: 0, top: 0, width: 100, height: 100, right: 100, bottom: 100, x: 0, y: 0, toJSON: () => {} });
+    // jsdom nie liczy geometrii SVG: 1 px ekranu = 1 jednostka planu miasta.
+    (canvas as unknown as { getScreenCTM: () => unknown }).getScreenCTM = () => ({
+      inverse: () => ({ a: 1, b: 0, c: 0, d: 1, e: 0, f: 0 })
+    });
 
     // Za mały prostokąt -> błąd
-    fireEvent.pointerDown(canvas, { button: 0, clientX: 45, clientY: 45, pointerId: 1 });
-    fireEvent.pointerMove(canvas, { clientX: 55, clientY: 55, pointerId: 1 });
-    fireEvent.pointerUp(canvas, { clientX: 55, clientY: 55, pointerId: 1 });
+    fireEvent.pointerDown(canvas, { button: 0, clientX: 68, clientY: 42, pointerId: 1 });
+    fireEvent.pointerMove(canvas, { clientX: 80, clientY: 54, pointerId: 1 });
+    fireEvent.pointerUp(canvas, { clientX: 80, clientY: 54, pointerId: 1 });
     expect(screen.getByTestId('maps-area-error')).toBeTruthy();
 
     // Poprawny prostokąt obejmujący 9 kamer w klastrze (35..65)
-    fireEvent.pointerDown(canvas, { button: 0, clientX: 35, clientY: 35, pointerId: 2 });
-    fireEvent.pointerMove(canvas, { clientX: 65, clientY: 65, pointerId: 2 });
-    fireEvent.pointerUp(canvas, { clientX: 65, clientY: 65, pointerId: 2 });
+    fireEvent.pointerDown(canvas, { button: 0, clientX: 58, clientY: 31, pointerId: 2 });
+    fireEvent.pointerMove(canvas, { clientX: 88, clientY: 61, pointerId: 2 });
+    fireEvent.pointerUp(canvas, { clientX: 88, clientY: 61, pointerId: 2 });
     tick(1300);
 
     // Złe hasło na pierwszą kamerę -> ostrzeżenie bez kary
@@ -244,9 +266,10 @@ describe('M9 minigry (UI i kontrakt)', () => {
     fireEvent.click(screen.getByText(scriptBuilderConfig.assembler.actionLabel));
     finishLoader();
 
-    // Pole hasła zamaskowane (type="password")
+    // Hasło widoczne w polu — gracz je poznaje
     const input = screen.getByLabelText(scriptBuilderConfig.passwordStep.label) as HTMLInputElement;
-    expect(input.type).toBe('password');
+    expect(input.type).toBe('text');
+    expect(input.value).toBe(scriptBuilderConfig.passwordStep.value);
     fireEvent.click(screen.getByText(scriptBuilderConfig.passwordStep.confirmLabel));
     finishLoader();
 

@@ -185,7 +185,6 @@ describe('Silnik: PoodleBrowser (tryb zakupu i rebuy) oraz CodeAssembler', () =>
       stageId: 'tor_buy',
       home: {
         brand: 'POODLE.COM',
-        prompt: 'POSZUKAM LIST',
         searchLabel: 'SZUKAJ',
         task: 'ZNAJDŹ LISTĘ.'
       },
