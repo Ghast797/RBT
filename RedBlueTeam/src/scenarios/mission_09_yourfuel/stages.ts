@@ -496,10 +496,10 @@ export const parkDroneConfig: ParkDroneConfig = {
   transmissionLabel: 'TRANSMISJA',
   controlsHint: 'Sterowanie: strzałki / WASD albo przyciski',
   benches: [
-    { id: 'red', label: 'Czerwona ławka', x: 500, y: 215, w: 68, h: 24, color: '#dc2626', isTarget: true },
-    { id: 'green_w', label: 'Zielona ławka (alejka zachodnia)', x: 260, y: 265, w: 64, h: 22, color: '#16a34a', isTarget: false },
-    { id: 'brown_e', label: 'Brązowa ławka (alejka wschodnia)', x: 740, y: 335, w: 64, h: 22, color: '#92400e', isTarget: false },
-    { id: 'green_s', label: 'Zielona ławka (alejka południowa)', x: 545, y: 475, w: 64, h: 22, color: '#15803d', isTarget: false }
+    { id: 'red', label: 'Czerwona ławka', x: 575, y: 227, w: 62, h: 58, color: '#dc2626', isTarget: true },
+    { id: 'green_w', label: 'Zielona ławka (alejka zachodnia)', x: 267, y: 258, w: 66, h: 28, color: '#16a34a', isTarget: false },
+    { id: 'brown_e', label: 'Brązowa ławka (alejka wschodnia)', x: 735, y: 344, w: 66, h: 26, color: '#92400e', isTarget: false },
+    { id: 'green_s', label: 'Zielona ławka (alejka południowa)', x: 545, y: 522, w: 26, h: 68, color: '#15803d', isTarget: false }
   ],
   dropDecision: {
     decisionNum: 5,

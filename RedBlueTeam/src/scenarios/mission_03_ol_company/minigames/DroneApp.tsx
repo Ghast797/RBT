@@ -175,9 +175,14 @@ export const DroneApp: React.FC<BlockProps<DroneConfig>> = ({ config, onDecision
   const usbState = useMissionStore((s) => s.customState[USB_STATE_KEY]) as UsbState | undefined;
   const usb = usbState ?? config.usbFallback;
 
-  // Miejsca aut na parkingu losuje się raz przy zamontowaniu (od nowa przy powtórce misji).
-  const cars = useShuffled(config.parkingCars);
-  const placed = useMemo(() => placeCars(cars), [cars]);
+  // Zdjęcie parkingu z assets/drone/ ma stałe pozycje aut (photoRect) — wtedy nie tasujemy miejsc.
+  const parkingUrl = resolveAsset(config.images.parking.group, config.images.parking.name);
+  const usePhotoHitboxes = Boolean(parkingUrl) && config.parkingCars.every((c) => Boolean(c.photoRect));
+
+  // Miejsca aut na parkingu losuje się raz przy zamontowaniu (tylko dla wariantu wektorowego bez zdjęcia).
+  const shuffledCars = useShuffled(config.parkingCars);
+  const cars = usePhotoHitboxes ? config.parkingCars : shuffledCars;
+  const placed = useMemo(() => placeCars(cars, undefined, usePhotoHitboxes), [cars, usePhotoHitboxes]);
 
   // Plan miasta z assets/drone/ rozciągnięty na całe pole; brak pliku = plan wektorowy silnika.
   const cityMapUrl = resolveAsset(config.images.cityMap.group, config.images.cityMap.name);

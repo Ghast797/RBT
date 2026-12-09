@@ -505,14 +505,14 @@ const droneMapLocations: DroneMapLocation[] = [
 
 // 8 aut w dwóch rzędach po 4: 5 z dokumentu + 3 łudząco podobne do auta ofiary (opis BM ma mieć znaczenie).
 const droneParkingCars: DroneCar[] = [
-  { id: 'car_suv', desc: 'CIEMNY SUV', shape: 'suv', body: '#1f2937', roof: '#1f2937', tier: 'critical' },
-  { id: 'car_white_sedan', desc: 'BIAŁY SEDAN Z BIAŁYM DACHEM', shape: 'sedan', body: '#f8fafc', roof: '#f8fafc', tier: 'critical' },
-  { id: 'car_target', desc: 'BIAŁY SAMOCHÓD Z CZERWONYM DACHEM', shape: 'hatchback', body: '#f8fafc', roof: '#dc2626', tier: 'ideal' },
-  { id: 'car_green_hatch', desc: 'ZIELONY HATCHBACK', shape: 'hatchback', body: '#15803d', roof: '#15803d', tier: 'critical' },
-  { id: 'car_silver_sedan', desc: 'SREBRNY SEDAN', shape: 'sedan', body: '#94a3b8', roof: '#94a3b8', tier: 'critical' },
-  { id: 'car_red_hatch', desc: 'CZERWONY HATCHBACK Z BIAŁYM DACHEM', shape: 'hatchback', body: '#dc2626', roof: '#f8fafc', tier: 'critical' },
-  { id: 'car_orange_van', desc: 'POMARAŃCZOWY VAN', shape: 'van', body: '#f97316', roof: '#f97316', tier: 'critical' },
-  { id: 'car_black_wagon', desc: 'CZARNE KOMBI', shape: 'wagon', body: '#0f172a', roof: '#0f172a', tier: 'critical' }
+  { id: 'car_suv', desc: 'CIEMNY SUV', shape: 'suv', body: '#1f2937', roof: '#1f2937', tier: 'critical', photoRect: { x: 194, y: 16, w: 55, h: 118 } },
+  { id: 'car_white_sedan', desc: 'BIAŁY SEDAN Z BIAŁYM DACHEM', shape: 'sedan', body: '#f8fafc', roof: '#f8fafc', tier: 'critical', photoRect: { x: 316, y: 18, w: 49, h: 116 } },
+  { id: 'car_orange_van', desc: 'POMARAŃCZOWY VAN', shape: 'van', body: '#f97316', roof: '#f97316', tier: 'critical', photoRect: { x: 433, y: 10, w: 52, h: 127 } },
+  { id: 'car_green_hatch', desc: 'ZIELONY HATCHBACK', shape: 'hatchback', body: '#15803d', roof: '#15803d', tier: 'critical', photoRect: { x: 551, y: 29, w: 51, h: 100 } },
+  { id: 'car_target', desc: 'BIAŁY SAMOCHÓD Z CZERWONYM DACHEM', shape: 'hatchback', body: '#f8fafc', roof: '#dc2626', tier: 'ideal', photoRect: { x: 194, y: 260, w: 54, h: 108 } },
+  { id: 'car_silver_sedan', desc: 'SREBRNY SEDAN', shape: 'sedan', body: '#94a3b8', roof: '#94a3b8', tier: 'critical', photoRect: { x: 316, y: 259, w: 50, h: 116 } },
+  { id: 'car_red_hatch', desc: 'CZERWONY HATCHBACK Z BIAŁYM DACHEM', shape: 'hatchback', body: '#dc2626', roof: '#f8fafc', tier: 'critical', photoRect: { x: 434, y: 263, w: 51, h: 102 } },
+  { id: 'car_black_wagon', desc: 'CZARNE KOMBI', shape: 'wagon', body: '#0f172a', roof: '#0f172a', tier: 'critical', photoRect: { x: 551, y: 258, w: 53, h: 122 } }
 ];
 
 const ADDRESS_FEEDBACK = {

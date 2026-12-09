@@ -8,7 +8,7 @@ Plik stanu procesu (skill `rbt-proces-misji`). Każdy krok aktualizuje go na ko�
 - [x] 2. Dopracowanie → `scenario.md` zatwierdzony przez właściciela (data: 03.12.2026)
 - [x] 3. Implementacja → kod, testy, paczka SCORM (ukończono 03.12.2026: wszystkie 5 minigier w tym `//SCAM`, testy, paczki SCORM, weryfikacja w przeglądarce)
 - [x] 4. QA → `docs/qa.md` bez otwartych W i S (ukończono 03.12.2026: 2 rundy, decyzje właściciela wdrożone; zostaje akceptacja nowych tekstów interfejsu)
-- [ ] 5. Książka i quiz → `docs/moodle-ksiazki/misja_07/`, `quizy.gift`
+- [x] 5. Książka i quiz → `docs/moodle-ksiazki/robocze/misja_7.md` → `misja_7/` (6 rozdz., `ksiazka-misja-7.zip`, teksty właściciela 09.12.2026), `quizy.gift` (4 pyt., kategoria „Misja 7”) — quiz zatwierdzony wstępnie 09.12.2026, uwagi po próbie w Moodle
 - [ ] 6. Wdrożenie w Moodle i test w firmie (data: …)
 
 ## Czeka na właściciela

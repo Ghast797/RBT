@@ -7,23 +7,20 @@ description: Krok 5 wdrażania misji HACKERS.OS — przygotowuje do Moodle ksią
 
 Struktura lekcji w kursie i stan wdrożenia: `RedBlueTeam/docs/moodle-ksiazki/plan-kursu.md`. Jedna lekcja = **SCORM misji → Książka → Quiz**. Książka odblokowuje się po ukończeniu SCORM, quiz po obejrzeniu książki. Robisz ten krok po QA, żeby materiały opisywały ostateczną wersję gry.
 
-Wzorce: `RedBlueTeam/docs/moodle-ksiazki/misja_4/` (rozdziały), `ksiazka-misja-4.zip` (paczka), `quizy.gift` (kategoria „Misja 4 – Energy Rock”).
+Wzorce: `RedBlueTeam/docs/moodle-ksiazki/robocze/misja_1.md`…`misja_4.md` (treść; format w `robocze/README.md`), `quizy.gift` (kategorie „Misja 1–4”).
 
 ## Źródła treści, w tej kolejności
 
-1. Slajdy podsumowania z gry VR: sekcja „Zakończenie i podsumowanie z VR” w `docs/scenariusz-vr.md` misji. Gdy VR ma takie slajdy, książka przenosi je 1:1.
-2. Lekcje „Obrona” z raportu misji (`data/missionXX.json`, `step6.choices[].defense`).
-3. Baza wiedzy misji `docs/moodle-baza-wiedzy.md`, jeśli istnieje.
+1. Lekcje „Obrona” z raportu misji (`data/missionXX.json`, `step6.choices[].defense`). Każda ma swoje miejsce w książce.
+2. Uwagi „do książki” w `docs/status.md` misji (QA, audyt merytoryczny).
+3. Slajdy VR (`docs/scenariusz-vr.md`, „Zakończenie i podsumowanie z VR”) są tylko inspiracją, nie przenosi się ich 1:1.
 
-Treść jest obronna: czego pracownik ma pilnować i co zrobić. Zasady: skill `rbt-kontekst-kursu`.
+Treść jest obronna: czego pracownik ma pilnować i co zrobić. Kurs jest produktem dla wielu firm, więc zgłoszenie opisuj ogólnie („zgodnie z procedurą w twojej firmie”), bez nazwy działu. Zasady: skill `rbt-kontekst-kursu`.
 
 ## Kroki
 
-1. **Rozdziały.** 4–5 plików `RedBlueTeam/docs/moodle-ksiazki/misja_N/01.html`, `02.html`… Jeden rozdział = jeden slajd: tytuł `<h2>` + 1–3 krótkie zdania albo lista. Przedostatni: „Podsumowując – na co należy uważać” (lista). Ostatni: „Chcesz uniknąć hakowania?” jak w poprzednich misjach. Szkielet pliku skopiuj z `misja_4/01.html` (`<title>` = tytuł rozdziału).
-2. **Paczka do importu.** Płaski ZIP z samymi plikami HTML (Moodle: Książka → Importuj rozdziały):
-   ```powershell
-   Compress-Archive -Path RedBlueTeam\docs\moodle-ksiazki\misja_N\*.html -DestinationPath RedBlueTeam\docs\moodle-ksiazki\ksiazka-misja-N.zip -Force
-   ```
+1. **Treść do edycji.** `RedBlueTeam/docs/moodle-ksiazki/robocze/misja_N.md`. `## Tytuł` to jeden rozdział (slajd). W rozdziale 2–4 zdania: sygnał ataku, działanie, ewentualnie dlaczego. Liczba rozdziałów dowolna, bez wstępu o przebiegu misji. Przedostatni rozdział: „Podsumowując – na co należy uważać” (lista). Ostatni: „Chcesz uniknąć hakowania?” z odesłaniem do Bazy wiedzy. Uwagi do właściciela piszesz w liniach `>`. Właściciel poprawia plik sam.
+2. **HTML, ZIP i Baza wiedzy.** Po akceptacji, w `RedBlueTeam/`: `node scripts/moodle-book.mjs --mission=N --baza=1,2,…,N`. Skrypt tworzy rozdziały `misja_N/NN.html`, `ksiazka-misja-N.zip`, `baza_wiedzy/` i `baza-wiedzy.zip`.
 3. **Quiz.** Dopisz do `quizy.gift` nową kategorię `$CATEGORY: $course$/top/Misja N – <Nazwa>` i 3–5 pytań `::MN-k <krótki tytuł>::`. Każde pytanie:
    - sprawdza treść jednego rozdziału książki (pytanie bez pokrycia w książce wypada),
    - dotyczy rozpoznania albo reakcji pracownika, w sytuacji z życia,

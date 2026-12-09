@@ -167,21 +167,26 @@ export const DroneCamera: React.FC<DroneCameraProps> = ({
         </defs>
 
         <rect width={width} height={height} fill="url(#droneAsphalt)" />
-        {imageUrl && <image href={imageUrl} width={width} height={height} preserveAspectRatio="xMidYMid slice" />}
-        {/* krawężniki na brzegach sceny */}
-        <rect width={width} height={14} fill="#2b3643" />
-        <rect y={height - 14} width={width} height={14} fill="#2b3643" />
+        {imageUrl ? (
+          <image href={imageUrl} width={width} height={height} preserveAspectRatio="xMidYMid slice" />
+        ) : (
+          <>
+            {/* krawężniki na brzegach sceny */}
+            <rect width={width} height={14} fill="#2b3643" />
+            <rect y={height - 14} width={width} height={14} fill="#2b3643" />
 
-        {/* linie miejsc: rząd górny otwarty ku jezdni od dołu, dolny od góry */}
-        {slots.map((s, i) => {
-          const top = i < 4;
-          const d = top
-            ? `M ${s.x} ${s.y + s.h} L ${s.x} ${s.y} L ${s.x + s.w} ${s.y} L ${s.x + s.w} ${s.y + s.h}`
-            : `M ${s.x} ${s.y} L ${s.x} ${s.y + s.h} L ${s.x + s.w} ${s.y + s.h} L ${s.x + s.w} ${s.y}`;
-          return <path key={i} d={d} fill="none" stroke="#cbd5e1" strokeOpacity={0.55} strokeWidth={3} />;
-        })}
-        {/* oś jezdni */}
-        <line x1={20} y1={LANE_Y} x2={width - 20} y2={LANE_Y} stroke="#eab308" strokeOpacity={0.55} strokeWidth={3} strokeDasharray="26 18" />
+            {/* linie miejsc: rząd górny otwarty ku jezdni od dołu, dolny od góry */}
+            {slots.map((s, i) => {
+              const top = i < 4;
+              const d = top
+                ? `M ${s.x} ${s.y + s.h} L ${s.x} ${s.y} L ${s.x + s.w} ${s.y} L ${s.x + s.w} ${s.y + s.h}`
+                : `M ${s.x} ${s.y} L ${s.x} ${s.y + s.h} L ${s.x + s.w} ${s.y + s.h} L ${s.x + s.w} ${s.y}`;
+              return <path key={i} d={d} fill="none" stroke="#cbd5e1" strokeOpacity={0.55} strokeWidth={3} />;
+            })}
+            {/* oś jezdni */}
+            <line x1={20} y1={LANE_Y} x2={width - 20} y2={LANE_Y} stroke="#eab308" strokeOpacity={0.55} strokeWidth={3} strokeDasharray="26 18" />
+          </>
+        )}
 
         {placed.map(({ car, rect }) => (
           <g
@@ -202,7 +207,11 @@ export const DroneCamera: React.FC<DroneCameraProps> = ({
             }
             className="focus:outline-none"
           >
-            <CarTopDown shape={car.shape} body={car.body} roof={car.roof} />
+            {imageUrl ? (
+              <rect width={rect.w} height={rect.h} rx={10} fill="transparent" />
+            ) : (
+              <CarTopDown shape={car.shape} body={car.body} roof={car.roof} />
+            )}
           </g>
         ))}
 

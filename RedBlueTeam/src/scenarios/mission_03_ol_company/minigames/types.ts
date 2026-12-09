@@ -300,6 +300,8 @@ export interface DroneCar {
   body: string;
   roof: string;
   tier: ChoiceOutcome;
+  /** Dokładny hitbox auta na zdjęciu `assets/drone/parking.*` w układzie `PARKING_SCENE` (800×390). */
+  photoRect?: { x: number; y: number; w: number; h: number };
 }
 
 /**

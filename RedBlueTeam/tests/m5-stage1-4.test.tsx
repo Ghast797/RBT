@@ -44,7 +44,7 @@ const clonerConfig: PageClonerConfig = {
 describe('Misja 5 Etap 1 — IntelPdfApp (//FILIP_WOJCIK_BIALY_WYWIAD.PDF)', () => {
   afterEach(cleanup);
 
-  it('renderuje nazwę pliku, wyróżnione WAŻNE INFORMACJE, 4 punkty OSINT i zastępnik ImageSlot', () => {
+  it('renderuje nazwę pliku, wyróżnione WAŻNE INFORMACJE, 4 punkty OSINT i portret celu (grafika dostarczona)', () => {
     const onDecision = vi.fn();
     const onComplete = vi.fn();
     render(<IntelPdfApp config={intelConfig} onDecision={onDecision} onComplete={onComplete} />);
@@ -54,7 +54,8 @@ describe('Misja 5 Etap 1 — IntelPdfApp (//FILIP_WOJCIK_BIALY_WYWIAD.PDF)', () 
     for (const point of intelConfig.points) {
       expect(screen.getByText(point)).toBeTruthy();
     }
-    expect(screen.getByText('assets/intel/filip_wojcik.png')).toBeTruthy();
+    // Portret jest dostarczony (assets/intel/filip_wojcik.*), więc zamiast zastępnika renderuje się obraz.
+    expect(screen.getByAltText(/PORTRET CELU/).tagName).toBe('IMG');
   });
 
   it('kliknięcie ZAMKNIJ DOKUMENT wywołuje onComplete() i nie zgłasza decyzji', () => {
@@ -94,7 +95,8 @@ describe('Misja 5 Etap 4 — PageClonerApp (//PRZYGOTOWANIE_STRONY)', () => {
     expect(screen.getByTestId('fake-url-bar').textContent).toBe('//MAIL.ARCHIWUMBCORP.BIZ/LOGIN');
     expect(screen.getByTestId('original-url-bar').textContent).toBe('//MAIL.BCORP.BIZ/LOGIN');
     expect(screen.getAllByText('BCORP BANK © 2024')).toHaveLength(2);
-    expect(screen.getByText('assets/site/bcorp_logo.png')).toBeTruthy();
+    // Logo jest dostarczone (assets/site/bcorp_logo.svg): obie strony pokazują obraz, nie zastępnik.
+    expect(screen.getByAltText('BCORP SYSTEM POCZTY').tagName).toBe('IMG');
 
     act(() => {
       useMissionStore.setState({

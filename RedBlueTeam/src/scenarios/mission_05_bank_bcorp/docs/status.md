@@ -8,7 +8,7 @@ Plik stanu procesu (skill `rbt-proces-misji`). Każdy krok aktualizuje go na ko�
 - [x] 2. Dopracowanie → `scenario.md` zatwierdzony przez właściciela (data: 27.11.2026)
 - [x] 3. Implementacja → kod, testy, paczka SCORM (commit: `7dba80d`)
 - [x] 4. QA → `docs/qa.md` bez otwartych W i S (rund: 2, zamknięte 27.11.2026)
-- [x] 5. Książka i quiz → `docs/moodle-ksiazki/misja_5/` (6 rozdz., `ksiazka-misja-5.zip`), `quizy.gift` (5 pyt., kategoria „Misja 5 – Bank Bcorp”); teksty zatwierdzone przez właściciela 27.11.2026
+- [x] 5. Książka i quiz → `docs/moodle-ksiazki/misja_5/` (6 rozdz., `ksiazka-misja-5.zip`), `quizy.gift` (5 pyt., kategoria „Misja 5 – Bank Bcorp”); teksty zatwierdzone przez właściciela 27.11.2026; 09.12.2026 książka przepisana w `robocze/misja_5.md` (8 rozdz., teksty właściciela), quiz bez zmian
 - [ ] 6. Wdrożenie w Moodle i test w firmie (data: …)
 
 ## Czeka na właściciela

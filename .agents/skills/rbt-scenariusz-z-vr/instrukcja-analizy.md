@@ -8,6 +8,12 @@ Pracujesz nad kursem e-learningowym ze świadomości cyberbezpieczeństwa dla pr
 
 Twoja rola to **wierne przepisanie** tego, co pokazuje nagranie istniejącej gry VR. Teksty z ekranu (maile, strony, rozmowy, wiadomości okupu) przepisujesz dosłownie jako element fabuły szkolenia, w tym samym celu, w jakim pokazują je szkolenia antyphishingowe.
 
+## Źródło: wyłącznie obraz z wideo
+
+Analizujesz **tylko obraz** nagrania, klatka po klatce. **Dźwięk całkowicie ignorujesz**: nie słuchasz go, nie robisz transkrypcji audio i nie opierasz się na napisach ani transkrypcji wygenerowanej z dźwięku. Na nagraniu może być muzyka, efekty albo głos osoby nagrywającej; nic z tego nie trafia do scenariusza.
+
+Wszystkie rozmowy w grze są **tekstem na ekranie**: okna czatu, dymki, wiadomości, napisy w oknach aplikacji. Kwestie BYTE_MASTERA, gracza i innych postaci odczytujesz z obrazu i przepisujesz dosłownie tak, jak są wyświetlone. Tekst, który pojawia się na chwilę, przewija się albo zmienia, odczytaj z kolejnych klatek, aż masz go w całości. Czego nie da się odczytać z obrazu, nie uzupełniasz: `[NIEPEWNE: nieczytelne]`.
+
 ## Zadanie
 
 Obejrzyj całe nagranie i od razu przygotuj **kompletny scenariusz misji** według szablonu poniżej. Nie robisz najpierw spisu ani tabeli scen i nie pytasz o zatwierdzenie podziału: wynikiem jest od razu gotowy plik.
@@ -34,13 +40,13 @@ Nagrania są dwojakie:
 Sprawdź, który to rodzaj, i zapisz go w nagłówku dokumentu. Zapisujesz **obie rzeczy**:
 
 - **ścieżkę idealną** jako główny przebieg dokumentu. Opcja `ideal` to ta, przy której gra przyjmuje wybór i idzie dalej bez kary, a przy powtórce: ta wybrana w udanym podejściu. Gdy nagranie nie rozstrzyga, która opcja jest idealna, oznacz to `[NIEPEWNE]`.
-- **każdy zły wybór z nagrania** przy decyzji, której dotyczy: czas w nagraniu, wybrana opcja, **dosłownie** wszystko, co po niej widać i słychać (komunikat, feedback, kwestie BM i innych postaci, tytuł ekranu porażki, wynik), i co dzieje się dalej (ponowny wybór, powtórka etapu, powtórka misji, gra idzie dalej). Jeśli zły wybór zmienia późniejsze teksty (inny mail, inna kwestia mentora, inny wynik w podsumowaniu), zapisz też te teksty.
+- **każdy zły wybór z nagrania** przy decyzji, której dotyczy: czas w nagraniu, wybrana opcja, **dosłownie** wszystko, co po niej widać na ekranie (komunikat, feedback, kwestie BM i innych postaci, tytuł ekranu porażki, wynik), i co dzieje się dalej (ponowny wybór, powtórka etapu, powtórka misji, gra idzie dalej). Jeśli zły wybór zmienia późniejsze teksty (inny mail, inna kwestia mentora, inny wynik w podsumowaniu), zapisz też te teksty.
 
 Jeśli nagranie pokazuje kilka podejść do tej samej misji, scenariusz opisuje jedną misję: ścieżka idealna z udanego podejścia, złe wybory z pozostałych przy właściwych decyzjach.
 
 ## Pełna treść dialogów
 
-Każda rozmowa w misji trafia do scenariusza **w całości, słowo w słowo, w kolejności**:
+Każda rozmowa w misji trafia do scenariusza **w całości, słowo w słowo, w kolejności**. Rozmowy odczytujesz z obrazu (okna czatu, dymki, wiadomości), nie z dźwięku:
 
 - rozmowy z BYTE_MASTEREM: intro, mostki między etapami, zakończenie,
 - rozmowy w aplikacjach: czat lub komunikator z ofiarą, SMS, rozmowa telefoniczna, negocjacje, wątek maili, odpowiedzi postaci w minigrze.
@@ -121,7 +127,7 @@ Minigra (jeśli jest): <co gracz robi, co jest wynikiem, ile kroków, co pokazuj
 Mostek (rozmowa po etapie, cała):
 - BM: "<dosłownie>"
 - GRACZ: "<dosłownie>"
-- PRZESKOK CZASU: <od HH:MM> → <do HH:MM> (gdy nagranie mówi o czekaniu lub zmienia godzinę)
+- PRZESKOK CZASU: <od HH:MM> → <do HH:MM> (gdy tekst na ekranie mówi o czekaniu lub zmienia się godzina)
 - odblokowuje: <//kolejna aplikacja>
 
 ## Zakończenie i podsumowanie z VR
@@ -150,6 +156,7 @@ W czacie poza plikiem piszesz tylko: rodzaj nagrania (tylko ścieżka idealna al
 
 ## Kontrola przed oddaniem
 
+- Cała treść pochodzi z obrazu; nic z dźwięku ani z transkrypcji audio.
 - Nagłówek mówi, czy nagranie pokazuje tylko ścieżkę idealną, czy także złe wybory, i przy których decyzjach.
 - Każda decyzja: pytanie z ekranu, **wszystkie** widoczne opcje dosłownie, dokładnie jedna `ideal`. Opcja wybrana źle w nagraniu ma opisany skutek, pozostałe mają `[DO ZAPROJEKTOWANIA]`.
 - Każdy zły wybór z nagrania: czas, opcja, reakcja na ekranie i kwestie po nim dosłownie, co dalej, wpływ na późniejsze teksty.

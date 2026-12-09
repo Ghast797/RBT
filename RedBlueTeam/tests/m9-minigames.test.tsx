@@ -360,12 +360,12 @@ describe('M9 minigry (UI i kontrakt)', () => {
         />
       </ActiveAppProvider>
     );
-    // Start (140, 490) -> czerwona ławka (500, 215): w prawo ~1.56s, w górę ~1.2s
+    // Start (140, 490) -> czerwona ławka (575, 227): w prawo ~1.89s, w górę ~1.14s
     fireEvent.keyDown(window, { key: 'd' });
-    tick(1570);
+    tick(1890);
     fireEvent.keyUp(window, { key: 'd' });
     fireEvent.keyDown(window, { key: 'w' });
-    tick(1200);
+    tick(1140);
     fireEvent.keyUp(window, { key: 'w' });
 
     const afterPos = screen.getByTestId('park-drone-reticle').getAttribute('transform');

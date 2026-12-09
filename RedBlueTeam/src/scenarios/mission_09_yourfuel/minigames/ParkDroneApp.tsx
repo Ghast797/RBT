@@ -210,39 +210,30 @@ const ParkFlightView: React.FC<{
                 </g>
               )}
 
-              {/* Ławki w parku (czerwona ławka na placu + ławki w innych kolorach przy alejkach) */}
-              {config.benches.map((b) => (
-                <g key={b.id} data-testid={`park-bench-${b.id}`}>
-                  <rect
-                    x={b.x - b.w / 2 + 3}
-                    y={b.y - b.h / 2 + 4}
-                    width={b.w}
-                    height={b.h}
-                    rx={4}
-                    fill="#000"
-                    opacity={0.35}
-                  />
-                  <rect
-                    x={b.x - b.w / 2}
-                    y={b.y - b.h / 2}
-                    width={b.w}
-                    height={b.h}
-                    rx={4}
-                    fill={b.color}
-                    stroke="#0f172a"
-                    strokeWidth={2}
-                  />
-                  <line
-                    x1={b.x - b.w / 2 + 4}
-                    y1={b.y}
-                    x2={b.x + b.w / 2 - 4}
-                    y2={b.y}
-                    stroke="#ffffff"
-                    strokeOpacity={0.25}
-                    strokeWidth={1.5}
-                  />
-                </g>
-              ))}
+              {/* Ławki w parku: gdy wczytane jest zdjęcie z realnymi ławkami, zostawiamy tylko przezroczysty hitbox; w wariancie SVG rysujemy listwy */}
+              {config.benches.map((b) => {
+                const bx = b.x - b.w / 2;
+                const by = b.y - b.h / 2;
+                if (parkUrl) {
+                  return (
+                    <g key={b.id} data-testid={`park-bench-${b.id}`}>
+                      <rect x={bx} y={by} width={b.w} height={b.h} fill="transparent" />
+                    </g>
+                  );
+                }
+                return (
+                  <g key={b.id} data-testid={`park-bench-${b.id}`}>
+                    <rect x={bx + 4} y={by + 5} width={b.w} height={b.h} rx={3} fill="#000" opacity={0.42} />
+                    <rect x={bx} y={by} width={b.w} height={b.h} rx={2.5} fill="#1e293b" stroke="#0f172a" strokeWidth={1.2} />
+                    <rect x={bx + 3} y={by + 2.5} width={b.w - 6} height={5} rx={1} fill={b.color} />
+                    <rect x={bx + 3} y={by + 9} width={b.w - 6} height={5.5} rx={1} fill={b.color} opacity={0.92} />
+                    <rect x={bx + 3} y={by + 16} width={b.w - 6} height={5.5} rx={1} fill={b.color} opacity={0.82} />
+                    <line x1={bx + 4} y1={by + 3.5} x2={bx + b.w - 4} y2={by + 3.5} stroke="#ffffff" strokeOpacity={0.32} strokeWidth={1} />
+                    <rect x={bx + 1} y={by + 1.5} width={3} height={b.h - 3} rx={1} fill="#334155" />
+                    <rect x={bx + b.w - 4} y={by + 1.5} width={3} height={b.h - 3} rx={1} fill="#334155" />
+                  </g>
+                );
+              })}
 
               {/* Zrzucona obudowa dysku */}
               {droppedAt && (

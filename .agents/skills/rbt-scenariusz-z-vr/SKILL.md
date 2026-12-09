@@ -13,13 +13,13 @@ Zasady analizy i szablon wyniku są w [`instrukcja-analizy.md`](instrukcja-anali
 2. **Tryb pracy.** Sprawdź, co jest w `docs/`:
    - jest `scenariusz-vr.md` z Gemini → **tryb weryfikacji** (krok 4),
    - jest tylko nagranie → **tryb analizy** (krok 3).
-3. **Analiza.** Spróbuj obejrzeć nagranie. Gdy nie możesz go odczytać, powiedz to wprost i zaproponuj jedno z dwóch:
+3. **Analiza.** Spróbuj obejrzeć nagranie. Analizujesz tylko obraz: rozmowy są tekstem na ekranie, dźwięk ignorujesz (zasady: sekcja „Źródło: wyłącznie obraz z wideo” w instrukcji). Gdy nie możesz go odczytać, powiedz to wprost i zaproponuj jedno z dwóch:
    - wyciągnięcie klatek (`ffmpeg -i nagranie.mp4 -vf fps=1/2 klatki/%04d.png` do katalogu tymczasowego poza repo) i analizę obrazów,
    - zrobienie kroku w Gemini z `instrukcja-analizy.md` i powrót tutaj w trybie weryfikacji.
 
    Od razu pisz cały scenariusz według szablonu z instrukcji, bez wcześniejszego spisu scen. Zapisz go do `docs/scenariusz-vr.md` (bez bloku kodu i bez dzielenia na części) i przekaż właścicielowi w czacie jako plik do pobrania (w Claude Code: `SendUserFile`).
 4. **Weryfikacja wyniku Gemini.** Porównaj `scenariusz-vr.md` z nagraniem albo klatkami. Szukaj:
-   - streszczonych albo uciętych dialogów — z BM i w aplikacjach każda kwestia ma być w całości,
+   - streszczonych albo uciętych dialogów — z BM i w aplikacjach każda kwestia ma być w całości, dosłownie jak na ekranie, a nie z dźwięku nagrania,
    - złych wyborów z nagrania, których plik nie zapisuje albo oznacza jako `[DO ZAPROJEKTOWANIA]`, i błędnie wskazanej opcji `ideal` (np. wybór z nieudanego podejścia),
    - brakujących opcji, opcji nie dosłownie, materiałów z ekranu (maile, adresy, nazwiska), więcej niż jednej `ideal` w decyzji.
 

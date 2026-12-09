@@ -565,7 +565,8 @@ describe('Misja 5 Etap 6 — VishingApp (//ROZMOWA)', () => {
     expect(screen.getByTestId('phase2-fake-url').textContent).toBe('//MAIL.ARCHIWUMBCORP.BIZ/LOGIN');
     expect(screen.getByTestId('phase2-original-url').textContent).toBe('//MAIL.BCORP.BIZ/LOGIN');
     expect(screen.getAllByText('BCORP BANK © 2024')).toHaveLength(2);
-    expect(screen.getAllByText('assets/site/bcorp_logo.png')).toHaveLength(2);
+    // Logo jest dostarczone (assets/site/bcorp_logo.svg): obie strony pokazują obraz, nie zastępnik.
+    expect(screen.getAllByAltText('BCORP SYSTEM POCZTY')).toHaveLength(2);
     expect(screen.getByText('OK, DAJ MI CHWILĘ')).toBeTruthy();
 
     const loginBtn = screen.getByRole('button', { name: /^ZALOGUJ$/i }) as HTMLButtonElement;

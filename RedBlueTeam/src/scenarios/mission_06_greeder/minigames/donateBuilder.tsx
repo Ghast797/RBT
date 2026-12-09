@@ -90,17 +90,30 @@ export const DonatePreview: React.FC<{
       <div
         data-testid="donate-page"
         data-theme={red ? 'red' : 'plain'}
-        className={`flex-1 min-h-0 flex flex-col font-sans transition-colors duration-700 ${
-          red ? 'bg-gradient-to-br from-[#4c0519] via-[#7f1d1d] to-[#3b0712] text-white' : 'bg-slate-100 text-slate-900'
+        className={`flex-1 min-h-0 flex flex-col font-sans transition-all duration-700 ${
+          red ? 'text-white' : 'bg-slate-100 text-slate-900'
         }`}
+        style={
+          red
+            ? {
+                background: 'linear-gradient(135deg, #4a081e 0%, #7a1433 52%, #290510 100%)'
+              }
+            : undefined
+        }
       >
         {red && (
-          <nav key="tabs" data-testid="donate-tabs" className={`shrink-0 flex gap-1 px-4 pt-3 ${fresh}`}>
+          <nav
+            key="tabs"
+            data-testid="donate-tabs"
+            className={`shrink-0 flex items-center gap-1.5 px-4 pt-3 border-b border-amber-200/25 ${fresh}`}
+          >
             {preview.tabs.map((tab, i) => (
               <span
                 key={tab}
-                className={`px-3 py-1 rounded-t-md text-xs font-black tracking-wider ${
-                  i === 0 ? 'bg-white text-[#7f1d1d]' : 'bg-white/15 text-rose-100'
+                className={`px-3.5 py-1.5 rounded-t-md text-xs font-black tracking-wider ${
+                  i === 0
+                    ? 'bg-amber-100 text-[#5c0a24] shadow-sm'
+                    : 'bg-black/25 text-amber-100/80 border-t border-x border-amber-200/15'
                 }`}
               >
                 {tab}
@@ -109,7 +122,7 @@ export const DonatePreview: React.FC<{
           </nav>
         )}
 
-        <div className={`flex-1 min-h-0 flex items-center gap-4 px-5 py-3 ${red ? 'border-t-2 border-white/80' : ''}`}>
+        <div className={`flex-1 min-h-0 flex items-center gap-5 px-5 py-4`}>
           {level === 0 ? (
             <div data-testid="donate-empty" className="flex-1 flex flex-col gap-3" aria-hidden="true">
               <div className="h-6 w-3/4 rounded bg-slate-300" />
@@ -120,17 +133,30 @@ export const DonatePreview: React.FC<{
             </div>
           ) : (
             <>
-              <div key="content" className={`flex-1 min-w-0 flex flex-col gap-2 ${level === 1 ? fresh : ''}`}>
-                <h3 className={`text-lg sm:text-xl font-black leading-tight tracking-wide ${red ? 'text-white' : 'text-slate-900'}`}>
+              <div key="content" className={`flex-1 min-w-0 flex flex-col gap-2.5 ${level === 1 ? fresh : ''}`}>
+                {red && (
+                  <span className="inline-flex items-center self-start px-2.5 py-0.5 rounded-full text-xs font-black tracking-widest uppercase bg-amber-200/15 text-amber-200 border border-amber-200/30">
+                    GALA CHARYTATYWNA · GRAND HOTEL
+                  </span>
+                )}
+                <h3
+                  className={`text-lg sm:text-xl font-black leading-tight tracking-wide ${
+                    red ? 'text-amber-50' : 'text-slate-900'
+                  }`}
+                >
                   {preview.heading}
                 </h3>
-                <p className={`text-sm font-bold ${red ? 'text-rose-200' : 'text-slate-600'}`}>{preview.subtitle}</p>
-                <p className={`text-xs sm:text-sm leading-snug ${red ? 'text-rose-50' : 'text-slate-700'}`}>{preview.body}</p>
-                <div className="pt-1 flex flex-col items-start gap-1.5">
+                <p className={`text-sm font-bold ${red ? 'text-amber-200/90' : 'text-slate-600'}`}>{preview.subtitle}</p>
+                <p className={`text-xs sm:text-sm leading-relaxed ${red ? 'text-rose-100/90' : 'text-slate-700'}`}>
+                  {preview.body}
+                </p>
+                <div className="pt-1.5 flex flex-col items-start gap-2">
                   <span
                     data-testid="donate-button"
-                    className={`px-6 py-2 rounded-md text-sm font-black tracking-wider shadow ${
-                      red ? 'bg-white text-[#7f1d1d]' : 'bg-slate-800 text-white'
+                    className={`px-6 py-2.5 rounded-lg text-sm font-black tracking-wider shadow-lg ${
+                      red
+                        ? 'bg-gradient-to-r from-amber-200 to-amber-100 text-[#5c0a24] border border-amber-100'
+                        : 'bg-slate-800 text-white'
                     }`}
                   >
                     {preview.donateButton}
@@ -140,7 +166,7 @@ export const DonatePreview: React.FC<{
                       key="account"
                       data-testid="donate-account"
                       className={`px-3 py-1.5 rounded-md border flex flex-wrap items-center gap-x-2 text-xs ${fresh} ${
-                        red ? 'border-white/40 bg-black/25' : 'border-slate-300 bg-white'
+                        red ? 'border-amber-200/35 bg-black/30 text-amber-50' : 'border-slate-300 bg-white'
                       }`}
                     >
                       <span className="font-bold opacity-80">{preview.accountLabel}</span>
@@ -150,9 +176,13 @@ export const DonatePreview: React.FC<{
                 </div>
               </div>
               {red && (
-                <div key="image" data-testid="donate-image" className={`shrink-0 w-28 h-32 sm:w-32 sm:h-36 ${fresh}`}>
+                <div
+                  key="image"
+                  data-testid="donate-image"
+                  className={`shrink-0 w-36 h-48 sm:w-40 sm:h-52 rounded-xl overflow-hidden border-2 border-amber-200/40 shadow-2xl bg-[#2a0511] ${fresh}`}
+                >
                   {hasImageFile ? (
-                    <ImageSlot asset={preview.image} label={preview.imageLabel} fit="contain" />
+                    <ImageSlot asset={preview.image} label={preview.imageLabel} fit="cover" />
                   ) : (
                     <WineHeartDrawing label={preview.imageLabel} />
                   )}
@@ -281,23 +311,24 @@ export const DonateBuilder: React.FC<DonateBuilderProps> = ({
                   aria-label={dragStep.itemLabel}
                   aria-pressed={imageSelected}
                   {...drag.getDragProps('image')}
-                  className={`w-28 rounded-xl border-2 p-2 flex flex-col items-center gap-1 cursor-grab bg-[#1a0a10] transition-all ${
+                  className={`w-36 rounded-xl border-2 p-2.5 flex flex-col items-center gap-2 cursor-grab transition-all ${
                     drag.draggedId === 'image' ? 'opacity-40' : ''
                   }`}
                   style={{
                     ...drag.getDragProps('image').style,
-                    borderColor: accent,
-                    boxShadow: imageSelected ? `0 0 0 3px ${accent}, 0 0 24px ${accent}88` : `0 8px 20px -8px ${accent}`
+                    background: 'linear-gradient(145deg, #4a081e 0%, #290510 100%)',
+                    borderColor: imageSelected ? accent : '#e8c589',
+                    boxShadow: imageSelected ? `0 0 0 3px ${accent}, 0 0 24px ${accent}88` : `0 10px 24px -8px ${accent}66`
                   }}
                 >
-                  <div className="w-20 h-24 pointer-events-none">
+                  <div className="w-28 h-36 rounded-lg overflow-hidden border border-amber-200/35 pointer-events-none bg-[#20040d]">
                     {hasImageFile ? (
-                      <ImageSlot asset={cfg.preview.image} label={cfg.preview.imageLabel} fit="contain" />
+                      <ImageSlot asset={cfg.preview.image} label={cfg.preview.imageLabel} fit="cover" />
                     ) : (
                       <WineHeartDrawing label={cfg.preview.imageLabel} />
                     )}
                   </div>
-                  <span className="text-xs font-black tracking-wider text-white text-center leading-tight">
+                  <span className="text-xs font-black tracking-wider text-amber-100 text-center leading-tight">
                     {dragStep.itemLabel}
                   </span>
                 </div>

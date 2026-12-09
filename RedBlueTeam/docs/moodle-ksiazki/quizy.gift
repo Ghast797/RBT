@@ -1,124 +1,146 @@
 // Pytania quizów kursu FreeVolt (format GIFT, import do banku pytań Moodle).
-// Źródło: slajdy „Co powinieneś zapamiętać?" każdej misji. Do recenzji właściciela.
+// Źródło: książki „Co powinieneś zapamiętać?" każdej misji (docs/moodle-ksiazki/robocze/misja_N.md).
+// M1–M4 przepisane 08.12.2026, M6–M9 dopisane 09.12.2026 pod nowe książki.
 
 $CATEGORY: $course$/top/Misja 1 – Petro Log
 
-::M1-1 Publiczne posty::Dlaczego publikowanie postów z biura i relacji z urlopu jest ryzykowne?{
-=Pozwala atakującemu zbudować profil pracownika i przygotować spersonalizowany atak#Dokładnie tak. Takie informacje to paliwo dla OSINT i spear-phishingu.
-~Od razu ujawnia hasła do kont firmowych#Posty nie zawierają haseł, ale dają kontekst do ataku.
-~Spowalnia komputer i sieć firmową#Nie ma to związku z bezpieczeństwem.
-~Jest zawsze zabronione przez prawo#Chodzi o ryzyko, nie o zakaz prawny.
+::M1-1 Publiczne posty::Koleżanka z pracy publikuje, że szuka planu treningowego do półmaratonu, i oznacza kolegę z biura, z którym biega po pracy. Dlaczego to ryzykowne?{
+=Atakujący wie, jaką przynętę przygotować i pod kogo się podszyć#Wpisy o pracy, współpracownikach i hobby to materiał do ataku szytego na miarę.
+~Nie jest ryzykowne, bo w poście nie ma żadnego hasła#Hasło nie jest potrzebne. Wystarczy kontekst do przygotowania przynęty.
+~Jest ryzykowne tylko wtedy, gdy profil jest publiczny od wielu lat#Wystarczy jeden publiczny wpis.
+~Ryzyko dotyczy wyłącznie kolegi, którego oznaczono#Atakujący może wykorzystać informacje o obu osobach.
 }
 
-::M1-2 Spear-phishing::Czym spear-phishing różni się od masowego spamu?{
-=Jest wymierzony w konkretną osobę i wykorzystuje jej realne relacje oraz zainteresowania#Dlatego łatwiej uśpić czujność ofiary.
-~Jest wysyłany do jak największej liczby losowych adresów#To cecha zwykłego spamu.
-~Zawsze zawiera załącznik z wirusem#Może zawierać tylko link albo prośbę o dane.
-~Można go rozpoznać po błędach ortograficznych#Spersonalizowane wiadomości bywają pisane bezbłędnie.
+::M1-2 Wiadomość szyta na miarę::Dostajesz bezbłędnie napisany mail z poradnikiem, o który niedawno pytałeś publicznie w sieci. Co z tego wynika?{
+=Trafna i bezbłędna treść niczego nie dowodzi, to może być przynęta#Spear-phishing odpowiada na prawdziwą potrzebę ofiary.
+~Skoro nie ma błędów, wiadomość jest bezpieczna#Ataki szyte na miarę bywają pisane starannie.
+~Skoro odpowiada na moje pytanie, nadawca na pewno jest życzliwy#Twoje publiczne pytania czyta też atakujący.
+~Spear-phishing trafia zawsze do tysięcy osób naraz, więc pojedynczy mail jest bezpieczny#To cecha masowego spamu. Spear-phishing celuje w jedną osobę.
 }
 
-::M1-3 Weryfikacja nadawcy::Dostajesz nieoczekiwany link od współpracownika. Co robisz?{
-=Weryfikuję to innym kanałem, na przykład dzwonię lub pytam osobiście#Nadawca mógł zostać podrobiony przez spoofing albo typosquatting.
-~Klikam, bo adres nadawcy wygląda znajomo#Adres można podrobić lub zarejestrować łudząco podobną domenę.
-~Odpisuję na maila z pytaniem, czy to bezpieczne#Odpowiedź trafi do atakującego.
-~Przesyłam link dalej do zespołu, żeby ktoś sprawdził#Rozsyłasz potencjalne zagrożenie.
+::M1-3 Adres nadawcy::Kolega z pokoju przysyła link do strony o bieganiu. Mail przyszedł z domeny PETR0LOG.COM, z zerem zamiast litery „o”. Co robisz?{
+=Nie klikam i pytam kolegę telefonicznie albo osobiście, czy to on#Domena różna od firmowej choćby jednym znakiem to sygnał ataku.
+~Odpisuję na maila z pytaniem, czy to on#Odpowiedź trafi do atakującego.
+~Klikam, bo adres wygląda jak firmowy#Zero zamiast litery „o” łatwo przeoczyć. Czytaj adres znak po znaku.
+~Przesyłam link zespołowi, żeby ktoś sprawdził, czy działa#Rozsyłasz potencjalne zagrożenie.
 }
 
-::M1-4 Adres linku::Jak sprawdzić, dokąd naprawdę prowadzi link, zanim w niego klikniesz?{
-=Najechać kursorem i odczytać adres docelowy w rogu okna przeglądarki#Widoczny tekst linku może być inny niż adres docelowy.
-~Przeczytać tekst linku w treści wiadomości#Tekst linku łatwo ustawić na inny adres.
-~Sprawdzić, czy link zaczyna się od https#https nie świadczy o uczciwości strony.
-~Kliknąć i obserwować, czy strona się wczytuje#Samo kliknięcie może już być szkodliwe.
+::M1-4 Sprawdzenie linku::Zanim klikniesz w link w mailu, co najlepiej sprawdzić?{
+=Adres docelowy, który pokazuje się po najechaniu kursorem na link#Tekst linku może być inny niż adres, do którego prowadzi.
+~Czy strona ma kłódkę w pasku adresu#Kłódka oznacza tylko szyfrowane połączenie. Strony oszustów też ją mają.
+~Czy tekst linku brzmi wiarygodnie#Tekst linku można ustawić dowolnie.
+~Nic, wystarczy kliknąć i zobaczyć, czy strona się wczyta#Samo wejście na stronę lub pobranie pliku może zaszkodzić.
+}
+
+::M1-5 Rozszerzenie pliku::Po włączeniu pokazywania rozszerzeń pobrany plik PORADNIK_BIEGACZA.pdf okazuje się nazywać PORADNIK_BIEGACZA.pdf.exe. Co to oznacza?{
+=To program udający dokument, więc go nie uruchamiam#Liczy się ostatnia końcówka. Plik .exe to program.
+~To zwykły PDF w nowszym formacie#Dokument PDF nie kończy się na .exe.
+~To bezpieczne, bo w nazwie jest .pdf#System ukrywa końcówkę .exe, żeby plik wyglądał jak dokument.
+~Wystarczy otworzyć go w przeglądarce zamiast w programie#Nie uruchamiaj takiego pliku w żaden sposób.
 }
 
 $CATEGORY: $course$/top/Misja 2 – CarbonFlow
 
-::M2-1 Antywirus::Co jest pierwszą linią obrony przed atakami wirusów na stacji roboczej?{
-=Dobre oprogramowanie antywirusowe#Ogranicza szkody i powiadamia o próbie infekcji, co pozwala administratorowi szybko zareagować.
-~Wyłączenie sieci Wi-Fi na noc#Nie chroni przed infekcją w ciągu dnia.
-~Zmiana tapety na ekranie blokady#Nie ma wpływu na bezpieczeństwo.
-~Częste restarty komputera#Restart nie usuwa złośliwego oprogramowania.
+::M2-1 Ankieta::Dostajesz maila z linkiem do ankiety pracowniczej w serwisie, którego nie znasz. Co robisz?{
+=Sprawdzam innym kanałem niż mail, czy firma naprawdę rozesłała tę ankietę#Strona-pułapka może zainfekować komputer albo wyłudzić dane.
+~Wypełniam, bo ankiety dostajemy często#Właśnie dlatego taka przynęta wygląda zwyczajnie.
+~Odpisuję nadawcy z pytaniem, czy ankieta jest prawdziwa#Odpowiedź trafi do nadawcy, który może być atakującym.
+~Otwieram link, ale podaję tylko imię i dział#Sama strona-pułapka może zainfekować komputer.
 }
 
-::M2-2 Odnośniki w mailach::Dostajesz maila z odnośnikiem i nie jesteś pewny, czy jest bezpieczny. Co robisz?{
-=Pytam administratora i sprawdzam, czy taka wiadomość faktycznie została wysłana do pracowników#Sprawdź też, czy nadawca jest Ci znany.
-~Klikam, a potem sprawdzam, czy komputer działa normalnie#Infekcja może działać niezauważalnie.
-~Przekazuję maila znajomym spoza firmy z pytaniem o zdanie#Narażasz kolejne osoby i ujawniasz treść firmowych wiadomości.
-~Ignoruję ostrzeżenia, bo firma ma antywirus#Antywirus nie zastąpi ostrożności.
+::M2-2 Presja::Temat maila brzmi „Obowiązkowa ankieta – wypełnij do końca dnia”. Jak traktujesz taki ton?{
+=Jako sygnał ostrzegawczy, więc zatrzymuję się i sprawdzam wiadomość#Presja ma zmniejszyć ostrożność.
+~Jako dowód, że to oficjalna sprawa służbowa#Atakujący celowo dodaje słowa „obowiązkowe” i „pilne”.
+~Wypełniam od razu, żeby nie być ostatnim#Na tym polega ta socjotechnika.
+~Przesyłam dalej, żeby koledzy też zdążyli#Narażasz kolejne osoby.
 }
 
-::M2-3 Domena nadawcy::Wiadomość wydaje się podejrzana. Na co przede wszystkim zwracasz uwagę?{
-=Na domenę i cały adres, z którego została wysłana#Podrobione lub podobne domeny to częsta metoda atakujących.
-~Na to, czy wiadomość ma ładne logo#Logo łatwo skopiować.
-~Na to, czy w temacie jest słowo „pilne"#Pilność to technika nacisku, a nie dowód wiarygodności.
-~Na rozmiar wiadomości#Rozmiar nie świadczy o bezpieczeństwie.
+::M2-3 Nazwa działu::Wiadomość podpisana „Dział kadr” przyszła z domeny cardonflow.com, a twoja firma to carbonflow.com. Nadawca zna twoje imię i nazwisko. Co to oznacza?{
+=Domena różni się jedną literą, więc to może być atak. Zgłaszam to zgodnie z procedurą firmy#Czytaj cały adres nadawcy, nie samą nazwę działu.
+~Nazwa działu i moje dane potwierdzają, że to ktoś z firmy#Imiona i adresy pracowników często wyciekają albo są publiczne.
+~To zwykła literówka w systemie pocztowym#System nie zmienia liter w domenie.
+~Odpowiadam, żeby upewnić się, kim jest nadawca#Odpowiedź trafi do atakującego.
 }
 
-::M2-4 Wyciek danych::Co oznacza założenie, że dane kontaktowe pracowników mogły ulec wyciekowi?{
-=Trzeba stosować dodatkowe środki ostrożności, bo atakujący mogą znać nazwiska i adresy#Dotyczy to zwłaszcza wiadomości podszywających się pod znane osoby.
-~Nic się nie zmienia, bo adresy e-mail nie są cenne#Adresy i nazwiska ułatwiają ataki ukierunkowane.
-~Wszystkie maile można bezpiecznie otwierać#Wręcz przeciwnie.
-~Trzeba natychmiast wyłączyć pocztę firmową na stałe#Nieproporcjonalna reakcja.
+::M2-4 Aktualizacje::Komputer prosi o zainstalowanie aktualizacji. Dlaczego nie warto jej odkładać?{
+=Większość ataków wykorzystuje luki, na które łatka już istnieje#W sieci bez aktualizacji robak sam przechodzi z komputera na komputer.
+~Aktualizacje chronią przed każdą luką, także jeszcze nieznaną producentowi#Nie chronią przed lukami 0-day, ale zamykają drogę większości ataków.
+~Aktualizacje zmieniają tylko wygląd systemu#Często łatają luki bezpieczeństwa.
+~Odkładanie nie ma znaczenia, jeśli komputer ma antywirus#Antywirus nie wyłapie wszystkiego i nie zastąpi łatek.
 }
 
 $CATEGORY: $course$/top/Misja 3 – O&L Company
 
-::M3-1 Podejrzane pliki::Otrzymujesz archiwum .zip od nieznanego nadawcy. Co robisz?{
-=Proszę o pomoc administratora lub dział IT#Wirusy mogą być ukryte w dowolnym pliku, zwłaszcza w archiwach.
-~Otwieram je, bo antywirus i tak wszystko wykryje#Nie daje stuprocentowej ochrony.
-~Rozpakowuję je na pulpicie i oglądam zawartość#Rozpakowanie może uruchomić złośliwy kod.
-~Wysyłam je kolegom, żeby też sprawdzili#Rozprzestrzeniasz zagrożenie.
+::M3-1 Pendrive::Pod drzwiami biura leży koperta z pendrive'em podpisanym nazwą twojej firmy. Co robisz?{
+=Nie podłączam go i oddaję zgodnie z procedurą firmy#Napis na kopercie i nazwa dysku niczego nie dowodzą.
+~Podłączam go, skoro jest podpisany nazwą firmy#Każdy może tak podpisać nośnik.
+~Sprawdzam go na prywatnym komputerze, żeby nie narażać firmy#Narażasz własne dane i urządzenie.
+~Podłączam go tylko na chwilę, żeby znaleźć właściciela#Samo otwarcie pliku może uruchomić złośliwe oprogramowanie.
 }
 
-::M3-2 Pendrive::Na parkingu leży pendrive z napisem „Płace". Co robisz?{
-=Nie wkładam go do komputera i oddaję do działu IT#Każdy nośnik pamięci to potencjalne ryzyko infekcji.
-~Sprawdzam jego zawartość na swoim służbowym laptopie#Samo podłączenie może uruchomić wirusa.
-~Wkładam go do prywatnego komputera, żeby chronić firmę#Narażasz własne dane.
-~Formatuję go na swoim komputerze i używam#Nie wiesz, co zrobił w momencie podłączenia.
+::M3-2 Plik udający zdjęcie::Na nośniku widzisz plik IMPREZA_05.jpg.exe. Co to jest?{
+=Program, który uruchomi się po kliknięciu#Plik kończący się na .exe, .lnk albo .scr to program, nawet gdy udaje zdjęcie.
+~Zdjęcie w formacie skompresowanym#Zdjęcie nie kończy się na .exe.
+~Bezpieczne zdjęcie, bo w nazwie jest .jpg#Liczy się ostatnia końcówka.
+~Plik tylko do odczytu, którego nie da się uruchomić#Pliki .exe uruchamiają się po kliknięciu.
 }
 
-::M3-3 Informacje w sieci::Dlaczego informacje o Tobie dostępne w sieci mogą być groźne?{
-=Cyberprzestępcy wykorzystują je do ataków socjotechnicznych#Wiedza o Tobie pomaga zdobyć Twoje zaufanie.
-~Nie są groźne, jeśli profil jest prywatny od roku#Dane mogły już zostać zebrane.
-~Zagrażają tylko osobom publicznym#Dotyczy każdego pracownika.
-~Wystarczy, że ukryję swój numer telefonu#To tylko jedna z wielu informacji.
+::M3-3 Przesyłka na aucie::Rano za wycieraczką twojego auta leży koperta z pendrive'em „Zdjęcia z imprezy”. Co robisz?{
+=Traktuję ją jak podejrzaną, nie sprawdzam jej w komputerze i zgłaszam#Atakujący mógł znaleźć twoje auto lub adres w sieci.
+~Sprawdzam zdjęcia na służbowym komputerze, bo tam jest antywirus#Antywirus nie wyłapie wszystkiego.
+~Sprawdzam zdjęcia w domu, żeby nie narażać firmy#Narażasz własny komputer, a firma nie dowie się o próbie ataku.
+~Wyrzucam kopertę i nikomu nie mówię#Lepiej zgłosić. Atakujący może próbować u innych.
 }
 
-::M3-4 Obca osoba::Nieznana osoba w firmie zna Twoje imię, stanowisko i hobby. Jak reagujesz?{
-=Zachowuję ostrożność i weryfikuję jej tożsamość przez zaufany kanał#Informacje o Tobie mogły zostać zebrane z internetu.
-~Ufam jej, skoro dużo o mnie wie#Wiedza o Tobie nie dowodzi uczciwych zamiarów.
-~Podaję jej dostęp do komputera, żeby załatwić sprawę szybciej#To typowy scenariusz ataku socjotechnicznego.
-~Dzielę się hasłem do systemu, bo to ktoś z firmy#Nigdy nie udostępniaj hasła.
+::M3-4 Nowy pracownik::Dlaczego atakujący często wybiera osobę, która pracuje w firmie od dwóch tygodni?{
+=Nie zna jeszcze procedur i chce zrobić dobre wrażenie#Dlatego na początku pracy dowiedz się, komu zgłaszać dziwne sytuacje.
+~Nowi pracownicy mają największe uprawnienia#Wybór wynika z braku doświadczenia, nie z uprawnień.
+~Atakujący nigdy nie celuje w kierowników ani prezesów#Ofiarą może być każdy.
+~Nowi pracownicy nie mają antywirusa#Chodzi o człowieka, nie o oprogramowanie.
+}
+
+::M3-5 Komputer sam się rusza::Kursor na twoim komputerze sam się przesuwa i otwiera okna. Co robisz?{
+=Odłączam komputer od sieci i od razu zgłaszam incydent#Tak może działać program do zdalnego sterowania (RAT).
+~Restartuję komputer i pracuję dalej#Złośliwy program zwykle uruchamia się ponownie razem z systemem.
+~Czekam, aż antywirus pokaże alarm#RAT działa po cichu i często nie wywołuje alarmu.
+~Zamykam otwarte okna i obserwuję, co się dzieje#Każda minuta daje atakującemu dostęp do komputera.
 }
 
 $CATEGORY: $course$/top/Misja 4 – Energy Rock
 
-::M4-1 Ransomware::Co robi ransomware?{
-=Szyfruje dane i żąda okupu za ich odblokowanie#To zagrożenie dla każdej instytucji.
-~Tylko wyświetla reklamy na komputerze#To adware.
-~Przyspiesza działanie systemu#To nieprawda.
-~Wyłącznie podsłuchuje rozmowy telefoniczne#To inna kategoria zagrożeń.
+::M4-1 Zainfekowane CV::Kandydat przysyła CV w archiwum chronionym hasłem i podaje hasło w tym samym mailu. Co robisz?{
+=Traktuję to jako sygnał ataku i zgłaszam załącznik, zanim go otworzę#Skaner zwykle nie zajrzy do zaszyfrowanego pliku.
+~Otwieram, bo hasło świadczy o trosce o dane osobowe#Hasło w tej samej wiadomości niczego nie chroni, ale omija skaner.
+~Otwieram, bo adres nadawcy pasuje do podpisu kandydata#Adres kandydata niczego nie dowodzi.
+~Otwieram i włączam edycję, jeśli dokument o to poprosi#Prośba o włączenie edycji lub makr to kolejny sygnał ataku.
 }
 
-::M4-2 Backup::Który backup jest skuteczny?{
-=Taki, który da się odtworzyć#Od czasu do czasu trzeba sprawdzić, czy przywracanie działa.
-~Każdy, który został wykonany kiedykolwiek#Bez testu odtwarzania nie wiesz, czy zadziała.
-~Przechowywany na tym samym dysku co oryginał#Awaria lub ransomware zniszczy oba egzemplarze.
-~Wykonany raz, na początku roku#Backupy trzeba robić regularnie.
+::M4-2 Ekran z okupem::Na ekranie pojawia się czerwony komunikat o zaszyfrowaniu plików i odliczanie czasu. Co robisz?{
+=Robię zdjęcie ekranu, odłączam komputer od sieci i Wi-Fi i zgłaszam incydent#Pośpiech i panika to element ataku.
+~Płacę okup, zanim minie czas#Zapłata nie gwarantuje odzyskania danych.
+~Odpisuję przestępcom i próbuję negocjować#Nie negocjuj z przestępcami na własną rękę.
+~Szukam w internecie sposobu na złamanie szyfru#Szyfru ransomware nie złamiesz. Ratuje kopia zapasowa.
 }
 
-::M4-3 Zasada kopii::Jaką politykę kopii zapasowych zaleca slajd o backupach?{
-=Dwie kopie lokalne i jedna kopia zdalna#Dzięki temu pojedyncza awaria lub atak nie zniszczy wszystkich danych.
-~Jedna kopia lokalna wystarczy#Brak zapasu na wypadek awarii.
-~Wyłącznie kopie w tym samym pomieszczeniu#Pożar lub kradzież zniszczy wszystkie.
-~Kopii nie trzeba robić, jeśli system jest aktualny#Aktualizacje nie zastępują backupu.
+::M4-3 Odzyskanie danych::Ransomware zaszyfrował pliki w firmie. Co najpewniej pozwoli odzyskać dane?{
+=Kopia zapasowa odłączona od sieci#Ransomware szyfruje wszystko, do czego sięga, ale kopii offline nie dosięgnie.
+~Złamanie klucza szyfrującego#Klucz jest długi i losowy, ma go tylko przestępca.
+~Zapłata okupu#Zapłata nie gwarantuje odzyskania danych.
+~Kopia trzymana na tym samym serwerze#Ransomware zaszyfruje ją razem z oryginałem.
 }
 
-::M4-4 Menedżer haseł::Dlaczego warto używać menedżera haseł?{
-=Generuje silne hasła i przechowuje je w bezpiecznej bazie danych#Nie musisz ich pamiętać ani powtarzać.
-~Pozwala używać jednego hasła wszędzie#To jedna z najgorszych praktyk.
-~Wysyła hasła do znajomych na prośbę#Nie o to chodzi.
-~Wyłącza potrzebę aktualizacji systemu#Aktualizacje nadal są konieczne.
+::M4-4 Zasada 3-2-1::Co oznacza zasada 3-2-1?{
+=Trzy kopie danych na dwóch rodzajach nośników, w tym jedna poza firmą i odłączona od sieci#Co jakiś czas sprawdzaj też, czy da się z niej odtworzyć dane.
+~Dwie kopie lokalne i jedna na tym samym komputerze#Kopia na tym samym komputerze zginie razem z oryginałem.
+~Kopia co trzy dni, przez dwa tygodnie, na jednym dysku#Zasada mówi o liczbie kopii i miejscach, nie o terminach.
+~Trzy hasła, dwa loginy i jeden administrator#To nie jest zasada kopii zapasowych.
+}
+
+::M4-5 Okup jako przykrywka::Firma odtworzyła dane z kopii po ataku ransomware. Co jeszcze trzeba sprawdzić?{
+=Czy atakujący nie wyniósł danych z sieci#Żądanie okupu może zasłaniać kradzież dokumentów.
+~Nic, skoro dane wróciły#Kradzież mogła się odbyć w czasie ataku.
+~Tylko, które pliki zostały zaszyfrowane#Trzeba też sprawdzić, co wyciekło.
+~Czy przestępcy usunęli swój komunikat z ekranu#To nie mówi nic o kradzieży danych.
 }
 
 $CATEGORY: $course$/top/Misja 5 – Bank Bcorp
@@ -156,4 +178,145 @@ $CATEGORY: $course$/top/Misja 5 – Bank Bcorp
 ~Podaję kod, bo jest jednorazowy i zaraz wygaśnie#Jednorazowy kod wystarczy, żeby oszust zalogował się teraz.
 ~Wpisuję kod na stronie z linku, ale nie czytam go na głos#Fałszywa strona przekaże kod oszustowi.
 ~Wyłączam 2FA, żeby więcej nie dostawać kodów#2FA nadal mocno chroni konto, nie wyłączaj go.
+}
+
+$CATEGORY: $course$/top/Misja 6 – Greeder
+
+::M6-1 Hotelowe Wi-Fi::W hotelu na konferencji widzisz otwartą sieć GRAND_HOTEL_WIFI. Musisz pilnie odpisać na maila służbowego. Co robisz?{
+=Pytam obsługę o nazwę prawdziwej sieci, a pocztę firmową sprawdzam przez internet z telefonu albo przez firmowy VPN#Każdy może nazwać swoją sieć tak jak hotel.
+~Łączę się, bo nazwa sieci zgadza się z nazwą hotelu#Nazwa sieci niczego nie dowodzi.
+~Łączę się, bo sieć jest otwarta i nie wymaga hasła#Brak hasła to raczej powód do ostrożności.
+~Łączę się i loguję szybko, żeby nikt nie zdążył przechwycić danych#Przechwycenie danych nie zależy od tego, jak szybko się zalogujesz.
+}
+
+::M6-2 Regulamin sieci::Darmowe Wi-Fi prosi o akceptację regulaminu. W środku jest zgoda na korzystanie ze „wszelkich danych” użytkownika. Co robisz?{
+=Rezygnuję z tej sieci#Zgoda na „wszelkie dane” w zamian za internet to sygnał ostrzegawczy.
+~Akceptuję, bo i tak nikt nie czyta regulaminów#Właśnie na to liczy oszust.
+~Akceptuję, bo regulamin oznacza, że sieć jest legalna#Regulamin może napisać każdy.
+~Akceptuję, a po wszystkim usuwam historię przeglądarki#Wyczyszczenie historii nie cofa przekazanych danych.
+}
+
+::M6-3 Zbiórka, która wyskoczyła::Po połączeniu z Wi-Fi na wydarzeniu przeglądarka sama otwiera stronę zbiórki pieniędzy „na rzecz uczestników”. Co robisz?{
+=Nie wpłacam przez tę stronę i sprawdzam sposób wpłaty u organizatora albo na jego oficjalnej stronie#Strona, która sama wyskoczyła, mogła zostać podstawiona przez oszusta.
+~Wpłacam, bo strona ma logo wydarzenia#Logo łatwo skopiować.
+~Wpłacam niewielką kwotę, żeby sprawdzić, czy zbiórka działa#Strona przejmie dane logowania do banku niezależnie od kwoty.
+~Loguję się do banku przez tę stronę, ale nie zapisuję hasła#Danych logowania do banku nie podawaj poza stroną, którą sam otworzyłeś.
+}
+
+::M6-4 Brak zasięgu::W budynku nagle znika zasięg komórkowy, a jedyna dostępna sieć to otwarte Wi-Fi. Co to może oznaczać?{
+=Ktoś może zagłuszać sieć komórkową, żeby zostawić tylko swoje Wi-Fi#Nie łącz się z tą siecią, wyjdź przed budynek i zgłoś sytuację obsłudze lub ochronie.
+~To normalne w dużych budynkach, Wi-Fi jest po to, żeby z niego korzystać#Nagły brak zasięgu przy dostępnym Wi-Fi to sygnał ataku.
+~Operator ma awarię, więc mogę bezpiecznie przejść na Wi-Fi#Właśnie do tego zmusza cię atakujący.
+~Telefon wymaga restartu i aktualizacji#Restart nie przywróci zasięgu, jeśli sieć jest zagłuszana.
+}
+
+::M6-5 Wpłata u oszustów::Okazuje się, że wpłaciłeś pieniądze na fałszywą zbiórkę. Co robisz najpierw?{
+=Od razu dzwonię do banku, a potem zgłaszam sprawę na policję i do CERT Polska#Liczy się czas, bank może jeszcze wstrzymać przelew.
+~Piszę do organizatorów zbiórki z prośbą o zwrot#Oszuści nie oddadzą pieniędzy.
+~Nic nie robię, bo zaakceptowałem regulamin sieci#Kliknięty regulamin nie czyni kradzieży legalną.
+~Czekam kilka dni, czy pieniądze nie wrócą#Każda godzina zmniejsza szansę na odzyskanie pieniędzy.
+}
+
+$CATEGORY: $course$/top/Misja 7 – Smith Co
+
+::M7-1 Weryfikacja wpłatą::Dostajesz SMS, że po wycieku danych twoje konto zostanie zablokowane, chyba że potwierdzisz je wpłatą 1 zł przez link. SMS jest napisany bez błędów. Co robisz?{
+=Nie klikam, dzwonię do banku na numer z karty i przekazuję SMS na numer 8080#To typowe oszustwo, poprawny język niczego nie dowodzi.
+~Wpłacam 1 zł, bo to niewielka kwota#Strona przejmie dane logowania, a kwota przelewu może być inna.
+~Klikam, bo o wycieku pisały media#Oszuści celowo powołują się na prawdziwe wycieki.
+~Odpisuję na SMS i pytam, czy to na pewno bank#Odpowie ci oszust.
+}
+
+::M7-2 Logowanie do banku::Jak najbezpieczniej zalogować się do banku?{
+=Przez aplikację banku albo adres wpisany samodzielnie#Fałszywa strona może wyglądać prawie identycznie jak prawdziwa.
+~Przez link z SMS-a od banku#Linki w SMS-ach to ulubiona metoda oszustów.
+~Przez pierwszy wynik w wyszukiwarce, bo jest wyróżniony#Wyróżniony wynik może być reklamą fałszywej strony.
+~Przez link z maila, jeśli ma logo banku#Logo łatwo skopiować.
+}
+
+::M7-3 Kod do przelewu::Robisz przelew na 1 zł. Przychodzi SMS z kodem, w którym kwota wynosi 4 800 zł, a odbiorca jest ci nieznany. Co robisz?{
+=Nie wpisuję kodu i od razu dzwonię do banku#Kod potwierdza operację z SMS-a, a nie tę, którą masz w głowie.
+~Wpisuję kod, bo to pewnie błąd w systemie banku#Oszust mógł podmienić kwotę i odbiorcę.
+~Wpisuję kod, a potem sprawdzam historię konta#Po wpisaniu kodu przelew pójdzie.
+~Wpisuję kod, bo przyszedł z numeru banku#Kod rzeczywiście wysłał bank, ale dla przelewu przygotowanego przez oszusta.
+}
+
+::M7-4 Presja i emocje::Spieszysz się na spotkanie, a SMS ostrzega, że za godzinę stracisz dostęp do konta. Jak najlepiej postąpić?{
+=Odkładam sprawę i sprawdzam ją na spokojnie w aplikacji banku#Strach i pośpiech to narzędzia oszusta.
+~Reaguję od razu, żeby nie stracić dostępu do konta#Na taki odruch liczy oszust.
+~Proszę kolegę, żeby załatwił to za mnie przez link#Przekazanie linku tylko naraża kolejną osobę.
+~Klikam w link, ale zamykam stronę, jeśli wyda mi się podejrzana#Część ataków zaczyna się już w chwili kliknięcia.
+}
+
+$CATEGORY: $course$/top/Misja 8 – Vinci PR
+
+::M8-1 Dobre hasło::Które hasło najlepiej chroni konto?{
+=Długa fraza z kilku przypadkowych słów, używana tylko do jednego konta#Liczy się długość, zaleca się co najmniej 14 znaków.
+~VINCIPR2026!#Nazwę firmy z rokiem algorytm sprawdzi w pierwszej kolejności.
+~Krótkie hasło z cyframi i znakami specjalnymi#Krótkie hasła programy łamią automatycznie.
+~To samo mocne hasło do wszystkich kont#Po wycieku z jednego serwisu przestępca wejdzie na wszystkie.
+}
+
+::M8-2 Po włamaniu na pocztę::Ktoś włamał się na twoją skrzynkę. Zmieniłeś już hasło. Co jeszcze trzeba sprawdzić?{
+=Filtry i reguły przekierowania w poczcie#Zmiana hasła nie usuwa filtra, który kopiuje maile do włamywacza.
+~Nic więcej, nowe hasło odcina włamywacza#Ukryty filtr może dalej wysyłać mu kopie twoich maili.
+~Tylko folder ze spamem#Filtr działa niezależnie od spamu.
+~Czy skrzynka nie jest przepełniona#Pojemność skrzynki nie mówi nic o włamaniu.
+}
+
+::M8-3 Alert o zmianie hasła::Dostajesz powiadomienie „hasło zostało zmienione”, choć nic nie zmieniałeś. Co robisz?{
+=Zgłaszam sprawę od razu, zgodnie z procedurą w firmie, i nie klikam linku z tej wiadomości#Ktoś mógł przejąć konto.
+~Ignoruję, to pewnie automatyczna wiadomość#Takie powiadomienie może być pierwszym śladem włamania.
+~Klikam link w powiadomieniu, żeby cofnąć zmianę#Link w takiej wiadomości może prowadzić do oszusta.
+~Czekam, czy przyjdzie drugie takie powiadomienie#Każda godzina zwłoki daje włamywaczowi więcej czasu.
+}
+
+::M8-4 Nowy numer konta::Stały kontrahent przysyła fakturę z nowym numerem konta i prośbą o pilną zapłatę. Co robisz?{
+=Wstrzymuję płatność i potwierdzam zmianę telefonicznie pod numerem z umowy#Włamywacz czytający korespondencję wie, kiedy przyjdzie faktura.
+~Płacę, bo mail przyszedł w wątku, który znam#Włamywacz może pisać z przejętej skrzynki albo z adresu różnego o jeden znak.
+~Odpisuję na tego maila z prośbą o potwierdzenie#Odpowie ci włamywacz.
+~Dzwonię pod numer podany w stopce tego maila#Numer w mailu mógł podać oszust.
+}
+
+::M8-5 Przelew na złe konto::Okazuje się, że zapłaciłeś fakturę na konto oszusta. Co robisz najpierw?{
+=Dzwonię do swojego banku i proszę o wstrzymanie przelewu#Liczy się czas. Potem zgłaszasz sprawę zgodnie z procedurą firmy, na policję i do CERT Polska.
+~Piszę do kontrahenta, żeby wysłał nową fakturę#Najpierw ratuj pieniądze, potem ostrzeż kontrahenta.
+~Czekam do końca miesiąca na rozliczenie#Po kilku dniach pieniądze zwykle są już nie do odzyskania.
+~Zmieniam hasło do poczty i na tym kończę#To za mało, trzeba też zatrzymać przelew i zgłosić sprawę.
+}
+
+$CATEGORY: $course$/top/Misja 9 – YourFuel
+
+::M9-1 Nowa kamera::Firma montuje nową kamerę podłączoną do sieci. Co trzeba zrobić od razu?{
+=Zmienić fabryczne hasło i zainstalować aktualizacje#Fabryczne hasła są w instrukcjach, każdy może je znaleźć w sieci.
+~Nic, bo fabryczne hasło zna tylko producent#Producent publikuje je w instrukcji.
+~Zapisać fabryczne hasło na kamerze, żeby nie zginęło#Hasło trzeba zmienić, nie zapisywać.
+~Wyłączyć aktualizacje, żeby kamera działała stabilnie#Aktualizacje łatają luki w zabezpieczeniach.
+}
+
+::M9-2 Skrypt bez alarmu::Kolega podsyła skrypt z nieznanego źródła, który „przyspieszy komputer”. Antywirus nic nie znalazł. Co robisz?{
+=Nie uruchamiam go#Antywirus rozpoznaje głównie znane zagrożenia, nowy skrypt może przejść niezauważony.
+~Uruchamiam, bo antywirus go sprawdził#Brak alarmu nie znaczy, że plik jest bezpieczny.
+~Uruchamiam, ale tylko raz#Jedno uruchomienie wystarczy.
+~Uruchamiam po wyłączeniu antywirusa, żeby nie przeszkadzał#To jeszcze bardziej ułatwia atak.
+}
+
+::M9-3 Gdzie trzymać pliki::Gdzie najlepiej trzymać pliki, bez których nie wykonasz pracy?{
+=Na dysku sieciowym albo w chmurze zatwierdzonej przez firmę#Wtedy mają kopię i nie zginą razem z laptopem.
+~Tylko na laptopie, bo zawsze mam go przy sobie#Awaria albo kradzież laptopa zabierze pliki.
+~Na prywatnym dysku w chmurze, bo jest wygodny#Firmowe dane trzymaj tylko w chmurze zatwierdzonej przez firmę.
+~U znajomego na pendrivie#Firmowe dane nie powinny trafiać do osób postronnych.
+}
+
+::M9-4 Kopia odporna na ransomware::Która kopia przetrwa atak ransomware, który kasuje i szyfruje kopie zapasowe?{
+=Kopia odłączona od sieci, trzymana w innym miejscu#Złośliwe oprogramowanie nie sięgnie do kopii offline.
+~Kopia w chmurze podłączonej na stałe#Ransomware dosięgnie każdej kopii, do której ma dostęp.
+~Druga kopia na tym samym serwerze#Zginie razem z oryginałem.
+~Kopia w osobnym folderze na tym samym komputerze#Ransomware zaszyfruje ją razem z resztą plików.
+}
+
+::M9-5 Dysk z danymi firmy::Masz zawieźć dysk zewnętrzny z danymi firmy do innego oddziału. Jak go zabezpieczyć?{
+=Zaszyfrować dysk hasłem i nie zostawiać go bez opieki#Przypadkowa osoba, która go znajdzie, nie odczyta danych.
+~Schować dysk w torbie, szyfrowanie nie jest potrzebne#Zgubiony albo skradziony dysk bez szyfrowania odczyta każdy.
+~Nakleić na dysk kartkę z hasłem, żeby odbiorca go otworzył#Hasło razem z dyskiem niczego nie chroni.
+~Nazwać pliki tak, żeby nikt nie domyślił się, co zawierają#Zmiana nazw nie chroni danych.
 }

@@ -74,9 +74,18 @@ export interface PlacedCar {
 }
 
 /** Auta (w kolejności miejsc, np. po `useShuffled`) rozstawione na miejscach parkingowych. */
-export function placeCars(cars: readonly DroneCar[], columns: number = PARKING_COLUMNS): PlacedCar[] {
+export function placeCars(
+  cars: readonly DroneCar[],
+  columns: number = PARKING_COLUMNS,
+  usePhotoRects = false
+): PlacedCar[] {
   const slots = parkingSlots(cars.length, columns);
-  return cars.map((car, i) => ({ car, slot: slots[i], rect: carRectInSlot(slots[i], car.shape) }));
+  return cars.map((car, i) => {
+    if (usePhotoRects && car.photoRect) {
+      return { car, slot: car.photoRect, rect: car.photoRect };
+    }
+    return { car, slot: slots[i], rect: carRectInSlot(slots[i], car.shape) };
+  });
 }
 
 /** Tolerancja trafienia w auto (jednostki sceny): klik tuż obok karoserii wciąż liczy się jako auto. */
